@@ -155,7 +155,7 @@ ns.RegisterVoiceV2({
 			{ root = "laugh", to = "laugh softly", regular = true, forms = { s = "laughs softly", ing = "laughing softly", ed = "laughed softly" } },
 			{ root = "cry", to = "weep", regular = true },
 			{ root = "smile", to = "smile", regular = true },
-			{ root = "greet", to = "greet", regular = true },
+			{ root = "greet", to = "offer a blessing to", regular = true, forms = { s = "offers a blessing to", ing = "offering a blessing to", ed = "offered a blessing to" } },
 			{ root = "thank", to = "give thanks to", regular = true, forms = { s = "gives thanks to", ing = "giving thanks to", ed = "gave thanks to" } },
 			{ root = "apologize", to = "ask forgiveness", regular = true, forms = { s = "asks forgiveness", ing = "asking forgiveness", ed = "asked forgiveness" } },
 			{ root = "warn", to = "give fair warning to", regular = true, forms = { s = "gives fair warning to", ing = "giving fair warning to", ed = "gave fair warning to" } },
@@ -163,7 +163,7 @@ ns.RegisterVoiceV2({
 			{ root = "disagree", to = "see it otherwise", regular = true, forms = { s = "sees it otherwise", ing = "seeing it otherwise", ed = "saw it otherwise" } },
 			{ root = "argue", to = "contend", regular = true },
 			{ root = "joke", to = "jest", regular = true },
-			{ root = "trust", to = "trust", regular = true },
+			{ root = "trust", to = "place my faith in", regular = true, forms = { s = "places my faith in", ing = "placing my faith in", ed = "placed my faith in" } },
 			{ root = "promise", to = "give my word", regular = true, forms = { s = "gives my word", ing = "giving my word", ed = "gave my word" } },
 			{ root = "lie", to = "speak falsely", sourceForms = { s = "lies", ing = "lying", ed = "lied" }, forms = { s = "speaks falsely", ing = "speaking falsely", ed = "spoke falsely" } },
 			{ root = "boast", to = "speak of my own worth", regular = true, forms = { s = "speaks of my own worth", ing = "speaking of my own worth", ed = "spoke of my own worth" } },
@@ -270,7 +270,7 @@ ns.RegisterVoiceV2({
 			{ root = "suppose", to = "believe", regular = true },
 			{ root = "mean", to = "mean", sourceForms = { s = "means", ing = "meaning", ed = "meant" } },
 			{ root = "matter", to = "matter", regular = true },
-			{ root = "deserve", to = "have earned", regular = true, forms = { s = "has earned", ing = "earning", ed = "earned" } },
+			{ root = "deserve", to = "stand worthy of", regular = true, forms = { s = "stands worthy of", ing = "standing worthy of", ed = "stood worthy of" } },
 			{ root = "respect", to = "hold in honor", regular = true, forms = { s = "holds in honor", ing = "holding in honor", ed = "held in honor" } },
 			{ root = "insult", to = "speak ill of", regular = true, forms = { s = "speaks ill of", ing = "speaking ill of", ed = "spoke ill of" } },
 		},
@@ -411,7 +411,7 @@ ns.RegisterVoiceV2({
 			confusing = "bewildering",
 			impressive = "wondrous",
 			disgusting = "foul",
-			lucky = "fortunate",
+			lucky = "blessed",
 			unlucky = "ill-fated",
 			lonely = "lonesome",
 			anxious = "uneasy",
@@ -687,12 +687,12 @@ ns.RegisterVoiceV2({
 			agreement = {
 				mode = "replace",
 				triggers = { "yes", "yeah", "yep", "yup", "sure", "ok", "okay", "alright", "aye", "indeed", "agreed", "very well", "all right" },
-				phrases = { "Indeed", "Truly", "Yes, by the Light", "I agree, in peace" },
+				phrases = { "Indeed", "Truly, child", "Yes, by the Light", "I agree, in peace" },
 			},
 			disagreement = {
 				mode = "replace",
 				triggers = { "no", "nope", "nah", "never", "no way" },
-				phrases = { "No", "I think not", "The Light counsels otherwise", "I cannot agree" },
+				phrases = { "No", "I must gently differ", "The Light counsels otherwise", "I cannot agree, forgive me" },
 			},
 			thanks = {
 				mode = "replace",
@@ -748,7 +748,7 @@ ns.RegisterVoiceV2({
 			idk = {
 				mode = "replace",
 				triggers = { "idk", "i dont know", "i don't know", "dunno", "not sure", "i do not know" },
-				phrases = { "I do not know", "The Light has not revealed it", "I cannot say" },
+				phrases = { "I do not know", "The Light has not revealed it", "I confess I cannot say" },
 			},
 			lol = {
 				mode = "replace",
@@ -757,8 +757,11 @@ ns.RegisterVoiceV2({
 			},
 			wow = {
 				mode = "replace",
-				triggers = { "wow", "whoa", "woah", "omg", "by the ancestors" },
-				phrases = { "By the Light", "Merciful spirits", "The Light be praised" },
+				-- the global lexicon pre-normalizes "wow"/"omg" into one of these neutral
+				-- phrases before this voice ever sees the remark (Lexicon/Azeroth.lua,
+				-- Lexicon/Slang.lua), so every possible output must be listed as a trigger too.
+				triggers = { "wow", "whoa", "woah", "omg", "by the ancestors", "by the spirits", "great spirits" },
+				phrases = { "By the Light", "By the Light's mercy", "The Light be praised" },
 			},
 			congrats = {
 				mode = "replace",

@@ -54,7 +54,7 @@ ns.RegisterVoiceV2({
 			{ root = "go", to = "march", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "marches", ing = "marching", ed = "marched" } },
 			{ root = "walk", to = "march", regular = true, forms = { s = "marches", ing = "marching", ed = "marched" } },
 			{ root = "run", to = "charge", regular = true, forms = { s = "charges", ing = "charging", ed = "charged" } }, -- plain movement sense only; the flee sense is handled by pragmatics/guards
-			{ root = "climb", to = "scale the wall", regular = true, forms = { s = "scales the wall", ing = "scaling the wall", ed = "scaled the wall" } },
+			{ root = "climb", to = "scale", regular = true },
 			{ root = "jump", to = "vault", regular = true },
 			{ root = "move", to = "advance", regular = true },
 			{ root = "follow", to = "fall in behind", regular = true, forms = { s = "falls in behind", ing = "falling in behind", ed = "fell in behind" } },
@@ -64,18 +64,18 @@ ns.RegisterVoiceV2({
 			{ root = "stop", to = "halt", regular = true },
 			{ root = "leave", to = "pull out", sourceForms = { s = "leaves", ing = "leaving", ed = "left" }, forms = { s = "pulls out", ing = "pulling out", ed = "pulled out" } },
 			{ root = "arrive", to = "reach the line", regular = true, forms = { s = "reaches the line", ing = "reaching the line", ed = "reached the line" } },
-			{ root = "return", to = "come back to the line", regular = true, forms = { s = "comes back to the line", ing = "coming back to the line", ed = "came back to the line" } },
+			{ root = "return", to = "return", regular = true },
 			{ root = "enter", to = "breach", regular = true },
 			{ root = "hide", to = "take cover", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "takes cover", ing = "taking cover", ed = "took cover" } },
 			{ root = "sneak", to = "move quiet", regular = true, forms = { s = "moves quiet", ing = "moving quiet", ed = "moved quiet" } },
 			{ root = "mount", to = "mount up", regular = true, forms = { s = "mounts up", ing = "mounting up", ed = "mounted up" } },
 			{ root = "dismount", to = "dismount", regular = true },
 			{ root = "swim", to = "wade through", sourceForms = { s = "swims", ing = "swimming", ed = "swam" }, forms = { s = "wades through", ing = "wading through", ed = "waded through" } },
-			{ root = "fly", to = "take to the air", sourceForms = { s = "flies", ing = "flying", ed = "flew" }, forms = { s = "takes to the air", ing = "taking to the air", ed = "took to the air" } },
+			{ root = "fly", to = "fly", sourceForms = { s = "flies", ing = "flying", ed = "flew" }, forms = { s = "flies", ing = "flying", ed = "flew" } },
 			{ root = "fall", to = "go down", sourceForms = { s = "falls", ing = "falling", ed = "fell" }, forms = { s = "goes down", ing = "going down", ed = "went down" } },
 			{ root = "turn", to = "wheel about", regular = true, forms = { s = "wheels about", ing = "wheeling about", ed = "wheeled about" } },
-			{ root = "lead", to = "take point", sourceForms = { s = "leads", ing = "leading", ed = "led" }, forms = { s = "takes point", ing = "taking point", ed = "took point" } },
-			{ root = "scout", to = "scout the ground", regular = true, forms = { s = "scouts the ground", ing = "scouting the ground", ed = "scouted the ground" } },
+			{ root = "lead", to = "take point for", sourceForms = { s = "leads", ing = "leading", ed = "led" }, forms = { s = "takes point for", ing = "taking point for", ed = "took point for" } },
+			{ root = "scout", to = "scout", regular = true },
 			{ root = "patrol", to = "walk the line", regular = true, forms = { s = "walks the line", ing = "walking the line", ed = "walked the line" } },
 			{ root = "march", to = "march", regular = true },
 
@@ -87,7 +87,7 @@ ns.RegisterVoiceV2({
 			{ root = "block", to = "shield off", regular = true, forms = { s = "shields off", ing = "shielding off", ed = "shielded off" } },
 			{ root = "dodge", to = "sidestep", regular = true },
 			{ root = "parry", to = "turn the blade aside", regular = true, forms = { s = "turns the blade aside", ing = "turning the blade aside", ed = "turned the blade aside" } },
-			{ root = "charge", to = "press the charge", regular = true, forms = { s = "presses the charge", ing = "pressing the charge", ed = "pressed the charge" } },
+			{ root = "charge", to = "charge", regular = true },
 			{ root = "retreat", to = "fall back", regular = true, forms = { s = "falls back", ing = "falling back", ed = "fell back" } },
 			{ root = "defend", to = "hold the line for", regular = true, forms = { s = "holds the line for", ing = "holding the line for", ed = "held the line for" } },
 			{ root = "guard", to = "stand guard over", regular = true, forms = { s = "stands guard over", ing = "standing guard over", ed = "stood guard over" } },
@@ -107,15 +107,15 @@ ns.RegisterVoiceV2({
 			{ root = "revive", to = "rally", regular = true }, -- shared Lexicon normalizes rez/resurrect -> revive upstream
 			{ root = "explode", to = "blow", sourceForms = { s = "explodes", ing = "exploding", ed = "exploded" }, forms = { s = "blows", ing = "blowing", ed = "blew" } },
 			{ root = "ambush", to = "jump them from cover", regular = true, forms = { s = "jumps them from cover", ing = "jumping them from cover", ed = "jumped them from cover" } },
-			{ root = "surrender", to = "yield the field", regular = true, forms = { s = "yields the field", ing = "yielding the field", ed = "yielded the field" } },
-			{ root = "win", to = "carry the field", sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "carries the field", ing = "carrying the field", ed = "carried the field" } },
+			{ root = "surrender", to = "yield", regular = true },
+			{ root = "win", to = "win", sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "wins", ing = "winning", ed = "won" } },
 			{ root = "lose", to = "fall short", sourceForms = { s = "loses", ing = "losing", ed = "lost" }, forms = { s = "falls short", ing = "falling short", ed = "fell short" } },
 			{ root = "wound", to = "wound", regular = true },
 			{ root = "bleed", to = "bleed", sourceForms = { s = "bleeds", ing = "bleeding", ed = "bled" } },
 			{ root = "scar", to = "scar", regular = true },
 			{ root = "rally", to = "rally the line", regular = true, forms = { s = "rallies the line", ing = "rallying the line", ed = "rallied the line" } },
 			{ root = "flank", to = "flank", regular = true },
-			{ root = "press", to = "press the attack", regular = true, forms = { s = "presses the attack", ing = "pressing the attack", ed = "pressed the attack" } },
+			{ root = "press", to = "press", regular = true },
 			-- NOTE: a "hold" -> "hold firm" verb entry was dropped: Lexicon/Texting.lua normalizes
 			-- "ily" to "I hold you dear" upstream, and this voice would otherwise re-match the bare
 			-- word "hold" inside that idiom and break the word order into "I hold firm you dear".
@@ -130,8 +130,8 @@ ns.RegisterVoiceV2({
 			{ root = "cure", to = "mend", regular = true },
 			{ root = "bandage", to = "patch {obj} up", obj = true, regular = true, forms = { s = "patches {obj} up", ing = "patching {obj} up", ed = "patched {obj} up" } },
 			{ root = "protect", to = "shield", regular = true },
-			{ root = "rescue", to = "pull clear", regular = true, forms = { s = "pulls clear", ing = "pulling clear", ed = "pulled clear" } },
-			{ root = "save", to = "haul clear", regular = true, forms = { s = "hauls clear", ing = "hauling clear", ed = "hauled clear" } },
+			{ root = "rescue", to = "extract", regular = true },
+			{ root = "save", to = "retrieve", regular = true },
 			{ root = "comfort", to = "steady", regular = true },
 			{ root = "calm", to = "settle", regular = true },
 			{ root = "rest", to = "rest up", regular = true, forms = { s = "rests up", ing = "resting up", ed = "rested up" } },
@@ -149,12 +149,12 @@ ns.RegisterVoiceV2({
 			{ root = "smile", to = "grin", regular = true },
 			{ root = "greet", to = "hail", regular = true },
 			{ root = "thank", to = "thank", regular = true },
-			{ root = "apologize", to = "own the fault", regular = true, forms = { s = "owns the fault", ing = "owning the fault", ed = "owned the fault" } },
-			{ root = "warn", to = "give fair warning", regular = true, forms = { s = "gives fair warning", ing = "giving fair warning", ed = "gave fair warning" } },
+			{ root = "apologize", to = "own it", regular = true, forms = { s = "owns it", ing = "owning it", ed = "owned it" } },
+			{ root = "warn", to = "warn", regular = true },
 			{ root = "agree", to = "stand with that", regular = true, forms = { s = "stands with that", ing = "standing with that", ed = "stood with that" } },
 			{ root = "disagree", to = "stand against that", regular = true, forms = { s = "stands against that", ing = "standing against that", ed = "stood against that" } },
 			{ root = "argue", to = "clash words", regular = true, forms = { s = "clashes words", ing = "clashing words", ed = "clashed words" } },
-			{ root = "joke", to = "jest", regular = true },
+			{ root = "joke", to = "rib", regular = true },
 			{ root = "trust", to = "trust", regular = true },
 			{ root = "promise", to = "swear on my blade", regular = true, forms = { s = "swears on my blade", ing = "swearing on my blade", ed = "swore on my blade" } },
 			-- NOTE: a plain "lie" (dishonesty sense) -> "spin tales" verb entry was dropped for the
@@ -162,21 +162,21 @@ ns.RegisterVoiceV2({
 			-- "lie in wait" idiom (Lexicon/Gaming.lua's rendering of "camp") and garble it.
 			{ root = "boast", to = "brag", regular = true },
 			{ root = "complain", to = "grumble", regular = true },
-			{ root = "invite", to = "call to the line", regular = true, forms = { s = "calls to the line", ing = "calling to the line", ed = "called to the line" } },
-			{ root = "welcome", to = "welcome to the ranks", regular = true, forms = { s = "welcomes to the ranks", ing = "welcoming to the ranks", ed = "welcomed to the ranks" } },
+			{ root = "invite", to = "call {obj} up", obj = true, regular = true, forms = { s = "calls {obj} up", ing = "calling {obj} up", ed = "called {obj} up" } },
+			{ root = "welcome", to = "welcome {obj}", obj = true, regular = true, forms = { s = "welcomes {obj}", ing = "welcoming {obj}", ed = "welcomed {obj}" } },
 			{ root = "hug", to = "clasp arms", regular = true, forms = { s = "clasps arms", ing = "clasping arms", ed = "clasped arms" } },
 			{ root = "kiss", to = "plant one on", regular = true, forms = { s = "plants one on", ing = "planting one on", ed = "planted one on" } },
 			{ root = "wave", to = "raise a hand", regular = true, forms = { s = "raises a hand", ing = "raising a hand", ed = "raised a hand" } },
 			{ root = "remember", to = "remember", regular = true },
 			{ root = "forget", to = "lose track of", sourceForms = { s = "forgets", ing = "forgetting", ed = "forgot" }, forms = { s = "loses track of", ing = "losing track of", ed = "lost track of" } },
-			{ root = "respect", to = "give respect to", regular = true, forms = { s = "gives respect to", ing = "giving respect to", ed = "gave respect to" } },
+			{ root = "respect", to = "honor", regular = true },
 			{ root = "insult", to = "mock", regular = true },
-			{ root = "forgive", to = "let it lie", sourceForms = { s = "forgives", ing = "forgiving", ed = "forgave" }, forms = { s = "lets it lie", ing = "letting it lie", ed = "let it lie" } },
+			{ root = "forgive", to = "pardon", regular = true },
 			{ root = "scare", to = "shake", regular = true },
 			{ root = "annoy", to = "needle", regular = true },
-			{ root = "praise", to = "give credit to", regular = true, forms = { s = "gives credit to", ing = "giving credit to", ed = "gave credit to" } },
+			{ root = "praise", to = "credit", regular = true },
 			{ root = "mourn", to = "mourn", regular = true },
-			{ root = "celebrate", to = "celebrate", regular = true },
+			{ root = "celebrate", to = "revel", regular = true },
 
 			-- trade / crafting
 			{ root = "buy", to = "pay for", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "pays for", ing = "paying for", ed = "paid for" } },
@@ -212,7 +212,7 @@ ns.RegisterVoiceV2({
 			{ root = "watch", to = "keep watch on", regular = true, forms = { s = "keeps watch on", ing = "keeping watch on", ed = "kept watch on" } },
 			{ root = "interrupt", to = "cut off", regular = true, forms = { s = "cuts off", ing = "cutting off", ed = "cut off" } },
 			{ root = "count", to = "count it down", regular = true, forms = { s = "counts it down", ing = "counting it down", ed = "counted it down" } },
-			{ root = "signal", to = "give the signal", regular = true, forms = { s = "gives the signal", ing = "giving the signal", ed = "gave the signal" } },
+			{ root = "signal", to = "signal", regular = true },
 			{ root = "wipe", to = "break", regular = true, forms = { s = "breaks", ing = "breaking", ed = "broke" } },
 
 			-- miscellaneous / cognition
@@ -231,7 +231,7 @@ ns.RegisterVoiceV2({
 			-- NOTE: a "try" -> "give it a go" verb entry was dropped: Lexicon/Slang.lua normalizes
 			-- "nt" ("nice try") to "a fine try" upstream, and this voice would otherwise re-match
 			-- the bare word "try" inside that idiom and break it into "a fine give it a go".
-			{ root = "help", to = "back up", regular = true, forms = { s = "backs up", ing = "backing up", ed = "backed up" } },
+			{ root = "help", to = "back {obj} up", obj = true, regular = true, forms = { s = "backs {obj} up", ing = "backing {obj} up", ed = "backed {obj} up" } },
 			{ root = "work", to = "grind through it", regular = true, forms = { s = "grinds through it", ing = "grinding through it", ed = "ground through it" } },
 			{ root = "drink", to = "drink", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" } },
 			{ root = "eat", to = "eat", sourceForms = { s = "eats", ing = "eating", ed = "ate" } },
@@ -245,7 +245,7 @@ ns.RegisterVoiceV2({
 			-- "hmu" to "find me" upstream, and this voice would otherwise re-match the bare word
 			-- "find" inside that idiom and break the word order into "dig up me".
 			{ root = "start", to = "step off", regular = true, forms = { s = "steps off", ing = "stepping off", ed = "stepped off" } },
-			{ root = "finish", to = "finish the fight", regular = true, forms = { s = "finishes the fight", ing = "finishing the fight", ed = "finished the fight" } },
+			{ root = "finish", to = "finish {obj} off", obj = true, regular = true, forms = { s = "finishes {obj} off", ing = "finishing {obj} off", ed = "finished {obj} off" } },
 			{ root = "continue", to = "press on", regular = true, forms = { s = "presses on", ing = "pressing on", ed = "pressed on" } },
 			{ root = "quit", to = "lay down arms", regular = true, forms = { s = "lays down arms", ing = "laying down arms", ed = "laid down arms" } },
 			{ root = "check", to = "check", regular = true },
@@ -260,16 +260,16 @@ ns.RegisterVoiceV2({
 			{ root = "take", to = "take", sourceForms = { s = "takes", ing = "taking", ed = "took" } },
 			{ root = "bring", to = "bring", sourceForms = { s = "brings", ing = "bringing", ed = "brought" } },
 			{ root = "send", to = "send", sourceForms = { s = "sends", ing = "sending", ed = "sent" } },
-			{ root = "listen", to = "lend an ear", regular = true, forms = { s = "lends an ear", ing = "lending an ear", ed = "lent an ear" } },
+			{ root = "listen", to = "hear", sourceForms = { s = "listens", ing = "listening", ed = "listened" }, forms = { s = "hears", ing = "hearing", ed = "heard" } },
 			{ root = "read", to = "read", regular = true },
 			{ root = "write", to = "scrawl down", sourceForms = { s = "writes", ing = "writing", ed = "wrote" }, forms = { s = "scrawls down", ing = "scrawling down", ed = "scrawled down" } },
 			{ root = "measure", to = "size up", regular = true, forms = { s = "sizes up", ing = "sizing up", ed = "sized up" } },
-			{ root = "guess", to = "hazard a guess", regular = true, forms = { s = "hazards a guess", ing = "hazarding a guess", ed = "hazarded a guess" } },
+			{ root = "guess", to = "guess", regular = true },
 			-- NOTE: an "explain" -> "lay it out plain" verb entry was dropped: Lexicon/Texting.lua
 			-- normalizes "eli5" to "explain it plainly" upstream, and this voice would otherwise
 			-- re-match the bare word "explain" inside that idiom and garble it with a duplicated
 			-- "it ... plain(ly)".
-			{ root = "suggest", to = "put forward", regular = true, forms = { s = "puts forward", ing = "putting forward", ed = "put forward" } },
+			{ root = "suggest", to = "propose", regular = true },
 			{ root = "suppose", to = "reckon", regular = true },
 			{ root = "mean", to = "mean", sourceForms = { s = "means", ing = "meaning", ed = "meant" } },
 			{ root = "matter", to = "matter", regular = true },
@@ -388,7 +388,7 @@ ns.RegisterVoiceV2({
 			weary = "battle-worn",
 			angry = "wrathful",
 			mad = "wrathful",
-			good = "good",
+			good = "sound",
 			bad = "ill",
 			great = "fine",
 			terrible = "rotten",
@@ -408,6 +408,14 @@ ns.RegisterVoiceV2({
 		-- PHRASES -- idioms and multi-word (or single standout noun) swaps.
 		-- ===================================================================
 		phrases = {
+			-- "listen to" collocations are caught here (stage 50, ahead of the single-word
+			-- "listen" -> "hear" verb swap at stage 60) so the trailing "to" gets consumed as
+			-- part of the match instead of dangling after "hear" ("hear to you" would otherwise
+			-- result, since "hear" -- unlike "listen" -- takes a direct object, no "to" needed).
+			{ "listen to", "hear" },
+			{ "listens to", "hears" },
+			{ "listening to", "hearing" },
+			{ "listened to", "heard" },
 			{ "my friend", "my shield-brother" },
 			{ "friend", function()
 				local g = ns.PlayerGender()
