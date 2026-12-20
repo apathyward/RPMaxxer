@@ -283,7 +283,7 @@ ns.RegisterVoiceV2({
 		-- "calm" is deliberately absent here (it is a verb root above -- see gotcha notes).
 		-- ===================================================================
 		modifiers = {
-			good = { light = "good", heavy = "sound, by my calculations" },
+			good = { light = "good", heavy = "logically sound" },
 			bad = { light = "bad", heavy = "flawed" },
 			great = "remarkable",
 			terrible = "dreadful",
@@ -601,7 +601,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^I am not (.+)", replace = "I am not, as my calculations show, %1", minLevel = "heavy" },
 		{ pattern = "^I am (.+)", replace = "I am, as my calculations show, %1", minLevel = "heavy" },
 		{ pattern = "^I will not (.+)", replace = "I shall not %1", minLevel = "heavy" },
-		{ pattern = "^I will (.+)", replace = "I shall %1, theoretically", minLevel = "heavy" },
+		{ pattern = "^I will (.+)", replace = "I shall, theoretically, %1", minLevel = "heavy" },
 		{ pattern = "^I would (.+)", replace = "I would, hypothetically, %1", minLevel = "heavy" },
 		{ pattern = "^I think (.+)", replace = "my hypothesis is %1", chance = 0.7 },
 		{ pattern = "^I guess (.+)", replace = "my working theory is %1", chance = 0.6 },
