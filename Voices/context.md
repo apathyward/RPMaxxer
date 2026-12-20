@@ -99,6 +99,29 @@ into the same kind of `translate` function. When migrating a remaining legacy vo
   "heavy") should also match its established fluency - compare Orc's heavily broken "me" grammar
   and dropped articles against Priest/Paladin's consistently proper grammar - rather than letting
   every voice converge toward the same middle-of-the-road fluency.
+- **This flavor pass covers the ENTIRE vocabulary of a voice, not just one or two signature
+  verbs.** It is not enough to flavor `heal`/`bandage` and leave `semantics.modifiers` (adjectives/
+  adverbs like good/strong/quick/careful), `pragmatics` (agreement/disagreement/greeting intents),
+  `everyday` replies, nicknames, and every other `semantics.verbs` entry (attack/defend/retreat/
+  help/carry/shoot/lead/...) at generic, interchangeable wording. When migrating OR revisiting a
+  voice, walk every one of these sections and ask "would this specific word/phrase choice make
+  sense coming from any other voice, or only from this one?" - if the answer is "any voice", find
+  a more specific choice. Two concrete fluency-extreme examples to calibrate against:
+  - **Orc**: should read as noticeably LESS fluent than a civilized voice at every register,
+    not just "heavy" - short, blunt, declarative words (strong/smash/crush rather than
+    good/attack/retreat), terser sentences, contempt for weakness, pride in strength and the
+    Horde, broken/dropped-article grammar escalating further at "heavy". Never read as merely a
+    slightly-rough version of standard English; it should feel distinctly cruder throughout.
+  - **Paladin**: should read as MORE fluent/elevated than a civilized voice, not just devout -
+    formal, oratorical, almost grandiose vocabulary, paired with a self-righteous/arrogant
+    undertone (confident, morally certain, a little smug) running through agreement/disagreement
+    replies and greetings as well as action verbs - while staying clearly distinct from Priest,
+    whose holy flavor should stay gentle/humble/compassionate rather than commanding or prideful.
+  Every voice has its own calibration point along these axes (how fluent/grammatical vs. how
+  flavorful/thematic its word choices are) rooted in its established lore and existing
+  `everyday`/flavor text - look for it explicitly rather than defaulting every voice to the same
+  middle ground, and apply it to the full vocabulary breadth, including future voices not yet
+  migrated (Undead, Warlock, DruidClass, the animal forms, and the personality voices).
 - **Transitive-verb object-attachment bug** (the single most common bug found across every batch
   of migrations so far): a `semantics.verbs` entry whose `to` is a multi-word phrase embedding its
   own bare noun or particle (e.g. `heal`->"bind the wound", `defend`->"hold the ground",
