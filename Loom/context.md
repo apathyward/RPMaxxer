@@ -23,7 +23,16 @@ calls, which is what makes it runnable under plain `lua5.1` outside the game (se
   left untouched. **Always put `{obj}` at the very end of the `to` text, or immediately before a
   single trailing particle** ("patch {obj} up") — never in the middle followed by more words
   ("slip {obj} a quick patch"), since the collapsed (no-pronoun) form still has to read correctly
-  when a full noun-phrase object trails naturally after it.
+  when a full noun-phrase object trails naturally after it. **Even when `{obj}` sits right before
+  a single trailing particle, check that the particle's meaning survives with the object
+  collapsed away or trailing after it** - "patch up"/"back up"/"finish off" all keep their core
+  meaning as bare phrases, but a resultative particle like "clear" in "pull {obj} clear" does NOT:
+  "I will pull clear." reads as retreating, not rescuing someone, and "pull clear the wounded
+  soldier." is ungrammatical word order regardless (natural English needs "pull the wounded
+  soldier clear", object before the particle, no exceptions) - found in `Voices/Warrior.lua`'s
+  rescue/save entries, fixed by dropping the particle construction for a plain single-word verb
+  (`extract`/`retrieve`) instead, which needs no `{obj}` at all since a bare word swap never
+  displaces the words that already follow it in the source sentence.
 - `E.MatchCase(src, to)` — case-preservation helper (ALL-CAPS / Capitalized / as-is). Reuse this
   instead of writing bespoke case logic (see `Voices/Dwarf.lua`'s target-gender address swap).
 - `E.LowerFirst(s)` — lowercases the first letter of a string *unless* the sentence's first word is
