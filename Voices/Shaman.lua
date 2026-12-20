@@ -95,7 +95,7 @@ ns.RegisterVoiceV2({
 			{ root = "retreat", to = "flow back like water", regular = true, forms = { s = "flows back like water", ing = "flowing back like water", ed = "flowed back like water" } },
 			{ root = "defend", to = "stand against", regular = true, forms = { s = "stands against", ing = "standing against", ed = "stood against" } },
 			{ root = "guard", to = "keep watch over", regular = true, forms = { s = "keeps watch over", ing = "keeping watch over", ed = "kept watch over" } },
-			{ root = "shoot", to = "loose a bolt", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses a bolt", ing = "loosing a bolt", ed = "loosed a bolt" } },
+			{ root = "shoot", to = "loose a bolt at", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses a bolt at", ing = "loosing a bolt at", ed = "loosed a bolt at" } },
 			{ root = "throw", to = "hurl", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, regular = true },
 			{ root = "hit", to = "strike", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, forms = { s = "strikes", ing = "striking", ed = "struck" } },
 			{ root = "punch", to = "strike", regular = true },
