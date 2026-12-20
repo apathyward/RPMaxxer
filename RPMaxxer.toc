@@ -9,6 +9,7 @@
 ## SavedVariablesPerCharacter: RPMaxxerCharDB
 
 Loom\Loom.lua
+Loom\Pipeline.lua
 Lexicon\Fixes.lua
 Lexicon\Azeroth.lua
 Lexicon\Slang.lua

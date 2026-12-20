@@ -1,0 +1,543 @@
+-- The Pipeline: a second, declarative way to register a voice (ns.RegisterVoiceV2), on top of
+-- Loom.lua's shared primitives (E.Compile/E.Apply/E.Tidy/...). Pure Lua 5.1, no WoW API, same as
+-- Loom.lua, so it is testable offline the same way.
+--
+-- A voice built this way hands over a *data* blueprint (see Voices/context.md and update.md for
+-- the full schema) instead of hand-writing a translate() function: morphology/verb/phrase/guard
+-- tables, syntax patterns, phonology rules, cadence config and pragmatics intents. This file
+-- compiles that data once (lazily, per accent level) and runs it through a fixed, ordered,
+-- *pluggable* stage pipeline. Nothing here hardcodes a race name, a fixed accent-level enum,
+-- or a closed list of intents/guards/patterns - every stage reads its rules from the voice's own
+-- tables, and a brand new stage can be added with E.RegisterStage without touching any of the
+-- existing ones or any voice file.
+local _, ns = ...
+local E = ns.Loom
+
+---------------------------------------------------------------------------
+-- Stage registry: an ordered, open-ended list of { priority, name, run(job) }.
+-- Priorities are spaced by 10 (see the table in update.md) so a future stage can be slotted in
+-- between two existing ones (e.g. priority 45) without renumbering anything.
+---------------------------------------------------------------------------
+E.Stages = E.Stages or {}
+
+function E.RegisterStage(priority, name, run)
+  for i, s in ipairs(E.Stages) do
+    if s.name == name then table.remove(E.Stages, i); break end
+  end
+  E.Stages[#E.Stages + 1] = { priority = priority, name = name, run = run }
+  table.sort(E.Stages, function(a, b) return a.priority < b.priority end)
+end
+
+---------------------------------------------------------------------------
+-- Small shared helpers
+---------------------------------------------------------------------------
+local function isArray(t)
+  local n = 0
+  for _ in pairs(t) do n = n + 1 end
+  return n == #t
+end
+
+-- A value can be a plain string/array/function (passed straight through to E.Compile's `to`),
+-- or a table keyed by accent-level id for a level-specific choice ({ light = "...", heavy =
+-- "..." }), resolved here against the voice's own level list (so a voice can freely add new
+-- level ids - "apothecary", whatever - with zero engine changes).
+local function resolveLevel(value, level, levelIds)
+  if type(value) == "table" and not isArray(value) then
+    for _, id in ipairs(levelIds) do
+      if value[id] ~= nil then return value[level] or value[levelIds[1]] end
+    end
+  end
+  return value
+end
+
+-- `{ to = X, chance = N }` wrapper form, used wherever a single dict entry (morphology,
+-- modifiers, guards) needs a per-entry fire chance alongside a level-specific value.
+local function unwrapEntry(value)
+  if type(value) == "table" and value.to ~= nil and not isArray(value) then
+    return value.to, value.chance
+  end
+  return value, nil
+end
+
+local function levelIdsOf(meta)
+  if meta.levelOrder then return meta.levelOrder end
+  local ids = {}
+  for id in pairs(meta.levels or { light = true }) do ids[#ids + 1] = id end
+  table.sort(ids)
+  return ids
+end
+
+---------------------------------------------------------------------------
+-- Regular verb auto-conjugation (floor heuristics - good enough for everyday regular verbs;
+-- irregular verbs are expected to supply explicit `sourceForms`/`forms` overrides, per
+-- update.md: "Irregular verbs need manual entries. You can write these.").
+---------------------------------------------------------------------------
+local vowels = "aeiou"
+
+local function endsCVC(w)
+  local c1, v, c2 = w:sub(-3, -3), w:sub(-2, -2), w:sub(-1, -1)
+  if c1 == "" or v == "" or c2 == "" then return false end
+  if not (c2:find("%a") and v:find("%a") and c1:find("%a")) then return false end
+  if vowels:find(c1, 1, true) then return false end
+  if not vowels:find(v, 1, true) then return false end
+  if vowels:find(c2, 1, true) or c2 == "w" or c2 == "x" or c2 == "y" then return false end
+  return true
+end
+
+local function formS(root)
+  if root:find("[sxz]$") or root:find("sh$") or root:find("ch$") then return root .. "es" end
+  if root:find("[^aeiou]y$") then return root:sub(1, -2) .. "ies" end
+  return root .. "s"
+end
+
+local function formING(root)
+  if root:find("ie$") then return root:sub(1, -3) .. "ying" end
+  if root:find("ee$") then return root .. "ing" end
+  if root:find("[^aeiou]e$") then return root:sub(1, -2) .. "ing" end
+  if #root <= 6 and endsCVC(root) then return root .. root:sub(-1) .. "ing" end
+  return root .. "ing"
+end
+
+local function formED(root)
+  if root:find("e$") then return root .. "d" end
+  if root:find("[^aeiou]y$") then return root:sub(1, -2) .. "ied" end
+  if #root <= 6 and endsCVC(root) then return root .. root:sub(-1) .. "ed" end
+  return root .. "ed"
+end
+E.RegularVerbForms = function(root) return { s = formS(root), ing = formING(root), ed = formED(root) } end
+
+-- One verb entry -> up to 4 compiled-rule tuples (base/-s/-ing/-ed), source and target forms
+-- each computed with the same heuristics unless the entry overrides them (irregular verbs).
+local function verbRules(entry, level, levelIds)
+  local root = entry.root
+  local to = resolveLevel(entry.to, level, levelIds)
+  local src = entry.sourceForms or { s = formS(root), ing = formING(root), ed = formED(root) }
+  local dst = entry.forms or {}
+  local function target(kind, fallbackFn)
+    if dst[kind] then return resolveLevel(dst[kind], level, levelIds) end
+    if type(to) == "string" then return fallbackFn(to) end
+    return to
+  end
+  return {
+    { root, to, chance = entry.chance },
+    { src.s, target("s", formS), chance = entry.chance },
+    { src.ing, target("ing", formING), chance = entry.chance },
+    { src.ed, target("ed", formED) or target("past", formED), chance = entry.chance },
+  }
+end
+
+---------------------------------------------------------------------------
+-- Compiling a blueprint into per-level lookup tables. Memoized on the blueprint table itself,
+-- so repeated E.Speak calls recompile nothing after the first use of each level.
+---------------------------------------------------------------------------
+local compileCache = setmetatable({}, { __mode = "k" })
+
+local function compileLevel(bp, level)
+  local cache = compileCache[bp]
+  if not cache then cache = {}; compileCache[bp] = cache end
+  if cache[level] then return cache[level] end
+
+  local levelIds = levelIdsOf(bp.meta)
+  local morph = bp.morphology or {}
+  local sem = bp.semantics or {}
+  local out = {}
+
+  -- Morphology + modifiers: flat dict categories merged into one compiled lookup.
+  local lexRules = {}
+  for _, cat in ipairs({ "pronouns", "auxiliaries", "modals", "negatives", "articles", "prepositions", "determiners" }) do
+    for word, value in pairs(morph[cat] or {}) do
+      local to, chance = unwrapEntry(resolveLevel(value, level, levelIds))
+      lexRules[#lexRules + 1] = { word, to, chance = chance }
+    end
+  end
+  for word, value in pairs(sem.modifiers or {}) do
+    local to, chance = unwrapEntry(resolveLevel(value, level, levelIds))
+    lexRules[#lexRules + 1] = { word, to, chance = chance }
+  end
+  -- Regular/auto-conjugated verbs.
+  for _, entry in ipairs(sem.verbs or {}) do
+    for _, r in ipairs(verbRules(entry, level, levelIds)) do lexRules[#lexRules + 1] = r end
+  end
+  out.lexicon = E.Compile(lexRules)
+
+  -- Multi-word phrases: plain { from, to, chance, whole } tuples, longest-first via E.Compile.
+  local phraseRules = {}
+  for _, p in ipairs(sem.phrases or {}) do
+    phraseRules[#phraseRules + 1] = { p[1], resolveLevel(p[2], level, levelIds), chance = p.chance, whole = p.whole }
+  end
+  out.phrases = E.Compile(phraseRules)
+
+  -- Neighbor-word guards: kept out of `lexicon` entirely so an ambiguous word is *only* ever
+  -- swapped through the guard-aware path below (E.ApplyGuards).
+  out.guards = {}
+  for _, g in ipairs(sem.guards or {}) do
+    local to = resolveLevel(g.to, level, levelIds)
+    out.guards[#out.guards + 1] = {
+      word = g.word, to = to, chance = g.chance,
+      after = g.after, before = g.before, notAfter = g.notAfter, notBefore = g.notBefore,
+      atStart = g.atStart, atEnd = g.atEnd,
+    }
+  end
+
+  -- Syntax (clause/sentence reshaping) and phonology (sound-shift) rule lists, pre-resolved
+  -- per level but otherwise left as ordered pattern lists for the stage functions to walk.
+  out.syntax = {}
+  for _, r in ipairs(bp.syntax or {}) do
+    out.syntax[#out.syntax + 1] = {
+      pattern = r.pattern, replace = resolveLevel(r.replace, level, levelIds),
+      minLevel = r.minLevel, sentenceType = r.sentenceType, chance = r.chance,
+    }
+  end
+  out.phonology = {}
+  local phon = bp.phonology or {}
+  for _, r in ipairs(phon.rules or {}) do
+    out.phonology[#out.phonology + 1] = {
+      match = r.match, replace = resolveLevel(r.replace, level, levelIds),
+      minLevel = r.minLevel, minWordLen = r.minWordLen, chance = r.chance,
+    }
+  end
+  out.phonExclude = {}
+  for _, w in ipairs(phon.exclude or {}) do out.phonExclude[w:lower()] = true end
+
+  -- Cadence: softener strings to blank out, compiled the same way as any phrase swap.
+  local cadence = bp.cadence or {}
+  local softenerRules = {}
+  for _, w in ipairs(cadence.stripSofteners or {}) do softenerRules[#softenerRules + 1] = { w, "" } end
+  out.softeners = E.Compile(softenerRules)
+  out.cadence = cadence
+
+  cache[level] = out
+  return out
+end
+
+---------------------------------------------------------------------------
+-- Level ranking, for syntax/phonology `minLevel` filters: a pattern with `minLevel = "light"`
+-- fires at every level; `minLevel = "heavy"` only at "heavy" and any level ranked at or above it
+-- in the voice's own (author-declared) level order.
+---------------------------------------------------------------------------
+local function levelRank(levelIds, id)
+  for i, v in ipairs(levelIds) do if v == id then return i end end
+  return 1
+end
+
+---------------------------------------------------------------------------
+-- Guard-aware word swap: unlike E.Compile/E.Apply's bucketed phrase matching, a guard only
+-- fires when its neighbor conditions hold, so an ambiguous word ("right", "back", "run"...)
+-- doesn't misfire mid-sentence. `after`/`before` are allow-lists (match required); `notAfter`/
+-- `notBefore` are block-lists (match forbidden); `atStart`/`atEnd` require the word to open or
+-- close the sentence. All are optional and additive (every supplied condition must hold).
+---------------------------------------------------------------------------
+local function wordSet(list)
+  if not list then return nil end
+  local set = {}
+  for _, w in ipairs(list) do set[w:lower()] = true end
+  return set
+end
+
+function E.ApplyGuards(text, guards, budget)
+  if not guards or #guards == 0 then return text end
+  local byWord = {}
+  for _, g in ipairs(guards) do
+    byWord[g.word:lower()] = byWord[g.word:lower()] or {}
+    local gg = byWord[g.word:lower()]
+    gg[#gg + 1] = {
+      to = g.to, chance = g.chance or 1, atStart = g.atStart, atEnd = g.atEnd,
+      after = wordSet(g.after), before = wordSet(g.before),
+      notAfter = wordSet(g.notAfter), notBefore = wordSet(g.notBefore),
+    }
+  end
+  local words, pos, out = {}, 1, {}
+  -- Split into word/non-word tokens, same shape the rest of Loom.lua's tokenizer uses.
+  while pos <= #text do
+    local s, e = text:find("^%a[%a']*", pos)
+    if s then words[#words + 1] = { w = true, t = text:sub(s, e) } else
+      s, e = text:find("^[^%a]+", pos)
+      words[#words + 1] = { t = text:sub(s, e) }
+    end
+    pos = e + 1
+  end
+  for i, tk in ipairs(words) do
+    local applied = false
+    if tk.w then
+      local list = byWord[tk.t:lower()]
+      if list then
+        local prevWord = nil
+        for k = i - 1, 1, -1 do if words[k].w then prevWord = words[k].t:lower() break elseif k < i - 1 then break end end
+        local nextWord = nil
+        for k = i + 1, #words do if words[k].w then nextWord = words[k].t:lower() break elseif k > i + 1 then break end end
+        local atStart = prevWord == nil
+        local atEnd = nextWord == nil
+        for _, g in ipairs(list) do
+          local ok = true
+          if g.after and not (prevWord and g.after[prevWord]) then ok = false end
+          if g.before and not (nextWord and g.before[nextWord]) then ok = false end
+          if g.notAfter and prevWord and g.notAfter[prevWord] then ok = false end
+          if g.notBefore and nextWord and g.notBefore[nextWord] then ok = false end
+          if g.atStart and not atStart then ok = false end
+          if g.atEnd and not atEnd then ok = false end
+          local overBudget = budget and budget.total and budget.total > 0 and (budget.used / budget.total) >= budget.cap
+          if ok and not overBudget and math.random() <= g.chance then
+            out[#out + 1] = E.MatchCase(tk.t, g.to)
+            if budget then budget.used = budget.used + 1 end
+            applied = true
+            break
+          end
+        end
+      end
+    end
+    if not applied then out[#out + 1] = tk.t end
+  end
+  return table.concat(out)
+end
+
+---------------------------------------------------------------------------
+-- Pragmatics: intent buckets. A voice's `pragmatics.intents` table maps a bucket name to
+-- { triggers = {...}, mode = "replace"|"prefix"|"suffix", phrases = {...}, sentenceTypes = {...},
+-- requiresCombatVerb = bool }. "replace" buckets are checked whole-remark (stage 30, short-
+-- circuits); "prefix"/"suffix" buckets are cooldown-gated flavor (stage 80), standing in for the
+-- old random openers/closers.
+---------------------------------------------------------------------------
+local flavorState = {}
+
+local function nowTime()
+  if type(time) == "function" then return time() end
+  if os and os.time then return os.time() end
+  return 0
+end
+
+local function wholeRemarkMatch(text, intents)
+  local bare = text:gsub("^%s+", ""):gsub("%s+$", ""):gsub("[%.!?]+$", ""):lower()
+  for name, intent in pairs(intents or {}) do
+    if intent.mode == "replace" or intent.mode == nil then
+      for _, trig in ipairs(intent.triggers or {}) do
+        if bare == trig:lower() then return name, intent end
+      end
+    end
+  end
+end
+
+local function pickPhrase(intent, level, levelIds)
+  local phrases = intent.phrases
+  if type(phrases) == "function" then return phrases() end
+  local resolved = resolveLevel(phrases, level, levelIds)
+  if type(resolved) == "table" then return E.Pick(resolved) end
+  return resolved
+end
+
+---------------------------------------------------------------------------
+-- Stage 10 - Shield: mid-sentence capitalized proper nouns and slash commands get stashed into
+-- `ctx.saved` (the same stash E.Protect/E.Restore already use around the whole message - see
+-- Loom.lua's E.Speak) so nothing downstream (morphology, phonology, phrases) can mangle them.
+---------------------------------------------------------------------------
+local function stageShield(job)
+  if not job.ctx.saved then return end
+  local saved = job.ctx.saved
+  local firstWordSeen = false
+  job.text = job.text:gsub("%f[%w/][%w/']+", function(w)
+    if w:find("^/%a") then
+      local n = #saved + 1; saved[n] = w; return "\1" .. n .. "\2"
+    end
+    if w:find("^%u%l") and w ~= "I" and firstWordSeen then
+      local n = #saved + 1; saved[n] = w; return "\1" .. n .. "\2"
+    end
+    if w:find("%a") then firstWordSeen = true end
+    return nil
+  end)
+end
+E.RegisterStage(10, "shield", stageShield)
+
+---------------------------------------------------------------------------
+-- Stage 15 - Uncontract: spoken contractions ("I'm", "don't") get written out in full, same as
+-- several legacy voices did explicitly (Orc, Paladin, Shaman...), so every later stage - syntax
+-- patterns, morphology lookups, guards - only ever has to recognize the uncontracted form.
+-- Opt out per-voice with `meta.keepContractions = true` for a voice that wants to match/keep
+-- contractions itself (e.g. one whose own morphology table re-contracts everything anyway).
+---------------------------------------------------------------------------
+local function stageUncontract(job)
+  if job.blueprint.meta.keepContractions then return end
+  job.text = E.Apply(job.text, E.Uncontract)
+end
+E.RegisterStage(15, "uncontract", stageUncontract)
+
+---------------------------------------------------------------------------
+-- Stage 45 - Nicknames: a voice's own pet names for the other playable races (set by
+-- Lexicon/Nicknames.lua, keyed by voice key), applied before the phrase/morphology stages so a
+-- race-name word isn't shadowed by one of the voice's own single-word swaps.
+---------------------------------------------------------------------------
+local function stageNicknames(job)
+  if job.shortCircuit then return end
+  job.text = E.Apply(job.text, E.Nicknames(job.voiceKey), nil, job.budget)
+end
+E.RegisterStage(45, "nicknames", stageNicknames)
+
+---------------------------------------------------------------------------
+-- Stage 30 - Pragmatics (whole remark): short-circuits the rest of the pipeline when the
+-- entire message is one of the voice's intent triggers (standalone "brb", "ty", "hi"...).
+---------------------------------------------------------------------------
+local function stagePragmaticsWhole(job)
+  local intents = (job.blueprint.pragmatics or {}).intents
+  if not intents then return end
+  local name, intent = wholeRemarkMatch(job.text, intents)
+  if intent then
+    job.text = pickPhrase(intent, job.level, job.levelIds) or job.text
+    job.shortCircuit = true
+  end
+end
+E.RegisterStage(30, "pragmatics-whole", stagePragmaticsWhole)
+
+---------------------------------------------------------------------------
+-- Stage 40 - Syntax: ordered clause/sentence-pattern reshaping, each entry a Lua pattern +
+-- capture-template replacement, optionally gated by `minLevel`/`sentenceType`/`chance`.
+---------------------------------------------------------------------------
+local function stageSyntax(job)
+  if job.shortCircuit then return end
+  for _, r in ipairs(job.compiled.syntax) do
+    local levelOk = not r.minLevel or levelRank(job.levelIds, job.level) >= levelRank(job.levelIds, r.minLevel)
+    local typeOk = not r.sentenceType or r.sentenceType == job.sentenceType
+    local chanceOk = not r.chance or math.random() <= r.chance
+    if levelOk and typeOk and chanceOk then
+      local new = job.text:gsub(r.pattern, r.replace)
+      if new ~= job.text then job.text = new end
+    end
+  end
+end
+E.RegisterStage(40, "syntax", stageSyntax)
+
+---------------------------------------------------------------------------
+-- Stage 50 - Multi-word phrases (longest-first, budget-gated optional flavor).
+---------------------------------------------------------------------------
+local function stagePhrases(job)
+  if job.shortCircuit then return end
+  job.text = E.Apply(job.text, job.compiled.phrases, nil, job.budget)
+end
+E.RegisterStage(50, "phrases", stagePhrases)
+
+---------------------------------------------------------------------------
+-- Stage 60 - Morphology & semantics: O(1) function-word/verb/modifier lookup, then the
+-- guard-aware pass for ambiguous words that must check their neighbors first.
+---------------------------------------------------------------------------
+local function stageMorphSem(job)
+  if job.shortCircuit then return end
+  job.text = E.Apply(job.text, job.compiled.lexicon, nil, job.budget)
+  job.text = E.ApplyGuards(job.text, job.compiled.guards, job.budget)
+end
+E.RegisterStage(60, "morphology-semantics", stageMorphSem)
+
+---------------------------------------------------------------------------
+-- Stage 70 - Phonology: per-word sound/spelling shifts, run last among the lexical passes so
+-- they also accent words introduced by the stages above.
+---------------------------------------------------------------------------
+local function stagePhonology(job)
+  if job.shortCircuit then return end
+  local compiled = job.compiled
+  if #compiled.phonology == 0 then return end
+  job.text = E.MapWords(job.text, function(w)
+    if compiled.phonExclude[w:lower()] then return nil end
+    local overBudget = job.budget and job.budget.total and job.budget.total > 0
+      and (job.budget.used / job.budget.total) >= job.budget.cap
+    if overBudget then return nil end
+    for _, r in ipairs(compiled.phonology) do
+      local levelOk = not r.minLevel or levelRank(job.levelIds, job.level) >= levelRank(job.levelIds, r.minLevel)
+      local lenOk = not r.minWordLen or #w >= r.minWordLen
+      local chanceOk = not r.chance or math.random() <= r.chance
+      if levelOk and lenOk and chanceOk then
+        local new = w:gsub(r.match, r.replace)
+        if new ~= w then
+          if job.budget then job.budget.used = job.budget.used + 1 end
+          return E.MatchCase(w, new)
+        end
+      end
+    end
+  end)
+end
+E.RegisterStage(70, "phonology", stagePhonology)
+
+---------------------------------------------------------------------------
+-- Stage 80 - Cadence & pragmatics (flavor): punctuation/rhythm shaping, softener stripping, and
+-- cooldown-gated intent flavor (prefix/suffix), standing in for the old random openers/closers.
+---------------------------------------------------------------------------
+local function applyPunctuation(s, cfg)
+  if not cfg then return s end
+  if cfg.collapseTo then s = s:gsub("[!?]+", cfg.collapseTo) end
+  if cfg.fewerCommas then s = s:gsub("%s*,%s*", " ") end
+  if cfg.stripTrailingFiller then
+    for _, pat in ipairs(cfg.stripTrailingFiller) do s = s:gsub(pat .. "%s*$", "") end
+  end
+  if cfg.exclamationChance and s:find("%.%s*$") and math.random() <= cfg.exclamationChance then
+    s = s:gsub("%.%s*$", "!")
+  end
+  return s
+end
+
+local function stageCadence(job)
+  if job.shortCircuit then return end
+  local cadence = job.compiled.cadence
+  job.text = E.Apply(job.text, job.compiled.softeners, nil, job.budget)
+  job.text = applyPunctuation(job.text, cadence.punctuation)
+
+  local prag = job.blueprint.pragmatics
+  if not prag or not prag.intents or not job.ctx.extras then return end
+  local key = job.voiceKey
+  local st = flavorState[key]
+  if not st then st = { messagesSince = math.huge, lastTime = 0 }; flavorState[key] = st end
+  st.messagesSince = st.messagesSince + 1
+  local cfg = (job.blueprint.meta.levels or {})[job.level] or {}
+  local chance = cfg.randomFlavorChance or 0
+  local coolMsgs = prag.cooldownMessages or 6
+  local coolSecs = prag.cooldownSeconds or 60
+  if chance <= 0 or st.messagesSince < coolMsgs or (nowTime() - st.lastTime) < coolSecs then return end
+  local candidates = {}
+  for name, intent in pairs(prag.intents) do
+    if intent.mode == "prefix" or intent.mode == "suffix" then
+      local typeOk = not intent.sentenceTypes or intent.sentenceTypes[job.sentenceType]
+      local combatOk = not intent.requiresCombatVerb or job.text:lower():find(intent.combatPattern or "fight")
+      if typeOk and combatOk then candidates[#candidates + 1] = intent end
+    end
+  end
+  if #candidates == 0 or math.random() > chance then return end
+  local intent = candidates[math.random(#candidates)]
+  local phrase = pickPhrase(intent, job.level, job.levelIds)
+  if phrase then
+    if intent.mode == "prefix" then job.text = phrase .. " " .. E.LowerFirst(job.text)
+    else
+      local bare, mark = job.text:match("^(.-)([%.!%?]*)$")
+      job.text = bare .. (mark ~= "" and mark or ".") .. " " .. phrase
+    end
+    st.messagesSince, st.lastTime = 0, nowTime()
+  end
+end
+E.RegisterStage(80, "cadence-pragmatics", stageCadence)
+
+---------------------------------------------------------------------------
+-- ns.RegisterVoiceV2(blueprint): compiles the schema's translate() and registers it exactly
+-- like a hand-written voice (ns.RegisterVoice), so Loom.lua's E.Speak needs no changes at all to
+-- run a pipeline-built voice alongside legacy ones.
+---------------------------------------------------------------------------
+function ns.RegisterVoiceV2(bp)
+  local meta = bp.meta
+  local levelIds = levelIdsOf(meta)
+  local translate = function(text, level, ctx)
+    if not E.LevelValid(meta.id, level) then level = levelIds[1] end
+    local compiled = compileLevel(bp, level)
+    local total = 0
+    for _ in text:gmatch("%a+") do total = total + 1 end
+    local cfg = (meta.levels or {})[level] or {}
+    local job = {
+      text = text, level = level, ctx = ctx, blueprint = bp, compiled = compiled,
+      voiceKey = meta.id, levelIds = levelIds, sentenceType = E.SentenceType(text),
+      budget = { cap = cfg.densityCap or 1, total = total, used = 0 },
+    }
+    for _, stage in ipairs(E.Stages) do stage.run(job) end
+    if bp.hooks and bp.hooks.postTranslate then job.text = bp.hooks.postTranslate(job.text, level, ctx) end
+    if ctx.targetGender and bp.hooks and bp.hooks.addressForTarget then
+      job.text = E.AddressForTarget(job.text, ctx.targetGender, bp.hooks.addressForTarget)
+    end
+    return job.text
+  end
+  ns.RegisterVoice({
+    key = meta.id, label = meta.label or meta.id, kind = meta.kind or "race",
+    raceTokens = meta.raceTokens, classTokens = meta.classTokens, faction = meta.faction,
+    levels = levelIds, allLower = meta.allLower, disclaimer = meta.disclaimer,
+    translate = translate,
+  })
+end

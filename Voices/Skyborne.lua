@@ -175,8 +175,18 @@ local genderSwaps = {
   male = { lady = "lord" },
 }
 
+-- Same voice, two in-universe names: the Horde call their sky-touched quel'dorei defectors
+-- "Windshaper Skyborne", while the Alliance call theirs "High Order Skyborne". No faction api
+-- (e.g. outside a live client) falls back to the neutral "Skyborne Elf" label.
+local function skyborneLabel()
+  local faction = UnitFactionGroup and UnitFactionGroup("player")
+  if faction == "Horde" then return "Windshaper Skyborne" end
+  if faction == "Alliance" then return "High Order Skyborne" end
+  return "Skyborne Elf"
+end
+
 ns.RegisterVoice({
-  key = "skyborne", label = "Skyborne Elf", kind = "race", raceTokens = { "BloodElf", "Skyborne" }, levels = { "light", "heavy" },
+  key = "skyborne", label = skyborneLabel, kind = "race", raceTokens = { "BloodElf", "Skyborne" }, levels = { "light", "heavy" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)

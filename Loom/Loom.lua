@@ -234,11 +234,18 @@ end
 -- matched replacement is stashed and swapped for a "\1N\2" placeholder instead of being
 -- spliced in directly, so no later pass (lexicon, voice grammar, another E.Apply call) can
 -- re-match words inside it. Used for custom player substitutions, which must win outright.
-function E.Apply(text, compiled, saved)
+-- `budget` is optional: `{ cap = 0..1, total = wordCount, used = 0 }`. Once `used/total` would
+-- reach `cap`, further (non-`whole`) matches are left untouched instead of applied, and every
+-- applied match adds its word count to `used` - see Loom/Pipeline.lua's density-budget stages
+-- (phrases, morphology/semantics, phonology), which are the "optional flavor" layers meant to
+-- back off on long/already-busy sentences. Legacy voices never pass a budget, so they are
+-- unaffected.
+function E.Apply(text, compiled, saved, budget)
   local toks, out, i = tokenize(text), {}, 1
+  local overBudget = budget and budget.total and budget.total > 0 and (budget.used / budget.total) >= budget.cap
   while i <= #toks do
     local tk, done = toks[i], false
-    local bucket = tk.w and compiled.by[tk.t:lower()]
+    local bucket = (not overBudget) and tk.w and compiled.by[tk.t:lower()]
     if bucket then
       for _, r in ipairs(bucket) do
         local j, ok = i, true
@@ -278,6 +285,7 @@ function E.Apply(text, compiled, saved)
             else
               out[#out + 1] = cased
             end
+            if budget then budget.used = budget.used + r.n end
           else
             out[#out + 1] = src
           end
@@ -638,7 +646,10 @@ function E.Speak(raceKey, level, text, max, opts)
   end
 
   for _, extras in ipairs({ true, false }) do
-    local out = E.Tidy(race.translate(base, level, { extras = extras, targetGender = opts.targetGender }))
+    -- `saved` is also handed to the voice itself (ctx.saved) so a pipeline-built voice
+    -- (see Loom/Pipeline.lua) can stash its own spans (mid-sentence proper nouns) into the
+    -- same stash array E.Protect/E.Restore use, restored together below in one pass.
+    local out = E.Tidy(race.translate(base, level, { extras = extras, targetGender = opts.targetGender, saved = saved }))
     -- The personality overlay (if picked, and not already the base voice itself) then adds its
     -- tone - openers, sentence leads/tails, punctuation shifts - without touching vocabulary
     -- already settled by the race/class/form voice above.

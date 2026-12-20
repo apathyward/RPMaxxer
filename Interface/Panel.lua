@@ -45,7 +45,8 @@ end
 
 local function voiceLabel(key)
   local v = ns.voices[key]
-  return v.label .. (v.disclaimer and " (dramatic rewrite)" or "")
+  local label = type(v.label) == "function" and v.label() or v.label
+  return label .. (v.disclaimer and " (dramatic rewrite)" or "")
 end
 
 local function personalityChoices()

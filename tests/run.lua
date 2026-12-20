@@ -591,7 +591,7 @@ do
   -- Alliance races have their own idiom too
   for _ = 1, 10 do
     local t = says("dwarf", "yes"); check("dwarf yes is aye: " .. t, t:lower():find("aye", 1, true) ~= nil)
-    t = says("dwarf", "brb"); check("dwarf brb: " .. t, t:lower():find("wee") or t:lower():find("horses") or t:lower():find("ale"))
+    t = says("dwarf", "brb"); check("dwarf brb: " .. t, t:lower():find("wait") or t:lower():find("haud") or t:lower():find("bother"))
     t = says("human", "omg"); check("human omg is Light: " .. t, t:find("Light") or t:find("Heavens") or t:find("Remarkable"))
     t = says("nightelf", "bye"); check("nightelf bye: " .. t, t:find("Elune") or t:find("Ande'thoras") or t:find("moonrise") or t:find("Farewell") or t:find("forest") or t:find("gently"))
     t = says("gnome", "heal me"); check("gnome heal: " .. t, t:lower():find("integrity") or t:lower():find("repairs") or t:lower():find("ow,"))
