@@ -86,6 +86,13 @@ local function tokenize(text)
   return toks
 end
 
+-- Personal-pronoun objects recognized by the `{obj}` splice (see E.Apply below). Deliberately
+-- a small fixed set, not "any following word": the object-attachment bug this fixes only shows
+-- up with a pronoun directly after the verb ("heal you"), never with a full noun phrase
+-- ("heal the wounded", "carry the flag" read fine either word order), so a narrower match is
+-- safer than guessing at arbitrary following words.
+local OBJECT_PRONOUNS = { you = true, him = true, her = true, them = true, us = true, me = true, it = true, thee = true }
+
 local function matchCase(src, to)
   if to == "" then return "" end
   if src == "I" or src:find("^I'") or src:find("^I ") then return to end
@@ -124,7 +131,7 @@ function E.Compile(list)
   for idx, r in ipairs(list) do
     local words = {}
     for w in r[1]:lower():gmatch("[%a']+") do words[#words + 1] = w end
-    local rule = { words = words, n = #words, to = r[2], chance = r.chance or 1, idx = idx, whole = r.whole }
+    local rule = { words = words, n = #words, to = r[2], chance = r.chance or 1, idx = idx, whole = r.whole, obj = r.obj }
     local bucket = c.by[words[1]]
     if not bucket then bucket = {}; c.by[words[1]] = bucket end
     bucket[#bucket + 1] = rule
@@ -268,10 +275,40 @@ function E.Apply(text, compiled, saved, budget)
           local parts = {}
           for k = i, j do parts[#parts + 1] = toks[k].t end
           local src = concat(parts)
+          local consumedThrough = j
           if random() <= r.chance then
             local to = r.to
             if type(to) == "table" then to = to[random(#to)] end
             if type(to) == "function" then to = to(src) end
+            -- `obj = true` verb targets carry a "{obj}" placeholder for a phrasal verb whose
+            -- particle must come AFTER the object pronoun ("patch {obj} up" -> "patch you up",
+            -- not the ungrammatical "patch up you" a plain trailing-append would produce). If a
+            -- recognized object pronoun immediately follows, splice its own (already-voiced)
+            -- form into the placeholder and consume it so the main loop doesn't see it twice;
+            -- otherwise collapse the placeholder away so the phrase still reads fine on its own
+            -- ("I will patch up." for a bare "I will heal.").
+            if r.obj and type(to) == "string" and to:find("{obj}", 1, true) then
+              local sep, nxt = toks[j + 1], toks[j + 2]
+              local objWord = nxt and nxt.w and nxt.t:lower()
+              if sep and not sep.w and sep.t == " " and objWord and OBJECT_PRONOUNS[objWord] then
+                local objOut, objBucket = nxt.t, compiled.by[objWord]
+                if objBucket then
+                  for _, orule in ipairs(objBucket) do
+                    if orule.n == 1 then
+                      local oto = orule.to
+                      if type(oto) == "table" then oto = oto[random(#oto)] end
+                      if type(oto) == "function" then oto = oto(nxt.t) end
+                      if random() <= orule.chance then objOut = matchCase(nxt.t, oto) end
+                      break
+                    end
+                  end
+                end
+                to = to:gsub("{obj}", (objOut:gsub("%%", "%%%%")))
+                consumedThrough = j + 2
+              else
+                to = (to:gsub("%s*{obj}%s*", " "):gsub("^%s+", ""):gsub("%s+$", ""))
+              end
+            end
             local cased = matchCase(src, to)
             -- a whole-remark reply dropped mid-message ("ok, on my way" -> "dabu, i march")
             -- should not keep its sentence-initial capital, except for "I"
@@ -289,7 +326,7 @@ function E.Apply(text, compiled, saved, budget)
           else
             out[#out + 1] = src
           end
-          i, done = j + 1, true
+          i, done = consumedThrough + 1, true
           break
         end
       end

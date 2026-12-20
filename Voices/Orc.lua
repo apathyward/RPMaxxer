@@ -170,9 +170,9 @@ ns.RegisterVoiceV2({
 			{ root = "raid", to = "raid", regular = true },
 
 			-- healing / support
-			{ root = "heal", to = "mend", regular = true },
+			{ root = "heal", to = "fix {obj} up", obj = true, regular = true, forms = { s = "fixes {obj} up", ing = "fixing {obj} up", ed = "fixed {obj} up" } },
 			{ root = "cure", to = "mend", regular = true },
-			{ root = "bandage", to = "patch up", regular = true, forms = { s = "patches up", ing = "patching up", ed = "patched up" } },
+			{ root = "bandage", to = "patch {obj} up", obj = true, regular = true, forms = { s = "patches {obj} up", ing = "patching {obj} up", ed = "patched {obj} up" } },
 			{ root = "protect", to = "guard", regular = true },
 			{ root = "rescue", to = "pull out of the fire for", regular = true, forms = { s = "pulls out of the fire for", ing = "pulling out of the fire for", ed = "pulled out of the fire for" } },
 			{ root = "save", to = "save", regular = true },
@@ -330,6 +330,7 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs. Blunt, martial coloring.
 		-- ===================================================================
 		modifiers = {
+			good = "strong",
 			wonderful = "mighty", lovely = "mighty", great = "mighty", awesome = "mighty",
 			amazing = "mighty", excellent = "mighty", impressive = "mighty", powerful = "mighty",
 			weak = "puny", small = "puny", tiny = "puny", feeble = "puny",

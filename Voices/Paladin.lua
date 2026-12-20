@@ -105,9 +105,9 @@ ns.RegisterVoiceV2({
 			{ root = "punish", to = "mete out justice", regular = true, forms = { s = "metes out justice", ing = "meting out justice", ed = "meted out justice" } },
 
 			-- healing / support
-			{ root = "heal", to = "mend", regular = true },
+			{ root = "heal", to = "lay hands upon {obj}", obj = true, regular = true, forms = { s = "lays hands upon {obj}", ing = "laying hands upon {obj}", ed = "laid hands upon {obj}" } },
 			{ root = "cure", to = "cleanse", regular = true },
-			{ root = "bandage", to = "patch up", regular = true, forms = { s = "patches up", ing = "patching up", ed = "patched up" } },
+			{ root = "bandage", to = "tend to {obj} by the Light", obj = true, regular = true, forms = { s = "tends to {obj} by the Light", ing = "tending to {obj} by the Light", ed = "tended to {obj} by the Light" } },
 			{ root = "protect", to = "shield", regular = true },
 			{ root = "rescue", to = "deliver from harm", regular = true, forms = { s = "delivers from harm", ing = "delivering from harm", ed = "delivered from harm" } },
 			{ root = "save", to = "save", regular = true },

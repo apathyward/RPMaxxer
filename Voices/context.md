@@ -79,7 +79,56 @@ arrays, wired into the voice's `translate` function via an `elseif level == "...
   override ahead of the generated rule in the table passed to `E.Everyday`.
 
 
-1. Copy the shape of a similar existing voice file.
+## V2 migration: `ns.RegisterVoiceV2` (Loom/Pipeline.lua)
+Most voices have been rewritten from the legacy `translate(s, level, ctx)` function style above
+onto `ns.RegisterVoiceV2({...})`, a declarative schema (syntax/phrases/semantics.verbs/
+semantics.modifiers/semantics.guards/phonology/pragmatics/cadence) compiled by `Loom/Pipeline.lua`
+into the same kind of `translate` function. When migrating a remaining legacy voice:
+
+- **Mine the voice's own established personality, don't default to generic safe words.** Every
+  voice has an existing `everyday` table and flavor text (e.g. Paladin's devout "By the Light"/
+  "Praise the Light" replies, Shaman's elemental/ancestral "the spirits say", Orc's blunt
+  "zug zug"/"Lok'tar"/dropped articles). Common action verbs (heal, bandage, defend, carry,
+  attack...) should reflect that SAME personality, not converge on whichever bland word happens to
+  be grammatically safe ("mend"/"patch up" show up identically in half the voices from the first
+  migration pass - a missed opportunity for flavor). E.g. Paladin's heal is `"lay hands upon
+  {obj}"` (an actual Paladin ability), Priest's is `"channel the Light into {obj}"`, Shaman's is
+  `"call on the spirits to mend {obj}"`, Orc's is blunt `"fix {obj} up"`/`"patch {obj} up"`
+  (distinct from the civilized "mend" other voices use), Warrior's heal is simply `"bandage"`
+  (warriors don't elaborate). A class/race's overall register (how much grammar to break at
+  "heavy") should also match its established fluency - compare Orc's heavily broken "me" grammar
+  and dropped articles against Priest/Paladin's consistently proper grammar - rather than letting
+  every voice converge toward the same middle-of-the-road fluency.
+- **Transitive-verb object-attachment bug** (the single most common bug found across every batch
+  of migrations so far): a `semantics.verbs` entry whose `to` is a multi-word phrase embedding its
+  own bare noun or particle (e.g. `heal`->"bind the wound", `defend`->"hold the ground",
+  `carry`->"bear the burden", `shoot`->"loose an arrow") breaks when the sentence's own trailing
+  object pronoun is appended right after it with no connector ("I will bind the wound you."). Two
+  fixes, in order of preference:
+  1. **Use the `obj = true` + `{obj}` placeholder feature** (see `Loom/context.md`) for any
+     separable phrasal verb where the object naturally goes *before* the particle in real English
+     ("patch {obj} up" -> "patch you up", not "patch up you"). Put `{obj}` at the very end of the
+     `to` text, or immediately before a single trailing particle - never in the middle followed by
+     more words, since the no-object fallback has to read correctly when a full noun-phrase object
+     ("heal the wounded soldier") trails naturally after it instead of a pronoun.
+  2. For phrases that don't need the object to move (the object can just as well go at the very
+     end), simply end the phrase in a trailing preposition: `"hold the ground for"`, `"loose an
+     arrow at"`, `"channel the Light into"`. Test every multi-word verb target both with a
+     trailing pronoun ("I will <target> you.") and with no object at all ("I will <target>.") -
+     both must read as complete, grammatical sentences. Prefer `tests/selftest.lua <voicekey>`
+     (see its header comment) instead of writing a one-off throwaway script for this - it already
+     sweeps ~35 common transitive verbs and a word-sense ambiguity check.
+- **Word-sense ambiguity**: a bare root word that's plausibly both a verb and a common noun (the
+  historical example: "camp" meaning "lie in wait" vs. "a campsite") will mis-swap whenever the
+  noun sense appears, since `semantics.verbs`/`semantics.modifiers` have no neighbor-guard support
+  (unlike `semantics.guards`, which supports `after`/`before`/`notAfter`/`notBefore`). Either move
+  such a word to `semantics.guards` if a safe neighbor pattern exists, or don't add the mapping.
+- **Preposition/adverb dual-function words** (near/close/by...): a modifier mapping to an idiom
+  that only works adverbially ("close at hand") breaks when the word is used prepositionally
+  before a noun phrase ("close at hand the camp"). Use an idiom that works both ways ("close by"),
+  or a safe identity/near-identity mapping, instead.
+
+
 2. Register it in `RPMaxxer.toc`'s file list (after `Loom/Loom.lua` and the `Lexicon/*.lua` files).
 3. Add it to whatever selection list surfaces it in `Interface/Panel.lua` and `Data/Settings.lua`
    (race/class/form/personality grouping) so players can actually pick it.

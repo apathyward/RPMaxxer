@@ -112,9 +112,9 @@ ns.RegisterVoiceV2({
 			{ root = "punish", to = "settle the score with", forms = { s = "settles the score with", ing = "settling the score with", ed = "settled the score with" } },
 
 			-- healing / support
-			{ root = "heal", to = "patch up", forms = { s = "patches up", ing = "patching up", ed = "patched up" } },
+			{ root = "heal", to = "slip a quick patch to {obj}", obj = true, forms = { s = "slips a quick patch to {obj}", ing = "slipping a quick patch to {obj}", ed = "slipped a quick patch to {obj}" } },
 			{ root = "cure", to = "clean up", forms = { s = "cleans up", ing = "cleaning up", ed = "cleaned up" } },
-			{ root = "bandage", to = "wrap up", forms = { s = "wraps up", ing = "wrapping up", ed = "wrapped up" } },
+			{ root = "bandage", to = "wrap {obj} up", obj = true, forms = { s = "wraps {obj} up", ing = "wrapping {obj} up", ed = "wrapped {obj} up" } },
 			{ root = "protect", to = "watch over", forms = { s = "watches over", ing = "watching over", ed = "watched over" } },
 			{ root = "rescue", to = "look out for", forms = { s = "looks out for", ing = "looking out for", ed = "looked out for" } },
 			{ root = "save", to = "save" },

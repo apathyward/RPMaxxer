@@ -119,10 +119,10 @@ local function verbRules(entry, level, levelIds)
     return to
   end
   return {
-    { root, to, chance = entry.chance },
-    { src.s, target("s", formS), chance = entry.chance },
-    { src.ing, target("ing", formING), chance = entry.chance },
-    { src.ed, target("ed", formED) or target("past", formED), chance = entry.chance },
+    { root, to, chance = entry.chance, obj = entry.obj },
+    { src.s, target("s", formS), chance = entry.chance, obj = entry.obj },
+    { src.ing, target("ing", formING), chance = entry.chance, obj = entry.obj },
+    { src.ed, target("ed", formED) or target("past", formED), chance = entry.chance, obj = entry.obj },
   }
 end
 

@@ -12,7 +12,18 @@ calls, which is what makes it runnable under plain `lua5.1` outside the game (se
   present as explicit entries — the tokenizer matches the longest rule it can at each position.
 - `E.Apply(text, compiled)` — walks the tokenized text applying compiled rules. A rule's `to` can
   be a literal string, an array of random choices, or a function (called with the matched source
-  text); an array entry can itself be a function.
+  text); an array entry can itself be a function. A rule flagged `obj = true` (set from
+  `semantics.verbs` entries with `obj = true`, see `Loom/Pipeline.lua`'s `verbRules`) may put a
+  literal `{obj}` placeholder in its `to` text: if a recognized personal-pronoun object
+  (you/him/her/them/us/me/it/thee) immediately follows the matched verb, its own voice-specific
+  form is spliced into the placeholder and the pronoun token is consumed, so a separable phrasal
+  verb reads "patch you up" instead of the ungrammatical "patch up you" a plain trailing-append
+  would produce. If no such pronoun follows (bare verb, or a full noun-phrase object like "heal
+  the wounded soldier"), the placeholder collapses away and the original words after the verb are
+  left untouched. **Always put `{obj}` at the very end of the `to` text, or immediately before a
+  single trailing particle** ("patch {obj} up") — never in the middle followed by more words
+  ("slip {obj} a quick patch"), since the collapsed (no-pronoun) form still has to read correctly
+  when a full noun-phrase object trails naturally after it.
 - `E.MatchCase(src, to)` — case-preservation helper (ALL-CAPS / Capitalized / as-is). Reuse this
   instead of writing bespoke case logic (see `Voices/Dwarf.lua`'s target-gender address swap).
 - `E.LowerFirst(s)` — lowercases the first letter of a string *unless* the sentence's first word is

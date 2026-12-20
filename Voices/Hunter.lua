@@ -108,7 +108,7 @@ ns.RegisterVoiceV2({
 			{ root = "lose", to = "lose the hunt", sourceForms = { s = "loses", ing = "losing", ed = "lost" }, forms = { s = "loses the hunt", ing = "losing the hunt", ed = "lost the hunt" } },
 
 			-- healing / support
-			{ root = "heal", to = "patch up", regular = true, forms = { s = "patches up", ing = "patching up", ed = "patched up" } },
+			{ root = "heal", to = "patch {obj} up", obj = true, regular = true, forms = { s = "patches {obj} up", ing = "patching {obj} up", ed = "patched {obj} up" } },
 			{ root = "cure", to = "mend", regular = true },
 			{ root = "bandage", to = "tend", regular = true },
 			{ root = "protect", to = "shield", regular = true },

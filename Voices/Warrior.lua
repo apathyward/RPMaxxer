@@ -126,9 +126,9 @@ ns.RegisterVoiceV2({
 			{ root = "clash", to = "clash", regular = true },
 
 			-- healing / support
-			{ root = "heal", to = "mend", regular = true },
+			{ root = "heal", to = "bandage", regular = true },
 			{ root = "cure", to = "mend", regular = true },
-			{ root = "bandage", to = "patch up", regular = true, forms = { s = "patches up", ing = "patching up", ed = "patched up" } },
+			{ root = "bandage", to = "patch {obj} up", obj = true, regular = true, forms = { s = "patches {obj} up", ing = "patching {obj} up", ed = "patched {obj} up" } },
 			{ root = "protect", to = "shield", regular = true },
 			{ root = "rescue", to = "pull clear", regular = true, forms = { s = "pulls clear", ing = "pulling clear", ed = "pulled clear" } },
 			{ root = "save", to = "haul clear", regular = true, forms = { s = "hauls clear", ing = "hauling clear", ed = "hauled clear" } },

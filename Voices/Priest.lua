@@ -115,7 +115,7 @@ ns.RegisterVoiceV2({
 			{ root = "trap", to = "trap", regular = true },
 
 			-- healing / support (the heart of this voice -- kept transitive-safe throughout)
-			{ root = "heal", to = "mend", regular = true },
+			{ root = "heal", to = "channel the Light into {obj}", obj = true, regular = true, forms = { s = "channels the Light into {obj}", ing = "channeling the Light into {obj}", ed = "channeled the Light into {obj}" } },
 			{ root = "cure", to = "cleanse", regular = true },
 			{ root = "bandage", to = "tend to", regular = true, forms = { s = "tends to", ing = "tending to", ed = "tended to" } },
 			{ root = "protect", to = "watch over", regular = true, forms = { s = "watches over", ing = "watching over", ed = "watched over" } },

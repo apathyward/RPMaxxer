@@ -120,7 +120,7 @@ ns.RegisterVoiceV2({
 			{ root = "trap", to = "trap", regular = true },
 
 			-- healing / elemental support (the heart of this voice -- kept transitive-safe)
-			{ root = "heal", to = "mend", regular = true },
+			{ root = "heal", to = "call on the spirits to mend {obj}", obj = true, regular = true, forms = { s = "calls on the spirits to mend {obj}", ing = "calling on the spirits to mend {obj}", ed = "called on the spirits to mend {obj}" } },
 			{ root = "cure", to = "cleanse", regular = true },
 			{ root = "bandage", to = "tend to", regular = true, forms = { s = "tends to", ing = "tending to", ed = "tended to" } },
 			{ root = "protect", to = "shield", regular = true },
