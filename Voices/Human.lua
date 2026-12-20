@@ -69,7 +69,7 @@ ns.RegisterVoiceV2({
 			{ root = "swim", to = "swim", regular = true },
 			{ root = "fly", to = "take wing", sourceForms = { s = "flies", ing = "flying", ed = "flew" }, forms = { s = "takes wing", ing = "taking wing", ed = "took wing" } },
 			{ root = "turn", to = "turn", regular = true },
-			{ root = "lead", to = "lead the way", sourceForms = { s = "leads", ing = "leading", ed = "led" }, forms = { s = "leads the way", ing = "leading the way", ed = "led the way" } },
+			{ root = "lead", to = "lead the way for", sourceForms = { s = "leads", ing = "leading", ed = "led" }, forms = { s = "leads the way for", ing = "leading the way for", ed = "led the way for" } },
 
 			-- combat
 			{ root = "fight", to = "do battle", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "does battle", ing = "doing battle", ed = "did battle" } },
@@ -82,7 +82,7 @@ ns.RegisterVoiceV2({
 			{ root = "charge", to = "charge", regular = true },
 			{ root = "retreat", to = "fall back", regular = true, forms = { s = "falls back", ing = "falling back", ed = "fell back" } },
 			{ root = "defend", to = "ward", regular = true },
-			{ root = "shoot", to = "loose an arrow", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses an arrow", ing = "loosing an arrow", ed = "loosed an arrow" } },
+			{ root = "shoot", to = "loose an arrow at", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses an arrow at", ing = "loosing an arrow at", ed = "loosed an arrow at" } },
 			{ root = "throw", to = "hurl", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, regular = true },
 			{ root = "hit", to = "strike", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, forms = { s = "strikes", ing = "striking", ed = "struck" } },
 			{ root = "punch", to = "strike with a fist", regular = true, forms = { s = "strikes with a fist", ing = "striking with a fist", ed = "struck with a fist" } },

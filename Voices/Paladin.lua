@@ -68,7 +68,7 @@ ns.RegisterVoiceV2({
 			{ root = "fly", to = "take to the sky", sourceForms = { s = "flies", ing = "flying", ed = "flew" }, forms = { s = "takes to the sky", ing = "taking to the sky", ed = "took to the sky" } },
 			{ root = "fall", to = "stumble", sourceForms = { s = "falls", ing = "falling", ed = "fell" }, regular = true },
 			{ root = "turn", to = "turn", regular = true },
-			{ root = "lead", to = "lead the way", sourceForms = { s = "leads", ing = "leading", ed = "led" }, forms = { s = "leads the way", ing = "leading the way", ed = "led the way" } },
+			{ root = "lead", to = "lead the way for", sourceForms = { s = "leads", ing = "leading", ed = "led" }, forms = { s = "leads the way for", ing = "leading the way for", ed = "led the way for" } },
 
 			-- combat
 			{ root = "fight", to = "stand for what is right", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "stands for what is right", ing = "standing for what is right", ed = "stood for what is right" } },
@@ -82,7 +82,7 @@ ns.RegisterVoiceV2({
 			{ root = "retreat", to = "fall back", regular = true, forms = { s = "falls back", ing = "falling back", ed = "fell back" } },
 			{ root = "defend", to = "hold the line for", regular = true, forms = { s = "holds the line for", ing = "holding the line for", ed = "held the line for" } },
 			{ root = "guard", to = "stand watch over", regular = true, forms = { s = "stands watch over", ing = "standing watch over", ed = "stood watch over" } },
-			{ root = "shoot", to = "loose a shot", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses a shot", ing = "loosing a shot", ed = "loosed a shot" } },
+			{ root = "shoot", to = "loose a shot at", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses a shot at", ing = "loosing a shot at", ed = "loosed a shot at" } },
 			{ root = "throw", to = "hurl", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, regular = true },
 			{ root = "hit", to = "strike down", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, forms = { s = "strikes down", ing = "striking down", ed = "struck down" } },
 			{ root = "punch", to = "strike", regular = true },

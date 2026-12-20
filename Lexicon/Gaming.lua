@@ -19,15 +19,19 @@ ns.AddLexicon({
   { "raider", "war-bander" }, { "guild", "company" }, { "guildie", "company-mate" },
   { "guildies", "company-mates" }, { "guildmate", "company-mate" }, { "gm", "company-master", chance = 0 },
   { "alt", "other hero" }, { "alts", "other heroes" }, { "twink", "gifted youth" },
-  { "newb", "greenhorn" }, { "noobs", "greenhorns" }, { "scrub", "greenhorn" }, { "carry", "bear the burden" },
+  { "newb", "greenhorn" }, { "noobs", "greenhorns" }, { "scrub", "greenhorn" }, { "carry", "bear the burden for" },
   { "carried", "bore the burden" }, { "afk", "away from my post" },
   -- lag/laggy/lagging/laggin are handled once, consistently, in Lexicon/Azeroth.lua.
   { "ping", "delay" }, { "fps", "swiftness of sight" },
   { "glitch", "mishap" }, { "glitched", "went awry" }, { "bug", "mishap" }, { "bugged", "gone awry" },
   { "bugs", "mishaps" }, { "exploit", "cheat" }, { "exploiting", "cheating" }, { "hacker", "cheat" },
   { "hacks", "cheats" }, { "cheater", "cheat" }, { "bot", "mindless puppet" }, { "bots", "mindless puppets" },
-  { "gank", "ambush" }, { "ganked", "ambushed" }, { "ganking", "ambushing" }, { "camp", "lie in wait" },
-  { "camping", "lying in wait" }, { "camped", "lay in wait for" }, { "pvp", "war between factions" },
+  { "gank", "ambush" }, { "ganked", "ambushed" }, { "ganking", "ambushing" },
+  -- "camp" is too ambiguous with the ordinary noun (a campsite/location) to blanket-swap -- it was
+  -- garbling plain sentences like "near the camp" into "near the lie in wait". Left documented,
+  -- chance = 0, same convention as level/focus/kick/ah/gm below.
+  { "camp", "lie in wait", chance = 0 },
+  { "camping", "lying in wait", chance = 0 }, { "camped", "lay in wait for", chance = 0 }, { "pvp", "war between factions" },
   { "pve", "battle against beasts" }, { "pvper", "warrior of the factions" }, { "rp", "tale-weaving" },
   { "roleplay", "tale-weaving" }, { "roleplaying", "tale-weaving" }, { "ic", "in the tale" },
   { "ooc", "outside the tale" }, { "metagame", "foreknowledge" }, { "metagaming", "using foreknowledge" },

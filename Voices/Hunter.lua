@@ -84,11 +84,13 @@ ns.RegisterVoiceV2({
 			{ root = "scout", to = "scout ahead", regular = true, forms = { s = "scouts ahead", ing = "scouting ahead", ed = "scouted ahead" } },
 			{ root = "explore", to = "range the wilds", regular = true, forms = { s = "ranges the wilds", ing = "ranging the wilds", ed = "ranged the wilds" } },
 			{ root = "travel", to = "range", regular = true },
-			{ root = "camp", to = "make camp", regular = true, forms = { s = "makes camp", ing = "making camp", ed = "made camp" } },
+			-- "camp" removed: too ambiguous with the common noun ("the camp", "near the camp") for a
+			-- word-level verb swap, which has no neighbor-guard support unlike semantics.guards;
+			-- see Lexicon/Gaming.lua's chance = 0 note on the same ambiguity.
 
 			-- combat
 			{ root = "fight", to = "take the shot", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "takes the shot", ing = "taking the shot", ed = "took the shot" } },
-			{ root = "attack", to = "loose an arrow", regular = true, forms = { s = "looses an arrow", ing = "loosing an arrow", ed = "loosed an arrow" } },
+			{ root = "attack", to = "loose an arrow at", regular = true, forms = { s = "looses an arrow at", ing = "loosing an arrow at", ed = "loosed an arrow at" } },
 			{ root = "kill", to = "bring down", regular = true, forms = { s = "brings down", ing = "bringing down", ed = "brought down" } },
 			{ root = "die", to = "fall", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "falls", ing = "falling", ed = "fell" } },
 			{ root = "block", to = "turn the blow", regular = true, forms = { s = "turns the blow", ing = "turning the blow", ed = "turned the blow" } },
@@ -98,7 +100,7 @@ ns.RegisterVoiceV2({
 			{ root = "retreat", to = "fall back to the tree line", sourceForms = { s = "retreats", ing = "retreating", ed = "retreated" }, forms = { s = "falls back to the tree line", ing = "falling back to the tree line", ed = "fell back to the tree line" } },
 			{ root = "defend", to = "hold the line for", regular = true, forms = { s = "holds the line for", ing = "holding the line for", ed = "held the line for" } },
 			{ root = "guard", to = "keep watch over", regular = true, forms = { s = "keeps watch over", ing = "keeping watch over", ed = "kept watch over" } },
-			{ root = "shoot", to = "loose a shot", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses a shot", ing = "loosing a shot", ed = "loosed a shot" } },
+			{ root = "shoot", to = "loose a shot at", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses a shot at", ing = "loosing a shot at", ed = "loosed a shot at" } },
 			{ root = "throw", to = "fling", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, forms = { s = "flings", ing = "flinging", ed = "flung" } },
 			{ root = "ambush", to = "spring from cover", regular = true, forms = { s = "springs from cover", ing = "springing from cover", ed = "sprang from cover" } },
 			{ root = "surprise", to = "catch off guard", regular = true, forms = { s = "catches off guard", ing = "catching off guard", ed = "caught off guard" } },
@@ -137,7 +139,7 @@ ns.RegisterVoiceV2({
 			{ root = "like", to = "favor", regular = true },
 			{ root = "love", to = "prize", regular = true },
 			{ root = "hate", to = "loathe", regular = true },
-			{ root = "help", to = "lend a hand", regular = true, forms = { s = "lends a hand", ing = "lending a hand", ed = "lent a hand" } },
+			{ root = "help", to = "lend a hand to", regular = true, forms = { s = "lends a hand to", ing = "lending a hand to", ed = "lent a hand to" } },
 			{ root = "thank", to = "give thanks to", regular = true, forms = { s = "gives thanks to", ing = "giving thanks to", ed = "gave thanks to" } },
 			{ root = "apologize", to = "beg pardon", regular = true, forms = { s = "begs pardon", ing = "begging pardon", ed = "begged pardon" } },
 			{ root = "promise", to = "give my word", regular = true, forms = { s = "gives my word", ing = "giving my word", ed = "gave my word" } },

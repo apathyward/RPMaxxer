@@ -144,7 +144,7 @@ ns.RegisterVoiceV2({
 			{ root = "retreat", to = "fall back", regular = true, forms = { s = "falls back", ing = "falling back", ed = "fell back" } },
 			{ root = "defend", to = "hold the line for", regular = true, forms = { s = "holds the line for", ing = "holding the line for", ed = "held the line for" } },
 			{ root = "guard", to = "stand watch over", regular = true, forms = { s = "stands watch over", ing = "standing watch over", ed = "stood watch over" } },
-			{ root = "shoot", to = "loose an arrow", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses an arrow", ing = "loosing an arrow", ed = "loosed an arrow" } },
+			{ root = "shoot", to = "loose an arrow at", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses an arrow at", ing = "loosing an arrow at", ed = "loosed an arrow at" } },
 			{ root = "throw", to = "hurl", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, regular = true },
 			{ root = "hit", to = "strike", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, regular = true },
 			{ root = "punch", to = "club", regular = true },
@@ -174,7 +174,7 @@ ns.RegisterVoiceV2({
 			{ root = "cure", to = "mend", regular = true },
 			{ root = "bandage", to = "patch up", regular = true, forms = { s = "patches up", ing = "patching up", ed = "patched up" } },
 			{ root = "protect", to = "guard", regular = true },
-			{ root = "rescue", to = "pull out of the fire", regular = true, forms = { s = "pulls out of the fire", ing = "pulling out of the fire", ed = "pulled out of the fire" } },
+			{ root = "rescue", to = "pull out of the fire for", regular = true, forms = { s = "pulls out of the fire for", ing = "pulling out of the fire for", ed = "pulled out of the fire for" } },
 			{ root = "save", to = "save", regular = true },
 			{ root = "comfort", to = "steady", regular = true },
 			{ root = "calm", to = "settle", regular = true },
@@ -320,7 +320,9 @@ ns.RegisterVoiceV2({
 			{ root = "explore", to = "scout out", regular = true, forms = { s = "scouts out", ing = "scouting out", ed = "scouted out" } },
 			{ root = "hunt", to = "hunt", regular = true },
 			{ root = "track", to = "track", regular = true },
-			{ root = "camp", to = "make camp", regular = true, forms = { s = "makes camp", ing = "making camp", ed = "made camp" } },
+			-- "camp" removed: too ambiguous with the common noun ("the camp", "near the camp") for a
+			-- word-level verb swap, which has no neighbor-guard support unlike semantics.guards;
+			-- see Lexicon/Gaming.lua's chance = 0 note on the same ambiguity.
 			{ root = "celebrate", to = "celebrate", regular = true },
 		},
 

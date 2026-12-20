@@ -136,7 +136,7 @@ ns.RegisterVoiceV2({
 			{ root = "retreat", to = "pull back tae the hall", regular = true, forms = { s = "pulls back tae the hall", ing = "pullin' back tae the hall", ed = "pulled back tae the hall" } },
 			{ root = "defend", to = "haud the line", regular = true, forms = { s = "hauds the line", ing = "haudin' the line", ed = "held the line" } },
 			{ root = "guard", to = "stand watch ower", regular = true, forms = { s = "stands watch ower", ing = "standin' watch ower", ed = "stood watch ower" } },
-			{ root = "shoot", to = "loose a shot", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses a shot", ing = "loosin' a shot", ed = "loosed a shot" } },
+			{ root = "shoot", to = "loose a shot at", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses a shot at", ing = "loosin' a shot at", ed = "loosed a shot at" } },
 			{ root = "throw", to = "fling", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, regular = true },
 			{ root = "hit", to = "clout", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, regular = true },
 			{ root = "punch", to = "clock", regular = true },

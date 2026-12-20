@@ -97,7 +97,7 @@ ns.RegisterVoiceV2({
 			{ root = "surrender", to = "yield", regular = true },
 			{ root = "hunt", to = "pursue", regular = true },
 			{ root = "aim", to = "take aim", forms = { s = "takes aim", ing = "taking aim", ed = "took aim" }, regular = true },
-			{ root = "shoot", to = "loose an arrow", forms = { s = "looses an arrow", ing = "loosing an arrow", ed = "loosed an arrow" }, regular = true },
+			{ root = "shoot", to = "loose an arrow at", forms = { s = "looses an arrow at", ing = "loosing an arrow at", ed = "loosed an arrow at" }, regular = true },
 			{ root = "duel", to = "duel", regular = true },
 			{ root = "ambush", to = "waylay", forms = { s = "waylays", ing = "waylaying", ed = "waylaid" }, regular = true },
 			{ root = "slay", to = "fell", forms = { s = "fells", ing = "felling", ed = "felled" }, regular = true },
