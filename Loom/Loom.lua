@@ -93,6 +93,17 @@ end
 -- safer than guessing at arbitrary following words.
 local OBJECT_PRONOUNS = { you = true, him = true, her = true, them = true, us = true, me = true, it = true, thee = true }
 
+-- Bare single-word prepositions that cannot stand on their own without a following object
+-- ("I will cry out a warning to." is ungrammatical). Recognized only when immediately before
+-- a trailing "{obj}" placeholder at the very end of a `to` string (see E.Apply below) - if the
+-- sentence truly has no object at all (not even a pronoun or noun phrase), the preposition is
+-- dropped along with the placeholder so the phrase still reads as a complete sentence
+-- ("cry out a warning to {obj}" -> "cry out a warning" rather than the dangling "...warning to.").
+local TRAILING_PREPOSITIONS = {
+  to = true, ["for"] = true, on = true, upon = true, unto = true, into = true,
+  at = true, with = true, toward = true, towards = true, against = true, of = true,
+}
+
 local function matchCase(src, to)
   if to == "" then return "" end
   if src == "I" or src:find("^I'") or src:find("^I ") then return to end
@@ -280,6 +291,8 @@ function E.Apply(text, compiled, saved, budget)
             local to = r.to
             if type(to) == "table" then to = to[random(#to)] end
             if type(to) == "function" then to = to(src) end
+            local sep, nxt = toks[j + 1], toks[j + 2]
+            local objFollows = sep and not sep.w and sep.t == " " and nxt and nxt.w
             -- `obj = true` verb targets carry a "{obj}" placeholder for a phrasal verb whose
             -- particle must come AFTER the object pronoun ("patch {obj} up" -> "patch you up",
             -- not the ungrammatical "patch up you" a plain trailing-append would produce). If a
@@ -288,7 +301,6 @@ function E.Apply(text, compiled, saved, budget)
             -- otherwise collapse the placeholder away so the phrase still reads fine on its own
             -- ("I will patch up." for a bare "I will heal.").
             if r.obj and type(to) == "string" and to:find("{obj}", 1, true) then
-              local sep, nxt = toks[j + 1], toks[j + 2]
               local objWord = nxt and nxt.w and nxt.t:lower()
               if sep and not sep.w and sep.t == " " and objWord and OBJECT_PRONOUNS[objWord] then
                 local objOut, objBucket = nxt.t, compiled.by[objWord]
@@ -306,7 +318,27 @@ function E.Apply(text, compiled, saved, budget)
                 to = to:gsub("{obj}", (objOut:gsub("%%", "%%%%")))
                 consumedThrough = j + 2
               else
+                -- No pronoun follows. If a full noun-phrase object follows instead (a real word,
+                -- just not a recognized pronoun - "heal the wounded soldier"), only the
+                -- placeholder is stripped: the trailing preposition before it must stay, since
+                -- the noun phrase needs it ("...warning to the wounded soldier"). The universal
+                -- dangling-preposition strip below handles the fully-bare case.
                 to = (to:gsub("%s*{obj}%s*", " "):gsub("^%s+", ""):gsub("%s+$", ""))
+              end
+            end
+            -- Fix for `obj = true` entries only (verbs explicitly marked as taking an object) -
+            -- NOT universal, since whole-phrase idioms can legitimately end in a word that looks
+            -- like a preposition ("what cub up to" must stay intact). A `to` phrase that ends in
+            -- a bare preposition ("cry out a warning to", "hold the line for") is ungrammatical
+            -- with nothing following it at all - no pronoun, no noun phrase, just end-of-clause
+            -- punctuation ("I will cry out a warning to."). Drop that single trailing preposition
+            -- in that case only; if a pronoun or noun phrase follows, it needs the preposition.
+            -- This also means an existing "ends in a bare preposition" verb entry only benefits
+            -- once its author adds `obj = true` (the literal "{obj}" placeholder is not required).
+            if r.obj and not objFollows and type(to) == "string" then
+              local prefix, prep = to:match("^(.-)%s+(%a+)%s*$")
+              if prefix and TRAILING_PREPOSITIONS[prep:lower()] then
+                to = prefix
               end
             end
             local cased = matchCase(src, to)

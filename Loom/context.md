@@ -33,6 +33,27 @@ calls, which is what makes it runnable under plain `lua5.1` outside the game (se
   rescue/save entries, fixed by dropping the particle construction for a plain single-word verb
   (`extract`/`retrieve`) instead, which needs no `{obj}` at all since a bare word swap never
   displaces the words that already follow it in the source sentence.
+- **Dangling trailing preposition (`obj = true` without a literal `{obj}`)**: many transitive verbs
+  were migrated as a `to` phrase that simply ends in a bare preposition and relies on the source
+  sentence's own object to trail naturally after it (e.g. `defend -> "hold the line for"`, so
+  "I will defend you." becomes "I will hold the line for you."). This reads fine when a pronoun or
+  a full noun-phrase object follows, but is ungrammatical when there is no object at all - a
+  perfectly common, grammatical English sentence ("I will defend.") comes out "I will hold the
+  line for." with nothing to attach to. `E.Apply` fixes this automatically for any rule with
+  `obj = true` set, with NO `{obj}` placeholder required: when nothing at all follows the match
+  (true end of clause - not a pronoun, not a noun phrase), it strips a single recognized trailing
+  preposition word (to/for/on/upon/unto/into/at/with/toward(s)/against/of - see
+  `TRAILING_PREPOSITIONS` near `OBJECT_PRONOUNS`) immediately before the end of `to`, so it becomes
+  "I will hold the line." instead. When a pronoun or full noun phrase genuinely follows, the
+  preposition is left alone (it's needed). **Only set `obj = true` on verbs that are genuinely
+  transitive in English** - don't set it on an intransitive idiom that already reads fine bare and
+  just happens to end in a preposition-shaped word (`wait -> "haud on"`, `continue -> "press on"` -
+  these are complete sentences as-is and must NOT get `obj = true`, since that would incorrectly
+  strip "on" from a legitimate idiom if a different rule rewrite ever made it collide with the
+  preposition list). This check is additive to (and independent of) the `{obj}` splice above: a
+  rule can use either `obj = true` alone (bare-trailing-preposition verbs, no reordering needed) or
+  `obj = true` with a literal `{obj}` placeholder (phrasal/separable verbs needing reordering) -
+  both benefit from the dangling-preposition strip.
 - `E.MatchCase(src, to)` — case-preservation helper (ALL-CAPS / Capitalized / as-is). Reuse this
   instead of writing bespoke case logic (see `Voices/Dwarf.lua`'s target-gender address swap).
 - `E.LowerFirst(s)` — lowercases the first letter of a string *unless* the sentence's first word is

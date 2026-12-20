@@ -142,9 +142,9 @@ ns.RegisterVoiceV2({
 			{ root = "dodge", to = "dodge", regular = true },
 			{ root = "parry", to = "turn the blow aside", regular = true, forms = { s = "turns the blow aside", ing = "turning the blow aside", ed = "turned the blow aside" } },
 			{ root = "retreat", to = "turn tail", regular = true, forms = { s = "turns tail", ing = "turning tail", ed = "turned tail" } }, -- contempt for cowardice, not the civilized "fall back"
-			{ root = "defend", to = "take the blows for", regular = true, forms = { s = "takes the blows for", ing = "taking the blows for", ed = "took the blows for" } },
+			{ root = "defend", to = "take the blows for", obj = true, regular = true, forms = { s = "takes the blows for", ing = "taking the blows for", ed = "took the blows for" } },
 			{ root = "guard", to = "stand watch over", regular = true, forms = { s = "stands watch over", ing = "standing watch over", ed = "stood watch over" } },
-			{ root = "shoot", to = "loose an arrow at", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses an arrow at", ing = "loosing an arrow at", ed = "loosed an arrow at" } },
+			{ root = "shoot", to = "loose an arrow at", obj = true, sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses an arrow at", ing = "loosing an arrow at", ed = "loosed an arrow at" } },
 			{ root = "throw", to = "hurl", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, regular = true },
 			{ root = "hit", to = "strike", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, regular = true },
 			{ root = "punch", to = "club", regular = true },
@@ -221,10 +221,10 @@ ns.RegisterVoiceV2({
 			{ root = "growl", to = "growl", regular = true },
 			{ root = "insult", to = "run down", regular = true, forms = { s = "runs down", ing = "running down", ed = "ran down" } },
 			{ root = "forgive", to = "let it lie", sourceForms = { s = "forgives", ing = "forgiving", ed = "forgave" }, forms = { s = "lets it lie", ing = "letting it lie", ed = "let it lie" } },
-			{ root = "respect", to = "give honor to", regular = true, forms = { s = "gives honor to", ing = "giving honor to", ed = "gave honor to" } },
+			{ root = "respect", to = "give honor to", obj = true, regular = true, forms = { s = "gives honor to", ing = "giving honor to", ed = "gave honor to" } },
 
 			-- trade / crafting
-			{ root = "buy", to = "pay for", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "pays for", ing = "paying for", ed = "paid for" } },
+			{ root = "buy", to = "pay for", obj = true, sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "pays for", ing = "paying for", ed = "paid for" } },
 			{ root = "sell", to = "trade away", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "trades away", ing = "trading away", ed = "traded away" } },
 			{ root = "trade", to = "trade", regular = true },
 			{ root = "barter", to = "haggle", regular = true },
@@ -255,7 +255,7 @@ ns.RegisterVoiceV2({
 			{ root = "loot", to = "take the spoils", regular = true, forms = { s = "takes the spoils", ing = "taking the spoils", ed = "took the spoils" } },
 			{ root = "roll", to = "roll", regular = true },
 			{ root = "queue", to = "get in line", regular = true, forms = { s = "gets in line", ing = "getting in line", ed = "got in line" } },
-			{ root = "watch", to = "keep an eye on", regular = true, forms = { s = "keeps an eye on", ing = "keeping an eye on", ed = "kept an eye on" } },
+			{ root = "watch", to = "keep an eye on", obj = true, regular = true, forms = { s = "keeps an eye on", ing = "keeping an eye on", ed = "kept an eye on" } },
 			{ root = "interrupt", to = "cut off", regular = true, forms = { s = "cuts off", ing = "cutting off", ed = "cut off" } },
 			{ root = "count", to = "count down", regular = true, forms = { s = "counts down", ing = "counting down", ed = "counted down" } },
 			{ root = "signal", to = "give the word", regular = true, forms = { s = "gives the word", ing = "giving the word", ed = "gave the word" } },
@@ -276,7 +276,7 @@ ns.RegisterVoiceV2({
 			{ root = "hate", to = "hate", regular = true },
 			{ root = "hope", to = "hope", regular = true },
 			{ root = "try", to = "try", sourceForms = { s = "tries", ing = "trying", ed = "tried" } },
-			{ root = "help", to = "stand with", regular = true, forms = { s = "stands with", ing = "standing with", ed = "stood with" } }, -- "aid" converged across voices; this leans on Horde solidarity instead
+			{ root = "help", to = "stand with", obj = true, regular = true, forms = { s = "stands with", ing = "standing with", ed = "stood with" } }, -- "aid" converged across voices; this leans on Horde solidarity instead
 			{ root = "work", to = "toil", regular = true },
 			{ root = "drink", to = "drink grog", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, forms = { s = "drinks grog", ing = "drinking grog", ed = "drank grog" } },
 			{ root = "eat", to = "feast", sourceForms = { s = "eats", ing = "eating", ed = "ate" }, regular = true },

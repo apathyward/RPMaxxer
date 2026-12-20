@@ -135,12 +135,21 @@ into the same kind of `translate` function. When migrating a remaining legacy vo
      more words, since the no-object fallback has to read correctly when a full noun-phrase object
      ("heal the wounded soldier") trails naturally after it instead of a pronoun.
   2. For phrases that don't need the object to move (the object can just as well go at the very
-     end), simply end the phrase in a trailing preposition: `"hold the ground for"`, `"loose an
-     arrow at"`, `"channel the Light into"`. Test every multi-word verb target both with a
-     trailing pronoun ("I will <target> you.") and with no object at all ("I will <target>.") -
-     both must read as complete, grammatical sentences. Prefer `tests/selftest.lua <voicekey>`
-     (see its header comment) instead of writing a one-off throwaway script for this - it already
-     sweeps ~35 common transitive verbs and a word-sense ambiguity check.
+     end), end the phrase in a trailing preposition and **set `obj = true` on the rule** (no
+     literal `{obj}` placeholder needed for this case): `"hold the ground for"`, `"loose an arrow
+     at"`, `"channel the Light into"`. `E.Apply` now automatically strips that trailing preposition
+     whenever nothing at all follows the verb (a bare "I will defend." has no object to attach the
+     preposition to), while still leaving it in place when a pronoun or full noun-phrase object
+     follows (see `Loom/context.md`'s "dangling trailing preposition" entry for the mechanism).
+     **`obj = true` must only be set on verbs that are genuinely transitive** - don't set it on an
+     intransitive idiom that already reads fine bare and just happens to end in a word that looks
+     like a preposition (`wait`->"haud on", `continue`->"press on" are complete sentences as-is and
+     must NOT get `obj = true`). Test every multi-word verb target with a trailing pronoun ("I will
+     <target> you."), a full noun-phrase object ("I will <target> the wounded soldier."), AND no
+     object at all ("I will <target>.") - all three must read as complete, grammatical sentences.
+     Prefer `tests/selftest.lua <voicekey>` (see its header comment) instead of writing a one-off
+     throwaway script for this - it already sweeps ~35 common transitive verbs and a word-sense
+     ambiguity check; pass extra sentences as CLI args to probe the bare/full-NP shapes directly.
 - **Word-sense ambiguity**: a bare root word that's plausibly both a verb and a common noun (the
   historical example: "camp" meaning "lie in wait" vs. "a campsite") will mis-swap whenever the
   noun sense appears, since `semantics.verbs`/`semantics.modifiers` have no neighbor-guard support
