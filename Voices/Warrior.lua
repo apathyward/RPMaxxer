@@ -1,141 +1,1010 @@
--- Warrior: a class voice (not a race), available to any Horde warrior regardless of race.
--- Blunt, battle-worn, glory-and-scars speech. Normal: martial vocabulary. Thick: clipped
--- command-speech, dropped helper verbs, more exclamation.
 local _, ns = ...
-local E = ns.Loom
 
--- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
--- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
-local everyday = {
-  _tails = { ", soldier", ", steel ready" },
-  yes = { "Aye", "Yes, to battle", "Aye, that's right" },
-  no = { "No", "Not a chance", "No, soldier" },
-  ok = { "Fine", "Very well, soldier", "Understood" },
-  nice = { "Well struck", "Solid", "Good steel", "That'll do" },
-  laugh = { "HAH", "Ha, good one", "*barks a laugh*" },
-  careful = { "Shields up", "Watch your guard", "Careful, soldier" },
-  behind = { "Behind you, shield up" },
-  heal = { "Healer, I'm bleeding out", "Patch me up", "Need a healer here" },
-  mana = { "My rage is spent", "Running on empty" },
-  back = { "Back on the line", "I've returned" },
-  brb = { "Back shortly, hold the line", "A moment, hold position" },
-  afk = { "Stepping off the line a moment", "Away a moment, hold the line" },
-  wp = { "Well fought", "Good steel, soldier", "Fine work on the field" },
-  yw = { "Think nothing of it", "Any time, soldier" },
-  idk = { "Couldn't say", "No idea, soldier" },
-  agree = { "Agreed", "Aye, same", "Right you are" },
-  maybe = { "Maybe", "Perhaps" },
-  ofcourse = { "Of course", "Naturally, soldier" },
-  noway = { "Not a chance", "Never" },
-  really = { "Really?", "Is that so?" },
-  wow = { "By the blade", "Well, I'll be" },
-  damn = { "Damn", "Blast it", "Bah" },
-  ohno = { "Oh, that's bad", "Brace yourselves" },
-  stop = { "Hold", "Halt" },
-  go = { "Charge", "Forward, soldiers", "Move, move" },
-  attack = { "Attack", "Cut them down", "Charge" },
-  run = { "Fall back", "Retreat", "Regroup" },
-  whatever = { "Whatever", "Doesn't matter" },
-  friend = { "friend", "soldier" },
-  friends = { "soldiers", "everyone" },
-  please = { "Please", "Do it, soldier" },
-  wait = { "Hold", "Hold position", "One moment" },
-  help = { "Need backup", "Help, soldiers", "Cover me" },
-  ready = { "Ready", "Steel's ready", "Ready for battle" },
-  where = { "Where are you?", "Where's the line?" },
-  follow = { "Follow me", "On me", "Form up on me" },
-  omw = { "On my way", "Coming" },
-  inc = { "Incoming", "Enemies inbound, shields up" },
-  sorry = { "My mistake", "Sorry, soldier", "My fault" },
-  wb = { "Welcome back to the line", "Good, you're back" },
-  welcome = { "Welcome", "Welcome to the ranks" },
-  goodluck = { "Good luck", "Fight well" },
-  gtg = { "I must go", "Duty calls" },
-  fight = { "To battle", "Charge" },
-  why = { "Why?", "Speak plainly, why?", "For what reason?" },
-  what = { "What?", "What now?", "Report" },
-  howlong = { "How long?", "How long must we stand here?" },
-  who = { "Who goes there?", "Name yourself" },
-  anyone = { "Anyone there?", "Sound off, anyone?" },
-}
--- Greetings and partings in this voice's own idiom. They go first in the table so they win
--- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "Well met", "Well met, blade-kin", "Hail, warrior", "Steel and glory to you", "Hail, steel in hand", "Scars and all, well met" }
-local greetBye = { "To glory", "Keep your blade sharp", "Fight well", "To glory, blade-kin", "Steel stays sharp", "Until the next line" }
-local greetMorning, greetEvening, greetNight = { "A good morning to bleed for", "Up. The fight waits", "Up before the horn. Good" }, { "Good evening. Rest your sword arm", "Day's done. Mind your wounds" }, { "Rest. The war is still there tomorrow", "Sleep with steel close", "Sheathe it and sleep", "Rest easy. The camp holds" }
-local greetWhatNews = { "speak your business", "what's the fight", "name the enemy", "what needs breaking", "state it", "report", "what's the order" }
-local normal = E.Compile(E.Everyday(everyday, {
-  { "you all", { "all of you", "soldiers" } }, -- yall / y'all / you guys arrive here as "you all"
-  { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
-  { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
-  { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
-  { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
-  { "hello there", "Well met, blade-kin" }, { "hello", "Well met" }, { "hi", "Well met" },
-  { "greetings", "Well met, blade-kin" }, { "goodbye", "To glory" }, { "farewell", "To glory" }, { "bye", "To glory" },
-  { "how are you", { "battle-ready", "scarred but standing", "fit for another fight", "unbroken", "ready to bleed for it" } },
-  { "how are you today", { "battle-ready today", "scarred but standing today", "fit for another fight today", "unbroken today", "ready to bleed for it today" } },
-  { "how are you doing", { "battle-ready", "scarred but standing", "fit for another fight", "unbroken", "ready to bleed for it" } },
-  { "how's it going", { "battle-ready", "scarred but standing", "fit for another fight", "unbroken", "ready to bleed for it" } },
-  { "what's up", { "speak your business", "what's the fight", "name the enemy", "what needs breaking", "state it" } },
-  { "what is up", { "speak your business", "what's the fight", "name the enemy", "what needs breaking", "state it" } },
-  { "nice to meet you", { "glad to have another blade", "well met, warrior", "good, more steel", "stand with us then", "welcome to the line" } },
-  { "pleased to meet you", { "glad to have another blade", "well met, warrior", "good, more steel", "stand with us then", "welcome to the line" } },
-  { "my name is", { "they call me", "I answer to", "name's", "known on the field as", "call me" } },
-  { "yes", "aye" }, { "aye", "aye" }, { "ok", "done" }, { "okay", "done" }, { "very well", "so be it" },
-  { "alright", "done" }, { "all right", "done" }, { "sure", "aye" }, { "indeed", "aye" }, { "no", "no" },
-  { "thank you", { "much obliged", "appreciated", "owe you one, soldier" } }, { "thanks", { "much obliged", "appreciated", "owe you one, soldier" } },
-  { "sorry", "my mistake" }, { "my apologies", "my mistake" },
-  { "good luck", "fight well" }, { "see you later", "until the next fight" },
-  { "wow", "by my scars" }, { "ha", "hah" }, { "ha ha", "hah" }, { "heh", "hah" },
-  { "friend", function()
-    local g = ns.PlayerGender()
-    return g == "female" and "shield-sister" or g == "neutral" and "shield-sibling" or "shield-brother"
-  end },
-  { "friends", function()
-    local g = ns.PlayerGender()
-    return g == "female" and "shield-sisters" or g == "neutral" and "shield-siblings" or "shield-brothers"
-  end },
-  { "enemy", "foe" }, { "enemies", "foes" },
-  { "everyone", "the whole line" }, { "people", "the line" }, { "home", "the hold" }, { "house", "the hold" },
-  { "fast", "fast as a charge" }, { "quickly", "fast as a charge" }, { "run", "charge" }, { "fight", "battle" },
-  { "kill", "strike down" }, { "angry", "wrathful" }, { "mad", "wrathful" }, { "happy", "fierce" },
-  { "tired", "battle-worn" }, { "weary", "battle-worn" }, { "gold", "spoils" }, { "money", "spoils" },
-  { "hurry", "move, now" }, { "afraid", "shaken" }, { "scared", "shaken" },
-  { "team", "squad" },
-}))
+-- Warrior voice, rewritten on the declarative Pipeline engine (see Loom/Pipeline.lua). A class
+-- voice (not a race): universal martial flavor available to any warrior of any race/faction
+-- (see Lexicon/Nicknames.lua's warrior table, which nicknames every playable race).
+-- Mined from the old hand-written Warrior.lua: blunt, battle-worn, glory-and-scars speech,
+-- shield-brother/sister/sibling address, martial vocabulary, clipped command-speech at heavy
+-- (dropped helper verbs, trailing "." -> "!") -- restructured, not reinvented.
+-- This voice has no phonological sound-shift (no dialect spelling); its accent is carried by
+-- vocabulary/register, clipped syntax and punctuation rather than a sound shift, same design
+-- choice as Voices/Paladin.lua and Voices/Hunter.lua.
+-- The old file's "thick"-table drop of "please"/"kindly" is reproduced via cadence's
+-- stripSofteners, applied at both levels for the same reason Voices/Hunter.lua's migration
+-- note gives: Pipeline's cadence config isn't level-gated, so a soldier is simply never very
+-- deferential in this voice (light still keeps the softener out, just with less other accent).
+-- The old file's heavy-only ". -> !" forcing is instead a `minLevel = "heavy"` syntax rule
+-- below, which keeps that part of the accent properly heavy-only.
 
-local thick = E.Compile({
-  { "i am", "I'm" }, { "i will", "I'll" }, { "i would", "I" }, { "i think", "" }, { "i believe", "" },
-  { "please", "" }, { "kindly", "" }, { "would you", "will you" }, { "could you", "can you" },
-  { "going to", "gonna" }, { "want to", "wanna" }, { "that is", "that's" }, { "it is", "it's" },
-})
+ns.RegisterVoiceV2({
+	meta = {
+		id = "warrior",
+		label = "Warrior",
+		kind = "class",
+		allLower = false,
+		levelOrder = { "light", "heavy" },
+		levels = {
+			light = { densityCap = 0.30, randomFlavorChance = 0.03 },
+			heavy = { densityCap = 0.55, randomFlavorChance = 0.15 },
+		},
+	},
 
-local openers = { "Hah!", "Scars and all,", "By the blood,", "Blood for blood,", "Steel doesn't lie," }
+	-- ===================================================================
+	-- MORPHOLOGY -- lean by design (see header note). The old file's "thick" level dropped
+	-- leading pronouns/helper-verbs rather than shifting sounds; that effect is reproduced via
+	-- syntax patterns instead, since Pipeline's morphology tables are for per-word substitution,
+	-- not for dropping words outright.
+	-- ===================================================================
+	morphology = {
+		pronouns = {},
+		auxiliaries = {},
+		modals = {},
+		negatives = {},
+		articles = {},
+		prepositions = {},
+		determiners = {},
+	},
 
--- Blunt commands, war-cry exclamations, and calls to arms instead of soft suggestions.
-local sentenceStyles = {
-  question = { lead = { "Speak your need:", "Say it plain:" }, chance = 0.25 },
-  exclamation = { tail = { "By my scars!", "To battle!" }, chance = 0.2 },
-  suggestive = { lead = { "I say we", "The line should" }, chance = 0.25 },
-  imperative = { tail = { "Now!", "Move!", "At once!" }, chance = 0.2 },
-}
+	-- ===================================================================
+	-- SEMANTICS: VERBS -- movement, combat, healing, social, trade, callouts, cognition.
+	-- ===================================================================
+	semantics = {
+		verbs = {
+			-- movement
+			{ root = "go", to = "march", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "marches", ing = "marching", ed = "marched" } },
+			{ root = "walk", to = "march", regular = true, forms = { s = "marches", ing = "marching", ed = "marched" } },
+			{ root = "run", to = "charge", regular = true, forms = { s = "charges", ing = "charging", ed = "charged" } }, -- plain movement sense only; the flee sense is handled by pragmatics/guards
+			{ root = "climb", to = "scale the wall", regular = true, forms = { s = "scales the wall", ing = "scaling the wall", ed = "scaled the wall" } },
+			{ root = "jump", to = "vault", regular = true },
+			{ root = "move", to = "advance", regular = true },
+			{ root = "follow", to = "fall in behind", regular = true, forms = { s = "falls in behind", ing = "falling in behind", ed = "fell in behind" } },
+			-- NOTE: a plain "wait" -> "hold" verb entry was deliberately dropped: Lexicon/Gaming.lua
+			-- normalizes "camp" to "lie in wait" upstream, and this voice would otherwise re-match
+			-- the bare word "wait" inside that idiom and mangle it into "lie in hold".
+			{ root = "stop", to = "halt", regular = true },
+			{ root = "leave", to = "pull out", sourceForms = { s = "leaves", ing = "leaving", ed = "left" }, forms = { s = "pulls out", ing = "pulling out", ed = "pulled out" } },
+			{ root = "arrive", to = "reach the line", regular = true, forms = { s = "reaches the line", ing = "reaching the line", ed = "reached the line" } },
+			{ root = "return", to = "come back to the line", regular = true, forms = { s = "comes back to the line", ing = "coming back to the line", ed = "came back to the line" } },
+			{ root = "enter", to = "breach", regular = true },
+			{ root = "hide", to = "take cover", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "takes cover", ing = "taking cover", ed = "took cover" } },
+			{ root = "sneak", to = "move quiet", regular = true, forms = { s = "moves quiet", ing = "moving quiet", ed = "moved quiet" } },
+			{ root = "mount", to = "mount up", regular = true, forms = { s = "mounts up", ing = "mounting up", ed = "mounted up" } },
+			{ root = "dismount", to = "dismount", regular = true },
+			{ root = "swim", to = "wade through", sourceForms = { s = "swims", ing = "swimming", ed = "swam" }, forms = { s = "wades through", ing = "wading through", ed = "waded through" } },
+			{ root = "fly", to = "take to the air", sourceForms = { s = "flies", ing = "flying", ed = "flew" }, forms = { s = "takes to the air", ing = "taking to the air", ed = "took to the air" } },
+			{ root = "fall", to = "go down", sourceForms = { s = "falls", ing = "falling", ed = "fell" }, forms = { s = "goes down", ing = "going down", ed = "went down" } },
+			{ root = "turn", to = "wheel about", regular = true, forms = { s = "wheels about", ing = "wheeling about", ed = "wheeled about" } },
+			{ root = "lead", to = "take point", sourceForms = { s = "leads", ing = "leading", ed = "led" }, forms = { s = "takes point", ing = "taking point", ed = "took point" } },
+			{ root = "scout", to = "scout the ground", regular = true, forms = { s = "scouts the ground", ing = "scouting the ground", ed = "scouted the ground" } },
+			{ root = "patrol", to = "walk the line", regular = true, forms = { s = "walks the line", ing = "walking the line", ed = "walked the line" } },
+			{ root = "march", to = "march", regular = true },
 
-ns.RegisterVoice({
-  key = "warrior", label = "Warrior", kind = "class", raceTokens = {}, levels = { "light", "heavy" },
-  translate = function(text, level, ctx)
-    local kind = E.SentenceType(text)
-    local s = E.Apply(text, E.Uncontract)
-    s = E.Apply(s, normal)
-    s = E.Apply(s, E.Nicknames("warrior"))
-    if level == "heavy" then
-      s = E.Apply(s, thick)
-      s = s:gsub("%.$", "!")
-    end
-    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-    s = E.Tidy(s)
-    if ctx.extras and math.random() < (level == "heavy" and 0.15 or 0.03) then
-      s = E.Pick(openers) .. " " .. s
-    end
-    return s
-  end,
+			-- combat
+			{ root = "fight", to = "do battle", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "does battle", ing = "doing battle", ed = "did battle" } },
+			{ root = "attack", to = "strike", regular = true },
+			{ root = "kill", to = "cut down", regular = true, forms = { s = "cuts down", ing = "cutting down", ed = "cut down" } },
+			{ root = "die", to = "fall", regular = true },
+			{ root = "block", to = "shield off", regular = true, forms = { s = "shields off", ing = "shielding off", ed = "shielded off" } },
+			{ root = "dodge", to = "sidestep", regular = true },
+			{ root = "parry", to = "turn the blade aside", regular = true, forms = { s = "turns the blade aside", ing = "turning the blade aside", ed = "turned the blade aside" } },
+			{ root = "charge", to = "press the charge", regular = true, forms = { s = "presses the charge", ing = "pressing the charge", ed = "pressed the charge" } },
+			{ root = "retreat", to = "fall back", regular = true, forms = { s = "falls back", ing = "falling back", ed = "fell back" } },
+			{ root = "defend", to = "hold the line for", regular = true, forms = { s = "holds the line for", ing = "holding the line for", ed = "held the line for" } },
+			{ root = "guard", to = "stand guard over", regular = true, forms = { s = "stands guard over", ing = "standing guard over", ed = "stood guard over" } },
+			{ root = "shoot", to = "loose a shot", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses a shot", ing = "loosing a shot", ed = "loosed a shot" } },
+			{ root = "throw", to = "hurl", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, regular = true },
+			{ root = "hit", to = "strike", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, regular = true },
+			{ root = "punch", to = "fist", regular = true },
+			{ root = "smash", to = "shatter", regular = true },
+			{ root = "crush", to = "crush", regular = true },
+			{ root = "chop", to = "hew down", regular = true, forms = { s = "hews down", ing = "hewing down", ed = "hewed down" } },
+			{ root = "stab", to = "run through", regular = true, forms = { s = "runs through", ing = "running through", ed = "ran through" } },
+			{ root = "shield", to = "shield", regular = true },
+			{ root = "daze", to = "rattle", regular = true }, -- shared Lexicon normalizes stun -> daze upstream
+			{ root = "silence", to = "choke off", regular = true, forms = { s = "chokes off", ing = "choking off", ed = "choked off" } }, -- shared Lexicon normalizes interrupt -> silence upstream
+			{ root = "provoke", to = "goad", regular = true }, -- shared Lexicon normalizes taunt -> provoke upstream
+			{ root = "weaken", to = "sap their strength", regular = true, forms = { s = "saps their strength", ing = "sapping their strength", ed = "sapped their strength" } },
+			{ root = "revive", to = "rally", regular = true }, -- shared Lexicon normalizes rez/resurrect -> revive upstream
+			{ root = "explode", to = "blow", sourceForms = { s = "explodes", ing = "exploding", ed = "exploded" }, forms = { s = "blows", ing = "blowing", ed = "blew" } },
+			{ root = "ambush", to = "jump them from cover", regular = true, forms = { s = "jumps them from cover", ing = "jumping them from cover", ed = "jumped them from cover" } },
+			{ root = "surrender", to = "yield the field", regular = true, forms = { s = "yields the field", ing = "yielding the field", ed = "yielded the field" } },
+			{ root = "win", to = "carry the field", sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "carries the field", ing = "carrying the field", ed = "carried the field" } },
+			{ root = "lose", to = "fall short", sourceForms = { s = "loses", ing = "losing", ed = "lost" }, forms = { s = "falls short", ing = "falling short", ed = "fell short" } },
+			{ root = "wound", to = "wound", regular = true },
+			{ root = "bleed", to = "bleed", sourceForms = { s = "bleeds", ing = "bleeding", ed = "bled" } },
+			{ root = "scar", to = "scar", regular = true },
+			{ root = "rally", to = "rally the line", regular = true, forms = { s = "rallies the line", ing = "rallying the line", ed = "rallied the line" } },
+			{ root = "flank", to = "flank", regular = true },
+			{ root = "press", to = "press the attack", regular = true, forms = { s = "presses the attack", ing = "pressing the attack", ed = "pressed the attack" } },
+			-- NOTE: a "hold" -> "hold firm" verb entry was dropped: Lexicon/Texting.lua normalizes
+			-- "ily" to "I hold you dear" upstream, and this voice would otherwise re-match the bare
+			-- word "hold" inside that idiom and break the word order into "I hold firm you dear".
+			{ root = "break", to = "break ranks", sourceForms = { s = "breaks", ing = "breaking", ed = "broke" }, forms = { s = "breaks ranks", ing = "breaking ranks", ed = "broke ranks" } },
+			{ root = "rout", to = "rout", regular = true },
+			{ root = "duel", to = "duel", regular = true },
+			{ root = "spar", to = "spar", regular = true },
+			{ root = "clash", to = "clash", regular = true },
+
+			-- healing / support
+			{ root = "heal", to = "mend", regular = true },
+			{ root = "cure", to = "mend", regular = true },
+			{ root = "bandage", to = "patch up", regular = true, forms = { s = "patches up", ing = "patching up", ed = "patched up" } },
+			{ root = "protect", to = "shield", regular = true },
+			{ root = "rescue", to = "pull clear", regular = true, forms = { s = "pulls clear", ing = "pulling clear", ed = "pulled clear" } },
+			{ root = "save", to = "haul clear", regular = true, forms = { s = "hauls clear", ing = "hauling clear", ed = "hauled clear" } },
+			{ root = "comfort", to = "steady", regular = true },
+			{ root = "calm", to = "settle", regular = true },
+			{ root = "rest", to = "rest up", regular = true, forms = { s = "rests up", ing = "resting up", ed = "rested up" } },
+
+			-- social
+			{ root = "talk", to = "talk", regular = true },
+			{ root = "chat", to = "trade words", regular = true, forms = { s = "trades words", ing = "trading words", ed = "traded words" } },
+			{ root = "say", to = "say", sourceForms = { s = "says", ing = "saying", ed = "said" } },
+			{ root = "tell", to = "tell", sourceForms = { s = "tells", ing = "telling", ed = "told" } },
+			{ root = "ask", to = "ask", regular = true },
+			{ root = "shout", to = "roar", regular = true },
+			{ root = "whisper", to = "mutter low", regular = true, forms = { s = "mutters low", ing = "muttering low", ed = "muttered low" } },
+			{ root = "laugh", to = "bark a laugh", regular = true, forms = { s = "barks a laugh", ing = "barking a laugh", ed = "barked a laugh" } },
+			{ root = "cry", to = "weep", regular = true },
+			{ root = "smile", to = "grin", regular = true },
+			{ root = "greet", to = "hail", regular = true },
+			{ root = "thank", to = "thank", regular = true },
+			{ root = "apologize", to = "own the fault", regular = true, forms = { s = "owns the fault", ing = "owning the fault", ed = "owned the fault" } },
+			{ root = "warn", to = "give fair warning", regular = true, forms = { s = "gives fair warning", ing = "giving fair warning", ed = "gave fair warning" } },
+			{ root = "agree", to = "stand with that", regular = true, forms = { s = "stands with that", ing = "standing with that", ed = "stood with that" } },
+			{ root = "disagree", to = "stand against that", regular = true, forms = { s = "stands against that", ing = "standing against that", ed = "stood against that" } },
+			{ root = "argue", to = "clash words", regular = true, forms = { s = "clashes words", ing = "clashing words", ed = "clashed words" } },
+			{ root = "joke", to = "jest", regular = true },
+			{ root = "trust", to = "trust", regular = true },
+			{ root = "promise", to = "swear on my blade", regular = true, forms = { s = "swears on my blade", ing = "swearing on my blade", ed = "swore on my blade" } },
+			-- NOTE: a plain "lie" (dishonesty sense) -> "spin tales" verb entry was dropped for the
+			-- same reason as "wait" above: it would re-match the word "lie" inside the upstream
+			-- "lie in wait" idiom (Lexicon/Gaming.lua's rendering of "camp") and garble it.
+			{ root = "boast", to = "brag", regular = true },
+			{ root = "complain", to = "grumble", regular = true },
+			{ root = "invite", to = "call to the line", regular = true, forms = { s = "calls to the line", ing = "calling to the line", ed = "called to the line" } },
+			{ root = "welcome", to = "welcome to the ranks", regular = true, forms = { s = "welcomes to the ranks", ing = "welcoming to the ranks", ed = "welcomed to the ranks" } },
+			{ root = "hug", to = "clasp arms", regular = true, forms = { s = "clasps arms", ing = "clasping arms", ed = "clasped arms" } },
+			{ root = "kiss", to = "plant one on", regular = true, forms = { s = "plants one on", ing = "planting one on", ed = "planted one on" } },
+			{ root = "wave", to = "raise a hand", regular = true, forms = { s = "raises a hand", ing = "raising a hand", ed = "raised a hand" } },
+			{ root = "remember", to = "remember", regular = true },
+			{ root = "forget", to = "lose track of", sourceForms = { s = "forgets", ing = "forgetting", ed = "forgot" }, forms = { s = "loses track of", ing = "losing track of", ed = "lost track of" } },
+			{ root = "respect", to = "give respect to", regular = true, forms = { s = "gives respect to", ing = "giving respect to", ed = "gave respect to" } },
+			{ root = "insult", to = "mock", regular = true },
+			{ root = "forgive", to = "let it lie", sourceForms = { s = "forgives", ing = "forgiving", ed = "forgave" }, forms = { s = "lets it lie", ing = "letting it lie", ed = "let it lie" } },
+			{ root = "scare", to = "shake", regular = true },
+			{ root = "annoy", to = "needle", regular = true },
+			{ root = "praise", to = "give credit to", regular = true, forms = { s = "gives credit to", ing = "giving credit to", ed = "gave credit to" } },
+			{ root = "mourn", to = "mourn", regular = true },
+			{ root = "celebrate", to = "celebrate", regular = true },
+
+			-- trade / crafting
+			{ root = "buy", to = "pay for", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "pays for", ing = "paying for", ed = "paid for" } },
+			{ root = "sell", to = "trade off", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "trades off", ing = "trading off", ed = "traded off" } },
+			{ root = "trade", to = "trade", regular = true },
+			{ root = "barter", to = "haggle", regular = true },
+			{ root = "mine", to = "dig", regular = true },
+			{ root = "smith", to = "forge", regular = true },
+			{ root = "forge", to = "forge", regular = true },
+			{ root = "build", to = "raise", sourceForms = { s = "builds", ing = "building", ed = "built" }, forms = { s = "raises", ing = "raising", ed = "raised" } },
+			{ root = "repair", to = "mend gear", regular = true, forms = { s = "mends gear", ing = "mending gear", ed = "mended gear" } },
+			{ root = "brew", to = "brew", regular = true },
+			{ root = "cook", to = "cook up rations", regular = true, forms = { s = "cooks up rations", ing = "cooking up rations", ed = "cooked up rations" } },
+			{ root = "collect", to = "gather", regular = true },
+			{ root = "carry", to = "haul", regular = true },
+			{ root = "drag", to = "haul", regular = true },
+			{ root = "lift", to = "hoist", regular = true },
+			{ root = "pay", to = "pay out", sourceForms = { s = "pays", ing = "paying", ed = "paid" }, forms = { s = "pays out", ing = "paying out", ed = "paid out" } },
+			{ root = "cheat", to = "cheat", regular = true },
+			{ root = "steal", to = "pilfer", sourceForms = { s = "steals", ing = "stealing", ed = "stole" }, regular = true },
+			{ root = "craft", to = "work up", regular = true, forms = { s = "works up", ing = "working up", ed = "worked up" } },
+
+			-- dungeon / raid callouts
+			{ root = "pull", to = "pull", regular = true }, -- plain dungeon sense; "pull" also exists as a guard word for ambiguous cases
+			{ root = "mark", to = "mark", regular = true },
+			{ root = "focus", to = "focus", regular = true },
+			{ root = "gather", to = "rally up", regular = true, forms = { s = "rallies up", ing = "rallying up", ed = "rallied up" } },
+			{ root = "spread", to = "spread out", regular = true },
+			{ root = "position", to = "get in line", regular = true, forms = { s = "gets in line", ing = "getting in line", ed = "got in line" } },
+			{ root = "loot", to = "pick the field", regular = true, forms = { s = "picks the field", ing = "picking the field", ed = "picked the field" } },
+			{ root = "roll", to = "roll", regular = true },
+			{ root = "queue", to = "line up", regular = true, forms = { s = "lines up", ing = "lining up", ed = "lined up" } },
+			{ root = "watch", to = "keep watch on", regular = true, forms = { s = "keeps watch on", ing = "keeping watch on", ed = "kept watch on" } },
+			{ root = "interrupt", to = "cut off", regular = true, forms = { s = "cuts off", ing = "cutting off", ed = "cut off" } },
+			{ root = "count", to = "count it down", regular = true, forms = { s = "counts it down", ing = "counting it down", ed = "counted it down" } },
+			{ root = "signal", to = "give the signal", regular = true, forms = { s = "gives the signal", ing = "giving the signal", ed = "gave the signal" } },
+			{ root = "wipe", to = "break", regular = true, forms = { s = "breaks", ing = "breaking", ed = "broke" } },
+
+			-- miscellaneous / cognition
+			{ root = "think", to = "reckon", regular = true },
+			{ root = "know", to = "know", sourceForms = { s = "knows", ing = "knowing", ed = "knew" } },
+			{ root = "believe", to = "believe", regular = true },
+			{ root = "understand", to = "follow", sourceForms = { s = "understands", ing = "understanding", ed = "understood" }, regular = true },
+			{ root = "learn", to = "pick up", regular = true, forms = { s = "picks up", ing = "picking up", ed = "picked up" } },
+			{ root = "teach", to = "drill it into", sourceForms = { s = "teaches", ing = "teaching", ed = "taught" }, forms = { s = "drills it into", ing = "drilling it into", ed = "drilled it into" } },
+			{ root = "need", to = "need", regular = true },
+			{ root = "want", to = "want", regular = true },
+			{ root = "like", to = "like", regular = true },
+			{ root = "love", to = "love", regular = true },
+			{ root = "hate", to = "despise", regular = true },
+			{ root = "hope", to = "hope", regular = true },
+			-- NOTE: a "try" -> "give it a go" verb entry was dropped: Lexicon/Slang.lua normalizes
+			-- "nt" ("nice try") to "a fine try" upstream, and this voice would otherwise re-match
+			-- the bare word "try" inside that idiom and break it into "a fine give it a go".
+			{ root = "help", to = "back up", regular = true, forms = { s = "backs up", ing = "backing up", ed = "backed up" } },
+			{ root = "work", to = "grind through it", regular = true, forms = { s = "grinds through it", ing = "grinding through it", ed = "ground through it" } },
+			{ root = "drink", to = "drink", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" } },
+			{ root = "eat", to = "eat", sourceForms = { s = "eats", ing = "eating", ed = "ate" } },
+			{ root = "sing", to = "sing a marching song", sourceForms = { s = "sings", ing = "singing", ed = "sang" }, forms = { s = "sings a marching song", ing = "singing a marching song", ed = "sang a marching song" } },
+			{ root = "dance", to = "dance", regular = true },
+			{ root = "sleep", to = "sleep in armor", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "sleeps in armor", ing = "sleeping in armor", ed = "slept in armor" } },
+			{ root = "wake", to = "wake", sourceForms = { s = "wakes", ing = "waking", ed = "woke" } },
+			{ root = "see", to = "spot", sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, regular = true },
+			{ root = "look", to = "eye", regular = true },
+			-- NOTE: a "find" -> "dig up" verb entry was dropped: Lexicon/Texting.lua normalizes
+			-- "hmu" to "find me" upstream, and this voice would otherwise re-match the bare word
+			-- "find" inside that idiom and break the word order into "dig up me".
+			{ root = "start", to = "step off", regular = true, forms = { s = "steps off", ing = "stepping off", ed = "stepped off" } },
+			{ root = "finish", to = "finish the fight", regular = true, forms = { s = "finishes the fight", ing = "finishing the fight", ed = "finished the fight" } },
+			{ root = "continue", to = "press on", regular = true, forms = { s = "presses on", ing = "pressing on", ed = "pressed on" } },
+			{ root = "quit", to = "lay down arms", regular = true, forms = { s = "lays down arms", ing = "laying down arms", ed = "laid down arms" } },
+			{ root = "check", to = "check", regular = true },
+			{ root = "worry", to = "fret", regular = true },
+			{ root = "decide", to = "make the call", regular = true, forms = { s = "makes the call", ing = "making the call", ed = "made the call" } },
+			{ root = "plan", to = "plan the attack", regular = true, forms = { s = "plans the attack", ing = "planning the attack", ed = "planned the attack" } },
+			{ root = "change", to = "swap over", regular = true, forms = { s = "swaps over", ing = "swapping over", ed = "swapped over" } },
+			{ root = "open", to = "break open", regular = true, forms = { s = "breaks open", ing = "breaking open", ed = "broke open" } },
+			{ root = "close", to = "shut", regular = true },
+			{ root = "push", to = "shove", regular = true },
+			{ root = "give", to = "hand over", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "hands over", ing = "handing over", ed = "handed over" } },
+			{ root = "take", to = "take", sourceForms = { s = "takes", ing = "taking", ed = "took" } },
+			{ root = "bring", to = "bring", sourceForms = { s = "brings", ing = "bringing", ed = "brought" } },
+			{ root = "send", to = "send", sourceForms = { s = "sends", ing = "sending", ed = "sent" } },
+			{ root = "listen", to = "lend an ear", regular = true, forms = { s = "lends an ear", ing = "lending an ear", ed = "lent an ear" } },
+			{ root = "read", to = "read", regular = true },
+			{ root = "write", to = "scrawl down", sourceForms = { s = "writes", ing = "writing", ed = "wrote" }, forms = { s = "scrawls down", ing = "scrawling down", ed = "scrawled down" } },
+			{ root = "measure", to = "size up", regular = true, forms = { s = "sizes up", ing = "sizing up", ed = "sized up" } },
+			{ root = "guess", to = "hazard a guess", regular = true, forms = { s = "hazards a guess", ing = "hazarding a guess", ed = "hazarded a guess" } },
+			-- NOTE: an "explain" -> "lay it out plain" verb entry was dropped: Lexicon/Texting.lua
+			-- normalizes "eli5" to "explain it plainly" upstream, and this voice would otherwise
+			-- re-match the bare word "explain" inside that idiom and garble it with a duplicated
+			-- "it ... plain(ly)".
+			{ root = "suggest", to = "put forward", regular = true, forms = { s = "puts forward", ing = "putting forward", ed = "put forward" } },
+			{ root = "suppose", to = "reckon", regular = true },
+			{ root = "mean", to = "mean", sourceForms = { s = "means", ing = "meaning", ed = "meant" } },
+			{ root = "matter", to = "matter", regular = true },
+			{ root = "deserve", to = "have earned", regular = true, forms = { s = "has earned", ing = "earning", ed = "earned" } },
+		},
+
+		-- ===================================================================
+		-- MODIFIERS -- adjectives/adverbs, martial register throughout.
+		-- ===================================================================
+		modifiers = {
+			little = "little",
+			small = "small",
+			cold = "cold",
+			freezing = "bone-cold",
+			hot = "scorching",
+			warm = "warm",
+			fast = "fast as a charge",
+			quickly = "fast as a charge",
+			slow = "slow",
+			slowly = "slow",
+			very = "right",
+			really = "right",
+			happy = "fierce",
+			sad = "grim",
+			excited = "fired up",
+			bored = "restless",
+			hungry = "hollow",
+			thirsty = "dry",
+			drunk = "deep in his cups",
+			sober = "clear-headed",
+			rich = "flush with spoils",
+			poor = "coin-poor",
+			big = "big",
+			dirty = "field-dirty",
+			filthy = "filthy",
+			clean = "clean",
+			proud = "proud",
+			afraid = "shaken",
+			scared = "shaken",
+			brave = "unbroken",
+			cowardly = "yellow",
+			strong = "hard as steel",
+			weak = "soft",
+			quiet = "quiet",
+			loud = "loud",
+			noisy = "loud",
+			dangerous = "a hard fight",
+			safe = "safe",
+			easy = "no trouble",
+			hard = "a hard graft",
+			smart = "sharp",
+			clever = "sharp",
+			dumb = "witless",
+			silly = "witless",
+			serious = "dead serious",
+			honest = "straight-dealing",
+			loyal = "true to the line",
+			funny = "good for a laugh",
+			boring = "dull as a blunt blade",
+			interesting = "worth a look",
+			lucky = "lucky",
+			unlucky = "cursed with bad luck",
+			strange = "odd",
+			weird = "odd",
+			wild = "wild",
+			gentle = "gentle-handed",
+			kind = "kind",
+			cruel = "cold-hearted",
+			generous = "open-handed",
+			greedy = "grasping",
+			wise = "battle-wise",
+			foolish = "witless",
+			early = "early",
+			late = "late",
+			far = "a long march off",
+			near = "close by",
+			close = "close by",
+			shiny = "bright as polished steel",
+			sharp = "honed",
+			blunt = "dull as a rusted blade",
+			ancient = "old as the old wars",
+			modern = "newfangled",
+			rare = "hard to come by",
+			common = "common as mud",
+			expensive = "dear",
+			cheap = "a steal",
+			valuable = "worth the plunder",
+			full = "full up",
+			empty = "bare",
+			broken = "busted",
+			sturdy = "built to take a beating",
+			healthy = "fighting fit",
+			sick = "poorly",
+			wounded = "bleeding bad",
+			alive = "still standing",
+			dead = "dead",
+			friendly = "friendly",
+			hostile = "spoiling for a fight",
+			suspicious = "wary",
+			polite = "mannerly",
+			rude = "ill-mannered",
+			fake = "not the real thing",
+			real = "the real thing",
+			ready = "steel ready",
+			eager = "itching for it",
+			reluctant = "not keen on it",
+			annoying = "a right pain",
+			pleasant = "pleasant enough",
+			comfortable = "settled",
+			uncomfortable = "not settled right",
+			peaceful = "quiet as the camp at dawn",
+			stubborn = "set in his ways",
+			patient = "steady",
+			impatient = "chomping at the bit",
+			tired = "battle-worn",
+			weary = "battle-worn",
+			angry = "wrathful",
+			mad = "wrathful",
+			good = "good",
+			bad = "ill",
+			great = "fine",
+			terrible = "rotten",
+			awesome = "mighty",
+			cool = "fine",
+			nice = "solid",
+			beautiful = "fair",
+			pretty = "fair",
+			handsome = "fair",
+			ugly = "rough",
+			tough = "hard as steel",
+			stupid = "witless",
+			crazy = "touched in the head",
+		},
+
+		-- ===================================================================
+		-- PHRASES -- idioms and multi-word (or single standout noun) swaps.
+		-- ===================================================================
+		phrases = {
+			{ "my friend", "my shield-brother" },
+			{ "friend", function()
+				local g = ns.PlayerGender()
+				return g == "female" and "shield-sister" or g == "neutral" and "shield-sibling" or "shield-brother"
+			end },
+			{ "friends", function()
+				local g = ns.PlayerGender()
+				return g == "female" and "shield-sisters" or g == "neutral" and "shield-siblings" or "shield-brothers"
+			end },
+			{ "buddy", function()
+				local g = ns.PlayerGender()
+				return g == "female" and "shield-sister" or g == "neutral" and "shield-sibling" or "shield-brother"
+			end },
+			{ "stranger", "stranger to the line" },
+			{ "enemy", "foe" },
+			{ "enemies", "foes" },
+			{ "everyone", "the whole line" },
+			{ "people", "the ranks" },
+			{ "home", "the hold" },
+			{ "house", "the hold" },
+			{ "money", "spoils" },
+			{ "gold", "spoils" },
+			{ "gold coins", "spoils" },
+			{ "treasure", "hoard of plunder" },
+			{ "shut up", "hold your tongue" },
+			{ "calm down", "steady yourself" },
+			{ "be quiet", "hold your tongue" },
+			{ "good luck", "fight well" },
+			{ "bad luck", "ill omen" },
+			{ "watch out", "shields up" },
+			{ "look out", "shields up" },
+			{ "be careful", "mind your guard" },
+			{ "take care", "mind your guard" },
+			{ "no problem", "no trouble at all" },
+			{ "it's fine", "it's nothing" },
+			{ "it is fine", "it is nothing" },
+			{ "don't worry", "don't fret over it" },
+			{ "do not worry", "do not fret over it" },
+			{ "no worries", "no trouble" },
+			{ "of course", "of course" },
+			{ "for sure", "without question" },
+			{ "right now", "this very moment" },
+			{ "a lot of", "a good deal of" },
+			{ "a little bit", "a touch" },
+			{ "a little", "a touch" },
+			{ "very good", "right fine" },
+			{ "very bad", "right terrible" },
+			{ "by the way", "mind you" },
+			{ "in my opinion", "way I see it" },
+			{ "to be honest", "plain truth is" },
+			{ "honestly", "plain truth is" },
+			{ "oh well", "ah well" },
+			{ "come on", "move it" },
+			{ "let's go", "to battle then" },
+			{ "lets go", "to battle then" },
+			{ "let us go", "to battle then" },
+			{ "let's do this", "let's end this" },
+			{ "lets do this", "let's end this" },
+			{ "let us do this", "let us end this" },
+			{ "good job", "well fought" },
+			{ "well done", "well struck" },
+			{ "nice work", "solid work" },
+			{ "good game", "good fight" },
+			{ "my bad", "my mistake" },
+			{ "it's my fault", "that's on me" },
+			{ "it is my fault", "that is on me" },
+			{ "not my fault", "not my doing" },
+			{ "i'm hungry", "my gut's empty" },
+			{ "i am hungry", "my gut is empty" },
+			{ "i'm starving", "I could eat a whole boar" },
+			{ "i am starving", "I could eat a whole boar" },
+			{ "i'm tired", "I'm battle-worn" },
+			{ "i am tired", "I am battle-worn" },
+			{ "i'm cold", "I'm chilled to the bone" },
+			{ "i am cold", "I am chilled to the bone" },
+			{ "i'm bored", "I'm itching for a fight" },
+			{ "i am bored", "I am itching for a fight" },
+			{ "long story short", "short of it is" },
+			{ "to make a long story short", "short of it is" },
+			{ "at the end of the day", "when the dust settles" },
+			{ "right away", "at once" },
+			{ "as soon as possible", "quick as steel" },
+			{ "once and for all", "once and for all" },
+			{ "little by little", "inch by inch" },
+			{ "step by step", "inch by inch" },
+			{ "piece of cake", "no trouble at all" },
+			{ "easy as pie", "easy as a practice bout" },
+			{ "hard as a rock", "hard as steel" },
+			{ "once upon a time", "back in the old wars" },
+			{ "the whole thing", "the whole of it" },
+			{ "the whole place", "the whole camp" },
+			{ "the whole world", "all of Azeroth" },
+			{ "the best", "the finest blade" },
+			{ "the worst", "the sorriest excuse" },
+			{ "thank goodness", "thank the ancestors" },
+			{ "thank god", "thank the ancestors" },
+			{ "oh my god", "by the blood" },
+			{ "oh my goodness", "by the blood" },
+			{ "for goodness sake", "for the love of steel" },
+			{ "good grief", "by my scars" },
+			{ "gut feeling", "battle instinct" },
+			{ "sixth sense", "battle instinct" },
+			{ "rule of thumb", "rule of the blade" },
+			{ "break a leg", "fight well" },
+			{ "cross your fingers", "hope your steel holds" },
+			{ "knock on wood", "touch steel for luck" },
+			{ "better safe than sorry", "better armored than sorry" },
+			{ "actions speak louder than words", "steel speaks louder than words" },
+			{ "where there's a will there's a way", "a warrior's will finds a way" },
+			{ "when in rome", "when among strangers, fight their way" },
+			{ "time will tell", "time will tell" },
+			{ "only time will tell", "only time will tell" },
+			{ "out of nowhere", "out of nowhere" },
+			{ "out of the blue", "out of nowhere" },
+			{ "once more", "once more" },
+			{ "one more time", "one more time" },
+			{ "sooner or later", "sooner or later" },
+			{ "from now on", "from this day on" },
+			{ "once in a while", "now and then" },
+			{ "every now and then", "now and then" },
+			{ "all the time", "always" },
+			{ "most of the time", "most days" },
+			{ "the whole time", "the whole fight" },
+			{ "my name is", "they call me" },
+			{ "nice to meet you", "good, another blade" },
+			{ "pleased to meet you", "good, another blade" },
+		},
+
+		-- ===================================================================
+		-- GUARDS -- single ambiguous words, resolved by immediate neighbor.
+		-- Allow-lists (after/before) preferred over block-lists; where the
+		-- neighbor window can't resolve it, the word is left untransformed.
+		-- Note: "mark"/"focus"/"check"/"need"/"pull"/"roll"/"tank"/"wipe" are deliberately also
+		-- `semantics.verbs` roots (identity entries in the plain/dungeon sense) -- the verb
+		-- lexicon pass always runs before guards (stage 60: "lexicon then guards"), so the
+		-- identity entry is a harmless no-op swap and the guard below still gets first crack at
+		-- the ambiguous neighbor-conditioned senses, same pattern as Voices/Dwarf.lua.
+		-- ===================================================================
+		guards = {
+			{ word = "right", to = "aye", after = { "is", "are", "that's", "thats", "you're", "youre" } },
+			{ word = "right", to = "right", notAfter = { "is", "are", "that's", "thats", "you're", "youre" }, notBefore = { "turn", "take", "go" } },
+			-- Several common chat abbreviations normalize upstream to multi-word "well ..." idioms
+			-- before this voice runs (Lexicon/Slang.lua: grats/gz -> "well earned", good job ->
+			-- "well done", nice one -> "well struck", hf/gg -> "well fought", geared -> "well
+			-- armed", welp -> "well then"); this atStart guard must not eat the word "well" out of
+			-- those (leaving a dangling "earned"/"done"/etc. with no subject), so those completions
+			-- are excluded here even though the main instances of each are also now short-circuited
+			-- earlier via dedicated pragmatics intents.
+			{ word = "well", to = "aye", atStart = true, notBefore = { "done", "earned", "struck", "fought", "armed", "then", "played" } },
+			{ word = "well", to = "fine", after = { "doing", "feeling", "looking" } },
+			{ word = "well", to = "well", notAfter = { "doing", "feeling", "looking" } },
+			{ word = "like", to = "fancy", before = { "that", "this", "it" } },
+			{ word = "like", to = "like", notBefore = { "that", "this", "it" } },
+			{ word = "back", to = "support", after = { "i", "we", "you'll" } },
+			-- directional "back" (go/come/fall back) only -- avoid misfiring on the common
+			-- "I'm back"/"back shortly" sense, which should stay "back" rather than "the line".
+			{ word = "back", to = "to the line", after = { "get", "go", "come", "head", "turn", "step", "fall", "pull", "sit", "stand", "move" } },
+			{ word = "run", to = "manage", before = { "the", "this", "that" } },
+			{ word = "run", to = "charge", notBefore = { "the", "this", "that" } },
+			{ word = "pull", to = "aggro", before = { "the", "it", "them" } },
+			{ word = "pull", to = "haul", notBefore = { "the", "it", "them" } },
+			{ word = "tank", to = "tank", before = { "it", "this", "them" } },
+			{ word = "tank", to = "hold the line", notBefore = { "it", "this", "them" } },
+			{ word = "roll", to = "need roll", after = { "i'll", "we'll", "just" } },
+			{ word = "roll", to = "tumble", notAfter = { "i'll", "we'll", "just" } },
+			{ word = "drop", to = "loot", after = { "boss", "the" } },
+			{ word = "drop", to = "fall", notAfter = { "boss", "the" } },
+			{ word = "farm", to = "grind", before = { "it", "this", "gold" } },
+			{ word = "farm", to = "farmstead", notBefore = { "it", "this", "gold" } },
+			{ word = "pop", to = "pop", before = { "it", "cooldown", "trinket" } },
+			{ word = "pop", to = "burst", notBefore = { "it", "cooldown", "trinket" } },
+			{ word = "stack", to = "group up", before = { "up", "on" } },
+			{ word = "stack", to = "pile", notBefore = { "up", "on" } },
+			{ word = "split", to = "split loot", before = { "loot", "it" } },
+			{ word = "split", to = "divide", notBefore = { "loot", "it" } },
+			{ word = "wipe", to = "break", after = { "we", "that's", "thats" } },
+			{ word = "wipe", to = "clean", notAfter = { "we", "that's", "thats" } },
+			{ word = "kite", to = "kite", before = { "it", "them" } },
+			{ word = "kite", to = "fly a kite", notBefore = { "it", "them" } },
+			{ word = "mark", to = "mark", before = { "it", "them", "the" } },
+			{ word = "mark", to = "notice", notBefore = { "it", "them", "the" } },
+			{ word = "sap", to = "sap", before = { "it", "them" } },
+			{ word = "sap", to = "drain", notBefore = { "it", "them" } },
+			{ word = "check", to = "check", before = { "it", "this", "that" } },
+			{ word = "check", to = "mind", notBefore = { "it", "this", "that" } },
+			{ word = "need", to = "need roll", before = { "it", "that", "this" } },
+			{ word = "need", to = "need", notBefore = { "it", "that", "this" } },
+			{ word = "pass", to = "pass loot", before = { "it", "that", "on" } },
+			{ word = "pass", to = "go by", notBefore = { "it", "that", "on" } },
+			{ word = "focus", to = "focus target", before = { "it", "them", "target" } },
+			{ word = "focus", to = "concentrate", notBefore = { "it", "them", "target" } },
+			{ word = "spot", to = "spot", before = { "the", "a" } },
+			{ word = "spot", to = "notice", after = { "i", "you", "we" } },
+			{ word = "line", to = "battle line", after = { "the", "hold", "on" } },
+			{ word = "line", to = "line", notAfter = { "the", "hold", "on" } },
+			{ word = "cover", to = "take cover", before = { "me", "him", "her", "us" } },
+			{ word = "cover", to = "cover", notBefore = { "me", "him", "her", "us" } },
+		},
+	},
+
+	-- ===================================================================
+	-- SYNTAX -- clause / sentence-structure reshaping. Warrior does not set
+	-- keepContractions, so the uncontract stage runs before syntax; patterns
+	-- below target the uncontracted form.
+	-- ===================================================================
+	syntax = {
+		{ pattern = "^I am going to (.+)", replace = "I'm marching to %1", minLevel = "heavy", sentenceType = "statement" },
+		{ pattern = "^I am not (.+)", replace = "I'm not %1", minLevel = "heavy" },
+		{ pattern = "^I am (.+)", replace = "I'm %1", minLevel = "heavy" },
+		{ pattern = "^I will not (.+)", replace = "I will not %1", minLevel = "heavy" },
+		{ pattern = "^I will (.+)", replace = "I'll %1", minLevel = "heavy" },
+		{ pattern = "^I would (.+)", replace = "I %1", minLevel = "heavy" },
+		{ pattern = "^I think (.+)", replace = "%1", minLevel = "heavy", chance = 0.6 },
+		{ pattern = "^I think (.+)", replace = "I reckon %1", chance = 0.7 },
+		{ pattern = "^I guess (.+)", replace = "I reckon %1", chance = 0.6 },
+		{ pattern = "^I suppose (.+)", replace = "I reckon %1", chance = 0.5 },
+		{ pattern = "^I believe (.+)", replace = "%1", minLevel = "heavy", chance = 0.6 },
+		{ pattern = "^I do not know (.+)", replace = "Couldn't tell you %1", minLevel = "heavy" },
+		{ pattern = "^do you know (.+)%?$", replace = "do you know %1?", sentenceType = "question" },
+		{ pattern = "^do you want (.+)%?$", replace = "fancy %1?", sentenceType = "question", chance = 0.5 },
+		{ pattern = "^would you like (.+)%?$", replace = "fancy %1?", sentenceType = "question", chance = 0.5 },
+		{ pattern = "^can you (.+)%?$", replace = "can you %1?", sentenceType = "question" },
+		{ pattern = "^could you (.+)%?$", replace = "could you %1?", sentenceType = "question" },
+		{ pattern = "^will you (.+)%?$", replace = "will you %1?", sentenceType = "question" },
+		{ pattern = "^are you (.+)%?$", replace = "are you %1?", sentenceType = "question" },
+		{ pattern = "^why don't we (.+)%?$", replace = "why don't we %1?", minLevel = "heavy", sentenceType = "question" },
+		{ pattern = "^why don't you (.+)%?$", replace = "why don't you %1?", minLevel = "heavy", sentenceType = "question" },
+		{ pattern = "^what do you think about (.+)%?$", replace = "what's your read on %1?", sentenceType = "question" },
+		{ pattern = "^how about we (.+)%?$", replace = "I say we %1?", sentenceType = "suggestive" },
+		{ pattern = "^how about (.+)%?$", replace = "how about %1?", sentenceType = "suggestive" },
+		{ pattern = "^maybe we should (.+)", replace = "the line should %1", sentenceType = "suggestive", chance = 0.6 },
+		{ pattern = "^we should (.+)", replace = "the line should %1", sentenceType = "suggestive", chance = 0.5 },
+		{ pattern = "^you should (.+)", replace = "you ought to %1", sentenceType = "suggestive", chance = 0.5 },
+		{ pattern = "^let's (.+)", replace = "I say we %1", sentenceType = "suggestive", chance = 0.4 },
+		{ pattern = "^please (.+)", replace = "%1", sentenceType = "imperative", chance = 0.4 },
+		{ pattern = "^can you please (.+)%?$", replace = "can you %1?", sentenceType = "question" },
+		{ pattern = "^go (.+)!$", replace = "charge and %1!", sentenceType = "imperative", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^stop (.+)!$", replace = "halt, %1!", sentenceType = "imperative", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^look out!?$", replace = "shields up!", sentenceType = "exclamation" },
+		{ pattern = "^watch out!?$", replace = "shields up!", sentenceType = "exclamation" },
+		{ pattern = "^if I (.+), then (.+)", replace = "if I %1, then %2", sentenceType = "statement" },
+		{ pattern = "^if you (.+), I will (.+)", replace = "if you %1, I'll %2", minLevel = "heavy" },
+		{ pattern = "^even if (.+)", replace = "even if %1, come what may", chance = 0.3 },
+		{ pattern = "^unless (.+)", replace = "unless %1, mind you", chance = 0.3 },
+		{ pattern = "^kind of (.+)", replace = "a touch %1", minLevel = "heavy" },
+		{ pattern = "^sort of (.+)", replace = "a touch %1", minLevel = "heavy" },
+		{ pattern = "^this is so (.+)", replace = "this is right %1", minLevel = "heavy" },
+		{ pattern = "^that is so (.+)", replace = "that's right %1", minLevel = "heavy" },
+		{ pattern = "^why is this happening", replace = "why's this all happening", minLevel = "heavy" },
+		{ pattern = "^this is ridiculous", replace = "this is madness", minLevel = "heavy" },
+		{ pattern = "^this is unfair", replace = "that's no fair fight", minLevel = "heavy" },
+		{ pattern = "^in the morning", replace = "come first light", chance = 0.4 },
+		{ pattern = "^at night", replace = "come nightfall", chance = 0.4 },
+		{ pattern = "^right now, (.+)", replace = "this very moment, %1" },
+		{ pattern = "^over here!?$", replace = "over here, to me!", sentenceType = "exclamation", minLevel = "heavy" },
+		{ pattern = "^over there!?$", replace = "over there, shields up!", sentenceType = "exclamation", minLevel = "heavy" },
+		{ pattern = "^heal me!?$", replace = "healer, I'm bleeding out!", sentenceType = "exclamation" },
+		{ pattern = "^focus the healer!?$", replace = "focus target on the healer!", sentenceType = "imperative" },
+		{ pattern = "^save your cooldowns", replace = "hold your cooldowns back", minLevel = "heavy" },
+		{ pattern = "^we need a tank", replace = "we're wanting a tank", minLevel = "heavy" },
+		{ pattern = "^we need a healer", replace = "we're wanting a healer", minLevel = "heavy" },
+		{ pattern = "^does anyone need (.+)%?$", replace = "does anybody need %1?", sentenceType = "question" },
+		-- the old file forced a trailing "." into "!" at heavy unconditionally; reproduced here
+		-- as a heavy-only statement rule instead of a level-blind cadence punctuation tweak.
+		{ pattern = "^(.-)%.$", replace = "%1!", minLevel = "heavy", sentenceType = "statement" },
+	},
+
+	-- ===================================================================
+	-- PHONOLOGY -- none (see header note: no dialect sound-shift here).
+	-- ===================================================================
+	phonology = {
+		rules = {},
+		exclude = {},
+	},
+
+	-- ===================================================================
+	-- CADENCE -- punctuation / filler shaping. Mirrors the old file's "thick"
+	-- pass dropping "please"/"kindly" (see header note on both levels).
+	-- ===================================================================
+	cadence = {
+		stripSofteners = { "please", "kindly" },
+		punctuation = {
+			exclamationChance = 0.2,
+		},
+	},
+
+	-- ===================================================================
+	-- PRAGMATICS -- whole-remark replies and cooldown-gated flavor lines.
+	-- Trigger lists below account for the global Lexicon pre-normalizing many short remarks
+	-- before this voice ever sees them (e.g. brb/bbl/bbs become "back shortly"/"back in a
+	-- moment"/"back later"/"back soon"/"I will return shortly"/"I will return later"/"I will
+	-- return soon"; hi/hello/hiya become "greetings"; hey/yo become "ho"; sup/wassup become
+	-- "how fare you"; lol/lmao/rofl become "ha"). Raw forms are kept alongside the normalized
+	-- ones for resilience, same convention as Voices/Hunter.lua and Voices/Dwarf.lua.
+	-- ===================================================================
+	pragmatics = {
+		cooldownMessages = 6,
+		cooldownSeconds = 60,
+		intents = {
+			greeting = {
+				mode = "replace",
+				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "howdy", "hail", "well met" },
+				phrases = { "Well met.", "Well met, blade-kin.", "Hail, warrior.", "Steel and glory to you.", "Hail, steel in hand.", "Scars and all, well met." },
+			},
+			parting = {
+				mode = "replace",
+				triggers = { "bye", "goodbye", "see you", "see ya", "see you later", "cya", "later", "farewell", "until next time" },
+				phrases = { "To glory.", "Keep your blade sharp.", "Fight well.", "To glory, blade-kin.", "Steel stays sharp.", "Until the next line." },
+			},
+			greetingMorning = {
+				mode = "replace",
+				triggers = { "good morning", "good day" },
+				phrases = { "A good morning to bleed for.", "Up. The fight waits.", "Up before the horn. Good." },
+			},
+			greetingEvening = {
+				mode = "replace",
+				triggers = { "good evening", "good afternoon" },
+				phrases = { "Good evening. Rest your sword arm.", "Day's done. Mind your wounds." },
+			},
+			greetingNight = {
+				mode = "replace",
+				triggers = { "good night", "night", "gn" },
+				phrases = { "Rest. The war is still there tomorrow.", "Sleep with steel close.", "Sheathe it and sleep.", "Rest easy. The camp holds." },
+			},
+			whatNews = {
+				mode = "replace",
+				triggers = { "what news", "how fare you" },
+				phrases = { "Speak your business.", "What's the fight?", "Name the enemy.", "What needs breaking?", "State it.", "What's the order?" },
+			},
+			smalltalk = {
+				mode = "replace",
+				triggers = { "how are you", "how are you today", "how are you doing", "how's it going", "how is it going", "hows it going", "what's up", "what is up", "whats up", "sup" },
+				phrases = { "Battle-ready.", "Scarred but standing.", "Fit for another fight.", "Unbroken.", "Ready to bleed for it." },
+			},
+			niceMeet = {
+				mode = "replace",
+				triggers = { "nice to meet you", "pleased to meet you" },
+				phrases = { "Glad to have another blade.", "Well met, warrior.", "Good, more steel.", "Stand with us then.", "Welcome to the line." },
+			},
+			agreement = {
+				mode = "replace",
+				triggers = { "yes", "yeah", "yep", "yup", "aye", "ok", "okay", "alright", "all right", "very well", "indeed", "sure" },
+				phrases = { "Aye.", "Yes, to battle.", "Aye, that's right." },
+			},
+			ofcourse = {
+				mode = "replace",
+				triggers = { "of course" },
+				phrases = { "Of course.", "Naturally, soldier." },
+			},
+			agree = {
+				mode = "replace",
+				triggers = { "agreed", "agree", "same" },
+				phrases = { "Agreed.", "Aye, same.", "Right you are." },
+			},
+			disagreement = {
+				mode = "replace",
+				triggers = { "no", "nope", "nah", "never", "no way" },
+				phrases = { "No.", "Not a chance.", "No, soldier." },
+			},
+			maybe = {
+				mode = "replace",
+				triggers = { "maybe", "perhaps", "could be", "not sure", "not certain" },
+				phrases = { "Maybe.", "Perhaps." },
+			},
+			really = {
+				mode = "replace",
+				triggers = { "really", "is that so", "that so" },
+				phrases = { "Really?", "Is that so?" },
+			},
+			wow = {
+				mode = "replace",
+				triggers = { "wow", "whoa", "woah", "omg", "by the ancestors", "great spirits" },
+				phrases = { "By the blade.", "Well, I'll be." },
+			},
+			damn = {
+				mode = "replace",
+				triggers = { "damn", "dammit", "curse it" },
+				phrases = { "Damn.", "Blast it.", "Bah." },
+			},
+			ohno = {
+				mode = "replace",
+				triggers = { "oh no", "alas" },
+				phrases = { "Oh, that's bad.", "Brace yourselves." },
+			},
+			warning = {
+				mode = "replace",
+				triggers = { "watch out", "look out", "careful", "danger", "incoming", "inc", "they approach" },
+				phrases = { "Shields up.", "Watch your guard.", "Careful, soldier." },
+			},
+			go = {
+				mode = "replace",
+				triggers = { "go", "lets go", "let's go", "let us go", "come on" },
+				phrases = { "Charge.", "Forward, soldiers.", "Move, move." },
+			},
+			battlecry = {
+				mode = "replace",
+				triggers = { "attack", "charge", "fight" },
+				phrases = { "Attack.", "Cut them down.", "Charge." },
+			},
+			run = {
+				mode = "replace",
+				triggers = { "run", "fall back", "retreat" },
+				phrases = { "Fall back.", "Retreat.", "Regroup." },
+			},
+			whatever = {
+				mode = "replace",
+				triggers = { "whatever", "dont care", "don't care", "do not care" },
+				phrases = { "Whatever.", "Doesn't matter." },
+			},
+			thanks = {
+				mode = "replace",
+				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm" },
+				phrases = { "Much obliged.", "Appreciated.", "Owe you one, soldier." },
+			},
+			apology = {
+				mode = "replace",
+				triggers = { "sorry", "my bad", "my apologies", "apologies", "my fault" },
+				phrases = { "My mistake.", "Sorry, soldier.", "My fault." },
+			},
+			wait = {
+				mode = "replace",
+				triggers = { "wait", "hold on", "hold up", "one sec", "give me a sec" },
+				phrases = { "Hold.", "Hold position.", "One moment." },
+			},
+			brb = {
+				mode = "replace",
+				triggers = {
+					"brb", "afk",
+					"back shortly", "back in a moment", "back later", "back soon",
+					"i will return shortly", "i will return later", "i will return soon",
+				},
+				phrases = { "Back shortly, hold the line.", "A moment, hold position." },
+			},
+			resources = {
+				mode = "replace",
+				triggers = { "low on mana", "oom", "no mana", "out of mana", "running low" },
+				phrases = { "My rage is spent.", "Running on empty." },
+			},
+			heal = {
+				mode = "replace",
+				triggers = { "heal me", "need healing", "i'm hurt", "i am hurt" },
+				phrases = { "Healer, I'm bleeding out.", "Patch me up.", "Need a healer here." },
+			},
+			readyCheck = {
+				mode = "replace",
+				triggers = { "ready", "im ready", "i am ready", "ready check" },
+				phrases = { "Ready.", "Steel's ready.", "Ready for battle." },
+			},
+			idk = {
+				mode = "replace",
+				-- "afaik" normalizes to "as far as I know" upstream (Lexicon/Texting.lua); listed
+				-- here so this voice's "far" -> "a long march off" modifier doesn't re-match inside
+				-- that idiom and break it into "as a long march off as I know".
+				triggers = { "idk", "i dont know", "i don't know", "i do not know", "dunno", "afaik", "as far as i know" },
+				phrases = { "Couldn't say.", "No idea, soldier." },
+			},
+			lol = {
+				mode = "replace",
+				triggers = { "lol", "lmao", "haha", "hahaha", "rofl", "ha", "heh" },
+				phrases = { "HAH!", "Ha, good one.", "*barks a laugh*" },
+			},
+			wp = {
+				mode = "replace",
+				-- "gg"/"hf"/"gj" are Lexicon-normalized upstream (see Lexicon/Slang.lua: gg -> "well
+				-- fought"/"a fine fight", hf -> "fight well", gj -> "good work") before this voice
+				-- ever sees them, so the normalized forms must be triggers too, not just the raw
+				-- abbreviations -- otherwise this voice's own "fight"/"work" verb entries would
+				-- re-match and mangle them (e.g. "a fine fight" -> "a fine do battle").
+				triggers = { "wp", "well played", "good game", "gg", "hf", "gj", "fight well", "a fine fight", "well fought", "good work" },
+				phrases = { "Well fought.", "Good steel, soldier.", "Fine work on the field." },
+			},
+			nice = {
+				mode = "replace",
+				-- "nice one" normalizes to "well struck" upstream (Lexicon/Slang.lua); listed here so
+				-- this voice's atStart "well" guard doesn't fire on it and mangle it into "Aye struck".
+				triggers = { "nice", "nice shot", "good shot", "well struck" },
+				phrases = { "Well struck.", "Solid.", "Good steel.", "That'll do." },
+			},
+			where = {
+				mode = "replace",
+				triggers = { "where", "where are you", "where is everyone", "where'd everyone go", "wheres everyone" },
+				phrases = { "Where are you?", "Where's the line?" },
+			},
+			follow = {
+				mode = "replace",
+				triggers = { "follow me", "follow", "this way" },
+				phrases = { "Follow me.", "On me.", "Form up on me." },
+			},
+			omw = {
+				mode = "replace",
+				triggers = { "omw", "on my way" },
+				phrases = { "On my way.", "Coming." },
+			},
+			wb = {
+				mode = "replace",
+				triggers = { "wb", "welcome back" },
+				phrases = { "Welcome back to the line.", "Good, you're back." },
+			},
+			welcome = {
+				mode = "replace",
+				triggers = { "welcome", "np", "no problem" },
+				phrases = { "Welcome.", "Welcome to the ranks." },
+			},
+			youAreWelcome = {
+				mode = "replace",
+				-- "yw" normalizes to "you are welcome" upstream (Lexicon/Slang.lua); without this
+				-- dedicated intent the "welcome" phrase entry above (greeting sense) would mangle the
+				-- "you're welcome" reply-to-thanks sense into "you are welcome to the ranks".
+				triggers = { "yw", "you are welcome", "you're welcome", "youre welcome" },
+				phrases = { "You are welcome.", "Don't mention it.", "No need for thanks." },
+			},
+			congratulations = {
+				mode = "replace",
+				-- "grats"/"gz"/"gratz"/"congrats" all normalize to "well earned" upstream
+				-- (Lexicon/Slang.lua); a dedicated intent avoids the atStart "well" guard leaving a
+				-- dangling "earned" with no subject.
+				triggers = { "grats", "gz", "gratz", "congrats", "congratulations", "well earned" },
+				phrases = { "Well earned.", "Hard fought, hard earned.", "You've earned that, soldier." },
+			},
+			kite = {
+				mode = "replace",
+				-- "kite" normalizes to "lead away"/"lead the foe in circles" upstream
+				-- (Lexicon/Gaming.lua); a dedicated intent avoids this voice's "lead" -> "take point"
+				-- verb re-matching inside that idiom and breaking it into "take point away".
+				triggers = { "kite", "lead away", "lead the foe in circles" },
+				phrases = { "Lead them on a chase.", "Draw them off and keep moving.", "Keep them running." },
+			},
+			goodluck = {
+				mode = "replace",
+				triggers = { "good luck", "goodluck" },
+				phrases = { "Good luck.", "Fight well." },
+			},
+			gtg = {
+				mode = "replace",
+				triggers = { "gtg", "got to go", "gotta go" },
+				phrases = { "I must go.", "Duty calls." },
+			},
+			why = {
+				mode = "replace",
+				triggers = { "why", "why's that", "whys that", "what for" },
+				phrases = { "Why?", "Speak plainly, why?", "For what reason?" },
+			},
+			what = {
+				mode = "replace",
+				triggers = { "what", "what now" },
+				phrases = { "What?", "What now?", "Report." },
+			},
+			howlong = {
+				mode = "replace",
+				triggers = { "how long", "how much longer" },
+				phrases = { "How long?", "How long must we stand here?" },
+			},
+			who = {
+				mode = "replace",
+				triggers = { "who", "who's that", "who is that", "whos that" },
+				phrases = { "Who goes there?", "Name yourself." },
+			},
+			anyone = {
+				mode = "replace",
+				triggers = { "anyone", "anyone out there", "anyone there" },
+				phrases = { "Anyone there?", "Sound off, anyone?" },
+			},
+			careful = {
+				mode = "replace",
+				triggers = { "behind", "behind you" },
+				phrases = { "Behind you, shield up." },
+			},
+			annoyed = {
+				mode = "prefix",
+				triggers = { "ugh", "argh", "grr", "bah" },
+				phrases = { "Bah, " },
+			},
+			flavorOpener = {
+				mode = "prefix",
+				sentenceTypes = { statement = true },
+				phrases = { "Hah! ", "Scars and all, ", "By the blood, ", "Blood for blood, ", "Steel doesn't lie, " },
+			},
+			flavorQuestion = {
+				mode = "prefix",
+				sentenceTypes = { question = true },
+				phrases = { "Speak your need: ", "Say it plain: " },
+			},
+			flavorSuggestive = {
+				mode = "prefix",
+				sentenceTypes = { suggestive = true },
+				phrases = { "I say we ", "The line should " },
+			},
+			flavorExclaim = {
+				mode = "suffix",
+				sentenceTypes = { exclamation = true },
+				phrases = { " By my scars!", " To battle!" },
+			},
+			flavorImperative = {
+				mode = "suffix",
+				sentenceTypes = { imperative = true },
+				phrases = { " Now!", " Move!", " At once!" },
+			},
+		},
+	},
 })

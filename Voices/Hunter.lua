@@ -1,142 +1,837 @@
--- Hunter: a class voice (not a race), available to any Horde hunter regardless of race.
--- Terse trail-talk, wilderness and pack-bond vocabulary. Normal: tracker's vocabulary.
--- Thick: dropped pronouns, like a scout calling in a report.
 local _, ns = ...
-local E = ns.Loom
 
--- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
--- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
-local everyday = {
-  _tails = { ", partner", ", keep your eyes open" },
-  yes = { "Yep", "Aye", "Sure thing" },
-  no = { "Nope", "No", "Not happening" },
-  ok = { "Alright", "Fine", "Good enough" },
-  nice = { "Nice shot", "Good hunting", "Clean", "Not bad" },
-  laugh = { "Heh", "Ha", "*chuckles*" },
-  careful = { "Watch your step", "Careful, tracks ahead", "Eyes open" },
-  behind = { "Behind you" },
-  heal = { "Took a hit, heal me", "Need patching up", "I'm hurt, healer" },
-  mana = { "Running low", "Need a breather, low on mana" },
-  back = { "Back from the trail", "I'm back" },
-  brb = { "Back shortly, checking the traps", "A moment, back soon" },
-  afk = { "Stepping into the brush a moment", "Away a moment" },
-  wp = { "Good hunting", "Clean kill", "Well shot", "Nice work out there" },
-  yw = { "No trouble", "Any time" },
-  idk = { "Couldn't tell you", "No idea", "Lost the trail on that one" },
-  agree = { "Agreed", "Same", "Yep, same here" },
-  maybe = { "Maybe", "Could be" },
-  ofcourse = { "Of course", "Sure" },
-  noway = { "No way", "Not a chance" },
-  really = { "Really?", "That so?" },
-  wow = { "Well, would you look at that", "Huh, wow" },
-  damn = { "Damn", "Bah", "Blast" },
-  ohno = { "Oh no", "That's not good" },
-  stop = { "Hold", "Stop, quiet" },
-  go = { "Let's move", "Come on", "Move out, quietly" },
-  attack = { "Loose", "Take the shot", "Sic 'em" },
-  run = { "Run", "Fall back to the tree line", "Scatter" },
-  whatever = { "Whatever", "Don't care" },
-  friend = { "friend", "brother", "sister" },
-  friends = { "friends", "everyone" },
-  please = { "Please", "Do me a favor" },
-  wait = { "Wait", "Hold up", "Hold on a sec" },
-  help = { "Help", "Need a hand here", "Cover me" },
-  ready = { "Ready", "Bow's ready", "Locked on, ready" },
-  where = { "Where are you?", "Where'd everyone go?" },
-  follow = { "Follow me", "Stay on my tracks", "This way" },
-  omw = { "On my way", "Tracking to you" },
-  inc = { "Incoming", "Game inbound", "They're coming" },
-  sorry = { "Sorry", "My bad", "My mistake" },
-  wb = { "Welcome back", "Good, you're back" },
-  welcome = { "Welcome", "Welcome to the hunt" },
-  goodluck = { "Good hunting", "Good luck out there" },
-  gtg = { "Gotta go", "Trail's calling, I'm off" },
-  fight = { "Let's hunt", "To the hunt" },
-  why = { "Why?", "Why's that?", "What for?" },
-  what = { "What?", "What'd you spot?", "What now?" },
-  howlong = { "How long?", "How long do we wait in the brush?" },
-  who = { "Who's that?", "Who's out there?" },
-  anyone = { "Anyone out there?", "Anyone?" },
-}
--- Greetings and partings in this voice's own idiom. They go first in the table so they win
--- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "Good trail", "Good trail to you", "Well met, hunter", "Hail, trail-mate", "Quiet hunting", "Tracks look good. Well met" }
-local greetBye = { "Safe hunting", "Good trail", "May your aim be true", "Keep downwind", "Good tracking to you" }
-local greetMorning, greetEvening, greetNight = { "Good morning. The tracks are fresh", "Up with the birds. Good" }, { "Good evening. The prey comes out at dusk", "Evening. Check your traps", "Dusk's good hunting. You know it" }, { "Good night. The camp is yours to watch", "Rest. We track at dawn", "Bank the fire, mind the dark", "Night watch is mine. Sleep" }
-local greetWhatNews = { "what's the sign", "spotted something", "what do you track", "what's the quarry", "what's stirring", "what'd the scouts say", "any tracks worth following" }
-local normal = E.Compile(E.Everyday(everyday, {
-  { "you all", { "all of you", "the whole party" } }, -- yall / y'all / you guys arrive here as "you all"
-  { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
-  { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
-  { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
-  { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
-  { "hello there", "Good trail to you" }, { "hello", "Good trail" }, { "hi", "Good trail" },
-  { "greetings", "Good trail to you" }, { "goodbye", "Safe hunting" }, { "farewell", "Safe hunting" }, { "bye", "Safe hunting" },
-  { "how are you", { "tracking well", "on the trail, steady", "fit and sharp-eyed", "good hunt lately", "steady, and you" } },
-  { "how are you today", { "tracking well today", "on the trail, steady today", "fit and sharp-eyed today", "good hunt today", "steady today, and you" } },
-  { "how are you doing", { "tracking well", "on the trail, steady", "fit and sharp-eyed", "good hunt lately", "steady, and you" } },
-  { "how's it going", { "tracking well", "on the trail, steady", "fit and sharp-eyed", "good hunt lately", "steady, and you" } },
-  { "what's up", { "what's the sign", "spotted something", "what do you track", "what's the quarry", "what's stirring" } },
-  { "what is up", { "what's the sign", "spotted something", "what do you track", "what's the quarry", "what's stirring" } },
-  { "nice to meet you", { "good to cross trails", "well met on the hunt", "glad to run with you", "another good tracker", "welcome to the hunt" } },
-  { "pleased to meet you", { "good to cross trails", "well met on the hunt", "glad to run with you", "another good tracker", "welcome to the hunt" } },
-  { "my name is", { "they call me", "I go by", "name's", "tracked under the name", "call me" } },
-  { "yes", "mm" }, { "aye", "mm" }, { "ok", "good trail" }, { "okay", "good trail" }, { "very well", "good trail" },
-  { "alright", "good trail" }, { "all right", "good trail" }, { "sure", "mm" }, { "indeed", "mm" }, { "no", "no sign" },
-  { "thank you", { "much obliged", "owe you one", "appreciate it" } }, { "thanks", { "much obliged", "owe you one", "appreciate it" } },
-  { "sorry", "my mistake" }, { "my apologies", "my mistake" },
-  { "good luck", "good hunting" }, { "see you later", "cross trails again sometime" },
-  { "wow", "well now" }, { "ha", "heh" }, { "ha ha", "heh" }, { "heh", "heh" },
-  { "friend", "trail-mate" }, { "friends", "trail-mates" }, { "enemy", "quarry" }, { "enemies", "quarry" },
-  { "everyone", "the whole camp" }, { "people", "the camp" }, { "home", "camp" }, { "house", "camp" },
-  { "fast", "quick as a stalking cat" }, { "quickly", "quick as a stalking cat" }, { "run", "track fast" },
-  { "fight", "take the shot" }, { "kill", "bring down" }, { "angry", "on edge" }, { "mad", "on edge" },
-  { "happy", "content" }, { "tired", "trail-worn" }, { "weary", "trail-worn" }, { "gold", "pelts and coin" },
-  { "money", "pelts and coin" }, { "hurry", "move, quiet and quick" }, { "afraid", "wary" }, { "scared", "wary" },
-  { "my pet", "my companion" },
-}))
+-- Hunter voice (a class, not a race -- available to any Horde hunter regardless of race),
+-- rewritten on the declarative Pipeline engine (see Loom/Pipeline.lua).
+-- Mined from the old hand-written Hunter.lua: terse trail-talk, wilderness and pack-bond
+-- vocabulary, "trail-mate"/"quarry"/"pelts and coin" idiom, pronoun-dropping "thick" level,
+-- call-outs framed as hunt orders -- restructured, not reinvented.
+-- This voice has no phonological sound-shift (no dialect spelling); its accent is carried by
+-- vocabulary/register and syntax rather than a sound shift, so morphology/phonology are lean
+-- here by design, not by omission (matches the old file's plain pronoun-dropping "thick" pass,
+-- which never touched spelling either).
+-- No `_tails` suffix is appended to the canned greeting/farewell replies below -- the old file's
+-- own comment and Voices/context.md both flag that a generic "trail-mate" suffix glued onto a
+-- "trail"-themed greeting reply produced the doubled "trail trail-mate" bug. The fix here is
+-- architectural: pragmatics `mode = "replace"` intents short-circuit the pipeline (see
+-- Loom/Pipeline.lua), so these canned phrases can never be further word-substituted afterward.
+-- A second, subtler instance of that same doubled-phrase bug class was found and fixed during
+-- this migration: "friend" -> "trail-mate" collided with the shared Lexicon's own "mate" ->
+-- "friend" slang normalization (Lexicon/Texting.lua), since the hyphen in "trail-mate" reads as
+-- a word boundary -- a user typing "trail-mate" back at the bot would get globally normalized
+-- to "trail-friend" *before* this voice ever ran, then re-matched by "friend" -> "trail-mate"
+-- into "trail-trail-mate". The address term was changed to the two-word "trail companion"
+-- (no hyphen, and neither word is itself a Lexicon-normalized synonym of "friend") to close
+-- that loophole structurally rather than special-casing it.
 
-local thick = E.Compile({
-  { "i am", "" }, { "i will", "will" }, { "i would", "would" }, { "i think", "reckon" }, { "i believe", "reckon" },
-  { "please", "" }, { "really", "" }, { "just", "" }, { "that is", "that's" }, { "it is", "it's" },
-})
+ns.RegisterVoiceV2({
+	meta = {
+		id = "hunter",
+		label = "Hunter",
+		kind = "class",
+		allLower = false,
+		levelOrder = { "light", "heavy" },
+		levels = {
+			light = { densityCap = 0.30, randomFlavorChance = 0.03 },
+			heavy = { densityCap = 0.55, randomFlavorChance = 0.15 },
+		},
+	},
 
-local function terse(s, chance)
-  local lead, rest = s:match("^(%a+)%s+(%a.*)$")
-  if not lead then return s end
-  local ll = lead:lower()
-  if (ll == "i" or ll == "we") and math.random() < chance then
-    return rest:sub(1, 1):upper() .. rest:sub(2)
-  end
-  return s
-end
+	-- ===================================================================
+	-- MORPHOLOGY -- lean by design (see header note). The old file's "thick"
+	-- level dropped leading pronouns/softeners rather than shifting sounds;
+	-- that effect is reproduced below via syntax patterns instead, since
+	-- Pipeline's morphology tables are for per-word substitution, not for
+	-- dropping words outright.
+	-- ===================================================================
+	morphology = {
+		pronouns = {},
+		auxiliaries = {},
+		modals = {},
+		negatives = {},
+		articles = {},
+		prepositions = {},
+		determiners = {},
+	},
 
--- Terse trail-talk: direct questions, tight call-outs, proposals framed as plans.
-local sentenceStyles = {
-  question = { lead = { "What's the sign:", "Tell me,", "Spit it out:" }, chance = 0.25 },
-  exclamation = { tail = { "Good hunting!", "Mark it!" }, chance = 0.2 },
-  suggestive = { lead = { "I say we", "Plan is, we", "Trail says we" }, chance = 0.25 },
-}
+	-- ===================================================================
+	-- SEMANTICS: VERBS -- movement, combat, healing, social, trade, callouts, cognition.
+	-- ===================================================================
+	semantics = {
+		verbs = {
+			-- movement
+			{ root = "go", to = "move out", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "moves out", ing = "moving out", ed = "moved out" } },
+			{ root = "walk", to = "tread", regular = true },
+			{ root = "run", to = "track fast", regular = true, forms = { s = "tracks fast", ing = "tracking fast", ed = "tracked fast" } }, -- plain movement sense only; the flee sense is handled by pragmatics/guards
+			{ root = "climb", to = "scale", regular = true },
+			{ root = "jump", to = "leap", sourceForms = { s = "jumps", ing = "jumping", ed = "jumped" }, forms = { s = "leaps", ing = "leaping", ed = "leapt" } },
+			{ root = "move", to = "shift", regular = true },
+			{ root = "follow", to = "stay on the tracks of", regular = true, forms = { s = "stays on the tracks of", ing = "staying on the tracks of", ed = "stayed on the tracks of" } },
+			{ root = "wait", to = "hold up", regular = true, forms = { s = "holds up", ing = "holding up", ed = "held up" } },
+			{ root = "stop", to = "hold", regular = true, forms = { s = "holds", ing = "holding", ed = "held" } },
+			{ root = "leave", to = "break camp", sourceForms = { s = "leaves", ing = "leaving", ed = "left" }, forms = { s = "breaks camp", ing = "breaking camp", ed = "broke camp" } },
+			{ root = "arrive", to = "come into camp", regular = true, forms = { s = "comes into camp", ing = "coming into camp", ed = "came into camp" } },
+			{ root = "return", to = "come back off the trail", regular = true, forms = { s = "comes back off the trail", ing = "coming back off the trail", ed = "came back off the trail" } },
+			{ root = "enter", to = "slip into camp", regular = true, forms = { s = "slips into camp", ing = "slipping into camp", ed = "slipped into camp" } },
+			{ root = "hide", to = "go to ground", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "goes to ground", ing = "going to ground", ed = "went to ground" } },
+			{ root = "sneak", to = "move quiet as a stalking cat", regular = true, forms = { s = "moves quiet as a stalking cat", ing = "moving quiet as a stalking cat", ed = "moved quiet as a stalking cat" } },
+			{ root = "mount", to = "saddle up", regular = true, forms = { s = "saddles up", ing = "saddling up", ed = "saddled up" } },
+			{ root = "dismount", to = "swing down", regular = true, forms = { s = "swings down", ing = "swinging down", ed = "swung down" } },
+			{ root = "swim", to = "ford the water", sourceForms = { s = "swims", ing = "swimming", ed = "swam" }, forms = { s = "fords the water", ing = "fording the water", ed = "forded the water" } },
+			{ root = "fly", to = "take wing", sourceForms = { s = "flies", ing = "flying", ed = "flew" }, forms = { s = "takes wing", ing = "taking wing", ed = "took wing" } },
+			{ root = "fall", to = "go down", sourceForms = { s = "falls", ing = "falling", ed = "fell" }, forms = { s = "goes down", ing = "going down", ed = "went down" } },
+			{ root = "turn", to = "cut across", regular = true, forms = { s = "cuts across", ing = "cutting across", ed = "cut across" } },
+			{ root = "lead", to = "take point", sourceForms = { s = "leads", ing = "leading", ed = "led" }, forms = { s = "takes point", ing = "taking point", ed = "took point" } },
+			{ root = "scout", to = "scout ahead", regular = true, forms = { s = "scouts ahead", ing = "scouting ahead", ed = "scouted ahead" } },
+			{ root = "explore", to = "range the wilds", regular = true, forms = { s = "ranges the wilds", ing = "ranging the wilds", ed = "ranged the wilds" } },
+			{ root = "travel", to = "range", regular = true },
+			{ root = "camp", to = "make camp", regular = true, forms = { s = "makes camp", ing = "making camp", ed = "made camp" } },
 
-local genderSwaps = {
-  female = { brother = "sister" },
-  male = { sister = "brother" },
-}
+			-- combat
+			{ root = "fight", to = "take the shot", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "takes the shot", ing = "taking the shot", ed = "took the shot" } },
+			{ root = "attack", to = "loose an arrow", regular = true, forms = { s = "looses an arrow", ing = "loosing an arrow", ed = "loosed an arrow" } },
+			{ root = "kill", to = "bring down", regular = true, forms = { s = "brings down", ing = "bringing down", ed = "brought down" } },
+			{ root = "die", to = "fall", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "falls", ing = "falling", ed = "fell" } },
+			{ root = "block", to = "turn the blow", regular = true, forms = { s = "turns the blow", ing = "turning the blow", ed = "turned the blow" } },
+			{ root = "dodge", to = "sidestep", regular = true },
+			{ root = "parry", to = "turn it aside", regular = true, forms = { s = "turns it aside", ing = "turning it aside", ed = "turned it aside" } },
+			{ root = "charge", to = "close the distance", regular = true, forms = { s = "closes the distance", ing = "closing the distance", ed = "closed the distance" } },
+			{ root = "retreat", to = "fall back to the tree line", sourceForms = { s = "retreats", ing = "retreating", ed = "retreated" }, forms = { s = "falls back to the tree line", ing = "falling back to the tree line", ed = "fell back to the tree line" } },
+			{ root = "defend", to = "hold the line for", regular = true, forms = { s = "holds the line for", ing = "holding the line for", ed = "held the line for" } },
+			{ root = "guard", to = "keep watch over", regular = true, forms = { s = "keeps watch over", ing = "keeping watch over", ed = "kept watch over" } },
+			{ root = "shoot", to = "loose a shot", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses a shot", ing = "loosing a shot", ed = "loosed a shot" } },
+			{ root = "throw", to = "fling", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, forms = { s = "flings", ing = "flinging", ed = "flung" } },
+			{ root = "ambush", to = "spring from cover", regular = true, forms = { s = "springs from cover", ing = "springing from cover", ed = "sprang from cover" } },
+			{ root = "surprise", to = "catch off guard", regular = true, forms = { s = "catches off guard", ing = "catching off guard", ed = "caught off guard" } },
+			{ root = "win", to = "take the hunt", sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "takes the hunt", ing = "taking the hunt", ed = "took the hunt" } },
+			{ root = "lose", to = "lose the hunt", sourceForms = { s = "loses", ing = "losing", ed = "lost" }, forms = { s = "loses the hunt", ing = "losing the hunt", ed = "lost the hunt" } },
 
-ns.RegisterVoice({
-  key = "hunter", label = "Hunter", kind = "class", raceTokens = {}, levels = { "light", "heavy" },
-  translate = function(text, level, ctx)
-    local kind = E.SentenceType(text)
-    local s = E.Apply(text, E.Uncontract)
-    s = E.Apply(s, normal)
-    s = E.Apply(s, E.Nicknames("hunter"))
-    if level == "heavy" then
-      s = E.Apply(s, thick)
-    end
-    if ctx.extras then s = terse(s, level == "heavy" and 0.25 or 0.05) end
-    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-    s = E.Tidy(s)
-    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
-    return s
-  end,
+			-- healing / support
+			{ root = "heal", to = "patch up", regular = true, forms = { s = "patches up", ing = "patching up", ed = "patched up" } },
+			{ root = "cure", to = "mend", regular = true },
+			{ root = "bandage", to = "tend", regular = true },
+			{ root = "protect", to = "shield", regular = true },
+			{ root = "rescue", to = "pull clear", regular = true, forms = { s = "pulls clear", ing = "pulling clear", ed = "pulled clear" } },
+			{ root = "revive", to = "bring back round", regular = true, forms = { s = "brings back round", ing = "bringing back round", ed = "brought back round" } },
+			{ root = "rest", to = "rest up", regular = true, forms = { s = "rests up", ing = "resting up", ed = "rested up" } },
+			{ root = "calm", to = "settle", regular = true },
+
+			-- social / cognition
+			{ root = "think", to = "reckon", regular = true },
+			{ root = "believe", to = "reckon", regular = true },
+			{ root = "know", to = "know the sign", sourceForms = { s = "knows", ing = "knowing", ed = "knew" }, forms = { s = "knows the sign", ing = "knowing the sign", ed = "knew the sign" } },
+			{ root = "understand", to = "read the sign", regular = true, forms = { s = "reads the sign", ing = "reading the sign", ed = "read the sign" } },
+			{ root = "remember", to = "recall", regular = true },
+			{ root = "forget", to = "lose the trail of", sourceForms = { s = "forgets", ing = "forgetting", ed = "forgot" }, forms = { s = "loses the trail of", ing = "losing the trail of", ed = "lost the trail of" } },
+			{ root = "see", to = "spot", sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, regular = true },
+			{ root = "look", to = "eye", regular = true },
+			{ root = "watch", to = "keep an eye on", regular = true, forms = { s = "keeps an eye on", ing = "keeping an eye on", ed = "kept an eye on" } },
+			{ root = "hear", to = "catch", sourceForms = { s = "hears", ing = "hearing", ed = "heard" }, forms = { s = "catches", ing = "catching", ed = "caught" } },
+			{ root = "listen", to = "listen for sign", regular = true, forms = { s = "listens for sign", ing = "listening for sign", ed = "listened for sign" } },
+			{ root = "speak", to = "call out", sourceForms = { s = "speaks", ing = "speaking", ed = "spoke" }, forms = { s = "calls out", ing = "calling out", ed = "called out" } },
+			{ root = "shout", to = "call out", regular = true, forms = { s = "calls out", ing = "calling out", ed = "called out" } },
+			{ root = "whisper", to = "speak low", regular = true, forms = { s = "speaks low", ing = "speaking low", ed = "spoke low" } },
+			{ root = "laugh", to = "chuckle", regular = true },
+			{ root = "cry", to = "weep", regular = true },
+			{ root = "smile", to = "grin", regular = true },
+			{ root = "greet", to = "hail", regular = true },
+			{ root = "like", to = "favor", regular = true },
+			{ root = "love", to = "prize", regular = true },
+			{ root = "hate", to = "loathe", regular = true },
+			{ root = "help", to = "lend a hand", regular = true, forms = { s = "lends a hand", ing = "lending a hand", ed = "lent a hand" } },
+			{ root = "thank", to = "give thanks to", regular = true, forms = { s = "gives thanks to", ing = "giving thanks to", ed = "gave thanks to" } },
+			{ root = "apologize", to = "beg pardon", regular = true, forms = { s = "begs pardon", ing = "begging pardon", ed = "begged pardon" } },
+			{ root = "promise", to = "give my word", regular = true, forms = { s = "gives my word", ing = "giving my word", ed = "gave my word" } },
+			{ root = "trust", to = "trust", regular = true },
+			{ root = "worry", to = "fret", regular = true },
+			{ root = "relax", to = "ease up", regular = true, forms = { s = "eases up", ing = "easing up", ed = "eased up" } },
+			{ root = "sleep", to = "bed down", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "beds down", ing = "bedding down", ed = "bedded down" } },
+			{ root = "wake", to = "rouse", sourceForms = { s = "wakes", ing = "waking", ed = "woke" }, regular = true },
+			{ root = "agree", to = "agree", regular = true },
+			{ root = "disagree", to = "see it otherwise", regular = true, forms = { s = "sees it otherwise", ing = "seeing it otherwise", ed = "saw it otherwise" } },
+			{ root = "joke", to = "jest", regular = true },
+			{ root = "complain", to = "grumble", regular = true },
+			{ root = "invite", to = "bring along", regular = true, forms = { s = "brings along", ing = "bringing along", ed = "brought along" } },
+			{ root = "welcome", to = "welcome", regular = true },
+			{ root = "wave", to = "raise a hand", regular = true, forms = { s = "raises a hand", ing = "raising a hand", ed = "raised a hand" } },
+			{ root = "warn", to = "call it out", regular = true, forms = { s = "calls it out", ing = "calling it out", ed = "called it out" } },
+			{ root = "scare", to = "spook", regular = true },
+			{ root = "annoy", to = "rile", regular = true },
+			{ root = "praise", to = "give credit to", regular = true, forms = { s = "gives credit to", ing = "giving credit to", ed = "gave credit to" } },
+			{ root = "insult", to = "mock", regular = true },
+
+			-- trade / crafting
+			{ root = "buy", to = "trade for", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "trades for", ing = "trading for", ed = "traded for" } },
+			{ root = "sell", to = "trade off", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "trades off", ing = "trading off", ed = "traded off" } },
+			{ root = "trade", to = "trade", regular = true },
+			{ root = "give", to = "hand over", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "hands over", ing = "handing over", ed = "handed over" } },
+			{ root = "carry", to = "tote", regular = true },
+			{ root = "find", to = "track down", sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "tracks down", ing = "tracking down", ed = "tracked down" } },
+			{ root = "search", to = "hunt for sign", regular = true, forms = { s = "hunts for sign", ing = "hunting for sign", ed = "hunted for sign" } },
+			{ root = "steal", to = "poach", sourceForms = { s = "steals", ing = "stealing", ed = "stole" }, regular = true },
+			{ root = "craft", to = "work up", regular = true, forms = { s = "works up", ing = "working up", ed = "worked up" } },
+			{ root = "repair", to = "patch up", regular = true, forms = { s = "patches up", ing = "patching up", ed = "patched up" } },
+
+			-- misc social / party
+			{ root = "meet", to = "cross trails with", sourceForms = { s = "meets", ing = "meeting", ed = "met" }, forms = { s = "crosses trails with", ing = "crossing trails with", ed = "crossed trails with" } },
+			{ root = "join", to = "fall in with", sourceForms = { s = "joins", ing = "joining", ed = "joined" }, forms = { s = "falls in with", ing = "falling in with", ed = "fell in with" } },
+			{ root = "quit", to = "pack it in", regular = true, forms = { s = "packs it in", ing = "packing it in", ed = "packed it in" } },
+			{ root = "start", to = "set out", regular = true, forms = { s = "sets out", ing = "setting out", ed = "set out" } },
+			{ root = "finish", to = "finish the hunt", regular = true, forms = { s = "finishes the hunt", ing = "finishing the hunt", ed = "finished the hunt" } },
+			{ root = "continue", to = "press on", regular = true, forms = { s = "presses on", ing = "pressing on", ed = "pressed on" } },
+			{ root = "practice", to = "drill", regular = true },
+			{ root = "learn", to = "pick up", sourceForms = { s = "learns", ing = "learning", ed = "learned" }, forms = { s = "picks up", ing = "picking up", ed = "picked up" } },
+			{ root = "teach", to = "show the trick of", sourceForms = { s = "teaches", ing = "teaching", ed = "taught" }, forms = { s = "shows the trick of", ing = "showing the trick of", ed = "showed the trick of" } },
+			{ root = "fail", to = "miss the shot", regular = true, forms = { s = "misses the shot", ing = "missing the shot", ed = "missed the shot" } },
+			{ root = "succeed", to = "land the shot", regular = true, forms = { s = "lands the shot", ing = "landing the shot", ed = "landed the shot" } },
+		},
+
+		-- ===================================================================
+		-- MODIFIERS -- adjectives/adverbs, mined from the old "normal" table
+		-- (fast/tired/angry/happy/afraid) plus a standard descriptive set
+		-- restated in trail-talk register, kept consistent with that flavor.
+		-- ===================================================================
+		modifiers = {
+			fast = "quick as a stalking cat",
+			quickly = "quick as a stalking cat",
+			slow = "slow off the mark",
+			slowly = "slow off the mark",
+			tired = "trail-worn",
+			weary = "trail-worn",
+			angry = "on edge",
+			mad = "on edge",
+			happy = "content",
+			afraid = "wary",
+			scared = "wary",
+			brave = "steady-nerved",
+			cowardly = "yellow-bellied",
+			strong = "sturdy",
+			weak = "soft",
+			good = "good",
+			bad = "ill",
+			great = "fine",
+			terrible = "rotten",
+			awesome = "mighty",
+			cool = "fine",
+			nice = "clean",
+			beautiful = "fair",
+			pretty = "fair",
+			handsome = "fair",
+			ugly = "rough-looking",
+			tough = "hard as old leather",
+			stupid = "witless",
+			crazy = "touched in the head",
+			cold = "cold",
+			freezing = "frozen through",
+			hot = "sweltering",
+			warm = "warm",
+			very = "mighty",
+			really = "mighty",
+			sad = "down",
+			excited = "fired up",
+			bored = "restless",
+			hungry = "hollow",
+			thirsty = "dry-throated",
+			drunk = "well in his cups",
+			sober = "clear-headed",
+			rich = "flush with pelts and coin",
+			poor = "coin-poor",
+			big = "big",
+			dirty = "trail-dirty",
+			filthy = "filthy",
+			clean = "clean",
+			proud = "proud",
+			quiet = "quiet",
+			loud = "loud",
+			noisy = "loud",
+			dangerous = "risky",
+			safe = "safe",
+			easy = "easy",
+			hard = "a hard go",
+			smart = "sharp",
+			clever = "sharp",
+			dumb = "witless",
+			silly = "witless",
+			serious = "dead serious",
+			honest = "straight-dealing",
+			loyal = "true as a good hound",
+			funny = "good for a laugh",
+			boring = "dull",
+			interesting = "worth a look",
+			lucky = "lucky",
+			unlucky = "dogged by bad sign",
+			strange = "odd",
+			weird = "odd",
+			wild = "wild",
+			gentle = "gentle-handed",
+			kind = "kind",
+			cruel = "cold-hearted",
+			generous = "open-handed",
+			greedy = "grasping",
+			wise = "trail-wise",
+			foolish = "witless",
+			early = "early",
+			late = "late",
+			far = "a long way off",
+			near = "close by",
+			close = "close by",
+			sharp = "honed",
+			blunt = "dull as a used knife",
+			ancient = "old as the hills",
+			rare = "hard to come by",
+			common = "common as game trails",
+			expensive = "dear",
+			cheap = "a bargain",
+			valuable = "worth the haul",
+			full = "full up",
+			empty = "bare",
+			broken = "busted",
+			sturdy = "built to last",
+			healthy = "fit",
+			sick = "poorly",
+			wounded = "bleeding bad",
+			alive = "still kicking",
+			dead = "dead",
+			friendly = "friendly",
+			hostile = "spoiling for a fight",
+			suspicious = "wary",
+			polite = "mannerly",
+			rude = "ill-mannered",
+			fake = "not the real thing",
+			real = "the real thing",
+			ready = "primed and ready",
+			eager = "itching to move",
+			reluctant = "not keen on it",
+			annoying = "a real pain",
+			pleasant = "pleasant",
+			comfortable = "comfortable",
+			uncomfortable = "not settled right",
+			peaceful = "quiet as the deep woods",
+			stubborn = "set in his ways",
+			patient = "steady",
+			impatient = "chomping at the bit",
+		},
+
+		-- ===================================================================
+		-- PHRASES -- idioms and multi-word (or single standout noun) swaps.
+		-- ===================================================================
+		phrases = {
+			{ "my pet", "my companion" },
+			{ "my friend", "my trail companion" },
+			{ "friend", "trail companion" },
+			{ "friends", "trail companions" },
+			{ "buddy", "trail companion" },
+			-- NOTE: no bare "mate" entry here, and the target is "trail companion" rather than
+			-- a hyphenated "trail-mate" -- see the file-header comment for why (the shared
+			-- Lexicon normalizes "mate" -> "friend", which would re-trigger this very rule on
+			-- its own output through a hyphen boundary). "friend"/"my friend"/"buddy" already
+			-- cover the synonym need.
+			{ "stranger", "stranger on the trail" },
+			{ "enemy", "quarry" },
+			{ "enemies", "quarry" },
+			{ "everyone", "the whole camp" },
+			{ "people", "the camp" },
+			{ "home", "camp" },
+			{ "house", "camp" },
+			{ "money", "pelts and coin" },
+			{ "gold", "pelts and coin" },
+			{ "gold coins", "pelts and coin" },
+			{ "treasure", "good haul" },
+			{ "shut up", "quiet, now" },
+			{ "calm down", "ease up" },
+			{ "be quiet", "hush, quiet now" },
+			{ "good luck", "good hunting" },
+			{ "bad luck", "bad sign" },
+			{ "watch out", "eyes open" },
+			{ "look out", "eyes open" },
+			{ "be careful", "mind your step" },
+			{ "take care", "safe hunting" },
+			{ "no problem", "no trouble" },
+			{ "it's fine", "it's fine, good trail" },
+			{ "it is fine", "it is fine, good trail" },
+			{ "don't worry", "don't fret" },
+			{ "do not worry", "do not fret" },
+			{ "no worries", "no trouble" },
+			{ "of course", "of course" },
+			{ "for sure", "sure thing" },
+			{ "right now", "this very moment" },
+			{ "a lot of", "a good haul of" },
+			{ "a little bit", "a touch" },
+			{ "a little", "a touch" },
+			{ "by the way", "mind you" },
+			{ "in my opinion", "way I see it" },
+			{ "to be honest", "truth be told" },
+			{ "honestly", "truth be told" },
+			{ "oh well", "ah well" },
+			{ "come on", "come on then" },
+			{ "let's go", "let's move" },
+			{ "lets go", "let's move" },
+			{ "let us go", "let us move" },
+			{ "let's do this", "let's hunt" },
+			{ "lets do this", "let's hunt" },
+			{ "let us do this", "let us hunt" },
+			{ "good job", "good hunting" },
+			{ "well done", "well shot" },
+			{ "nice work", "clean work" },
+			{ "good game", "good hunt" },
+			{ "my bad", "my mistake" },
+			{ "it's my fault", "that one's on me" },
+			{ "it is my fault", "that one's on me" },
+			{ "not my fault", "not my doing" },
+			{ "i'm hungry", "my belly's hollow" },
+			{ "i am hungry", "my belly's hollow" },
+			{ "i'm starving", "I could eat a whole boar" },
+			{ "i am starving", "I could eat a whole boar" },
+			{ "i'm tired", "I'm trail-worn" },
+			{ "i am tired", "I'm trail-worn" },
+			{ "i'm cold", "I'm chilled through" },
+			{ "i am cold", "I'm chilled through" },
+			{ "i'm bored", "I'm restless, itching to move" },
+			{ "i am bored", "I'm restless, itching to move" },
+			{ "long story short", "short of it is" },
+			{ "to make a long story short", "short of it is" },
+			{ "at the end of the day", "when all's said and done" },
+			{ "right away", "straight off" },
+			{ "as soon as possible", "quick as I can" },
+			{ "once and for all", "once and for all" },
+			{ "little by little", "bit by bit" },
+			{ "step by step", "bit by bit" },
+			{ "piece of cake", "no trouble at all" },
+			{ "easy as pie", "easy as tracking fresh sign" },
+			{ "hard as a rock", "hard as stone" },
+			{ "once upon a time", "a long while back" },
+			{ "the whole thing", "the whole of it" },
+			{ "the whole place", "the whole camp" },
+			{ "the whole world", "the whole wilds" },
+			{ "the best", "the finest" },
+			{ "the worst", "the sorriest" },
+			{ "thank goodness", "thank the spirits" },
+			{ "thank god", "thank the spirits" },
+			{ "oh my god", "by the spirits" },
+			{ "oh my goodness", "by the spirits" },
+			{ "for goodness sake", "for the love of the wilds" },
+			{ "good grief", "by the ancestors" },
+			{ "gut feeling", "hunter's instinct" },
+			{ "sixth sense", "hunter's instinct" },
+			{ "rule of thumb", "rule of the trail" },
+			{ "break a leg", "good hunting" },
+			{ "cross your fingers", "hope the wind holds" },
+			{ "knock on wood", "touch the bow for luck" },
+			{ "better safe than sorry", "better wary than sorry" },
+			{ "actions speak louder than words", "tracks tell more than talk" },
+			{ "out of nowhere", "out of the brush" },
+			{ "out of the blue", "out of the brush" },
+			{ "once more", "once more" },
+			{ "one more time", "one more time" },
+			{ "time will tell", "the trail will tell" },
+			{ "only time will tell", "only the trail will tell" },
+			{ "sooner or later", "sooner or later" },
+			{ "from now on", "from this day on" },
+			{ "once in a while", "now and again" },
+			{ "every now and then", "now and again" },
+			{ "all the time", "forever and a day" },
+			{ "most of the time", "most of the time" },
+			{ "the whole time", "the whole time" },
+			{ "my companion", "my companion" },
+			{ "my name is", "they call me" },
+			{ "kill", "bring down" },
+			{ "fight", "take the shot" },
+		},
+
+		-- ===================================================================
+		-- GUARDS -- single ambiguous words, resolved by immediate neighbor.
+		-- Allow-lists (after/before) preferred over block-lists; where the
+		-- neighbor window can't resolve it, the word is left untransformed.
+		-- ===================================================================
+		-- Note: "shot"/"camp"/"scout"/"watch"/"run" are deliberately NOT guarded here even
+		-- though they are ambiguous in English, because each is also a `semantics.verbs` root
+		-- (or an irregular source form of one, e.g. "shot" is "shoot"'s past tense) -- the verb
+		-- lexicon pass always runs before guards (stage 60: "lexicon then guards"), so a guard
+		-- on one of those words would only ever see its own already-substituted output and risk
+		-- double-mangling it. Per the allow-list-over-block-list rule, "hold" only gets the
+		-- unambiguous "grip" sense below; the "wait"/idiom sense of "hold on" can't be resolved
+		-- by a 1-word neighbor window reliably, so it is left untransformed.
+		guards = {
+			{ word = "point", to = "lead", after = { "take", "took" } },
+			{ word = "point", to = "spot", before = { "on", "nearby" } },
+			{ word = "hold", to = "grip", after = { "a", "your", "keep" } },
+			{ word = "call", to = "summon", before = { "my pet", "the pet", "companion" } },
+			{ word = "call", to = "name", before = { "it", "them", "him", "her" } },
+			{ word = "range", to = "shooting distance", after = { "in", "out of", "within" } },
+			{ word = "range", to = "the wilds", before = { "over", "across" } },
+			{ word = "trap", to = "snare it", before = { "it", "them" } },
+			{ word = "trap", to = "snare", before = { "a", "the" } },
+			{ word = "track", to = "pursue", before = { "it", "them", "him", "her" } },
+			{ word = "track", to = "sign", after = { "lost the", "found the", "on the" } },
+			{ word = "mark", to = "target", before = { "it", "them", "the" } },
+			{ word = "mark", to = "notice", after = { "i", "we", "you" } },
+			{ word = "game", to = "prey", after = { "good", "fresh", "the" } },
+			{ word = "back", to = "support", after = { "i", "we" } },
+			{ word = "back", to = "return", after = { "get", "go", "come", "head", "turn" } },
+			{ word = "drop", to = "loot", after = { "boss", "the" } },
+			{ word = "pull", to = "aggro", before = { "the", "it", "them" } },
+			{ word = "spot", to = "notice", after = { "i", "you", "we" } },
+			{ word = "spot", to = "location", before = { "is", "marked" } },
+			{ word = "bow", to = "weapon", before = { "is", "was", "string" } },
+			{ word = "bow", to = "greeting", after = { "take", "took", "gave" } },
+			{ word = "sign", to = "tracks", after = { "the", "fresh", "no" } },
+			{ word = "sign", to = "signature", before = { "here", "below" } },
+			{ word = "catch", to = "understand", after = { "i", "you", "we" } },
+			{ word = "catch", to = "capture", before = { "it", "them", "him", "her" } },
+		},
+	},
+
+	-- ===================================================================
+	-- SYNTAX -- clause / sentence-structure reshaping. Hunter does not set
+	-- keepContractions, so the uncontract stage runs before syntax; patterns
+	-- below target the uncontracted form (both are listed where cheap, to be
+	-- resilient, mirroring the established convention in Voices/Paladin.lua).
+	-- ===================================================================
+	syntax = {
+		{ pattern = "^I am going to track (.+)", replace = "I'm on the trail of %1", sentenceType = "statement" },
+		{ pattern = "^I am going to (.+)", replace = "I'm set to %1", minLevel = "heavy", sentenceType = "statement" },
+		{ pattern = "^I am not (.+)", replace = "Not %1", minLevel = "heavy" },
+		{ pattern = "^I am (.+)", replace = "%1", minLevel = "heavy" },
+		{ pattern = "^I will not (.+)", replace = "Will not %1", minLevel = "heavy" },
+		{ pattern = "^I will (.+)", replace = "Will %1", minLevel = "heavy" },
+		{ pattern = "^I would (.+)", replace = "Would %1", minLevel = "heavy" },
+		{ pattern = "^I think (.+)", replace = "I reckon %1", chance = 0.7 },
+		{ pattern = "^I guess (.+)", replace = "I reckon %1", chance = 0.6 },
+		{ pattern = "^I suppose (.+)", replace = "I reckon %1", chance = 0.5 },
+		{ pattern = "^I do not know (.+)", replace = "Couldn't tell you %1", minLevel = "heavy" },
+		{ pattern = "^do you know (.+)%?$", replace = "you know %1?", sentenceType = "question" },
+		{ pattern = "^do you want (.+)%?$", replace = "fancy %1?", sentenceType = "question", chance = 0.5 },
+		{ pattern = "^would you like (.+)%?$", replace = "fancy %1?", sentenceType = "question", chance = 0.5 },
+		{ pattern = "^can you (.+)%?$", replace = "can you %1?", sentenceType = "question" },
+		{ pattern = "^could you (.+)%?$", replace = "could you %1?", sentenceType = "question" },
+		{ pattern = "^will you (.+)%?$", replace = "will you %1?", sentenceType = "question" },
+		{ pattern = "^are you (.+)%?$", replace = "are you %1?", sentenceType = "question" },
+		{ pattern = "^why do not we (.+)%?$", replace = "why don't we %1?", minLevel = "heavy", sentenceType = "question" },
+		{ pattern = "^why do not you (.+)%?$", replace = "why don't you %1?", minLevel = "heavy", sentenceType = "question" },
+		{ pattern = "^what do you think about (.+)%?$", replace = "what's your read on %1?", sentenceType = "question" },
+		{ pattern = "^how about we (.+)%?$", replace = "I say we %1?", sentenceType = "suggestive" },
+		{ pattern = "^how about (.+)%?$", replace = "how about %1?", sentenceType = "suggestive" },
+		{ pattern = "^maybe we should (.+)", replace = "trail says we ought to %1", sentenceType = "suggestive", chance = 0.6 },
+		{ pattern = "^we should (.+)", replace = "we ought to %1", sentenceType = "suggestive", chance = 0.5 },
+		{ pattern = "^you should (.+)", replace = "you ought to %1", sentenceType = "suggestive", chance = 0.5 },
+		{ pattern = "^let us (.+)", replace = "plan is, we %1", sentenceType = "suggestive", chance = 0.4 },
+		{ pattern = "^please (.+)", replace = "%1, if you would", sentenceType = "imperative", chance = 0.4 },
+		{ pattern = "^can you please (.+)%?$", replace = "could you %1?", sentenceType = "question" },
+		{ pattern = "^go (.+)!$", replace = "move out and %1!", sentenceType = "imperative", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^stop (.+)!$", replace = "hold, %1!", sentenceType = "imperative", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^look out!?$", replace = "eyes open!", sentenceType = "exclamation" },
+		{ pattern = "^watch out!?$", replace = "eyes open!", sentenceType = "exclamation" },
+		{ pattern = "^if I (.+), then (.+)", replace = "if I %1, then %2", sentenceType = "statement" },
+		{ pattern = "^if you (.+), I will (.+)", replace = "if you %1, I'll %2", minLevel = "heavy" },
+		{ pattern = "^even if (.+)", replace = "even if %1, come what may", chance = 0.3 },
+		{ pattern = "^unless (.+)", replace = "unless %1, mind you", chance = 0.3 },
+		{ pattern = "^kind of (.+)", replace = "a touch %1", minLevel = "heavy" },
+		{ pattern = "^sort of (.+)", replace = "a touch %1", minLevel = "heavy" },
+		{ pattern = "^this is so (.+)", replace = "this is mighty %1", minLevel = "heavy" },
+		{ pattern = "^that is so (.+)", replace = "that's mighty %1", minLevel = "heavy" },
+		{ pattern = "^in the morning", replace = "come first light", chance = 0.4 },
+		{ pattern = "^at night", replace = "come nightfall", chance = 0.4 },
+		{ pattern = "^right now, (.+)", replace = "this very moment, %1" },
+		{ pattern = "^over here!?$", replace = "over here!", sentenceType = "exclamation", minLevel = "heavy" },
+		{ pattern = "^over there!?$", replace = "over there, mark it!", sentenceType = "exclamation", minLevel = "heavy" },
+		{ pattern = "^heal me!?$", replace = "patch me up!", sentenceType = "exclamation" },
+		{ pattern = "^focus the healer!?$", replace = "mark the healer!", sentenceType = "imperative" },
+		{ pattern = "^we need a tank", replace = "we're wanting a tank", minLevel = "heavy" },
+		{ pattern = "^we need a healer", replace = "we're wanting a healer", minLevel = "heavy" },
+		{ pattern = "^does anyone need (.+)%?$", replace = "does anybody need %1?", sentenceType = "question" },
+	},
+
+	-- ===================================================================
+	-- PHONOLOGY -- none (see header note: no dialect sound-shift here).
+	-- ===================================================================
+	phonology = {
+		rules = {},
+		exclude = {},
+	},
+
+	-- ===================================================================
+	-- CADENCE -- punctuation / filler shaping. Mirrors the old file's
+	-- "thick" pass dropping "please"/"really"/"just" and its terse() helper.
+	-- ===================================================================
+	cadence = {
+		stripSofteners = { "please", "really", "just" },
+		punctuation = {
+			exclamationChance = 0.2,
+		},
+	},
+
+	-- ===================================================================
+	-- PRAGMATICS -- whole-remark replies and cooldown-gated flavor lines.
+	-- Trigger lists below account for the global Lexicon pre-normalizing
+	-- many short remarks before this voice ever sees them (e.g. brb/bbl/bbs
+	-- become "back shortly"/"back in a moment"/"back later"/"back soon"/
+	-- "I will return shortly"/"I will return later"/"I will return soon";
+	-- hi/hello/hiya become "greetings"; hey/yo become "ho"; please becomes
+	-- "if you would"; damn/dammit become "curse it"; sorry becomes "my
+	-- apologies"; my bad becomes "my fault"; not sure becomes "not certain";
+	-- awesome becomes "mighty"; oh no becomes "alas"; inc becomes "incoming";
+	-- wow becomes "by the spirits"/"by the ancestors"). Raw forms are kept
+	-- alongside the normalized ones for resilience, same as Voices/Paladin.lua.
+	-- ===================================================================
+	pragmatics = {
+		cooldownMessages = 6,
+		cooldownSeconds = 60,
+		intents = {
+			greeting = {
+				mode = "replace",
+				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "howdy", "sup", "well met", "hail" },
+				phrases = { "Good trail.", "Well met, hunter.", "Hail, trail companion.", "Quiet hunting to you." },
+			},
+			parting = {
+				mode = "replace",
+				triggers = { "bye", "goodbye", "see you", "see ya", "see you later", "cya", "later", "farewell", "until next time" },
+				phrases = { "Safe hunting.", "Good trail.", "May your aim be true.", "Keep downwind." },
+			},
+			greetingMorning = {
+				mode = "replace",
+				triggers = { "good morning", "good day" },
+				phrases = { "Good morning. The tracks are fresh.", "Up with the birds. Good hunting." },
+			},
+			greetingEvening = {
+				mode = "replace",
+				triggers = { "good evening", "good afternoon" },
+				phrases = { "Good evening. The prey comes out at dusk.", "Evening. Check your traps.", "Dusk's good hunting. You know it." },
+			},
+			greetingNight = {
+				mode = "replace",
+				triggers = { "good night", "night", "gn" },
+				phrases = { "Good night. The camp is yours to watch.", "Rest. We track at dawn.", "Bank the fire, mind the dark." },
+			},
+			whatNews = {
+				mode = "replace",
+				triggers = { "what news", "what tidings", "how fare you" },
+				phrases = { "What's the sign.", "Spotted something.", "What do you track.", "What's the quarry." },
+			},
+			smalltalk = {
+				mode = "replace",
+				triggers = { "how are you", "how are you today", "how are you doing", "how's it going", "how is it going", "hows it going", "what's up", "what is up", "whats up", "sup" },
+				phrases = { "Tracking well, and you.", "On the trail, steady.", "Fit and sharp-eyed.", "Good hunt lately.", "Steady on the trail, and yourself." },
+			},
+			niceMeet = {
+				mode = "replace",
+				triggers = { "nice to meet you", "pleased to meet you" },
+				phrases = { "Good to cross trails.", "Well met on the hunt.", "Glad to run with you.", "Welcome to the hunt.", "Well met, trail companion." },
+			},
+			agreement = {
+				mode = "replace",
+				triggers = { "yes", "yeah", "yep", "yup", "aye", "ok", "okay", "alright", "all right", "very well", "indeed", "sure" },
+				phrases = { "Yep.", "Aye.", "Sure thing." },
+			},
+			ofcourse = {
+				mode = "replace",
+				triggers = { "of course" },
+				phrases = { "Of course.", "Sure." },
+			},
+			agree = {
+				mode = "replace",
+				triggers = { "agreed", "agree", "same" },
+				phrases = { "Agreed.", "Same.", "Yep, same here." },
+			},
+			disagreement = {
+				mode = "replace",
+				triggers = { "no", "nope", "nah", "never", "no way", "not happening" },
+				phrases = { "Nope.", "No.", "Not happening." },
+			},
+			maybe = {
+				mode = "replace",
+				triggers = { "maybe", "could be", "not sure", "not certain" },
+				phrases = { "Maybe.", "Could be." },
+			},
+			really = {
+				mode = "replace",
+				triggers = { "really", "that so" },
+				phrases = { "Really?", "That so?" },
+			},
+			wow = {
+				mode = "replace",
+				triggers = { "wow", "whoa", "woah", "omg", "by the spirits", "by the ancestors" },
+				phrases = { "Well, would you look at that.", "Huh." },
+			},
+			damn = {
+				mode = "replace",
+				triggers = { "damn", "dammit", "curse it" },
+				phrases = { "Bah.", "Blast." },
+			},
+			ohno = {
+				mode = "replace",
+				triggers = { "oh no", "alas", "that's not good", "that is not good", "thats not good" },
+				phrases = { "Alas.", "That's not good." },
+			},
+			warning = {
+				mode = "replace",
+				triggers = { "watch out", "look out", "careful", "danger", "incoming", "inc", "they approach" },
+				phrases = { "Hold.", "Stop, quiet.", "Eyes open." },
+			},
+			go = {
+				mode = "replace",
+				triggers = { "go", "lets go", "let's go", "let us go", "lets move", "let's move", "let us move", "come on" },
+				phrases = { "Let's move.", "Come on.", "Move out, quietly." },
+			},
+			battlecry = {
+				mode = "replace",
+				triggers = { "attack", "charge", "fight" },
+				phrases = { "Loose!", "Take the shot!", "Sic 'em!" },
+			},
+			run = {
+				mode = "replace",
+				triggers = { "run", "fall back", "scatter" },
+				phrases = { "Run!", "Fall back to the tree line!", "Scatter!" },
+			},
+			whatever = {
+				mode = "replace",
+				triggers = { "whatever", "dont care", "don't care", "do not care" },
+				phrases = { "Whatever.", "Don't care." },
+			},
+			thanks = {
+				mode = "replace",
+				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm" },
+				phrases = { "Much obliged.", "Owe you one.", "Appreciate it." },
+			},
+			apology = {
+				mode = "replace",
+				triggers = { "sorry", "my bad", "my apologies", "apologies", "my fault" },
+				phrases = { "My mistake.", "No harm done." },
+			},
+			wait = {
+				mode = "replace",
+				triggers = { "wait", "hold on", "hold up", "one sec", "give me a sec" },
+				phrases = { "Wait.", "Hold up.", "Hold on a sec." },
+			},
+			brb = {
+				mode = "replace",
+				triggers = {
+					"brb", "afk",
+					"back shortly", "back in a moment", "back later", "back soon",
+					"i will return shortly", "i will return later", "i will return soon",
+				},
+				phrases = { "Back shortly, checking the traps.", "A moment, back soon.", "Stepping into the brush a moment." },
+			},
+			resources = {
+				mode = "replace",
+				triggers = { "low on mana", "oom", "no mana", "out of mana", "running low" },
+				phrases = { "Running low.", "Need a breather, low on mana." },
+			},
+			heal = {
+				mode = "replace",
+				triggers = { "heal me", "need healing", "i'm hurt", "i am hurt" },
+				phrases = { "Took a hit, heal me.", "Need patching up.", "I'm hurt, healer." },
+			},
+			readyCheck = {
+				mode = "replace",
+				triggers = { "ready", "im ready", "i am ready", "ready check" },
+				phrases = { "Ready.", "Bow's ready.", "Locked on, ready." },
+			},
+			idk = {
+				mode = "replace",
+				triggers = { "idk", "i dont know", "i don't know", "i do not know", "dunno" },
+				phrases = { "Couldn't tell you.", "No idea.", "Lost the trail on that one." },
+			},
+			lol = {
+				mode = "replace",
+				triggers = { "lol", "lmao", "haha", "hahaha", "rofl" },
+				phrases = { "Heh.", "Ha.", "*chuckles*" },
+			},
+			wp = {
+				mode = "replace",
+				triggers = { "wp", "well played", "good game", "gg" },
+				phrases = { "Good hunting.", "Clean kill.", "Well shot.", "Nice work out there." },
+			},
+			nice = {
+				mode = "replace",
+				triggers = { "nice", "nice shot", "good shot" },
+				phrases = { "Nice shot.", "Good hunting.", "Clean.", "Not bad." },
+			},
+			where = {
+				mode = "replace",
+				triggers = { "where", "where are you", "where is everyone", "where'd everyone go", "wheres everyone" },
+				phrases = { "Where are you?", "Where'd everyone go?" },
+			},
+			follow = {
+				mode = "replace",
+				triggers = { "follow me", "follow", "this way" },
+				phrases = { "Follow me.", "Stay on my tracks.", "This way." },
+			},
+			omw = {
+				mode = "replace",
+				triggers = { "omw", "on my way" },
+				phrases = { "On my way.", "Tracking to you." },
+			},
+			wb = {
+				mode = "replace",
+				triggers = { "wb", "welcome back" },
+				phrases = { "Welcome back.", "Good, you're back." },
+			},
+			welcome = {
+				mode = "replace",
+				triggers = { "welcome", "np", "no problem" },
+				phrases = { "Welcome.", "Welcome to the hunt." },
+			},
+			goodluck = {
+				mode = "replace",
+				triggers = { "good luck", "goodluck" },
+				phrases = { "Good hunting.", "Good luck out there." },
+			},
+			gtg = {
+				mode = "replace",
+				triggers = { "gtg", "got to go", "gotta go" },
+				phrases = { "Gotta go.", "Trail's calling, I'm off." },
+			},
+			why = {
+				mode = "replace",
+				triggers = { "why", "why's that", "whys that", "what for" },
+				phrases = { "Why?", "Why's that?", "What for?" },
+			},
+			what = {
+				mode = "replace",
+				triggers = { "what", "what now" },
+				phrases = { "What?", "What'd you spot?", "What now?" },
+			},
+			howlong = {
+				mode = "replace",
+				triggers = { "how long", "how much longer" },
+				phrases = { "How long?", "How long do we wait in the brush?" },
+			},
+			who = {
+				mode = "replace",
+				triggers = { "who", "who's that", "who is that", "whos that", "who's out there", "who is out there" },
+				phrases = { "Who's that?", "Who's out there?" },
+			},
+			anyone = {
+				mode = "replace",
+				triggers = { "anyone", "anyone out there", "anyone there" },
+				phrases = { "Anyone out there?", "Anyone?" },
+			},
+			careful = {
+				mode = "replace",
+				triggers = { "behind", "behind you" },
+				phrases = { "Behind you." },
+			},
+			annoyed = {
+				mode = "prefix",
+				triggers = { "ugh", "argh", "grr", "bah" },
+				phrases = { "Bah, " },
+			},
+			flavorOpener = {
+				mode = "prefix",
+				sentenceTypes = { statement = true },
+				phrases = { "Trail says, ", "Mark it, " },
+			},
+			flavorCloser = {
+				mode = "suffix",
+				sentenceTypes = { statement = true },
+				phrases = { ", keep your eyes open.", ", that's the sign of it." },
+			},
+		},
+	},
+
+	hooks = {
+		addressForTarget = {
+			female = { brother = "sister" },
+			male = { sister = "brother" },
+		},
+	},
 })

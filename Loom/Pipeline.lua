@@ -299,6 +299,14 @@ end
 ---------------------------------------------------------------------------
 local flavorState = {}
 
+-- Test/debug hook: force a voice's cooldown-gated flavor (pragmatics prefix/suffix intents) to
+-- be immediately eligible again, bypassing cooldownMessages/cooldownSeconds. Useful in tests
+-- that need to deterministically exercise flavor in a tight loop right after other voices (or
+-- an earlier smoke-loop over the same voice) have already primed/exhausted its cooldown state.
+function E.ResetFlavorCooldown(key)
+  flavorState[key] = { messagesSince = math.huge, lastTime = 0 }
+end
+
 local function nowTime()
   if type(time) == "function" then return time() end
   if os and os.time then return os.time() end

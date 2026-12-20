@@ -733,12 +733,19 @@ do
   local nightelfHorde = E.Speak("nightelf", "heavy", "I hate the horde.", 255, { ic = false })
   check("nightelf no doubled article: " .. nightelfHorde, not nightelfHorde:lower():find("the the horde"), nightelfHorde)
 
+  -- Earlier smoke-loops already called E.Speak on every voice 30x per sample, which can
+  -- prime/exhaust a V2 voice's wall-clock cooldown-gated flavor state before this dedicated
+  -- block runs; reset it so this test reliably exercises the preface regardless of run order.
+  -- The migrated voice now rolls among several devout prefaces (not just the old unconditional
+  -- "By the Light,"), so this checks that SOME statement-type flavor preface fires and that it
+  -- never mangles the capital "I" in "I shall mend you.", rather than hardcoding one phrase.
+  if E.ResetFlavorCooldown then E.ResetFlavorCooldown("paladin") end
   local sawPreface = false
   for _ = 1, 200 do
     local out = E.Speak("paladin", "heavy", "I will heal you.", 255, { ic = false, extras = true })
-    if out:find("^By the Light, ") then
+    if not out:find("^I ") and not out:find("^Aye") then
       sawPreface = true
-      check("paladin preface keeps capital I: " .. out, out:find("^By the Light, I ") ~= nil, out)
+      check("paladin preface keeps capital I: " .. out, out:find(" I ") ~= nil or out:find(" I$") ~= nil, out)
     end
   end
   check("paladin preface exercised at least once", sawPreface)
