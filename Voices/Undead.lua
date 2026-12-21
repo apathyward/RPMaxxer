@@ -1,590 +1,967 @@
--- Forsaken. Three ways of speaking:
---   normal       - locked jaw: a stiff, rasping voice where some longer words come out squeezed ("Thenks for the help. Nngh.")
---   thick        - Gutterspeak: no tongue to shape a sound, so t and d hit bone and click. Short, clipped, readable.
---   apothecary   - Royal Apothecary Society: precise, courteous, faintly sinister; the s hisses.
--- Gutterspeak is this addon's own invention, not official lore.
 local _, ns = ...
 local E = ns.Loom
 
----------------------------------------------------------------------------
--- normal: locked jaw
----------------------------------------------------------------------------
-local function jaw(w)
-  local out, i, n = {}, 1, #w
-  while i <= n do
-    local c3, c2, c1 = w:sub(i, i + 2):lower(), w:sub(i, i + 1):lower(), w:sub(i, i):lower()
-    local rep, len
-    if c3 == "igh" then rep, len = "ey", 3
-    elseif c2 == "ou" then rep, len = "uu", 2
-    elseif c1 == "a" then rep, len = "e", 1
-    elseif c1 == "o" then rep, len = "u", 1 end
-    if rep then
-      if w:sub(i, i):find("%u") then rep = rep:sub(1, 1):upper() .. rep:sub(2) end
-      out[#out + 1] = rep
-      i = i + len
-    else
-      out[#out + 1] = w:sub(i, i)
-      i = i + 1
-    end
-  end
-  local r = table.concat(out)
-  if #w > 1 and w == w:upper() then r = r:upper() end
-  return r
+-- Forsaken voice, rewritten on the declarative Pipeline engine (see Loom/Pipeline.lua).
+-- Five ways of speaking (level ids are the engine's; see levelNotes at the bottom):
+--   light       - locked jaw: a stiff, rasping voice where some longer words come out squeezed
+--                 ("Thenks for the help. Nngh."): a->e, o->u, ou->uu, igh->ey, the odd stammer.
+--   heavy       - Gutterspeak: no tongue to shape a sound, so t and d hit bone and click
+--                 (t -> tk, d -> dk). Short, clipped, readable: articles and linking verbs drop.
+--   apothecary  - Royal Apothecary Society: precise, courteous, faintly sinister; the s hisses.
+--   scourge     - thrall-speech: the hive-mind "we/our/us", cold commands, no sound-shifts.
+--   lich        - haughty overlord: singular, proud "I", condescending toward mortals, no sound-shifts.
+-- Gutterspeak is this addon's own invention, not official lore.
+-- Level-gating note: phonology/syntax `minLevel` is a rank filter (everything at or above it), which
+-- cannot single out one level in a five-level voice, so level-specific rules carry a per-level
+-- `replace` ("%0" = leave the match as is) instead.
+
+local LEVELS = { "light", "heavy", "apothecary", "scourge", "lich" }
+
+-- One value per level, in levelOrder; omitted levels reuse the light value.
+local function L(light, heavy, apothecary, scourge, lich)
+	return { light = light, heavy = heavy or light, apothecary = apothecary or light, scourge = scourge or light, lich = lich or light }
 end
 
-local strains = { "Nngh.", "Mmf.", "Hkk.", "Tss.", "Hmmf.", "Grrk.", "Nngh-nngh.", "Kkh." }
+-- A rule that only fires at the named level(s); every other level gets the no-op "%0".
+local function only(levels, repl)
+	if type(levels) == "string" then levels = { levels } end
+	local t = {}
+	for _, id in ipairs(LEVELS) do t[id] = "%0" end
+	for _, id in ipairs(levels) do t[id] = repl end
+	return t
+end
 
--- Locked-jaw questions and exclamations stay short rasps; suggestions are floated plainly.
-local normalStyles = {
-  question = { tail = { "Nngh?" }, chance = 0.2 },
-  exclamation = { tail = { "Nngh!" }, chance = 0.2 },
-  suggestive = { lead = { "perhaps we" }, chance = 0.2 },
-}
+---------------------------------------------------------------------------
+-- Greetings and partings per level.
+---------------------------------------------------------------------------
+local HELLO = L(
+	{ "ah, hello", "greetings, still-breathing one", "hello, hello", "well, well. hello", "ah, a visitor. how nice" },
+	{ "tk, hello", "hello, tk", "tk. you", "nngh, hello", "tk, visitor" },
+	{ "ah, welcome", "ah, a visitor", "welcome, colleague", "do come in", "ah, a fresh specimen approaches" },
+	{ "you stand before the will", "another vessel presents itself", "we see you, flesh", "approach. you are seen", "the will acknowledges you" },
+	{ "ah, a mortal approaches my domain", "rise. I permit this audience", "you stand before the deathless. how quaint", "well. someone still draws breath to greet me", "kneel not. I merely indulge your presence today" })
+local BYE = L(
+	{ "farewell, for now", "until we meet again... if you live", "do not die before I return", "farewell", "go on, then, before you rot here" },
+	{ "farewell, tk", "tk, gone", "do not die, tk", "tk, go" },
+	{ "do try not to expire before we meet again", "until our next consultation", "do mind the fumes on your way out", "do write if you survive the week" },
+	{ "return to your place", "the will releases you for now", "go. the will may call again", "until the will calls again", "depart. you remain claimed" },
+	{ "go. immortality does not wait on farewells", "flee back to your short little life", "until I will it otherwise, you are dismissed", "run along. eternity has no patience for goodbyes", "depart. I have conquered more pressing matters" })
+local MORNING = L(
+	{ "morning. not that it matters to the dead", "good morning, such as it is" },
+	{ "tk, morning", "morning, tk" },
+	{ "good morning. the specimens are fresh" },
+	{ "another day in service to the will", "morning changes nothing. proceed" },
+	{ "another dawn you were fortunate to see", "morning again. I have not slept in centuries, nor needed to" })
+local EVENING = L(
+	{ "good evening. my favorite hour" },
+	{ "tk, evening" },
+	{ "good evening. the laboratory is quiet at this hour" },
+	{ "the hour turns. the will does not", "evening. the work continues" },
+	{ "the evening suits me. darkness flatters the deathless", "evening falls. I merely allow it" })
+local NIGHT = L(
+	{ "good night. sleep is for the living", "rest, breather" },
+	{ "tk, night", "night, tk. rest" },
+	{ "good night. do try to keep breathing", "rest well, colleague. I shall be working" },
+	{ "rest, if your flesh requires it", "sleep. we do not", "night. the will keeps watch" },
+	{ "sleep well, mortal. I shall still be here come morning", "rest. I shall outlast the night" })
+local WHATNEWS = L(
+	{ "what news from the grave", "what stirs the dust", "nngh, what is it", "what troubles the dead", "what brings you here" },
+	{ "what news", "tk, what is it", "what stirs", "what troubles you", "speak" },
+	{ "what experiments occupy you", "what research troubles you", "what have you discovered", "what business brings you", "what fascinating findings have you" },
+	{ "what does the will need to know", "report", "speak. what has changed", "what has the flesh observed", "what disturbs the quiet" },
+	{ "report to me. I am listening for now", "speak your news. I may find it worthy", "tell me something worthy of my attention", "what troubles you reaches my ears eventually anyway", "speak, and be brief" })
+local HOWARE = L(
+	{ "still standing, and you", "nngh, still upright", "no worse than yesterday", "the flesh holds, for now", "still shambling along" },
+	{ "still standing", "nngh, upright", "no worse", "tk, holding together", "still here" },
+	{ "and how are your humors today", "I trust you are in good health", "how fare your specimens", "are you keeping well, colleague", "how progresses your research" },
+	{ "this vessel endures", "we endure as commanded", "our service continues", "unbroken for now", "the will sustains us" },
+	{ "magnificent as ever. And you", "I have never been better. I am incapable of being otherwise", "death agreed with me centuries ago", "flawless, as always. your turn, mortal", "eternal, as I intend to remain" })
+local HOWARE_TODAY = L(
+	{ "still standing today", "nngh, still upright today", "no worse than yesterday", "the flesh holds today", "still shambling along today" },
+	{ "still standing", "nngh, upright today", "no worse today", "tk, holding together today", "still here today" },
+	{ "I trust you are in good health today", "and how are your humors this day", "how fare your specimens today", "are you keeping well today, colleague", "how progresses your research today" },
+	HOWARE.scourge, HOWARE.lich)
+local HOWARE_DOING = L(
+	{ "still standing", "nngh, still upright", "no worse than yesterday", "the flesh holds, for now", "still shambling along" },
+	HOWARE.heavy,
+	{ "how fare your humors", "I trust you are in good health", "how fare your specimens", "are you keeping well, colleague", "how progresses your research" },
+	HOWARE.scourge, HOWARE.lich)
+local NICE_MEET = L(
+	{ "welcome to the ranks of the dead", "nngh, another soul", "a cold welcome to you", "welcome, newly risen", "glad to add you to our number" },
+	{ "welcome, tk", "tk, another soul", "welcome to the dead", "glad for you", "tk, well met" },
+	{ "a pleasure, colleague", "how fascinating, a new acquaintance", "splendid, a new colleague", "ah, a fresh mind to study", "delighted, truly" },
+	{ "you are noted", "another vessel is accounted for", "welcome to the fold", "you have been seen", "the will takes note of you" },
+	{ "a new mortal to remember, however briefly", "how charming. I shall try to recall your name", "noted. you are now acquainted with greatness", "delighted, in the manner the deathless allow themselves", "welcome. you may admire me now" })
+local MY_NAME = L(
+	{ "they used to call me", "in life I was called", "my name once was", "they knew me as", "I was called" },
+	{ "they called me", "once named", "tk, called me", "known as", "they knew me as" },
+	{ "I go by the name", "you may address me as", "my designation is", "I am known in the Society as", "call me" },
+	{ "we are called", "our name is", "we bear the name", "we answer to", "we are known as" },
+	{ "they once called me", "in my former life I answered to", "history remembers me as", "I permit you to call me", "lesser tongues once knew me as" })
 
--- A few common sayings get swapped whole before the jaw mangles them further.
--- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
--- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+---------------------------------------------------------------------------
+-- Everyday replies per level (the short things players actually type). Light, heavy and apothecary
+-- share one table; scourge and lich each have their own.
+---------------------------------------------------------------------------
 local everyday = {
-  _tails = { ", living one", ", for what it is worth" },
-  yes = { "yes", "yesss", "it is so" },
-  no = { "no", "never", "the dead say no" },
-  ok = { "very well", "as you wish", "so be it" },
-  nice = { "how delightful", "splendid, in a rotting sort of way", "most pleasing", "good, good" },
-  laugh = { "heh heh", "*rattling laugh*", "hah, how droll" },
-  careful = { "mind yourself, breather", "careful, the dead are watching", "watch your step" },
-  behind = { "behind you, breather" },
-  heal = { "mend me, if the dead can be mended", "i am coming apart, heal me", "stitch me back together" },
-  mana = { "my power ebbs", "i run dry" },
-  back = { "i have returned", "back from the grave, again" },
-  brb = { "back shortly, do not rot while i am gone", "a moment, the grave calls" },
-  afk = { "stepping away, do not touch my bones", "away a moment" },
-  wp = { "well done, for the living", "well fought", "you did not die, impressive", "adequate" },
-  yw = { "think nothing of it", "the dead ask nothing" },
-  idk = { "i do not know", "the grave keeps its secrets" },
-  agree = { "agreed", "the dead concur", "as do i" },
-  maybe = { "perhaps", "who can say" },
-  ofcourse = { "of course", "naturally" },
-  noway = { "never", "not in this unlife" },
-  really = { "is that so?", "truly?" },
-  wow = { "my, my", "how... unexpected" },
-  damn = { "curses", "rot and ruin", "nngh" },
-  ohno = { "oh dear", "this bodes ill" },
-  stop = { "stop", "hold, breather" },
-  go = { "come along", "move, the dead do not wait", "onward" },
-  attack = { "kill them", "tear them apart", "for the dark lady" },
-  run = { "flee", "run, if you still have legs", "fall back" },
-  whatever = { "it matters little to the dead", "as you like" },
-  friend = { "friend", "breather", "kinsman", "kinswoman" },
-  friends = { "everyone", "the living and the dead" },
-  please = { "please", "if you would be so kind" },
-  wait = { "wait", "patience, the dead have time", "a moment" },
-  help = { "aid me", "help, if you have a heart" },
-  ready = { "ready", "the dead are ready", "i am prepared" },
-  where = { "where are you?", "where have you all gone?" },
-  follow = { "follow me, if you dare", "this way" },
-  omw = { "i am coming", "shambling your way" },
-  inc = { "they come", "incoming, breathers" },
-  sorry = { "forgive me", "my apologies, such as they are" },
-  wb = { "welcome back to the land of the dead", "you return" },
-  welcome = { "welcome, breather", "welcome to the forsaken" },
-  goodluck = { "may the shadow keep you", "good fortune, you will need it" },
-  gtg = { "i must go", "the dark lady calls" },
-  fight = { "to battle", "let us fight" },
-  why = { "why?", "why indeed?", "and why would that be?" },
-  what = { "what?", "what now?", "what is it, living one?" },
-  howlong = { "how long?", "how long? i have all eternity, but still" },
-  who = { "who is that?", "who disturbs me?" },
-  anyone = { "anyone there?", "is anyone there, living or otherwise?" },
-  thanks = { "my thanks", "you have my gratitude" },
+	_tails = { ", living one", ", for what it is worth" },
+	yes = { "yes", "yesss", "it is so" },
+	no = { "no", "never", "the dead say no" },
+	ok = { "very well", "as you wish", "so be it" },
+	nice = { "how delightful", "splendid, in a rotting sort of way", "most pleasing", "good, good" },
+	laugh = { "heh heh", "*rattling laugh*", "hah, how droll" },
+	careful = { "mind yourself, breather", "careful, the dead are watching", "watch your step" },
+	behind = { "behind you, breather" },
+	heal = { "mend me, if the dead can be mended", "i am coming apart, heal me", "stitch me back together" },
+	mana = { "my power ebbs", "i run dry" },
+	back = { "i have returned", "back from the grave, again" },
+	brb = { "back shortly, do not rot while i am gone", "a moment, the grave calls" },
+	afk = { "stepping away, do not touch my bones", "away a moment" },
+	wp = { "well done, for the living", "well fought", "you did not die, impressive", "adequate" },
+	yw = { "think nothing of it", "the dead ask nothing" },
+	idk = { "i do not know", "the grave keeps its secrets" },
+	agree = { "agreed", "the dead concur", "as do i" },
+	maybe = { "perhaps", "who can say" },
+	ofcourse = { "of course", "naturally" },
+	noway = { "never", "not in this unlife" },
+	really = { "is that so?", "truly?" },
+	wow = { "my, my", "how... unexpected" },
+	damn = { "curses", "rot and ruin", "nngh" },
+	ohno = { "oh dear", "this bodes ill" },
+	stop = { "stop", "hold, breather" },
+	go = { "come along", "move, the dead do not wait", "onward" },
+	attack = { "kill them", "tear them apart", "for the dark lady" },
+	run = { "flee", "run, if you still have legs", "fall back" },
+	whatever = { "it matters little to the dead", "as you like" },
+	friend = { "friend", "breather", "kinsman", "kinswoman" },
+	friends = { "everyone", "the living and the dead" },
+	please = { "please", "if you would be so kind" },
+	wait = { "wait", "patience, the dead have time", "a moment" },
+	help = { "aid me", "help, if you have a heart" },
+	ready = { "ready", "the dead are ready", "i am prepared" },
+	where = { "where are you?", "where have you all gone?" },
+	follow = { "follow me, if you dare", "this way" },
+	omw = { "i am coming", "shambling your way" },
+	inc = { "they come", "incoming, breathers" },
+	sorry = { "forgive me", "my apologies, such as they are" },
+	wb = { "welcome back to the land of the dead", "you return" },
+	welcome = { "welcome, breather", "welcome to the forsaken" },
+	goodluck = { "may the shadow keep you", "good fortune, you will need it" },
+	gtg = { "i must go", "the dark lady calls" },
+	fight = { "to battle", "let us fight" },
+	why = { "why?", "why indeed?", "and why would that be?" },
+	what = { "what?", "what now?", "what is it, living one?" },
+	howlong = { "how long?", "how long? i have all eternity, but still" },
+	who = { "who is that?", "who disturbs me?" },
+	anyone = { "anyone there?", "is anyone there, living or otherwise?" },
+	thanks = { "my thanks", "you have my gratitude" },
 }
--- Greetings and partings in this voice's own idiom. They go first in the table so they win
--- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local normalHello = { "ah, hello", "greetings, still-breathing one", "hello, hello", "well, well. hello", "ah, a visitor. how nice" }
-local normalBye = { "farewell, for now", "until we meet again... if you live", "do not die before I return", "farewell", "go on, then, before you rot here" }
-local normalMorning, normalEvening, normalNight = { "morning. not that it matters to the dead", "good morning, such as it is" }, { "good evening. my favorite hour" }, { "good night. sleep is for the living", "rest, breather" }
-local normalWhatNews = { "what news from the grave", "what stirs the dust", "nngh, what is it", "what troubles the dead", "what brings you here" }
-local commonNormal = E.Compile(E.Everyday(everyday, {
-  { "you all", { "all of you", "you living", "the lot of you" } }, -- yall / y'all / you guys arrive here as "you all"
-  { "hello there", normalHello }, { "hello", normalHello }, { "hi there", normalHello }, { "hi", normalHello }, { "hiya", normalHello }, { "hey there", normalHello }, { "hey", normalHello }, { "howdy", normalHello }, { "yo", normalHello }, { "greetings", normalHello }, { "hail", normalHello }, { "ho", normalHello }, { "well met", normalHello },
-  { "goodbye", normalBye }, { "bye", normalBye }, { "farewell", normalBye }, { "see you later", normalBye }, { "see you", normalBye }, { "until next time", normalBye }, { "cya", normalBye },
-  { "good morning", normalMorning }, { "good day", normalMorning }, { "good evening", normalEvening }, { "good afternoon", normalEvening }, { "good night", normalNight },
-  { "what news", normalWhatNews }, { "how fare you", normalWhatNews },
-  { "how are you", { "still standing, and you", "nngh, still upright", "no worse than yesterday", "the flesh holds, for now", "still shambling along" } },
-  { "how are you today", { "still standing today", "nngh, still upright today", "no worse than yesterday", "the flesh holds today", "still shambling along today" } },
-  { "how are you doing", { "still standing", "nngh, still upright", "no worse than yesterday", "the flesh holds, for now", "still shambling along" } },
-  { "how's it going", { "still standing", "nngh, still upright", "no worse than yesterday", "the flesh holds, for now", "still shambling along" } },
-  { "what's up", { "what news from the grave", "what stirs the dust", "nngh, what is it", "what troubles the dead", "what brings you here" } },
-  { "nice to meet you", { "welcome to the ranks of the dead", "nngh, another soul", "a cold welcome to you", "welcome, newly risen", "glad to add you to our number" } },
-  { "pleased to meet you", { "welcome to the ranks of the dead", "nngh, another soul", "a cold welcome to you", "welcome, newly risen", "glad to add you to our number" } },
-  { "my name is", { "they used to call me", "in life I was called", "my name once was", "they knew me as", "I was called" } },
-  { "secret", "buried truth" }, { "rumor", "whisper from the grave" }, { "alive", "still breathing" },
-  { "strange", "unnatural" }, { "excuse me", "pardon the intrusion" },
-}))
-
-local function stutter(s)
-  local words = {}
-  for pos, w in s:gmatch("()(%a%a%a+)") do
-    local before = s:sub(pos - 1, pos - 1)
-    if before ~= "'" and w:find("^[b-df-hj-np-tv-zB-DF-HJ-NP-TV-Z]") then words[#words + 1] = { pos, w } end
-  end
-  if #words == 0 then return s end
-  local p = E.Pick(words)
-  local first = p[2]:sub(1, 1)
-  local again = p[2]:find("%l") and first:lower() or first
-  return s:sub(1, p[1] - 1) .. first .. "-" .. again .. s:sub(p[1] + 1)
-end
-
-local function normalSpeech(text, ctx, kind)
-  local t = E.Apply(text, commonNormal)
-  t = E.Apply(t, E.Nicknames("undead"))
-  -- only some longer words get squeezed, so the line stays easy to read
-  local s = E.MapWords(t, function(w)
-    if #w >= 4 and math.random() < 0.22 then return jaw(w) end
-  end)
-  if ctx.extras then s = E.ApplySentenceStyle(s, kind, normalStyles) end
-  if ctx.extras then
-    if math.random() < 0.3 then s = stutter(s) end
-    if math.random() < 0.3 then
-      if not E.EndsWithMark(s) then s = s .. "." end
-      s = s .. " " .. E.Pick(strains)
-    end
-  end
-  return s
-end
-
----------------------------------------------------------------------------
--- thick: Gutterspeak
--- Words stay recognisable. Connecting words are dropped, "I" becomes "me", and the first and last
--- tongue stop in a word (t, d, th) is struck against the teeth: t -> tk, d -> dk.
----------------------------------------------------------------------------
--- Greetings and partings in this voice's own idiom. They go first in the table so they win
--- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local thickHello = { "tk, hello", "hello, tk", "tk. you", "nngh, hello", "tk, visitor" }
-local thickBye = { "farewell, tk", "tk, gone", "do not die, tk", "tk, go" }
-local thickMorning, thickEvening, thickNight = { "tk, morning", "morning, tk" }, { "tk, evening" }, { "tk, night", "night, tk. rest" }
-local clipped = E.Compile(E.Everyday(everyday, {
-  { "hello there", thickHello }, { "hello", thickHello }, { "hi there", thickHello }, { "hi", thickHello }, { "hiya", thickHello }, { "hey there", thickHello }, { "hey", thickHello }, { "howdy", thickHello }, { "yo", thickHello }, { "greetings", thickHello }, { "hail", thickHello }, { "ho", thickHello }, { "well met", thickHello },
-  { "goodbye", thickBye }, { "bye", thickBye }, { "farewell", thickBye }, { "see you later", thickBye }, { "see you", thickBye }, { "until next time", thickBye }, { "cya", thickBye },
-  { "good morning", thickMorning }, { "good day", thickMorning }, { "good evening", thickEvening }, { "good afternoon", thickEvening }, { "good night", thickNight },
-  { "hello", "tk, hello" }, { "hi", "tk, hi" }, { "goodbye", "farewell, tk" },
-  { "how are you", { "still standing", "nngh, upright", "no worse", "tk, holding together", "still here" } },
-  { "how are you today", { "still standing", "nngh, upright today", "no worse today", "tk, holding together today", "still here today" } },
-  { "how are you doing", { "still standing", "nngh, upright", "no worse", "tk, holding together", "still here" } },
-  { "how's it going", { "still standing", "nngh, upright", "no worse", "tk, holding together", "still here" } },
-  { "what's up", { "what news", "tk, what is it", "what stirs", "what troubles you", "speak" } },
-  { "what is up", { "what news", "tk, what is it", "what stirs", "what troubles you", "speak" } },
-  { "nice to meet you", { "welcome, tk", "tk, another soul", "welcome to the dead", "glad for you", "tk, well met" } },
-  { "pleased to meet you", { "welcome, tk", "tk, another soul", "welcome to the dead", "glad for you", "tk, well met" } },
-  { "my name is", { "they called me", "once named", "tk, called me", "known as", "they knew me as" } },
-  { "i am", "me" }, { "i'm", "me" }, { "i", "me" }, { "my", "me" }, { "we are", "we" },
-  { "the", "" }, { "a", "" }, { "an", "" }, { "is", "" }, { "are", "" }, { "am", "" }, { "was", "" },
-  { "were", "" }, { "to", "" }, { "of", "" },
-}))
-
-local clicks = { "*click*", "*clack*", "*clickety-clack*", "*tk-tk*", "*rattle*", "*clack-clack*" }
-
--- Gutterspeak stays clipped: a question gets a click, a suggestion stays terse.
-local thickStyles = {
-  question = { tail = { "*tk-tk?*" }, chance = 0.2 },
-  suggestive = { lead = { "tk, we" }, chance = 0.2 },
-}
-
-local function gutter(w)
-  if #w < 3 then return nil end
-  local lw = w:lower()
-  local spots = {}
-  local i = 1
-  while i <= #lw do
-    local c2, c = lw:sub(i, i + 1), lw:sub(i, i)
-    if c2 == "th" then spots[#spots + 1] = { i, 2, "tk" }; i = i + 2
-    elseif c == "t" or c == "d" then spots[#spots + 1] = { i, 1, c .. "k" }; i = i + 1
-    else i = i + 1 end
-  end
-  if #spots == 0 then return nil end
-  local picks = {}
-  for _, sp in ipairs(spots) do
-    local last = picks[#picks]
-    if not last or sp[1] - last[1] >= 3 then picks[#picks + 1] = sp end
-    if #picks >= (#w >= 8 and 2 or 3) then break end
-  end
-  if #w < 4 then picks = { spots[1] } end
-  local out, at = {}, 1
-  for _, p in ipairs(picks) do
-    out[#out + 1] = w:sub(at, p[1] - 1)
-    local rep = p[3]
-    if w:sub(p[1], p[1]):find("%u") then rep = rep:sub(1, 1):upper() .. rep:sub(2) end
-    out[#out + 1] = rep
-    at = p[1] + p[2]
-  end
-  out[#out + 1] = w:sub(at)
-  return table.concat(out)
-end
-
-local function thickSpeech(text, ctx, kind)
-  local s = E.Apply(E.Apply(text, E.Uncontract), clipped)
-  s = E.Apply(s, E.Nicknames("undead"))
-  -- no lips or tongue: the vowels flatten on longer words as well as the clicks
-  s = E.MapWords(s, function(w)
-    if #w >= 5 and #w <= 7 and math.random() < 0.3 then return jaw(w) end
-  end)
-  s = E.MapWords(s, gutter)
-  s = s:gsub("%s%s+", " ")
-  if ctx.extras then s = E.ApplySentenceStyle(s, kind, thickStyles) end
-  if ctx.extras then
-    if math.random() < 0.5 then
-      local spots = {}
-      for b in s:gmatch("[,%.!%?]+%s+()") do spots[#spots + 1] = b end
-      if #spots > 0 then
-        local p = E.Pick(spots)
-        s = s:sub(1, p - 1) .. E.Pick(clicks) .. " " .. s:sub(p)
-      end
-    end
-    if math.random() < 0.8 then
-      if not E.EndsWithMark(s) then s = s .. "." end
-      s = s .. " " .. E.Pick(clicks)
-    end
-  end
-  return s
-end
-
----------------------------------------------------------------------------
--- apothecary: Royal Apothecary Society
----------------------------------------------------------------------------
--- Greetings and partings in this voice's own idiom. They go first in the table so they win
--- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local apothHello = { "ah, welcome", "ah, a visitor", "welcome, colleague", "do come in", "ah, a fresh specimen approaches" }
-local apothBye = { "do try not to expire before we meet again", "until our next consultation", "do mind the fumes on your way out", "do write if you survive the week" }
-local apothMorning, apothEvening, apothNight = { "good morning. the specimens are fresh" }, { "good evening. the laboratory is quiet at this hour" }, { "good night. do try to keep breathing", "rest well, colleague. I shall be working" }
-local apothecary = E.Compile(E.Everyday(everyday, {
-  { "hello there", apothHello }, { "hello", apothHello }, { "hi there", apothHello }, { "hi", apothHello }, { "hiya", apothHello }, { "hey there", apothHello }, { "hey", apothHello }, { "howdy", apothHello }, { "yo", apothHello }, { "greetings", apothHello }, { "hail", apothHello }, { "ho", apothHello }, { "well met", apothHello },
-  { "goodbye", apothBye }, { "bye", apothBye }, { "farewell", apothBye }, { "see you later", apothBye }, { "see you", apothBye }, { "until next time", apothBye }, { "cya", apothBye },
-  { "good morning", apothMorning }, { "good day", apothMorning }, { "good evening", apothEvening }, { "good afternoon", apothEvening }, { "good night", apothNight },
-  { "hello there", "ah, welcome" }, { "hello", "ah, welcome" }, { "hi", "ah, welcome" }, { "hey", "ah, welcome" },
-  { "goodbye", "do try not to expire before we meet again" }, { "farewell", "until our next consultation" },
-  { "yes", "yesss" }, { "no problem", "no trouble at all" }, { "no", "I think not" }, { "thank you", "most kind" }, { "thanks", "most kind" },
-  { "please", "if you would be so kind" }, { "sorry", "my regrets" },
-  { "how are you", { "and how are your humors today", "I trust you are in good health", "how fare your specimens", "are you keeping well, colleague", "how progresses your research" } },
-  { "how are you today", { "I trust you are in good health today", "and how are your humors this day", "how fare your specimens today", "are you keeping well today, colleague", "how progresses your research today" } },
-  { "how are you doing", { "how fare your humors", "I trust you are in good health", "how fare your specimens", "are you keeping well, colleague", "how progresses your research" } },
-  { "how's it going", { "how fare your humors", "I trust you are in good health", "how fare your specimens", "are you keeping well, colleague", "how progresses your research" } },
-  { "what's up", { "what experiments occupy you", "what research troubles you", "what have you discovered", "what business brings you", "what fascinating findings have you" } },
-  { "what is up", { "what experiments occupy you", "what research troubles you", "what have you discovered", "what business brings you", "what fascinating findings have you" } },
-  { "nice to meet you", { "a pleasure, colleague", "how fascinating, a new acquaintance", "splendid, a new colleague", "ah, a fresh mind to study", "delighted, truly" } },
-  { "pleased to meet you", { "a pleasure, colleague", "how fascinating, a new acquaintance", "splendid, a new colleague", "ah, a fresh mind to study", "delighted, truly" } },
-  { "my name is", { "I go by the name", "you may address me as", "my designation is", "I am known in the Society as", "call me" } },
-  { "friend", "colleague" }, { "friends", "colleagues" }, { "enemy", "test subject" }, { "enemies", "test subjects" },
-  { "people", "subjects", chance = 0.5 }, { "kill", "dispatch" }, { "die", "expire" }, { "dies", "expires" },
-  { "dead", "deceased" }, { "sick", "afflicted" }, { "medicine", "remedy" }, { "poison", "tincture" },
-  { "plague", "the Blight" }, { "great", "splendid" }, { "awesome", "marvelous" },
-  { "idea", "hypothesis" }, { "try", "attempt" }, { "wait", "be patient" },
-  { "secret", "classified research" }, { "corpse", "specimen" }, { "disease", "affliction" }, { "cure", "treatment" },
-  { "laugh", { "*a delighted cackle*", "oh, splendid madness", "*unsettling giggle*" } },
-}))
-
-local function hissWords(w)
-  if #w > 3 and math.random() < 0.12 and w:find("s", 2, true) and not w:find("ss", 1, true) then
-    local at = w:match("^.*()s")
-    return w:sub(1, at) .. w:sub(at)
-  end
-end
-
-local openers = { "Ah.", "Mmm.", "Fascinating.", "Splendid.", "Oh, how delicious.", "*gleeful cackle*" }
-local closers = { "How fascinating.", "For science.", "Marvelous.", "The Dark Lady watches.", "The possibilities are endless.", "Simply delightful work." }
-
--- Precise and faintly sinister: questions are probing, exclamations relished, suggestions proposed.
-local apothecaryStyles = {
-  question = { lead = { "pray, tell me," }, chance = 0.2 },
-  exclamation = { tail = { "How fascinating.", "For science." }, chance = 0.2 },
-  suggestive = { lead = { "I propose we", "let us, for science," }, chance = 0.2 },
-}
-
-local function apothecarySpeech(text, ctx, kind)
-  local s = E.Apply(text, E.Uncontract)
-  s = E.Apply(s, apothecary)
-  s = E.Apply(s, E.Nicknames("undead"))
-  s = E.MapWords(s, hissWords)
-  if ctx.extras then s = E.ApplySentenceStyle(s, kind, apothecaryStyles) end
-  if ctx.extras then
-    if math.random() < 0.3 and not s:lower():find("^ah") then s = E.Pick(openers) .. " " .. s end
-    if math.random() < 0.3 then
-      if not E.EndsWithMark(s) then s = s .. "." end
-      s = s .. " " .. E.Pick(closers)
-    end
-  end
-  return s
-end
-
----------------------------------------------------------------------------
--- scourge: the hive-mind thrall-register, as spoken through the Lich King's will.
--- Pure word-swap + grammar + pronoun-collectivization: no phonetic mangling function, unlike
--- the three voices above. Every canned reply is a complete, finished line on its own (no
--- `_tails` vocative mechanic), and greeting-style canned replies are gated `whole = true` so
--- they only replace a standalone clause, not a fragment inside a longer sentence.
----------------------------------------------------------------------------
-local scourgeHello = { "you stand before the will", "another vessel presents itself", "we see you, flesh", "approach. you are seen", "the will acknowledges you" }
-local scourgeBye = { "return to your place", "the will releases you for now", "go. the will may call again", "until the will calls again", "depart. you remain claimed" }
-local scourgeMorning, scourgeEvening, scourgeNight = { "another day in service to the will", "morning changes nothing. proceed" }, { "the hour turns. the will does not", "evening. the work continues" }, { "rest, if your flesh requires it", "sleep. we do not", "night. the will keeps watch" }
-local scourgeWhatNews = { "what does the will need to know", "report", "speak. what has changed", "what has the flesh observed", "what disturbs the quiet" }
-local scourgeHowAreYou = { "this vessel endures", "we endure as commanded", "our service continues", "unbroken for now", "the will sustains us" }
-local scourgeNiceToMeet = { "you are noted", "another vessel is accounted for", "welcome to the fold", "you have been seen", "the will takes note of you" }
--- Prefix rule, not a whole-clause reply: "my name is Arthas" keeps "Arthas" attached after the
--- chosen prefix, the same mechanic as the existing `{ "my name is", {...} }` rule above.
-local scourgeMyNameIs = { "we are called", "our name is", "we bear the name", "we answer to", "we are known as" }
-
--- Everyday replies in the hive-mind's own idiom; E.Everyday maps them onto the common triggers
--- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everydayScourge = {
-  yes = { "it is so", "the will agrees", "yes. it is decided" },
-  no = { "it is refused", "the will says no", "no" },
-  ok = { "so it shall be", "acceptable", "the command is received" },
-  nice = { "satisfactory", "pleasing to the will", "the work is satisfactory" },
-  laugh = { "*a dry rattle, many throats*", "briefly amusing", "*the chorus stirs*" },
-  careful = { "caution serves the vessel well", "tread with care, flesh", "mind yourself" },
-  behind = { "watch behind you", "behind. it is seen" },
-  heal = { "this vessel requires mending", "mend the flesh", "healing is required" },
-  mana = { "the well runs dry", "our power ebbs", "more is required" },
-  back = { "we have returned", "the body returns" },
-  brb = { "a pause. the will does not end", "we withdraw briefly" },
-  afk = { "this vessel steps away", "the vessel will be unattended briefly" },
-  wp = { "acceptable work", "the flesh performed adequately", "well executed" },
-  yw = { "it required nothing", "service needs no thanks" },
-  idk = { "it is not known to us", "the answer is not yet claimed" },
-  agree = { "the will agrees", "so it is", "agreed" },
-  maybe = { "perhaps. the will has not decided", "uncertain" },
-  ofcourse = { "naturally", "it was always so" },
-  noway = { "it will not be", "utterly refused" },
-  really = { "is that so", "truly" },
-  wow = { "...", "noted", "the will has witnessed this" },
-  damn = { "a flaw", "a vexing setback" },
-  ohno = { "this is ill-favored", "a complication" },
-  stop = { "cease", "halt, vessel" },
-  go = { "advance", "move, all of you", "no further delay" },
-  attack = { "claim them", "take them, flesh and all", "destroy, then reclaim" },
-  run = { "retreat, if you must", "flee, if you can" },
-  whatever = { "it is of no consequence", "as it pleases you" },
-  friend = { "vessel", "thrall", "kin-in-waiting" },
-  friends = { "all present", "the gathered flesh", "every vessel here" },
-  please = { "it is requested", "so it is asked" },
-  wait = { "patience is required", "wait" },
-  help = { "aid is required", "lend your service" },
-  ready = { "we are prepared", "ready" },
-  where = { "where do you stand", "report your position" },
-  follow = { "follow. we lead", "come" },
-  omw = { "we approach", "the body moves toward you" },
-  inc = { "they come. prepare", "incoming, flesh" },
-  sorry = { "an error is noted", "the fault is acknowledged" },
-  wb = { "the vessel returns", "welcome back to service" },
-  welcome = { "welcome to the fold", "you are received" },
-  goodluck = { "the will does not deal in luck. proceed", "fortune changes nothing. proceed" },
-  gtg = { "we are called elsewhere", "this vessel is needed elsewhere" },
-  fight = { "to battle", "fight, and be of use" },
-  why = { "why is asked", "state the reason" },
-  what = { "speak", "what is it" },
-  howlong = { "how long is required", "state how long this will take" },
-  who = { "identify the one in question", "state the name" },
-  anyone = { "is anyone present", "who remains" },
-  thanks = { "your service is acknowledged", "we acknowledge your aid" },
+	yes = { "it is so", "the will agrees", "yes. it is decided" },
+	no = { "it is refused", "the will says no", "no" },
+	ok = { "so it shall be", "acceptable", "the command is received" },
+	nice = { "satisfactory", "pleasing to the will", "the work is satisfactory" },
+	laugh = { "*a dry rattle, many throats*", "briefly amusing", "*the chorus stirs*" },
+	careful = { "caution serves the vessel well", "tread with care, flesh", "mind yourself" },
+	behind = { "watch behind you", "behind. it is seen" },
+	heal = { "this vessel requires mending", "mend the flesh", "healing is required" },
+	mana = { "the well runs dry", "our power ebbs", "more is required" },
+	back = { "we have returned", "the body returns" },
+	brb = { "a pause. the will does not end", "we withdraw briefly" },
+	afk = { "this vessel steps away", "the vessel will be unattended briefly" },
+	wp = { "acceptable work", "the flesh performed adequately", "well executed" },
+	yw = { "it required nothing", "service needs no thanks" },
+	idk = { "it is not known to us", "the answer is not yet claimed" },
+	agree = { "the will agrees", "so it is", "agreed" },
+	maybe = { "perhaps. the will has not decided", "uncertain" },
+	ofcourse = { "naturally", "it was always so" },
+	noway = { "it will not be", "utterly refused" },
+	really = { "is that so", "truly" },
+	wow = { "...", "noted", "the will has witnessed this" },
+	damn = { "a flaw", "a vexing setback" },
+	ohno = { "this is ill-favored", "a complication" },
+	stop = { "cease", "halt, vessel" },
+	go = { "advance", "move, all of you", "no further delay" },
+	attack = { "claim them", "take them, flesh and all", "destroy, then reclaim" },
+	run = { "retreat, if you must", "flee, if you can" },
+	whatever = { "it is of no consequence", "as it pleases you" },
+	friend = { "vessel", "thrall", "kin-in-waiting" },
+	friends = { "all present", "the gathered flesh", "every vessel here" },
+	please = { "it is requested", "so it is asked" },
+	wait = { "patience is required", "wait" },
+	help = { "aid is required", "lend your service" },
+	ready = { "we are prepared", "ready" },
+	where = { "where do you stand", "report your position" },
+	follow = { "follow. we lead", "come" },
+	omw = { "we approach", "the body moves toward you" },
+	inc = { "they come. prepare", "incoming, flesh" },
+	sorry = { "an error is noted", "the fault is acknowledged" },
+	wb = { "the vessel returns", "welcome back to service" },
+	welcome = { "welcome to the fold", "you are received" },
+	goodluck = { "the will does not deal in luck. proceed", "fortune changes nothing. proceed" },
+	gtg = { "we are called elsewhere", "this vessel is needed elsewhere" },
+	fight = { "to battle", "fight, and be of use" },
+	why = { "why is asked", "state the reason" },
+	what = { "speak", "what is it" },
+	howlong = { "how long is required", "state how long this will take" },
+	who = { "identify the one in question", "state the name" },
+	anyone = { "is anyone present", "who remains" },
+	thanks = { "your service is acknowledged", "we acknowledge your aid" },
 }
-
-local scourge = E.Compile(E.Everyday(everydayScourge, {
-  { "hello there", scourgeHello, whole = true }, { "hello", scourgeHello, whole = true }, { "hi there", scourgeHello, whole = true }, { "hi", scourgeHello, whole = true }, { "hiya", scourgeHello, whole = true }, { "hey there", scourgeHello, whole = true }, { "hey", scourgeHello, whole = true }, { "howdy", scourgeHello, whole = true }, { "yo", scourgeHello, whole = true }, { "greetings", scourgeHello, whole = true }, { "hail", scourgeHello, whole = true }, { "ho", scourgeHello, whole = true }, { "well met", scourgeHello, whole = true },
-  { "goodbye", scourgeBye, whole = true }, { "bye", scourgeBye, whole = true }, { "farewell", scourgeBye, whole = true }, { "see you later", scourgeBye, whole = true }, { "see you", scourgeBye, whole = true }, { "until next time", scourgeBye, whole = true }, { "cya", scourgeBye, whole = true },
-  { "good morning", scourgeMorning, whole = true }, { "good day", scourgeMorning, whole = true }, { "good evening", scourgeEvening, whole = true }, { "good afternoon", scourgeEvening, whole = true }, { "good night", scourgeNight, whole = true },
-  { "what news", scourgeWhatNews, whole = true }, { "how fare you", scourgeWhatNews, whole = true },
-  { "how are you", scourgeHowAreYou, whole = true }, { "how are you today", scourgeHowAreYou, whole = true }, { "how are you doing", scourgeHowAreYou, whole = true }, { "how's it going", scourgeHowAreYou, whole = true },
-  -- "what's up" -> "what is up" once E.Uncontract runs, so both forms are registered explicitly.
-  { "what's up", scourgeWhatNews, whole = true }, { "what is up", scourgeWhatNews, whole = true },
-  { "nice to meet you", scourgeNiceToMeet, whole = true }, { "pleased to meet you", scourgeNiceToMeet, whole = true },
-  { "my name is", scourgeMyNameIs }, -- prefix rule, deliberately not whole = true
-  { "idea", "notion" },
-  { "i am", "we are" }, { "i will", "we will" }, { "i have", "we have" }, { "i was", "we were" },
-  { "myself", "ourselves" }, { "mine", "ours" }, { "my", "our" }, { "me", "us" }, { "i", "we" },
-}))
-
-local scourgeStyles = {
-  suggestive = { lead = { "the will commands.", "the will directs us." }, chance = 0.2 },
-}
--- Question and exclamation tails need a punctuation boundary of their own:
--- E.ApplySentenceStyle's tail branch does not insert one, so these are appended by hand using
--- the same E.EndsWithMark idiom apothecarySpeech's closer uses below, rather than through
--- style.tail.
-local scourgeQuestionTails = { "answer, vessel.", "speak plainly." }
-local scourgeExclamationTails = { "so the will commands.", "it is already done." }
-
-local scourgeOpeners = { "Hear.", "Attend.", "The will speaks.", "Mark this." }
-local scourgeClosers = { "The will is one.", "Service is eternal.", "Flesh is temporary.", "So it is commanded." }
-
-local function scourgeSpeech(text, ctx, kind)
-  local s = E.Apply(text, E.Uncontract)
-  s = E.Apply(s, scourge)
-  -- a trailed-off "..." reply reads better without the comma the rest of the line still
-  -- carries ("..., nice mount" -> "... nice mount"), same fix Cold.lua's applyTone uses.
-  s = s:gsub("^(%.%.%.),%s*", "%1 ")
-  if ctx.extras then s = E.ApplySentenceStyle(s, kind, scourgeStyles) end
-  if ctx.extras then
-    local tails = kind == "question" and scourgeQuestionTails or (kind == "exclamation" and scourgeExclamationTails or nil)
-    if tails and math.random() < 0.2 then
-      if not E.EndsWithMark(s) then s = s .. "." end
-      s = s .. " " .. E.Pick(tails)
-    end
-  end
-  if ctx.extras then
-    if math.random() < 0.3 then s = E.Pick(scourgeOpeners) .. " " .. s end
-    if math.random() < 0.3 then
-      if not E.EndsWithMark(s) then s = s .. "." end
-      s = s .. " " .. E.Pick(scourgeClosers)
-    end
-  end
-  return s
-end
-
--- lich: the haughty, grandiose, individual villain-overlord register, the opposite of
--- scourge's cold hive-mind "we/our/us" - a singular, proud "I/my/me", condescending toward
--- mortals. Pure word-swap + grammar, no phonetic mangling function and no pronoun
--- collectivization, unlike the voices above. Every canned reply is a complete, finished line
--- on its own (no `_tails` vocative mechanic), and greeting-style canned replies are gated
--- `whole = true` so they only replace a standalone clause, not a fragment inside a longer
--- sentence. Does not reuse E.Nicknames("undead"): that pass turns "human" into "Freshmeat",
--- which leans Forsaken/raw-material and doesn't fit a singular proud villain.
----------------------------------------------------------------------------
-local lichHello = { "ah, a mortal approaches my domain", "rise. I permit this audience", "you stand before the deathless. how quaint", "well. someone still draws breath to greet me", "kneel not. I merely indulge your presence today" }
-local lichBye = { "go. immortality does not wait on farewells", "flee back to your short little life", "until I will it otherwise, you are dismissed", "run along. eternity has no patience for goodbyes", "depart. I have conquered more pressing matters" }
-local lichMorning, lichEvening, lichNight = { "another dawn you were fortunate to see", "morning again. I have not slept in centuries, nor needed to" }, { "the evening suits me. darkness flatters the deathless", "evening falls. I merely allow it" }, { "sleep well, mortal. I shall still be here come morning", "rest. I shall outlast the night" }
-local lichWhatNews = { "report to me. I am listening for now", "speak your news. I may find it worthy", "tell me something worthy of my attention", "what troubles you reaches my ears eventually anyway" }
-local lichHowAreYou = { "magnificent as ever. And you", "I have never been better. I am incapable of being otherwise", "death agreed with me centuries ago", "flawless, as always. your turn, mortal" }
-local lichNiceToMeet = { "a new mortal to remember, however briefly", "how charming. I shall try to recall your name", "noted. you are now acquainted with greatness", "delighted, in the manner the deathless allow themselves" }
--- Prefix rule, not a whole-clause reply: "my name is Arthas" keeps "Arthas" attached after the
--- chosen prefix. Unlike the other voices' "my name is" rules, this one is only applied when a
--- name actually follows the trigger (see lichSpeech below) - a bare "my name is" would leave a
--- prefix like "I permit you to call me" dangling with nothing to introduce.
-local lichMyNameIs = { "they once called me", "in my former life I answered to", "history remembers me as", "I permit you to call me", "lesser tongues once knew me as" }
-
--- Everyday replies in this voice's own idiom; E.Everyday maps them onto the common triggers
--- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everydayLich = {
-  yes = { "indeed", "obviously, yes", "it is as I say" },
-  no = { "no. I have decided", "certainly not", "I think not, mortal" },
-  ok = { "very well. I allow it", "so be it, as it must be", "granted" },
-  nice = { "how charming", "delightful, by mortal standards", "acceptable, I admit" },
-  laugh = { "*a low, amused laugh*", "how amusing you are", "*I permit myself a smile*" },
-  careful = { "do be careful, little mortal", "mind yourself. I would hate to lose an audience", "tread carefully. I am watching" },
-  behind = { "something stands behind you", "turn around, mortal" },
-  heal = { "mend me, and be quick about it", "I require healing. See to it", "tend to me, if you would be so devoted" },
-  mana = { "my power wanes. Attend to it", "I am momentarily diminished" },
-  back = { "I have returned, as I always do", "behold, I am back" },
-  brb = { "I shall return. I always do", "a brief absence. do not grow comfortable" },
-  afk = { "I am stepping away. Mortal matters can wait", "attend yourselves a moment. I shall return" },
-  wp = { "adequately done", "well fought, for a mortal", "passable, truly" },
-  yw = { "you are welcome, as expected", "of course I helped. I am magnificent" },
-  idk = { "even I do not trouble myself with that", "a trivial question, and still unanswered" },
-  agree = { "naturally, I agree", "as I already knew", "correct, as ever" },
-  maybe = { "perhaps, if it amuses me", "I shall decide in time" },
-  ofcourse = { "as I would expect", "naturally, as always" },
-  noway = { "never. I forbid it", "absolutely not" },
-  really = { "is that so", "truly? how quaint" },
-  wow = { "how unexpectedly grand", "how delightfully surprising" },
-  damn = { "how irritating, briefly", "a minor inconvenience" },
-  ohno = { "how unfortunate for you", "this bodes poorly, for someone" },
-  stop = { "cease, mortal", "enough of that" },
-  go = { "proceed. I am watching", "onward. I shall observe" },
-  attack = { "destroy them. I shall watch with interest", "strike. I find this entertaining" },
-  run = { "flee if you must. I will remain", "run along, little mortal" },
-  whatever = { "it hardly concerns me", "as you like. It changes nothing" },
-  friend = { "supplicant", "loyal mortal", "favored one" },
-  friends = { "my chosen few", "those I tolerate", "the gathered mortals" },
-  please = { "I request it", "do this at my request" },
-  wait = { "patience, mortal. I have eternity", "wait. I seldom do" },
-  help = { "assist me, and be grateful for the opportunity", "lend aid. I shall remember it" },
-  ready = { "I am always ready", "prepared, as ever" },
-  where = { "where have you wandered", "where do you stand, mortal" },
-  follow = { "follow, if you can keep pace", "walk behind me" },
-  omw = { "I am coming. Patience, mortal", "I approach, as befits royalty" },
-  inc = { "they come. how exciting", "incoming. finally, some entertainment" },
-  sorry = { "I rarely apologize, but very well", "an oversight, nothing more" },
-  wb = { "welcome back to my presence", "ah, you return" },
-  welcome = { "welcome to my domain, mortal", "enter. I allow it" },
-  goodluck = { "may fortune favor you, mortal", "I wish you the fortune you require" },
-  gtg = { "I am needed elsewhere, as always", "duties call, even for the deathless" },
-  fight = { "to battle. I shall enjoy this", "fight. I will be watching closely" },
-  why = { "why indeed", "a fair question, for a mortal" },
-  what = { "what is it now", "speak plainly, mortal" },
-  howlong = { "how long must I wait", "how much longer must I wait, mortal" },
-  who = { "who is the one in question", "name the one in question" },
-  anyone = { "is anyone else present", "who else dares approach" },
-  thanks = { "you have earned my regard", "a rare acknowledgment from me", "you have my rare gratitude" },
+	yes = { "indeed", "obviously, yes", "it is as I say" },
+	no = { "no. I have decided", "certainly not", "I think not, mortal" },
+	ok = { "very well. I allow it", "so be it, as it must be", "granted" },
+	nice = { "how charming", "delightful, by mortal standards", "acceptable, I admit" },
+	laugh = { "*a low, amused laugh*", "how amusing you are", "*I permit myself a smile*" },
+	careful = { "do be careful, little mortal", "mind yourself. I would hate to lose an audience", "tread carefully. I am watching" },
+	behind = { "something stands behind you", "turn around, mortal" },
+	heal = { "mend me, and be quick about it", "I require healing. See to it", "tend to me, if you would be so devoted" },
+	mana = { "my power wanes. Attend to it", "I am momentarily diminished" },
+	back = { "I have returned, as I always do", "behold, I am back" },
+	brb = { "I shall return. I always do", "a brief absence. do not grow comfortable" },
+	afk = { "I am stepping away. Mortal matters can wait", "attend yourselves a moment. I shall return" },
+	wp = { "adequately done", "well fought, for a mortal", "passable, truly" },
+	yw = { "you are welcome, as expected", "of course I helped. I am magnificent" },
+	idk = { "even I do not trouble myself with that", "a trivial question, and still unanswered" },
+	agree = { "naturally, I agree", "as I already knew", "correct, as ever" },
+	maybe = { "perhaps, if it amuses me", "I shall decide in time" },
+	ofcourse = { "as I would expect", "naturally, as always" },
+	noway = { "never. I forbid it", "absolutely not" },
+	really = { "is that so", "truly? how quaint" },
+	wow = { "how unexpectedly grand", "how delightfully surprising" },
+	damn = { "how irritating, briefly", "a minor inconvenience" },
+	ohno = { "how unfortunate for you", "this bodes poorly, for someone" },
+	stop = { "cease, mortal", "enough of that" },
+	go = { "proceed. I am watching", "onward. I shall observe" },
+	attack = { "destroy them. I shall watch with interest", "strike. I find this entertaining" },
+	run = { "flee if you must. I will remain", "run along, little mortal" },
+	whatever = { "it hardly concerns me", "as you like. It changes nothing" },
+	friend = { "supplicant", "loyal mortal", "favored one" },
+	friends = { "my chosen few", "those I tolerate", "the gathered mortals" },
+	please = { "I request it", "do this at my request" },
+	wait = { "patience, mortal. I have eternity", "wait. I seldom do" },
+	help = { "assist me, and be grateful for the opportunity", "lend aid. I shall remember it" },
+	ready = { "I am always ready", "prepared, as ever" },
+	where = { "where have you wandered", "where do you stand, mortal" },
+	follow = { "follow, if you can keep pace", "walk behind me" },
+	omw = { "I am coming. Patience, mortal", "I approach, as befits royalty" },
+	inc = { "they come. how exciting", "incoming. finally, some entertainment" },
+	sorry = { "I rarely apologize, but very well", "an oversight, nothing more" },
+	wb = { "welcome back to my presence", "ah, you return" },
+	welcome = { "welcome to my domain, mortal", "enter. I allow it" },
+	goodluck = { "may fortune favor you, mortal", "I wish you the fortune you require" },
+	gtg = { "I am needed elsewhere, as always", "duties call, even for the deathless" },
+	fight = { "to battle. I shall enjoy this", "fight. I will be watching closely" },
+	why = { "why indeed", "a fair question, for a mortal" },
+	what = { "what is it now", "speak plainly, mortal" },
+	howlong = { "how long must I wait", "how much longer must I wait, mortal" },
+	who = { "who is the one in question", "name the one in question" },
+	anyone = { "is anyone else present", "who else dares approach" },
+	thanks = { "you have earned my regard", "a rare acknowledgment from me", "you have my rare gratitude" },
 }
 
-local lich = E.Compile(E.Everyday(everydayLich, {
-  { "hello there", lichHello, whole = true }, { "hello", lichHello, whole = true }, { "hi there", lichHello, whole = true }, { "hi", lichHello, whole = true }, { "hiya", lichHello, whole = true }, { "hey there", lichHello, whole = true }, { "hey", lichHello, whole = true }, { "howdy", lichHello, whole = true }, { "yo", lichHello, whole = true }, { "greetings", lichHello, whole = true }, { "hail", lichHello, whole = true }, { "ho", lichHello, whole = true }, { "well met", lichHello, whole = true },
-  { "goodbye", lichBye, whole = true }, { "bye", lichBye, whole = true }, { "farewell", lichBye, whole = true }, { "see you later", lichBye, whole = true }, { "see you", lichBye, whole = true }, { "until next time", lichBye, whole = true }, { "cya", lichBye, whole = true },
-  { "good morning", lichMorning, whole = true }, { "good day", lichMorning, whole = true }, { "good evening", lichEvening, whole = true }, { "good afternoon", lichEvening, whole = true }, { "good night", lichNight, whole = true },
-  { "what news", lichWhatNews, whole = true }, { "how fare you", lichWhatNews, whole = true },
-  { "how are you", lichHowAreYou, whole = true }, { "how are you today", lichHowAreYou, whole = true }, { "how are you doing", lichHowAreYou, whole = true }, { "how's it going", lichHowAreYou, whole = true }, { "how is it going", lichHowAreYou, whole = true },
-  -- "what's up" -> "what is up" once E.Uncontract runs, so both forms are registered explicitly.
-  { "what's up", lichWhatNews, whole = true }, { "what is up", lichWhatNews, whole = true },
-  { "nice to meet you", lichNiceToMeet, whole = true }, { "pleased to meet you", lichNiceToMeet, whole = true },
-  -- These two intentionally duplicate triggers the generated everyday "who"/"ready" groups
-  -- already produce and must precede them: the generated "who are you" reply asks the
-  -- listener's identity (reversed) and "are we ready" is a question the generated "ready"
-  -- reply answers as a flat statement. Both win the equal-length tie by array order.
-  { "who are you", { "who stands before me", "give me your name" }, whole = true },
-  { "are we ready", { "are you prepared to proceed", "is everything prepared" }, whole = true },
-}))
--- "my name is" is compiled separately so lichSpeech can skip it entirely when no name follows.
-local lichMyNameIsRule = E.Compile({ { "my name is", lichMyNameIs } })
-
-local lichExclamationTails = { "how magnificent of me.", "I do so enjoy this." }
-
-local lichOpeners = { "Behold.", "Attend me.", "I speak, mortal.", "Hear this, and be grateful." }
-local lichClosers = { "I am magnificent after all.", "Such is the nature of the deathless.", "Mortality is such a limitation.", "I remain superior as ever." }
-
-local function lichSpeech(text, ctx, kind)
-  local s = E.Apply(text, E.Uncontract)
-  -- Only rewrite "my name is" when a name actually follows it; a bare "my name is" is left
-  -- unchanged rather than producing an unfinished prefix like "I permit you to call me".
-  if s:lower():find("my name is%s+%S") then
-    s = E.Apply(s, lichMyNameIsRule)
-  end
-  s = E.Apply(s, lich)
-  -- a trailed-off "..." reply reads better without the comma the rest of the line still
-  -- carries ("..., nice mount" -> "... nice mount"), same fix Cold.lua's applyTone uses.
-  s = s:gsub("^(%.%.%.),%s*", "%1 ")
-  -- Hand-applied exclamation tail: E.ApplySentenceStyle's tail branch does not insert a
-  -- boundary mark of its own, so this checks E.EndsWithMark itself, same idiom scourgeSpeech's
-  -- tail branch uses above. No question/suggestive leads: a canned reply's own syntax cannot
-  -- safely be distinguished from the original text's, so none are attempted here.
-  if ctx.extras and kind == "exclamation" and math.random() < 0.25 then
-    if not E.EndsWithMark(s) then s = s .. "." end
-    s = s .. " " .. E.Pick(lichExclamationTails)
-  end
-  if ctx.extras then
-    if math.random() < 0.3 then s = E.Pick(lichOpeners) .. " " .. s end
-    if math.random() < 0.3 then
-      if not E.EndsWithMark(s) then s = s .. "." end
-      s = s .. " " .. E.Pick(lichClosers)
-    end
-  end
-  return s
+-- Plain replies pick up the voice's own tag-ons (", living one"), emotes and finished lines do not.
+local function withTails(list, tails)
+	if not tails then return list end
+	local out = {}
+	for _, r in ipairs(list) do
+		out[#out + 1] = r
+		if not r:find("^%*") and not r:find("[%*%?!%.]$") then
+			for _, t in ipairs(tails) do out[#out + 1] = r .. t end
+		end
+	end
+	return out
 end
 
-local genderSwaps = {
-  female = { kinsman = "kinswoman" },
-  male = { kinswoman = "kinsman" },
-}
+local function levelReplies(key)
+	local function pick(src, tails)
+		local r = src[key]
+		if r and tails and key ~= "friend" and key ~= "friends" then r = withTails(r, tails) end
+		return r
+	end
+	local jaw = pick(everyday, everyday._tails)
+	return L(jaw, jaw, jaw, pick(everydayScourge), pick(everydayLich))
+end
 
-ns.RegisterVoice({
-  key = "undead", label = "Undead", kind = "race", raceTokens = { "Scourge", "Undead" }, faction = "Horde",
-  levels = { "light", "heavy", "apothecary", "scourge", "lich" },
-  levelNotes = { normal = "Locked jaw", thick = "Gutterspeak (clicks and clacks)", apothecary = "Royal Apothecary Society", scourge = "Scourge thrall-speech (hive-mind)", lich = "Lich: haughty overlord" },
-  translate = function(text, level, ctx)
-    local kind = E.SentenceType(text)
-    local s
-    if level == "heavy" then s = thickSpeech(text, ctx, kind)
-    elseif level == "apothecary" then s = apothecarySpeech(text, ctx, kind)
-    elseif level == "scourge" then s = scourgeSpeech(text, ctx, kind)
-    elseif level == "lich" then s = lichSpeech(text, ctx, kind)
-    else s = normalSpeech(text, ctx, kind) end
-    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
-    return s
-  end,
+---------------------------------------------------------------------------
+-- Whole-remark replies (pragmatics) and the same lines as whole-clause phrase swaps, both
+-- generated from the one list below so a standalone "hello" and "hello, friend" agree.
+---------------------------------------------------------------------------
+local intents, clausePhrases, seenTrigger = {}, {}, {}
+
+local function clause(name, triggers, replies)
+	local list = {}
+	for _, t in ipairs(triggers) do
+		if not seenTrigger[t] then
+			seenTrigger[t] = true
+			list[#list + 1] = t
+			clausePhrases[#clausePhrases + 1] = { t, replies, whole = true }
+		end
+	end
+	intents[name] = { mode = "replace", triggers = list, phrases = replies }
+end
+
+-- Voice-specific lines that must win over the generic everyday group for the same trigger.
+clause("whoAreYou", { "who are you" }, L(everyday.who, everyday.who, everyday.who, everydayScourge.who, { "who stands before me", "give me your name" }))
+clause("areWeReady", { "are we ready" }, L(everyday.ready, everyday.ready, everyday.ready, everydayScourge.ready, { "are you prepared to proceed", "is everything prepared" }))
+
+clause("greeting", { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, HELLO)
+clause("parting", { "goodbye", "bye", "farewell", "see you later", "see you", "see ya", "until next time", "until we speak again", "cya", "ttyl" }, BYE)
+clause("morning", { "good morning", "good day" }, MORNING)
+clause("evening", { "good evening", "good afternoon" }, EVENING)
+clause("night", { "good night" }, NIGHT)
+clause("whatNews", { "what news", "how fare you", "what's up", "what is up", "whats up", "sup" }, WHATNEWS)
+clause("howAreYouToday", { "how are you today" }, HOWARE_TODAY)
+clause("howAreYouDoing", { "how are you doing", "how's it going", "how is it going", "hows it going" }, HOWARE_DOING)
+clause("howAreYou", { "how are you" }, HOWARE)
+clause("niceToMeet", { "nice to meet you", "pleased to meet you" }, NICE_MEET)
+
+for _, g in ipairs(E.EverydayGroups) do
+	if everyday[g[1]] then clause("everyday_" .. g[1], g[2], levelReplies(g[1])) end
+end
+
+---------------------------------------------------------------------------
+-- Collision restores. The shared Lexicon pre-renames farm->gather, mount->steed, loot->spoils,
+-- park->glade, carried->"bore the burden", mounted->astride before any voice rule runs, so the
+-- original sense is restored with deterministic phrase swaps (guards below back them up).
+---------------------------------------------------------------------------
+local VERB_MARKERS = { "will", "shall", "can", "could", "should", "would", "must", "may", "might", "to", "us", "i", "we", "you", "they", "me", "please", "gonna", "not", "never" }
+local DETERMINERS = { "a", "an", "the", "my", "our", "your", "his", "her", "their", "its", "this", "that" }
+local POSSESSIVES = { "his", "her", "my", "your", "their", "our", "its", "the" }
+local LOOT_VERB = L("loot", "loot", "harvest", "claim", "plunder")
+local LOOT_VERB_ED = L("looted", "looted", "harvested", "claimed", "plundered")
+
+local restores = {}
+for _, m in ipairs(VERB_MARKERS) do
+	restores[#restores + 1] = { m .. " steed", m .. " mount" }
+	restores[#restores + 1] = { m .. " glade", m .. " park" }
+	restores[#restores + 1] = { m .. " spoils", L(m .. " loot", m .. " loot", m .. " harvest", m .. " claim", m .. " plunder") }
+	for _, o in ipairs({ "it", "them" }) do restores[#restores + 1] = { m .. " gather " .. o, m .. " farm " .. o } end
+end
+for _, d in ipairs(DETERMINERS) do restores[#restores + 1] = { d .. " gather", d .. " farm" } end
+for _, d in ipairs(POSSESSIVES) do restores[#restores + 1] = { "astride " .. d, "mounted " .. d } end
+for _, d in ipairs({ "the", "my", "your", "our", "his", "her" }) do
+	for _, v in ipairs({ "wagon", "cart", "car", "truck", "carriage", "horse", "steed", "wyvern", "gryphon", "bike", "boat", "ship", "zeppelin", "chariot" }) do
+		restores[#restores + 1] = { "leave " .. d .. " " .. v, "park " .. d .. " " .. v }
+	end
+end
+restores[#restores + 1] = { "bore the burden of", "carried" }
+restores[#restores + 1] = { "bore the burden", "carried" }
+
+local VERBAL = { "will", "shall", "to", "can", "could", "should", "would", "must", "may", "might", "let's", "us", "i", "we", "you", "they", "me", "please", "gonna", "not", "never" }
+local OBJECT_STARTS = { "the", "him", "her", "them", "me", "you", "us", "it", "a", "an", "this", "that", "my", "your", "his", "their", "our" }
+
+local PHRASES = {
+	{ "you all", L({ "all of you", "you living", "the lot of you" }, "all you", "all of you, colleagues", "all of you, vessels", "all of you, mortals") },
+	{ "my name is", MY_NAME },
+	{ "thank you", L("thank you", "thanks", "most kind", "thank you", "thank you") },
+	{ "no problem", L("no problem", "no problem", "no trouble at all", "no problem", "no problem") },
+	{ "good luck", L("may the shadow keep you", "good luck", "good fortune", "good luck", "good fortune") },
+	{ "dear friend", L("dear kinsman", "friend", "dear colleague", "dear vessel", "loyal mortal") },
+	{ "excuse me", L("pardon the intrusion", "pardon", "pardon me", "pardon", "pardon me") },
+	{ "very well", L("very well", "very well", "very well", "so it shall be", "so be it") },
+	{ "for example", L("for example", "for example", "for instance", "for example", "for example") },
+	{ "watch out", L("watch out", "watch out", "mind yourself", "watch out", "mind yourself") },
+	{ "an idea", L("an idea", "an idea", "a hypothesis", "a notion", "an idea") },
+	{ "an enemy", L("an enemy", "an enemy", "a test subject", "an enemy", "a rival") },
+	{ "the enemy", L("the enemy", "the enemy", "the test subject", "the enemy", "the rival") },
+	{ "enemies", L("enemies", "enemies", "test subjects", "enemies", "rivals") },
+	{ "enemy", L("enemy", "enemy", "test subject", "enemy", "rival") },
+	{ "friends", L({ "friends", "kinsmen" }, "friends", "colleagues", "vessels", "mortals") },
+	{ "friend", L({ "friend", "kinsman" }, "friend", "colleague", "vessel", "mortal") },
+	{ "secret", L("buried truth", "secret", "classified finding", "secret", "secret") },
+	{ "rumor", L("whisper from the grave", "rumor", "rumor", "rumor", "rumor") },
+	{ "idea", L("idea", "idea", "hypothesis", "notion", "idea") },
+	{ "corpse", L("corpse", "corpse", "specimen", "corpse", "husk") },
+	{ "corpses", L("corpses", "corpses", "specimens", "corpses", "husks") },
+	{ "medicine", L("medicine", "medicine", "remedy", "medicine", "medicine") },
+	{ "disease", L("disease", "disease", "affliction", "disease", "disease") },
+	{ "plague", L("plague", "plague", "blight", "plague", "plague") },
+	{ "humans", L("humans", "humans", "humans", "flesh", "mortals") },
+	{ "human", L("human", "human", "human", "flesh", "mortal") },
+	{ "people", L("people", "people", { "people", "subjects" }, "vessels", "mortals") },
+	{ "everyone", L("everyone", "everyone", "everyone", "all vessels", "all mortals") },
+	{ "king", L("king", "king", "king", "king", "king") },
+	{ "city", L("city", "city", "city", "city", "domain") },
+	{ "inn", L("inn", "inn", "inn", "inn", "inn") },
+	{ "healer", L("healer", "healer", "physician", "mender", "healer") },
+	{ "healers", L("healers", "healers", "physicians", "menders", "healers") },
+	{ "tavern", L("tavern", "tavern", "tavern", "tavern", "tavern") },
+	{ "food", L("food", "food", "sustenance", "sustenance", "offerings") },
+	{ "ale", L("ale", "ale", "tonic", "ale", "wine") },
+	{ "gold", L("gold", "gold", "coin", "coin", "tribute") },
+	{ "yes", L("yes", "yes", "yesss", "yes", "indeed") },
+	{ "no", L("no", "no", "I think not", "no", "I think not"), whole = true },
+	{ "ha ha", L("heh heh", "heh", "a delighted cackle", "ha", "ha ha") },
+	{ "ha", L("heh", "heh", "heh", "ha", "ha") },
+	{ "see you later", L("until we meet again", "tk, later", "until our next consultation", "you will be called", "begone") },
+}
+for _, r in ipairs(restores) do PHRASES[#PHRASES + 1] = r end
+for _, r in ipairs(clausePhrases) do PHRASES[#PHRASES + 1] = r end
+
+local function mergeIntents(extra)
+	for name, intent in pairs(intents) do extra[name] = intent end
+	return extra
+end
+
+ns.RegisterVoiceV2({
+	meta = {
+		id = "undead",
+		label = "Undead",
+		kind = "race",
+		raceTokens = { "Scourge", "Undead" },
+		faction = "Horde",
+		allLower = false,
+		levelOrder = LEVELS,
+		levels = {
+			light = { densityCap = 0.60, randomFlavorChance = 0.08 },
+			heavy = { densityCap = 0.65, randomFlavorChance = 0.15 },
+			apothecary = { densityCap = 0.55, randomFlavorChance = 0.12 },
+			scourge = { densityCap = 1.0, randomFlavorChance = 0.10 },
+			lich = { densityCap = 0.55, randomFlavorChance = 0.10 },
+		},
+	},
+
+	-- ===================================================================
+	-- MORPHOLOGY -- function words. Gutterspeak drops articles and linking verbs; the Scourge
+	-- thinks as one body ("I" -> "we"); everyone else keeps standard grammar.
+	-- ===================================================================
+	morphology = {
+		pronouns = {
+			["i"] = L("I", "me", "I", "we", "I"),
+			me = L("me", "me", "me", "us", "me"),
+			my = L("my", "me", "my", "our", "my"),
+			mine = L("mine", "mine", "mine", "ours", "mine"),
+			myself = L("myself", "meself", "myself", "ourselves", "myself"),
+		},
+		auxiliaries = {
+			["i am"] = L("i am", "me", "i am", "we are", "i am"),
+			["i was"] = L("i was", "me", "i was", "we were", "i was"),
+			["we are"] = L("we are", "we", "we are", "we are", "we are"),
+			["is"] = L("is", "", "is", "is", "is"),
+			["are"] = L("are", "", "are", "are", "are"),
+			["am"] = L("am", "", "am", "am", "am"),
+			["was"] = L("was", "", "was", "was", "was"),
+			["were"] = L("were", "", "were", "were", "were"),
+		},
+		modals = {},
+		negatives = {
+			["never"] = L("never", "never", "never", "never", "never"),
+			["nothing"] = L("nothing", "naught", "nothing", "nothing", "nothing"),
+		},
+		articles = {
+			the = L("the", "", "the", "the", "the"),
+			a = L("a", "", "a", "a", "a"),
+			an = L("an", "", "an", "an", "an"),
+		},
+		prepositions = {
+			of = L("of", "", "of", "of", "of"),
+		},
+		determiners = {
+			["to"] = L("to", "", "to", "to", "to"),
+		},
+	},
+
+	-- ===================================================================
+	-- SEMANTICS: VERBS -- movement, combat, healing, social, trade, callouts, undead life.
+	-- Light keeps plain English (its accent is the jaw); gutter/apothecary/scourge/lich colour
+	-- the verb where a natural swap exists. `to` values with several words carry explicit forms.
+	-- ===================================================================
+	semantics = {
+		verbs = {
+			-- movement
+			{ root = "go", to = "go", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "goes", ing = "going", ed = "went" } },
+			{ root = "climb", to = "climb", regular = true },
+			{ root = "jump", to = "jump", regular = true },
+			{ root = "move", to = L("move", "move", "move", "advance", "proceed"), regular = true },
+			{ root = "follow", to = L("follow", "follow", "follow", "heed", "follow"), regular = true },
+			{ root = "wait", to = L("wait", "wait", "wait", "wait", "wait"), forms = {
+				s = L("waits", "waits", "waits", "waits", "waits"),
+				ing = L("waiting", "waiting", "waiting", "waiting", "waiting"),
+				ed = L("waited", "waited", "waited", "waited", "waited"),
+			} },
+			{ root = "stop", to = "stop", regular = true },
+			{ root = "leave", to = L("leave", "leave", "leave", "withdraw", "depart"), sourceForms = { s = "leaves", ing = "leaving", ed = "left" }, forms = { ed = L("left", "left", "left", "withdrew", "departed") } },
+			{ root = "arrive", to = "arrive", regular = true },
+			{ root = "return", to = "return", regular = true },
+			{ root = "enter", to = "enter", regular = true },
+			{ root = "hide", to = L("hide", "hide", "conceal", "lurk", "hide"), sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { ed = L("hid", "hid", "concealed", "lurked", "hid") } },
+			{ root = "sneak", to = L("creep", "creep", "slink", "creep", "slink"), forms = { s = L("creeps", "creeps", "slinks", "creeps", "slinks"), ing = L("creeping", "creeping", "slinking", "creeping", "slinking"), ed = L("crept", "crept", "slunk", "crept", "slunk") } },
+			{ root = "mount", to = "mount", regular = true },
+			{ root = "dismount", to = "dismount", regular = true },
+			{ root = "swim", to = "swim", sourceForms = { s = "swims", ing = "swimming", ed = "swam" }, forms = { ed = "swam" } },
+			{ root = "fly", to = "fly", sourceForms = { s = "flies", ing = "flying", ed = "flew" }, forms = { s = "flies", ing = "flying", ed = "flew" } },
+			{ root = "fall", to = "fall", sourceForms = { s = "falls", ing = "falling", ed = "fell" }, forms = { s = "falls", ing = "falling", ed = "fell" } },
+			{ root = "turn", to = "turn", regular = true },
+			{ root = "lead", to = "lead", sourceForms = { s = "leads", ing = "leading", ed = "led" }, forms = { s = "leads", ing = "leading", ed = "led" } },
+			{ root = "rise", to = "rise", sourceForms = { s = "rises", ing = "rising", ed = "rose" }, forms = { s = "rises", ing = "rising", ed = "rose" } },
+			{ root = "bury", to = "bury", regular = true },
+
+			-- combat
+			{ root = "attack", to = L("attack", "attack", "attack", "assail", "smite"), regular = true },
+			{ root = "kill", to = L("kill", "kill", "dispatch", "claim", "destroy"), regular = true },
+			{ root = "die", to = L("die", "drop", "expire", "fall silent", "perish"), forms = {
+				s = L("dies", "drops", "expires", "falls silent", "perishes"),
+				ing = L("dying", "dropping", "expiring", "falling silent", "perishing"),
+				ed = L("died", "dropped", "expired", "fell silent", "perished"),
+			} },
+			{ root = "block", to = "block", regular = true },
+			{ root = "dodge", to = "dodge", regular = true },
+			{ root = "parry", to = "parry", regular = true },
+			{ root = "charge", to = "charge", regular = true },
+			{ root = "retreat", to = L("retreat", "retreat", "withdraw", "withdraw", "retreat"), regular = true },
+			{ root = "defend", to = L("defend", "defend", "defend", "shield", "defend"), obj = true, regular = true },
+			{ root = "guard", to = "guard", regular = true },
+			{ root = "shoot", to = "shoot", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "shoots", ing = "shooting", ed = "shot" } },
+			{ root = "throw", to = "throw", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, forms = { s = "throws", ing = "throwing", ed = "threw" } },
+			{ root = "hit", to = L("hit", "hit", "strike", "strike", "strike"), sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, forms = { s = L("hits", "hits", "strikes", "strikes", "strikes"), ing = L("hitting", "hitting", "striking", "striking", "striking"), ed = L("hit", "hit", "struck", "struck", "struck") } },
+			{ root = "punch", to = "punch", regular = true },
+			{ root = "smash", to = L("smash", "smash", "shatter", "break", "shatter"), regular = true },
+			{ root = "crush", to = "crush", regular = true },
+			{ root = "chop", to = "chop", regular = true },
+			{ root = "stab", to = L("stab", "stab", "puncture", "pierce", "impale"), regular = true },
+			{ root = "shield", to = "shield", regular = true },
+			{ root = "daze", to = "daze", regular = true },
+			{ root = "silence", to = "silence", regular = true },
+			{ root = "provoke", to = "provoke", regular = true },
+			{ root = "weaken", to = "weaken", regular = true },
+			{ root = "revive", to = L("revive", "revive", "reanimate", "raise", "raise"), regular = true },
+			{ root = "explode", to = "explode", regular = true },
+			{ root = "ambush", to = "ambush", regular = true },
+			{ root = "surrender", to = L("surrender", "surrender", "surrender", "yield", "kneel"), regular = true },
+			{ root = "win", to = "win", sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "wins", ing = "winning", ed = "won" } },
+			{ root = "lose", to = "lose", sourceForms = { s = "loses", ing = "losing", ed = "lost" }, forms = { s = "loses", ing = "losing", ed = "lost" } },
+
+			-- healing / support: mending bones and stitching flesh, a physician's care for the Society
+			{ root = "heal", to = L("mend", "mend", "treat", "mend", "restore"), obj = true, regular = true },
+			{ root = "cure", to = L("cure", "cure", "remedy", "purge", "cure"), obj = true, regular = true },
+			{ root = "bandage", to = L("bandage", "stitch", "dress", "stitch", "bandage"), obj = true, regular = true },
+			{ root = "protect", to = L("protect", "guard", "safeguard", "shield", "shelter"), regular = true },
+			{ root = "rescue", to = L("rescue", "rescue", "recover", "reclaim", "rescue"), regular = true },
+			{ root = "save", to = L("save", "save", "preserve", "spare", "spare"), regular = true },
+			{ root = "comfort", to = L("comfort", "comfort", "soothe", "comfort", "console"), regular = true },
+			{ root = "calm", to = L("calm", "calm", "sedate", "quiet", "calm"), regular = true },
+			{ root = "rest", to = L("rest", "rest", "recuperate", "rest", "rest"), regular = true },
+
+			-- social
+			{ root = "talk", to = L("talk", "talk", "converse", "speak", "speak"), regular = true },
+			{ root = "chat", to = L("chat", "chat", "converse", "speak", "speak"), regular = true },
+			{ root = "say", to = L("say", "say", "say", "state", "declare"), sourceForms = { s = "says", ing = "saying", ed = "said" }, forms = { ed = L("said", "said", "said", "stated", "declared") } },
+			{ root = "tell", to = L("tell", "tell", "inform", "inform", "inform"), sourceForms = { s = "tells", ing = "telling", ed = "told" }, forms = { ed = L("told", "told", "informed", "informed", "informed") } },
+			{ root = "ask", to = "ask", regular = true },
+			{ root = "shout", to = "shout", regular = true },
+			{ root = "whisper", to = "whisper", regular = true },
+			{ root = "laugh", to = L("laugh", "laugh", "cackle", "laugh", "laugh"), regular = true },
+			{ root = "cry", to = "cry", sourceForms = { s = "cries", ing = "crying", ed = "cried" }, regular = true },
+			{ root = "smile", to = "smile", regular = true },
+			{ root = "greet", to = "greet", regular = true },
+			{ root = "thank", to = "thank", regular = true },
+			{ root = "apologize", to = "apologize", regular = true },
+			{ root = "warn", to = "warn", regular = true },
+			{ root = "agree", to = "agree", regular = true },
+			{ root = "disagree", to = "disagree", regular = true },
+			{ root = "argue", to = "argue", regular = true },
+			{ root = "joke", to = "joke", regular = true },
+			{ root = "trust", to = "trust", regular = true },
+			{ root = "promise", to = "promise", regular = true },
+			{ root = "lie", to = "lie", regular = true },
+			{ root = "boast", to = "boast", regular = true },
+			{ root = "complain", to = "complain", regular = true },
+			{ root = "welcome", to = "welcome", regular = true },
+			{ root = "hug", to = "hug", regular = true },
+			{ root = "kiss", to = "kiss", regular = true },
+			{ root = "wave", to = "wave", regular = true },
+			{ root = "remember", to = L("remember", "remember", "recall", "recall", "recall"), regular = true },
+			{ root = "forget", to = "forget", sourceForms = { s = "forgets", ing = "forgetting", ed = "forgot" }, forms = { s = "forgets", ing = "forgetting", ed = "forgot" } },
+
+			-- trade / crafting
+			{ root = "buy", to = L("buy", "buy", "acquire", "buy", "acquire"), sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { ed = L("bought", "bought", "acquired", "bought", "acquired") } },
+			{ root = "sell", to = "sell", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "sells", ing = "selling", ed = "sold" } },
+			{ root = "trade", to = "trade", regular = true },
+			{ root = "barter", to = "barter", regular = true },
+			{ root = "mine", to = "mine", regular = true },
+			{ root = "smith", to = "smith", regular = true },
+			{ root = "forge", to = "forge", regular = true },
+			{ root = "build", to = "build", sourceForms = { s = "builds", ing = "building", ed = "built" }, forms = { s = "builds", ing = "building", ed = "built" } },
+			{ root = "repair", to = L("repair", "mend", "mend", "repair", "restore"), regular = true },
+			{ root = "brew", to = L("brew", "brew", "distill", "brew", "brew"), regular = true },
+			{ root = "cook", to = L("cook", "cook", "prepare", "cook", "cook"), regular = true },
+			{ root = "scrounge", to = "scrounge", regular = true },
+			{ root = "collect", to = L("collect", "collect", "harvest", "claim", "collect"), regular = true },
+			{ root = "carry", to = L("carry", "haul", "convey", "bear", "bear"), sourceForms = { s = "carries", ing = "carrying", ed = "carried" }, forms = { ed = L("carried", "hauled", "conveyed", "bore", "bore") } },
+			{ root = "drag", to = "drag", regular = true },
+			{ root = "lift", to = "lift", regular = true },
+			{ root = "pay", to = "pay", sourceForms = { s = "pays", ing = "paying", ed = "paid" }, forms = { s = "pays", ing = "paying", ed = "paid" } },
+			{ root = "cheat", to = "cheat", regular = true },
+			{ root = "steal", to = "steal", sourceForms = { s = "steals", ing = "stealing", ed = "stole" }, forms = { s = "steals", ing = "stealing", ed = "stole" } },
+
+			-- dungeon / raid callouts ("pull"/"mark"/"focus"/"roll"/"queue" are guard words below)
+			{ root = "gather", to = "gather", regular = true },
+			{ root = "spread", to = "spread", regular = true },
+			{ root = "position", to = "position", regular = true },
+			{ root = "loot", to = "loot", regular = true },
+			{ root = "watch", to = L("watch", "watch", "observe", "watch", "observe"), regular = true },
+			{ root = "interrupt", to = "interrupt", regular = true },
+			{ root = "count", to = "count", regular = true },
+			{ root = "signal", to = "signal", regular = true },
+
+			-- miscellaneous useful
+			{ root = "think", to = L("think", "think", "surmise", "calculate", "suppose"), regular = true },
+			{ root = "know", to = "know", sourceForms = { s = "knows", ing = "knowing", ed = "knew" }, forms = { s = "knows", ing = "knowing", ed = "knew" } },
+			{ root = "believe", to = "believe", regular = true },
+			{ root = "understand", to = "understand", sourceForms = { s = "understands", ing = "understanding", ed = "understood" }, forms = { s = "understands", ing = "understanding", ed = "understood" } },
+			{ root = "learn", to = L("learn", "learn", "study", "learn", "learn"), regular = true },
+			{ root = "teach", to = "teach", sourceForms = { s = "teaches", ing = "teaching", ed = "taught" }, forms = { s = "teaches", ing = "teaching", ed = "taught" } },
+			{ root = "want", to = L("want", "want", "desire", "require", "desire"), regular = true },
+			{ root = "love", to = L("love", "love", "adore", "love", "love"), regular = true },
+			{ root = "hate", to = L("hate", "hate", "abhor", "despise", "despise"), regular = true },
+			{ root = "hope", to = L("hope", "hope", "hope", "anticipate", "hope"), regular = true },
+			{ root = "try", to = L("try", "try", "attempt", "attempt", "endeavor"), sourceForms = { s = "tries", ing = "trying", ed = "tried" }, regular = true },
+			{ root = "help", to = L("help", "help", "assist", "aid", "aid"), regular = true },
+			{ root = "work", to = L("work", "work", "work", "serve", "work"), regular = true },
+			{ root = "drink", to = L("drink", "drink", "imbibe", "drink", "sip"), sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, forms = { ed = L("drank", "drank", "imbibed", "drank", "sipped") } },
+			{ root = "eat", to = L("eat", "eat", "sample", "consume", "feast on"), obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = {
+				s = L("eats", "eats", "samples", "consumes", "feasts on"),
+				ing = L("eating", "eating", "sampling", "consuming", "feasting on"),
+				ed = L("ate", "ate", "sampled", "consumed", "feasted on"),
+			} },
+			{ root = "pray", to = "pray", regular = true },
+			{ root = "sing", to = L("sing", "sing", "sing", "chant", "sing"), sourceForms = { s = "sings", ing = "singing", ed = "sang" }, forms = { ed = L("sang", "sang", "sang", "chanted", "sang") } },
+			{ root = "dance", to = "dance", regular = true },
+			{ root = "sleep", to = L("rest", "rest", "rest", "idle", "slumber"), sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" } },
+			{ root = "wake", to = "wake", sourceForms = { s = "wakes", ing = "waking", ed = "woke" }, forms = { s = "wakes", ing = "waking", ed = "woke" } },
+			{ root = "see", to = L("see", "see", "observe", "see", "behold"), sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, forms = {
+				s = L("sees", "sees", "observes", "sees", "beholds"),
+				ing = L("seeing", "seeing", "observing", "seeing", "beholding"),
+				ed = L("saw", "saw", "observed", "saw", "beheld"),
+			} },
+			{ root = "look", to = "look", regular = true },
+			{ root = "find", to = L("find", "find", "locate", "find", "discover"), sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { ed = L("found", "found", "located", "found", "discovered") } },
+			{ root = "start", to = "start", regular = true },
+			{ root = "finish", to = "finish", regular = true },
+			{ root = "worry", to = "worry", regular = true },
+			{ root = "decide", to = "decide", regular = true },
+			{ root = "plan", to = "plan", regular = true },
+			{ root = "change", to = "change", regular = true },
+			{ root = "break", to = L("break", "break", "fracture", "break", "shatter"), sourceForms = { s = "breaks", ing = "breaking", ed = "broke" }, forms = { ed = L("broke", "broke", "fractured", "broke", "shattered") } },
+			{ root = "fix", to = L("fix", "fix", "mend", "fix", "restore"), regular = true },
+			{ root = "open", to = "open", regular = true },
+			{ root = "close", to = "close", regular = true },
+			{ root = "push", to = "push", regular = true },
+			{ root = "hold", to = "hold", sourceForms = { s = "holds", ing = "holding", ed = "held" }, forms = { s = "holds", ing = "holding", ed = "held" } },
+			{ root = "pick", to = "pick", regular = true },
+			{ root = "give", to = "give", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "gives", ing = "giving", ed = "gave" } },
+			{ root = "take", to = "take", sourceForms = { s = "takes", ing = "taking", ed = "took" }, forms = { s = "takes", ing = "taking", ed = "took" } },
+			{ root = "bring", to = "bring", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "brings", ing = "bringing", ed = "brought" } },
+			{ root = "send", to = "send", sourceForms = { s = "sends", ing = "sending", ed = "sent" }, forms = { s = "sends", ing = "sending", ed = "sent" } },
+			{ root = "listen", to = "listen", regular = true },
+			{ root = "read", to = "read", regular = true },
+			{ root = "write", to = "write", sourceForms = { s = "writes", ing = "writing", ed = "wrote" }, forms = { s = "writes", ing = "writing", ed = "wrote" } },
+			{ root = "measure", to = L("measure", "measure", "gauge", "measure", "measure"), regular = true },
+			{ root = "guess", to = L("guess", "guess", "hypothesize", "calculate", "suppose"), regular = true },
+			{ root = "explain", to = "explain", regular = true },
+			{ root = "suggest", to = L("suggest", "suggest", "propose", "suggest", "suggest"), regular = true },
+			{ root = "suppose", to = "suppose", regular = true },
+			{ root = "mean", to = "mean", sourceForms = { s = "means", ing = "meaning", ed = "meant" }, forms = { s = "means", ing = "meaning", ed = "meant" } },
+			{ root = "matter", to = "matter", regular = true },
+			{ root = "deserve", to = "deserve", regular = true },
+			{ root = "respect", to = "respect", regular = true },
+			{ root = "insult", to = "insult", regular = true },
+			{ root = "forgive", to = "forgive", sourceForms = { s = "forgives", ing = "forgiving", ed = "forgave" }, forms = { s = "forgives", ing = "forgiving", ed = "forgave" } },
+
+			-- undead life
+			{ root = "worship", to = L("worship", "worship", "worship", "serve", "worship"), regular = true },
+			{ root = "curse", to = "curse", regular = true },
+			{ root = "scout", to = "scout", regular = true },
+			{ root = "march", to = "march", regular = true },
+			{ root = "celebrate", to = "celebrate", regular = true },
+			{ root = "visit", to = "visit", regular = true },
+			{ root = "negotiate", to = "negotiate", regular = true },
+			{ root = "camp", to = "camp", regular = true },
+			{ root = "hunt", to = "hunt", regular = true },
+			{ root = "explore", to = L("explore", "explore", "survey", "survey", "explore"), regular = true },
+			{ root = "trek", to = "trek", regular = true },
+			{ root = "wander", to = L("wander", "wander", "wander", "shamble", "wander"), regular = true },
+			{ root = "cheer", to = "cheer", regular = true },
+			{ root = "mourn", to = "mourn", regular = true },
+			{ root = "bless", to = L("bless", "bless", "bless", "bless", "bless"), regular = true },
+		},
+
+		-- ===================================================================
+		-- MODIFIERS -- adjectives/adverbs. Rot, bone and chill colour the plain ones.
+		-- ===================================================================
+		modifiers = {
+			little = L("little", "small", "little", "small", "small"),
+			old = L("old", "old", "aged", "aged", "ancient"),
+			great = L("great", "great", "splendid", "great", "magnificent"),
+			awesome = L("awesome", "great", "marvelous", "satisfactory", "grand"),
+			cool = L("cool", "cool", "marvelous", "satisfactory", "acceptable"),
+			beautiful = L("beautiful", "pretty", "exquisite", "beautiful", "magnificent"),
+			ugly = L("ugly", "ugly", "unrefined", "ugly", "unworthy"),
+			strong = L("strong", "strong", "robust", "strong", "mighty"),
+			weak = L("weak", "frail", "frail", "weak", "feeble"),
+			stupid = L("stupid", "dumb", "foolish", "inefficient", "witless"),
+			crazy = L("crazy", "mad", "unhinged", "irrational", "mad"),
+			angry = L("angry", "angry", "irritated", "angry", "wrathful"),
+			tired = L("worn to the bone", "tired", "fatigued", "depleted", "weary"),
+			cold = L("cold", "cold", "cold", "cold", "frigid"),
+			happy = L("content", "happy", "delighted", "satisfied", "pleased"),
+			sad = L("mournful", "sad", "melancholy", "sad", "sorrowful"),
+			hungry = L("famished", "hungry", "famished", "hungry", "ravenous"),
+			thirsty = L("parched", "dry", "parched", "dry", "parched"),
+			drunk = L("drunk", "drunk", "intoxicated", "drunk", "intoxicated"),
+			rich = L("rich", "rich", "affluent", "rich", "opulent"),
+			poor = L("poor", "poor", "impoverished", "poor", "wretched"),
+			filthy = L("filthy", "filthy", "unsanitary", "filthy", "squalid"),
+			clean = L("clean", "clean", "sterile", "clean", "pristine"),
+			afraid = L("afraid", "afraid", "apprehensive", "afraid", "afraid"),
+			scared = L("scared", "scared", "apprehensive", "scared", "cowed"),
+			quiet = L("quiet", "quiet", "hushed", "silent", "quiet"),
+			dangerous = L("dangerous", "dangerous", "hazardous", "dangerous", "perilous"),
+			smart = L("smart", "smart", "brilliant", "efficient", "shrewd"),
+			clever = L("clever", "clever", "ingenious", "efficient", "cunning"),
+			dumb = L("dumb", "dumb", "obtuse", "inefficient", "witless"),
+			silly = L("silly", "silly", "frivolous", "inefficient", "absurd"),
+			funny = L("funny", "funny", "amusing", "amusing", "amusing"),
+			boring = L("boring", "boring", "tedious", "tedious", "tedious"),
+			interesting = L("interesting", "interesting", "fascinating", "notable", "worthy"),
+			lucky = L("lucky", "lucky", "fortunate", "lucky", "favored"),
+			unlucky = L("unlucky", "unlucky", "ill-fated", "unlucky", "doomed"),
+			strange = L("unnatural", "strange", "curious", "anomalous", "peculiar"),
+			weird = L("unnatural", "weird", "peculiar", "anomalous", "peculiar"),
+			scary = L("ghastly", "scary", "alarming", "scary", "dreadful"),
+			creepy = L("eerie", "creepy", "unsettling", "unsettling", "eerie"),
+			wise = L("wise", "wise", "learned", "wise", "learned"),
+			foolish = L("foolish", "foolish", "unwise", "inefficient", "foolish"),
+			ancient = L("ancient", "ancient", "ancient", "ancient", "ancient"),
+			alive = L("still breathing", "breathing", "living", "living", "mortal"),
+			dead = L("dead", "dead", "deceased", "inert", "departed"),
+			sick = L("sick", "sick", "afflicted", "sick", "ailing"),
+			wounded = L("wounded", "wounded", "injured", "damaged", "wounded"),
+			broken = L("broken", "broken", "fractured", "broken", "shattered"),
+			healthy = L("healthy", "healthy", "robust", "functional", "hale"),
+			friendly = L("friendly", "friendly", "cordial", "compliant", "gracious"),
+			hostile = L("hostile", "hostile", "hostile", "hostile", "defiant"),
+			polite = L("polite", "polite", "courteous", "obedient", "gracious"),
+			rude = L("rude", "rude", "discourteous", "insubordinate", "insolent"),
+			careful = L("careful", "careful", "meticulous", "careful", "careful"),
+			sneaky = L("sneaky", "sneaky", "furtive", "sneaky", "cunning"),
+			ready = L("ready", "ready", "prepared", "prepared", "prepared"),
+			annoying = L("annoying", "annoying", "tiresome", "inefficient", "tiresome"),
+			soon = L("soon", "soon", "shortly", "soon", "presently"),
+			very = L("very", "", "most", "very", "most"),
+			really = L("really", "", "truly", "truly", "truly"),
+			probably = L("probably", "likely", "presumably", "probably", "doubtless"),
+		},
+
+		-- ===================================================================
+		-- PHRASES -- greetings, whole-clause replies, idioms and the Lexicon pre-rename restores.
+		-- ===================================================================
+		phrases = PHRASES,
+
+		-- ===================================================================
+		-- GUARDS -- single ambiguous words, resolved by immediate neighbour. `after` = the word
+		-- before, `before` = the word that follows. Guards are subject to the density budget and
+		-- can be skipped on short sentences, so the restores above are phrase swaps first.
+		-- ===================================================================
+		guards = {
+			-- Lexicon pre-renames: the verb sense reaches here as the renamed noun.
+			{ word = "steed", to = "mount", after = VERBAL },
+			{ word = "steed", to = "mount", before = { "up", "my", "your", "his", "her", "their", "our", "the", "a" }, notAfter = { "a", "an", "the", "my", "your", "his", "her", "their", "our", "this", "that", "noble", "fine", "swift", "trusty", "black", "pale", "bone" } },
+			{ word = "steeds", to = "mounts", after = { "he", "she", "it" } },
+			{ word = "astride", to = "mounted", before = { "his", "her", "my", "your", "their", "our", "its", "the", "a", "an", "up" } },
+			{ word = "spoils", to = LOOT_VERB, after = VERBAL },
+			{ word = "spoils", to = LOOT_VERB, before = { "the", "it", "them", "this", "that", "all", "my", "your", "his", "her", "their" }, atStart = true },
+			{ word = "glade", to = "park", after = VERBAL },
+			{ word = "glade", to = "park", before = { "the", "my", "your", "our", "it", "here", "there", "outside", "behind" }, notAfter = { "a", "an", "the", "my", "your", "our", "his", "her", "their", "this", "that", "its", "old", "quiet", "small", "dark", "shady", "pale", "sunlit", "mossy" } },
+			{ word = "gather", to = "farm", after = { "a", "an", "the", "my", "our", "your", "his", "her", "its", "their", "this", "that", "old", "big", "small", "little", "new", "family", "whole", "local", "nearby", "own", "another", "no" } },
+			{ word = "gather", to = "farm", before = { "is", "was", "are", "were", "has", "had", "yields", "produces", "grows" }, notAfter = { "i", "we", "you", "they", "to", "will", "shall", "can", "must", "let's", "me" } },
+			{ word = "gathering", to = "farming", after = { "is", "are", "was", "were", "of", "for" }, before = { "the", "it", "this", "gold", "herbs" } },
+
+			-- shared MMO-slang words
+			{ word = "pull", to = L("pull", "pull", "draw", "draw", "summon"), before = { "the", "it", "them" } },
+			{ word = "split", to = L("split", "split", "divide", "divide", "divide"), before = { "loot", "spoils", "it", "the" } },
+			{ word = "run", to = L("run", "run", "operate", "operate", "govern"), before = { "the", "this", "that" } },
+			{ word = "well", to = L("well", "well", "hale", "functional", "magnificent"), after = { "doing", "feeling", "looking" } },
+			{ word = "check", to = L("check", "check", "inspect", "inspect", "inspect"), before = { "it", "this", "that" } },
+			{ word = "spot", to = L("spot", "spot", "observe", "mark", "observe"), before = { "the", "a" } },
+			{ word = "need", to = L("need", "need", "require", "require", "require"), before = { "it", "that", "this" } },
+			{ word = "mark", to = L("mark", "mark", "tag", "mark", "mark"), before = { "it", "them", "the" } },
+			{ word = "kite", to = L("kite", "kite", "lead astray", "lead astray", "lead astray"), before = { "it", "them" } },
+			{ word = "wipe", to = L("wipe", "wipe", "wipe", "fall as one", "fall"), after = { "we", "that's", "thats" } },
+			{ word = "back", to = L("back", "back", "away", "back", "back"), after = { "get", "go", "come", "head", "turn", "step", "fall", "sit", "stand", "move", "pull" }, before = { "off", "away", "up", "down" } },
+		},
+	},
+
+	-- ===================================================================
+	-- SYNTAX -- clause / sentence-structure reshaping, gated per level with `only`.
+	-- ===================================================================
+	syntax = {
+		-- Gutterspeak: short and clipped, "I" is "me", no future/linking words.
+		{ pattern = "^[Ii] will not (.+)", replace = only("heavy", "me no %1") },
+		{ pattern = "^[Ii] will (.+)", replace = only("heavy", "me %1") },
+		{ pattern = "^[Ii] am not (.+)", replace = only("heavy", "me not %1") },
+		{ pattern = "^[Ii] am (.+)", replace = only("heavy", "me %1") },
+		{ pattern = "^[Ii] cannot (.+)", replace = only("heavy", "me no can %1") },
+		{ pattern = "^[Ii] do not know (.+)", replace = only("heavy", "me no know %1") },
+		{ pattern = "^[Ii] want to (.+)", replace = only("heavy", "me want %1") },
+		{ pattern = "^[Ww]e will (.+)", replace = only("heavy", "we %1") },
+		{ pattern = "^[Dd]o you (.+)%?$", replace = only("heavy", "you %1?") },
+		{ pattern = "^[Aa]re you (.+)%?$", replace = only("heavy", "you %1?") },
+		{ pattern = "^[Ll]et us (.+)", replace = only("heavy", "tk, we %1"), chance = 0.3 },
+
+		-- Locked jaw: suggestions are floated plainly.
+		{ pattern = "^[Ll]et us (.+)", replace = only("light", "perhaps we %1"), chance = 0.25 },
+		{ pattern = "^[Ww]e should (.+)", replace = only("light", "perhaps we should %1"), chance = 0.25 },
+
+		-- Apothecary and lich: the formal "shall".
+		{ pattern = "^[Ii] will not (.+)", replace = only({ "apothecary", "lich" }, "I shall not %1") },
+		{ pattern = "^[Ii] will (.+)", replace = only({ "apothecary", "lich" }, "I shall %1") },
+		{ pattern = "^[Ww]e will not (.+)", replace = only({ "apothecary", "lich" }, "we shall not %1") },
+		{ pattern = "^[Ww]e will (.+)", replace = only({ "apothecary", "lich" }, "we shall %1") },
+		{ pattern = "^[Yy]ou will (.+)", replace = only({ "apothecary", "lich" }, "you shall %1") },
+
+		-- Apothecary: precise, courteous, faintly sinister.
+		{ pattern = "^[Ii] think (.+)", replace = only("apothecary", "I surmise %1"), chance = 0.6 },
+		{ pattern = "^[Ii] want to (.+)", replace = only("apothecary", "I wish to %1") },
+		{ pattern = "^[Ii] need to (.+)", replace = only("apothecary", "I must %1") },
+		{ pattern = "^[Yy]ou need to (.+)", replace = only("apothecary", "you must %1") },
+		{ pattern = "^[Ii] do not know (.+)", replace = only("apothecary", "I confess I do not know %1"), chance = 0.5 },
+		{ pattern = "^[Cc]an you please (.+)%?$", replace = only("apothecary", "would you be so kind as to %1?") },
+		{ pattern = "^[Cc]an you (.+)%?$", replace = only("apothecary", "would you be so kind as to %1?") },
+		{ pattern = "^[Cc]ould you (.+)%?$", replace = only("apothecary", "would you be so kind as to %1?") },
+		{ pattern = "^[Ww]ill you (.+)%?$", replace = only("apothecary", "would you kindly %1?") },
+		{ pattern = "^[Ww]hat do you think about (.+)%?$", replace = only("apothecary", "what are your findings on %1?") },
+		{ pattern = "^[Pp]lease (.+)", replace = only("apothecary", "do %1"), chance = 0.5 },
+		{ pattern = "^[Ww]e should (.+)", replace = only("apothecary", "we ought to %1"), chance = 0.5 },
+		{ pattern = "^[Ll]et us (.+)", replace = only("apothecary", "let us, for science, %1"), chance = 0.25 },
+
+		-- Scourge: the hive-mind speaks in commands.
+		{ pattern = "^[Ii] think (.+)", replace = only("scourge", "we calculate %1"), chance = 0.6 },
+		{ pattern = "^[Ii] want to (.+)", replace = only("scourge", "we will %1") },
+		{ pattern = "^[Ii] need to (.+)", replace = only("scourge", "we must %1") },
+		{ pattern = "^[Yy]ou should (.+)", replace = only("scourge", "you will %1") },
+		{ pattern = "^[Yy]ou need to (.+)", replace = only("scourge", "you will %1") },
+		{ pattern = "^[Ww]e should (.+)", replace = only("scourge", "the will commands that we %1"), chance = 0.6 },
+		{ pattern = "^[Ll]et us (.+)", replace = only("scourge", "the will directs us to %1"), chance = 0.5 },
+		{ pattern = "^[Pp]lease (.+)", replace = only("scourge", "it is requested that you %1"), chance = 0.5 },
+		{ pattern = "^[Cc]an you (.+)%?$", replace = only("scourge", "state whether you can %1.") },
+
+		-- Lich: grandiose and condescending.
+		{ pattern = "^[Ii] think (.+)", replace = only("lich", "I know %1"), chance = 0.5 },
+		{ pattern = "^[Ii] want to (.+)", replace = only("lich", "I intend to %1") },
+		{ pattern = "^[Ii] need to (.+)", replace = only("lich", "I must %1") },
+		{ pattern = "^[Yy]ou should (.+)", replace = only("lich", "you would do well to %1") },
+		{ pattern = "^[Ii] do not know (.+)", replace = only("lich", "even I do not know %1"), chance = 0.5 },
+		{ pattern = "^[Cc]an you please (.+)%?$", replace = only("lich", "will you deign to %1?") },
+		{ pattern = "^[Cc]an you (.+)%?$", replace = only("lich", "will you deign to %1?") },
+		{ pattern = "^[Cc]ould you (.+)%?$", replace = only("lich", "will you deign to %1?") },
+		{ pattern = "^[Ww]ill you (.+)%?$", replace = only("lich", "will you deign to %1?") },
+		{ pattern = "^[Pp]lease (.+)", replace = only("lich", "I require that you %1"), chance = 0.5 },
+	},
+
+	-- ===================================================================
+	-- PHONOLOGY -- per-word sound shifts, first matching rule wins per word. Light and heavy
+	-- squeeze vowels; heavy also clicks t/d against bone; apothecary hisses; scourge and lich
+	-- keep plain words (their voice is word choice, not sound).
+	-- ===================================================================
+	phonology = {
+		rules = {
+			-- Gutterspeak: t/d strike bone. Both ends of a word first, then either end alone.
+			{ match = "^[Tt][Hh](%a+)([TtDd])$", replace = only("heavy", "tk%1%2k"), minWordLen = 4, chance = 0.8 },
+			{ match = "^[Tt][Hh](%a+)$", replace = only("heavy", "tk%1"), minWordLen = 3, chance = 0.8 },
+			{ match = "^([TtDd])(%a+)([TtDd])$", replace = only("heavy", "%1k%2%3k"), minWordLen = 4, chance = 0.8 },
+			{ match = "^([TtDd])(%a+)$", replace = only("heavy", "%1k%2"), minWordLen = 3, chance = 0.8 },
+			{ match = "^(%a+)([TtDd])$", replace = only("heavy", "%1%2k"), minWordLen = 3, chance = 0.8 },
+
+			-- Locked jaw (also flattens some heavy words the clicks missed): a->e, o->u, ou->uu, igh->ey.
+			{ match = "[iI][gG][hH]", replace = L("ey", "ey", "%0", "%0", "%0"), minWordLen = 4, chance = 0.3 },
+			{ match = "[oO][uU]", replace = L("uu", "uu", "%0", "%0", "%0"), minWordLen = 4, chance = 0.3 },
+			{ match = "[aA]", replace = L("e", "e", "%0", "%0", "%0"), minWordLen = 4, chance = 0.25 },
+			{ match = "[oO]", replace = L("u", "u", "%0", "%0", "%0"), minWordLen = 4, chance = 0.22 },
+
+			-- Locked jaw: the odd stammer on a longer lowercase word.
+			{ match = "^([b-df-hj-np-tv-z])(%a%a%a+)$", replace = only("light", "%1-%1%2"), minWordLen = 4, chance = 0.05 },
+
+			-- Apothecary: the final s hisses.
+			{ match = "^(.-[^sS])[sS]([^sS]*)$", replace = only("apothecary", "%1ss%2"), minWordLen = 4, chance = 0.18 },
+		},
+		exclude = {
+			-- words the vowel squeeze would turn into a different real word, or that must stay legible
+			"you", "your", "yours", "would", "could", "should", "four", "hour", "hours",
+			"undead", "head", "read", "lead", "heal", "heals", "healed", "healer", "healers", "healing",
+			"fall", "falls", "mount", "mounted", "mounts", "loot", "park", "farm", "tk",
+		},
+	},
+
+	-- ===================================================================
+	-- CADENCE -- no softener or punctuation shaping: rasps, clicks and hisses carry the rhythm.
+	-- ===================================================================
+	cadence = {
+		stripSofteners = {},
+		punctuation = {},
+	},
+
+	-- ===================================================================
+	-- PRAGMATICS -- whole-remark replies (generated above: greetings, partings, small talk and
+	-- every everyday group, per level) plus cooldown-gated flavor: strains, clicks, openers, closers.
+	-- ===================================================================
+	pragmatics = {
+		cooldownMessages = 4,
+		cooldownSeconds = 30,
+		intents = mergeIntents({
+			flavorOpener = {
+				mode = "prefix",
+				sentenceTypes = { statement = true },
+				phrases = L(
+					{ "Nngh,", "Hmm," },
+					{ "Tk,", "Nngh," },
+					{ "Ah,", "Mmm,", "Fascinating,", "Splendid,", "Oh, how delicious,", "*gleeful cackle*" },
+					{ "Hear,", "Attend,", "The will speaks,", "Mark this," },
+					{ "Behold,", "Attend me,", "I speak, mortal,", "Hear this, and be grateful," }),
+			},
+			flavorCloser = {
+				mode = "suffix",
+				sentenceTypes = { statement = true },
+				phrases = L(
+					{ "Nngh.", "Mmf.", "Hkk.", "Tss.", "Hmmf.", "Grrk.", "Nngh-nngh.", "Kkh." },
+					{ "*click*", "*clack*", "*clickety-clack*", "*tk-tk*", "*rattle*", "*clack-clack*" },
+					{ "How fascinating.", "For science.", "Marvelous.", "The Dark Lady watches.", "The possibilities are endless.", "Simply delightful work." },
+					{ "The will is one.", "Service is eternal.", "Flesh is temporary.", "So it is commanded." },
+					{ "I am magnificent after all.", "Such is the nature of the deathless.", "Mortality is such a limitation.", "I remain superior as ever." }),
+			},
+			questionTail = {
+				mode = "suffix",
+				sentenceTypes = { question = true },
+				phrases = L({ "Nngh?" }, { "*tk-tk?*" }, { "Pray, do answer." }, { "Answer, vessel.", "Speak plainly." }, { "Answer, mortal." }),
+			},
+			exclamationTail = {
+				mode = "suffix",
+				sentenceTypes = { exclamation = true },
+				phrases = L({ "Nngh!" }, { "*clack!*" }, { "How fascinating.", "For science." }, { "So the will commands.", "It is already done." }, { "How magnificent of me.", "I do so enjoy this." }),
+			},
+		}),
+	},
+
+	-- ===================================================================
+	-- HOOKS -- kinsman/kinswoman follows the listener's gender.
+	-- ===================================================================
+	hooks = {
+		addressForTarget = {
+			female = { kinsman = "kinswoman" },
+			male = { kinswoman = "kinsman" },
+		},
+	},
 })
+
+-- The V2 registration does not carry level descriptions; the Settings dropdown reads them off the voice.
+if ns.voices and ns.voices.undead then
+	ns.voices.undead.levelNotes = {
+		light = "Locked jaw",
+		heavy = "Gutterspeak (clicks and clacks)",
+		apothecary = "Royal Apothecary Society",
+		scourge = "Scourge thrall-speech (hive-mind)",
+		lich = "Lich: haughty overlord",
+	}
+end

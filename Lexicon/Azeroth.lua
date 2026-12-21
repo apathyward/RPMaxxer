@@ -35,7 +35,7 @@ ns.AddLexicon({
   { "tank", "shield-bearer" }, { "tanks", "shield-bearers" }, { "tanking", "shield-bearing" },
   { "healer", "mender" }, { "healers", "menders" }, { "healing", "mending" },
   { "dps", "damage dealers" }, { "dd", "damage dealer" }, { "caster", "spell-slinger" },
-  { "ranged", "from afar" }, { "melee", "up close" }, { "pet", "companion" }, { "pets", "companions" },
+  { "pet", "companion" }, { "pets", "companions" },
   { "guild", "warband" }, { "guildies", "warband" }, { "guildmates", "warband-mates" },
   { "raid", "war party" }, { "raiding", "marching to war" }, { "dungeon", "depths" }, { "dungeons", "depths" },
   { "group", "band" }, { "lfg", "seeking a band" },

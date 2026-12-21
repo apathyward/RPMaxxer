@@ -535,7 +535,7 @@ ns.RegisterVoiceV2({
 			{ word = "back", to = "vanish", after = { "get", "go", "come", "head", "turn", "step", "fall", "pull", "sit", "stand", "move" } },
 			{ word = "run", to = "manage", before = { "the", "this", "that" } },
 			{ word = "run", to = "bolt", notBefore = { "the", "this", "that" } },
-			{ word = "pull", to = "draw the mark's eye", before = { "the", "it", "them" } },
+			{ word = "pull", to = "draw the mark's eye to", before = { "the", "it", "them" } },
 			{ word = "pull", to = "haul", notBefore = { "the", "it", "them" } },
 			{ word = "tank", to = "tank", before = { "it", "this", "them" } },
 			{ word = "tank", to = "shoulder", notBefore = { "it", "this", "them" } },

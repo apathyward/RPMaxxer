@@ -526,7 +526,7 @@ ns.RegisterVoiceV2({
 			{ word = "run", to = "race the wind", atStart = true, atEnd = true },
 			{ word = "run", to = "race the wind", atEnd = true, after = VERBAL },
 			{ word = "run", to = "flee", before = { "from" } },
-			{ word = "pull", to = "draw", before = { "the", "it", "them", "that", "this", "more", "all", "everything", "a" } },
+			{ word = "pull", to = "draw in", before = { "the", "it", "them", "that", "this", "more", "all", "everything", "a" } },
 			{ word = "tank", to = "guardian", after = { "the", "our", "my", "your", "a", "no", "main", "off", "their", "his", "her" } },
 			{ word = "tank", to = "bear the brunt of", before = { "it", "this", "that", "them", "these", "those", "everything" } },
 			{ word = "roll", to = "cast lots", before = { "for", "on", "need", "greed" } },

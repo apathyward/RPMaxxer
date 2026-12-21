@@ -154,11 +154,11 @@ can get oriented in one read instead of re-deriving process from scratch.
 ### Migration status (V1 dictionary/translate() -> V2 `ns.RegisterVoiceV2` Loom Pipeline)
 Done (migrated + thematic-fluency audit complete, full vocabulary calibrated to lore personality):
 Dwarf, Troll, Tauren, Human, Gnome, NightElf, Orc, Skyborne, Hunter, Paladin, Warrior, Rogue,
-Priest, Shaman, Mage, Warlock, DruidClass. (All 7 races' full-vocabulary audits complete.)
+Priest, Shaman, Mage, Warlock, DruidClass, Undead (5 levels), Bear (form voices need only light grammar). (All 7 races' full-vocabulary audits complete.)
 
-Not yet migrated (still V1 dictionary style): Undead and the remaining 14 voices (animal Forms:
-Bear/Cat/Walrus/Chicken/GhostWolf; Personalities: Flirty/Aggressive/Cutesy/Hype/Gloomy/Chaotic/
-Paranoid/Warm/Cold). Next batch: Undead + Bear + Cat + Walrus + Chicken + GhostWolf.
+Not yet migrated (still V1 dictionary style): the remaining 12 voices (animal Forms:
+Cat/Walrus/Chicken/GhostWolf; Personalities: Flirty/Aggressive/Cutesy/Hype/Gloomy/Chaotic/
+Paranoid/Warm/Cold). Next batch: Cat + Walrus + Chicken + GhostWolf.
 
 **Lesson (Warlock/DruidClass):** guards are subject to the per-sentence density budget and can be
 skipped on short sentences, so for Lexicon pre-rename restores (steed->mount, gather->farm,
@@ -214,6 +214,23 @@ other code changes are needed.
   dangling preposition when nothing follows the verb at all — see `Loom/context.md`'s "dangling
   trailing preposition" entry. Never set `obj = true` on an intransitive idiom that already reads
   fine bare (e.g. "wait"->"haud on").
+- **Standard probe tool: `tests/probes.lua <voicekey> [rp|social|slang|verbshape|traps|combat|group|world|edge] [--flag-only]`**
+  — a categorized corpus of realistic roleplay/MMO chat (in-character speech, everyday replies,
+  internet/gaming slang, one verb in bare/pronoun/NP/passive/past/-ing shapes, known word-sense and
+  Lexicon-rename traps, punctuation/link/length edge cases) run through EVERY level the voice
+  declares, auto-flagging doubled words, dangling prepositions, "a <vowel>", double punctuation and
+  known-bad fragments ("steed my", "the gather", "astride his", "glade the", "bore the burden the").
+  Agents must run it (full, not just --flag-only, so they can eyeball flavor) in addition to
+  shapecheck/selftest. When a new bug class is found, add a line to its category instead of
+  inventing a one-off probe. Unchanged output is counted, not flagged (light is intentionally
+  sparse), but a voice with a very high unchanged count deserves a flavor review.
+- **Probe/test quality pass (deferred):** once every voice (incl. the 7 new personalities) is on V2,
+  (1) improve `tests/probes.lua` itself — grow each category toward high-quality coverage and add
+  smarter flags (jargon mangled, objects dropped, meaning changed) — then (2) re-verify ALL voices
+  against it. Do NOT re-verify finished voices before then. Shared-Lexicon fixes already made:
+  melee/ranged left as jargon; "mount my/the.." -> "ride ..", "mount up" -> "saddle up",
+  "mounted his.." -> "climbed upon ..", "park the.." -> "leave the..", "a/the/my farm" kept,
+  "carried the.." kept; "pull the X" voice rules now end in a preposition ("draw their attention to").
 - Use `tests/shapecheck.lua <voicekey> [--flag-only] [--level light|heavy]` as the standard
   full-vocabulary checker — introspects a V2 voice's own blueprint for its real, current verb-root
   list and runs every root through bare/pronoun/full-noun-phrase shapes at every declared level,
