@@ -62,7 +62,7 @@ ns.RegisterVoiceV2({
 	-- -> "..." punctuation shift the old applyTone() did (deflated energy losing its nerve).
 	-- ===================================================================
 	syntax = {
-		{ pattern = "!$", replace = "...", minLevel = "heavy" },
+		{ pattern = "([^!?])!$", replace = "%1...", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ii] am%f[%A]", replace = "I am, for what it's worth,", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ii] will%f[%A]", replace = "I suppose I will", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ii] would%f[%A]", replace = "I suppose I would", minLevel = "heavy" },

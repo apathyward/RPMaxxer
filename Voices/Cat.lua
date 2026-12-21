@@ -21,7 +21,7 @@ local everyday = {
   afk = { "*curls up* away a moment", "napping a moment" },
   wp = { "*purrs* good hunt", "mrrow, well done", "good pounce" },
   yw = { "*purrs*", "mrrp, welcome" },
-  idk = { "*tilts head*", "mrow? don't know" },
+  idk = { "*tilts head* don't know", "mrow? don't know" },
   agree = { "mrrp, same", "*nods* mrow" },
   maybe = { "maybe, mrrp", "*swishes tail* maybe" },
   ofcourse = { "mrrp, of course", "*purrs* of course" },
@@ -64,6 +64,7 @@ local greetBye = { "off to a sunbeam", "*tail flick* later", "mrrow, bye", "*sli
 local greetMorning, greetEvening, greetNight = { "mrrp, the sun is warm", "good morning, *stretches*", "mrrp, time to stretch" }, { "mrrow, dusk. hunting time", "*yawns* the hunt begins soon" }, { "*curls up* good night", "mrrow, sleep time", "*curls into the warmth*" }
 local greetWhatNews = { "what's the catch", "mrrp?", "what stirs the dust", "what's worth chasing", "mrrow?", "what moved in the grass", "mrrow, speak" }
 local rules = E.Everyday(everyday, {
+  { "why not", { "why not, mrr", "*flicks tail* why not" } },
   { "you all", { "all of you", "the whole pride" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
