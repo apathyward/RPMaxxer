@@ -152,18 +152,16 @@ local rules = E.Everyday(everyday, {
   { "will die", "will get plucked" }, { "would die", "would get plucked" }, { "to die", "to get plucked" }, { "not die", "not get plucked" },
   { "wait", { "perch", "wait" } }, { "waiting", { "perching", "waiting" } }, { "waited", { "perched", "waited" } },
   { "bring", "fetch" }, { "brings", "fetches" }, { "brought", "fetched" }, { "bringing", "fetching" },
-  { "ate", "pecked at" }, { "eating", "pecking at" }, { "eats", "pecks at" },
   { "buddy", { "hen", "flockmate" } }, { "pal", { "hen", "flockmate" } }, { "mate", { "hen", "flockmate" } }, { "dude", "flockmate" }, { "bro", "flockmate" }, { "lady", "hen" }, { "ladies", "hens" }, { "madam", "hen" },
   { "party", "flock" }, { "guild", "flock" }, { "team", "flock" }, { "crew", "flock" }, { "captain", "head rooster" }, { "chief", "head rooster" },
   { "town", "barnyard" }, { "village", "farmyard" }, { "city", "big barnyard" },
-  { "weapon", "spur" }, { "weapons", "spurs" }, { "battle", "scrap" }, { "battles", "scraps" }, { "war", "pecking war" },
+  { "weapon", "spur" }, { "weapons", "spurs" }, { "battle", "scrap" }, { "battles", "scraps" },
   { "tavern", "henhouse" }, { "ale", "barley brew" }, { "an ale", "a barley brew" }, { "beer", "barley brew" },
   { "foe", "fox" }, { "foes", "foxes" },
-  { "find", "spot" }, { "finds", "spots" }, { "finding", "spotting" },
   -- the world, as a chicken sees it
-  { "friend", { "flockmate", "hen", "feathered friend" } }, { "friends", { "flockmates", "hens", "feathered friends" } }, { "everyone", "the whole flock" }, { "people", "flock" },
+  { "friend", { "flockmate", "hen", "feathered friend" } }, { "friends", { "flockmates", "hens", "feathered friends" } }, { "everyone", "the whole flock" }, { "people", "birds" },
   { "guys", "flock" }, { "group", "flock" }, { "band", "flock" },
-  { "food", { "grain", "feed" } }, { "eat", "peck at" }, { "drink", "sip" }, { "hungry", "peckish" },
+  { "food", { "grain", "feed" } }, { "drink", "sip" }, { "hungry", "peckish" },
   { "gold coin", "grain" }, { "gold coins", { "grain", "seeds" } }, { "why not", "why not" },
   { "grain coin", "grain" }, { "gold", "grain" }, { "coin", "grain" }, { "coins", { "grain", "seeds" } }, { "money", { "birdseed", "grain" } },
   { "good", { "egg-cellent", "good" } }, { "great", { "egg-cellent", "great" } }, { "perfect", "egg-cellent" }, { "excellent", "egg-cellent" },
@@ -195,6 +193,70 @@ local rules = E.Everyday(everyday, {
   { "champion", { "rooster", "head rooster" } }, { "champions", "roosters" },
   { "greetings there", greetHello }, { "hail there", greetHello }, { "ho there", greetHello }, { "fowl", { "bird", "feathered friend" } }, { "steed", "horse" }, { "wrathful", "ruffled" },
 })
+
+-- Expansion: verb idioms with controlled contexts, nouns and adjectives, appended as plain phrase rules.
+local function add(from, to) rules[#rules + 1] = { from, to } end
+local pronouns = { "me", "you", "us", "him", "her", "them" }
+for _, p in ipairs(pronouns) do
+  add("help " .. p, "lend " .. p .. " a wing"); add("helped " .. p, "lent " .. p .. " a wing"); add("helping " .. p, "lending " .. p .. " a wing")
+  add("ask " .. p, "cluck at " .. p); add("asked " .. p, "clucked at " .. p)
+  add("leave " .. p, "fly away from " .. p); add("left " .. p, "flew away from " .. p)
+  add("make " .. p, "make " .. p); add("made " .. p, "made " .. p); add("making " .. p, "making " .. p)
+  add("watch " .. p, "keep a beady eye on " .. p); add("watching " .. p, "keeping a beady eye on " .. p)
+  add("meet " .. p, "flock with " .. p); add("see " .. p, "spot " .. p); add("saw " .. p, "spotted " .. p); add("seen " .. p, "spotted " .. p)
+end
+for _, d in ipairs({ "the", "a", "my", "your", "our", "his", "her", "their" }) do
+  add("help " .. d, "lend a wing to " .. d); add("helped " .. d, "lent a wing to " .. d); add("helping " .. d, "lending a wing to " .. d)
+  add("leave " .. d, "fly away from " .. d); add("left " .. d, "flew away from " .. d)
+  add("watch " .. d, "keep a beady eye on " .. d); add("watching " .. d, "keeping a beady eye on " .. d)
+  add("ask " .. d, "cluck at " .. d); add("asked " .. d, "clucked at " .. d)
+  add("see " .. d, "spot " .. d); add("saw " .. d, "spotted " .. d); add("seen " .. d, "spotted " .. d)
+end
+add("see an", "spot an"); add("saw an", "spotted an"); add("seen an", "spotted an")
+-- make/take/want stay phrase-level so causative and fixed uses ("make me laugh", "make sure") are kept.
+add("make", "hatch"); add("makes", "hatches"); add("made", "hatched"); add("making", "hatching")
+for _, p in ipairs({ "sure", "it", "of", "up", "out", "sense", "way", "do", "for", "from", "that", "this", "everyone" }) do
+  add("make " .. p, "make " .. p); add("made " .. p, "made " .. p); add("making " .. p, "making " .. p)
+end
+add("take", "snatch"); add("takes", "snatches"); add("took", "snatched"); add("taking", "snatching"); add("taken", "snatched")
+add("take care of", "look after"); add("take care", "mind your tail feathers"); add("take a break", "take a roost"); add("take a rest", "take a roost")
+add("take a seat", "take a perch"); add("take it easy", "take it over easy"); add("take a look", "take a peek"); add("take off", "take wing")
+add("take out", "peck out"); add("take down", "peck down"); add("take turns", "take turns"); add("take damage", "take damage")
+add("take it", "take it"); add("take this", "take this"); add("take that", "take that"); add("take me", "take me"); add("take you", "take you")
+add("take us", "take us"); add("take them", "take them"); add("take him", "take him"); add("take her", "take her"); add("take place", "take place")
+add("want", "crave"); add("wants", "craves"); add("wanted", "craved"); add("wanting", "craving")
+add("want to", "want to"); add("wants to", "wants to"); add("wanted to", "wanted to"); add("wanting to", "wanting to"); add("want it", "want it")
+add("come up with", "hatch"); add("tell the truth", "cluck the truth"); add("told the truth", "clucked the truth")
+add("join up", "flock together"); add("join in", "flock in"); add("joined up", "flocked together"); add("meet up", "flock together"); add("met up", "flocked together")
+add("meet at", "flock at"); add("meet in", "flock in"); add("meet here", "flock here"); add("meet there", "flock there")
+add("ask for", "cluck for"); add("asked for", "clucked for"); add("ask if", "cluck if"); add("asked if", "clucked if")
+add("ask about", "cluck about"); add("asked about", "clucked about"); add("ask a question", "cluck a question"); add("ask questions", "cluck questions")
+add("help with", "lend a wing with"); add("help out", "lend a wing"); add("helped out", "lent a wing")
+add("leave early", "fly off early"); add("leave now", "fly off now"); add("leave soon", "fly off soon"); add("leave here", "fly off from here")
+add("look at", "peer at"); add("looks at", "peers at"); add("looked at", "peered at"); add("looking at", "peering at")
+add("look for", "scratch around for"); add("looks for", "scratches around for"); add("looked for", "scratched around for"); add("looking for", "scratching around for")
+add("look out for", "keep a beady eye out for"); add("look out", "mind the hawks"); add("watch out for", "keep a beady eye out for"); add("watch out", "mind the hawks")
+add("watch your back", "watch your tail feathers"); add("watch out", "mind the hawks")
+add("ran", "scurried"); add("runs", "scurries"); add("running", "scurrying"); add("hurry up", "flap along"); add("hurried", "flapped along"); add("hurrying", "flapping along")
+add("call forth", "hatch"); add("stop", "stop"); add("slow down", "ease off the flapping")
+add("will die", "will get plucked")
+-- nouns
+add("player", "flockmate"); add("players", "flockmates"); add("person", "feathered soul"); add("men", "roosters"); add("women", "hens")
+add("gentleman", "rooster"); add("king", "king rooster"); add("kings", "king roosters"); add("queen", "queen hen"); add("queens", "queen hens")
+add("groups", "flocks"); add("parties", "flocks"); add("warband", "flock"); add("warbands", "flocks")
+add("healer", "nurse hen"); add("healers", "nurse hens"); add("mender", "nurse hen"); add("menders", "nurse hens")
+add("sword", "spur-blade"); add("swords", "spur-blades"); add("armor", "plumage"); add("armour", "plumage"); add("an armor", "a plumage"); add("an armour", "a plumage")
+add("road", "dirt path"); add("roads", "dirt paths"); add("companion", "pet chick"); add("companions", "pet chicks")
+add("task", "worm hunt"); add("tasks", "worm hunts"); add("an old man", "an old rooster"); add("old man", "old rooster"); add("old woman", "old hen")
+add("day", "daybreak"); add("days", "daybreaks")
+-- adjectives and smalltalk
+add("big", "plump"); add("bigger", "plumper"); add("biggest", "plumpest"); add("small", "chick-sized"); add("tiny", "chick-sized")
+add("strong", "hard-shelled"); add("stronger", "harder-shelled"); add("strongest", "hardest-shelled")
+add("weak", "soft-shelled"); add("weaker", "softer-shelled"); add("weakest", "softest-shelled")
+add("fast", "quick-winged"); add("faster", "quicker-winged"); add("new", "fresh-hatched")
+add("was dead", "was cooked"); add("were dead", "were cooked"); add("be dead", "be cooked"); add("looks dead", "looks cooked")
+add("great spirits", { "holy hen", "great spirits" })
+add("if you would", { "pretty please", "if you would" }); add("if you would like", "if you would like")
 
 -- Sound words and the compounds above are never stuttered.
 local sounds = {
@@ -250,7 +312,27 @@ ns.RegisterVoiceV2({
 
   morphology = {},
 
-  semantics = { phrases = rules },
+  semantics = {
+    phrases = rules,
+    verbs = {
+      { root = "come", to = "flock", sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = "flocks", ing = "flocking", ed = "flocked" } },
+      { root = "give", to = "pass", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "passes", ing = "passing", ed = "passed" } },
+      { root = "say", to = "cluck", sourceForms = { s = "says", ing = "saying", ed = "said" }, forms = { s = "clucks", ing = "clucking", ed = "clucked" } },
+      { root = "tell", to = "cluck to", obj = true, sourceForms = { s = "tells", ing = "telling", ed = "told" }, forms = { s = "clucks to", ing = "clucking to", ed = "clucked to" } },
+      { root = "stay", to = "roost", sourceForms = { s = "stays", ing = "staying", ed = "stayed" }, forms = { s = "roosts", ing = "roosting", ed = "roosted" } },
+      { root = "follow", to = "waddle after", sourceForms = { s = "follows", ing = "following", ed = "followed" }, forms = { s = "waddles after", ing = "waddling after", ed = "waddled after" } },
+      { root = "join", to = "flock to", obj = true, sourceForms = { s = "joins", ing = "joining", ed = "joined" }, forms = { s = "flocks to", ing = "flocking to", ed = "flocked to" } },
+      { root = "buy", to = "trade seeds for", obj = true, sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "trades seeds for", ing = "trading seeds for", ed = "traded seeds for" } },
+      { root = "sell", to = "barter {obj} away", obj = true, sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "barters {obj} away", ing = "bartering {obj} away", ed = "bartered {obj} away" } },
+      { root = "die", to = "get plucked", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "gets plucked", ing = "getting plucked", ed = "got plucked" } },
+      { root = "start", to = "hatch", sourceForms = { s = "starts", ing = "starting", ed = "started" }, forms = { s = "hatches", ing = "hatching", ed = "hatched" } },
+      { root = "protect", to = "mother-hen", sourceForms = { s = "protects", ing = "protecting", ed = "protected" }, forms = { s = "mother-hens", ing = "mother-henning", ed = "mother-henned" } },
+      { root = "defend", to = "hold the roost for", obj = true, sourceForms = { s = "defends", ing = "defending", ed = "defended" }, forms = { s = "holds the roost for", ing = "holding the roost for", ed = "held the roost for" } },
+      { root = "heal", to = "preen", sourceForms = { s = "heals", ing = "healing", ed = "healed" }, forms = { s = "preens", ing = "preening", ed = "preened" } },
+      { root = "find", to = "spot", sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "spots", ing = "spotting", ed = "spotted" } },
+      { root = "eat", to = "peck at", obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "pecks at", ing = "pecking at", ed = "pecked at" } },
+    },
+  },
 
   hooks = {
     postTranslate = function(text, level, ctx)
