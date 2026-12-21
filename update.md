@@ -160,6 +160,17 @@ Not yet migrated (still V1 dictionary style): the remaining 12 voices (animal Fo
 Chicken/GhostWolf; Personalities: Flirty/Aggressive/Cutesy/Hype/Gloomy/Chaotic/
 Paranoid/Warm/Cold). Next batch: Chicken + GhostWolf.
 
+**Handoff / lessons for a fresh session:**
+- Chicken + GhostWolf agents were in flight (uncommitted edits to their own Voices files); verify with
+  loadfile, shapecheck, selftest, probes, `tests/run.lua`, `tests/samples.lua`, then commit path-scoped.
+- allLower form voices: `hooks.postTranslate` must lowercase stashed capitalised words
+  (`for i,v in ipairs(ctx.saved or {}) do if v:find("^%u[%a']*$") then ctx.saved[i]=v:lower() end end`);
+  see Bear/Walrus. Form voices (Bear etc.) need only light grammar strictness.
+- Never put an edit and a test run in the same parallel tool batch (test can run before the edit lands).
+- Remaining order: Chicken/GhostWolf, then the 9 V1 personalities, then the 7 new ones, then the
+  probe-quality pass + full re-verification (see the deferred item under the probe tool below).
+- Spawn agents in pairs with the pre-authorized, plain-single-command, own-file-only rules above.
+
 **Lesson (Warlock/DruidClass):** guards are subject to the per-sentence density budget and can be
 skipped on short sentences, so for Lexicon pre-rename restores (steed->mount, gather->farm,
 astride->mounted) add deterministic two-word `phrases` entries ("must steed"->"must mount",
