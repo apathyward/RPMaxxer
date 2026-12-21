@@ -28,6 +28,15 @@ Tools are listed in `docs/TOOLS.md`; status in `docs/STATUS.md`.
   bird->fowl, child->youngling, church->chapel, student->pupil, teacher->tutor, my bad->my fault,
   angry->wrathful after articles, etc.
 - Tell agents not to edit Lexicon or test files; they report issues instead.
+- **Paste this block verbatim into every agent prompt** (omitting it is what makes agents stop and ask
+  the user for authorization; Aggressive did, and also ran `git stash`, which is forbidden):
+  > PRE-AUTHORIZED (never ask for permission for these): edit ONLY `Voices/<X>.lua`; run
+  > `lua5.1 -e "local f,e=loadfile('Voices/<X>.lua') print(f and 'OK' or e)"`, `lua5.1 tests/selftest.lua <key> [sentences]`,
+  > `lua5.1 tests/shapecheck.lua <key> [--flag-only]`, `lua5.1 tests/probes.lua <key> [category] [--flag-only]`,
+  > `lua5.1 tests/run.lua`, `lua5.1 tests/samples.lua`; and `git diff --stat -- Voices/<X>.lua` (path-scoped
+  > only). NEVER: `git stash/checkout/reset/add/commit`, bare `git status/diff`, scratch files (repo or `/tmp`),
+  > heredocs/inline scripts, pipes/redirects/`&&` chains/`cd`, package installs, or edits to any other file.
+  > If you need anything outside this list, do not ask; skip it and note it in your final report.
 - When agent behavior needs tightening, update this file.
 
 ## Voice-writing conventions
