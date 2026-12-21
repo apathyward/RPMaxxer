@@ -54,16 +54,18 @@ ns.RegisterVoiceV2({
 	semantics = {
 		verbs = {
 			-- movement
-			{ root = "go", to = "slip off", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "slips off", ing = "slipping off", ed = "slipped off" } },
+			{ root = "go", to = "go", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "goes", ing = "going", ed = "went" } }, -- plain: "go ahead"/"going to"/"where did he go" must survive; flavored senses are phrased below
 			{ root = "walk", to = "walk quiet", forms = { s = "walks quiet", ing = "walking quiet", ed = "walked quiet" } },
 			{ root = "run", to = "run" }, -- plain movement sense only; the ambiguous sense is handled by guards
 			{ root = "climb", to = "climb" },
 			{ root = "jump", to = "vault", forms = { s = "vaults", ing = "vaulting", ed = "vaulted" } },
-			{ root = "move", to = "slip", forms = { s = "slips", ing = "slipping", ed = "slipped" } },
+			{ root = "move", to = "shift", forms = { s = "shifts", ing = "shifting", ed = "shifted" } },
 			{ root = "follow", to = "shadow", forms = { s = "shadows", ing = "shadowing", ed = "shadowed" } },
-			{ root = "wait", to = "hang back", forms = { s = "hangs back", ing = "hanging back", ed = "hung back" } },
-			{ root = "stop", to = "hold up", forms = { s = "holds up", ing = "holding up", ed = "held up" } },
-			{ root = "leave", to = "slip away", sourceForms = { s = "leaves", ing = "leaving", ed = "left" }, forms = { s = "slips away", ing = "slipping away", ed = "slipped away" } },
+			{ root = "wait", to = "wait", forms = { s = "waits", ing = "waiting", ed = "waited" } }, -- plain: "can't wait" is not hanging back; "wait for" is phrased below
+			{ root = "leave", to = "leave", sourceForms = { s = "leaves", ing = "leaving", ed = "left" }, forms = { s = "leaves", ing = "leaving", ed = "left" } }, -- plain: "leave me alone"/"leave the loot" are not departures; the departure sense is phrased below
+			{ root = "join", to = "fall in with", obj = true, forms = { s = "falls in with", ing = "falling in with", ed = "fell in with" } },
+			{ root = "meet", to = "meet", sourceForms = { s = "meets", ing = "meeting", ed = "met" }, forms = { s = "meets", ing = "meeting", ed = "met" } }, -- plain: "nice to meet you" must survive; rendezvous senses are phrased below
+			{ root = "hurry", to = "hustle", forms = { s = "hustles", ing = "hustling", ed = "hustled" } },
 			{ root = "arrive", to = "arrive" },
 			{ root = "return", to = "circle back", forms = { s = "circles back", ing = "circling back", ed = "circled back" } },
 			{ root = "enter", to = "slip in", forms = { s = "slips in", ing = "slipping in", ed = "slipped in" } },
@@ -107,7 +109,7 @@ ns.RegisterVoiceV2({
 			{ root = "ambush", to = "ambush" },
 			{ root = "surrender", to = "tap out", forms = { s = "taps out", ing = "tapping out", ed = "tapped out" } },
 			{ root = "win", to = "come out ahead of {obj}", obj = true, sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "comes out ahead of {obj}", ing = "coming out ahead of {obj}", ed = "came out ahead of {obj}" } },
-			{ root = "lose", to = "lose", sourceForms = { s = "loses", ing = "losing", ed = "lost" } }, -- kept plain: "lose someone" (losing a person) and "lose" (losing a fight) are different senses a single phrase can't safely cover
+			{ root = "lose", to = "lose", sourceForms = { s = "loses", ing = "losing", ed = "lost" }, forms = { s = "loses", ing = "losing", ed = "lost" } }, -- kept plain: "lose someone" (losing a person) and "lose" (losing a fight) are different senses a single phrase can't safely cover
 			{ root = "judge", to = "size {obj} up", obj = true, forms = { s = "sizes {obj} up", ing = "sizing {obj} up", ed = "sized {obj} up" } },
 			{ root = "punish", to = "settle the score with", obj = true, forms = { s = "settles the score with", ing = "settling the score with", ed = "settled the score with" } },
 
@@ -131,8 +133,8 @@ ns.RegisterVoiceV2({
 			-- social
 			{ root = "talk", to = "talk" },
 			{ root = "chat", to = "natter", forms = { s = "natters", ing = "nattering", ed = "nattered" } },
-			{ root = "say", to = "say", sourceForms = { s = "says", ing = "saying", ed = "said" } },
-			{ root = "tell", to = "tell", sourceForms = { s = "tells", ing = "telling", ed = "told" } },
+			{ root = "say", to = "say", sourceForms = { s = "says", ing = "saying", ed = "said" }, forms = { s = "says", ing = "saying", ed = "said" } },
+			{ root = "tell", to = "tell", sourceForms = { s = "tells", ing = "telling", ed = "told" }, forms = { s = "tells", ing = "telling", ed = "told" } },
 			{ root = "ask", to = "ask" },
 			{ root = "shout", to = "holler", forms = { s = "hollers", ing = "hollering", ed = "hollered" } },
 			{ root = "whisper", to = "murmur", forms = { s = "murmurs", ing = "murmuring", ed = "murmured" } },
@@ -162,7 +164,7 @@ ns.RegisterVoiceV2({
 
 			-- trade / crafting
 			{ root = "buy", to = "buy", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "buys", ing = "buying", ed = "bought" } },
-			{ root = "sell", to = "sell", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "sells", ing = "selling", ed = "sold" } },
+			{ root = "sell", to = "fence", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "fences", ing = "fencing", ed = "fenced" } },
 			{ root = "trade", to = "trade" },
 			{ root = "barter", to = "haggle", forms = { s = "haggles", ing = "haggling", ed = "haggled" } },
 			{ root = "mine", to = "mine" },
@@ -198,9 +200,9 @@ ns.RegisterVoiceV2({
 
 			-- miscellaneous useful / cognition
 			{ root = "think", to = "reckon", forms = { s = "reckons", ing = "reckoning", ed = "reckoned" } },
-			{ root = "know", to = "know", sourceForms = { s = "knows", ing = "knowing", ed = "knew" } },
+			{ root = "know", to = "know", sourceForms = { s = "knows", ing = "knowing", ed = "knew" }, forms = { s = "knows", ing = "knowing", ed = "knew" } },
 			{ root = "believe", to = "figure", forms = { s = "figures", ing = "figuring", ed = "figured" } },
-			{ root = "understand", to = "understand", sourceForms = { s = "understands", ing = "understanding", ed = "understood" } },
+			{ root = "understand", to = "understand", sourceForms = { s = "understands", ing = "understanding", ed = "understood" }, forms = { s = "understands", ing = "understanding", ed = "understood" } },
 			{ root = "learn", to = "pick {obj} up", obj = true, forms = { s = "picks {obj} up", ing = "picking {obj} up", ed = "picked {obj} up" } },
 			{ root = "teach", to = "show the ropes to", obj = true, sourceForms = { s = "teaches", ing = "teaching", ed = "taught" }, forms = { s = "shows the ropes to", ing = "showing the ropes to", ed = "showed the ropes to" } },
 			{ root = "need", to = "need" },
@@ -212,16 +214,15 @@ ns.RegisterVoiceV2({
 			{ root = "try", to = "try" },
 			{ root = "help", to = "back {obj} up", obj = true, regular = true, forms = { s = "backs {obj} up", ing = "backing {obj} up", ed = "backed {obj} up" } },
 			{ root = "work", to = "work" },
-			{ root = "drink", to = "drink", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" } },
-			{ root = "eat", to = "eat", sourceForms = { s = "eats", ing = "eating", ed = "ate" } },
+			{ root = "drink", to = "drink", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, forms = { s = "drinks", ing = "drinking", ed = "drank" } },
+			{ root = "eat", to = "eat", sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "eats", ing = "eating", ed = "ate" } },
 			{ root = "sing", to = "hum", sourceForms = { s = "sings", ing = "singing", ed = "sang" }, forms = { s = "hums", ing = "humming", ed = "hummed" } },
 			{ root = "dance", to = "dance" },
-			{ root = "sleep", to = "sleep", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" } },
+			{ root = "sleep", to = "sleep", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "sleeps", ing = "sleeping", ed = "slept" } },
 			{ root = "wake", to = "rouse", sourceForms = { s = "wakes", ing = "waking", ed = "woke" }, forms = { s = "rouses", ing = "rousing", ed = "roused" } },
-			{ root = "see", to = "notice", sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, forms = { s = "notices", ing = "noticing", ed = "noticed" } },
-			{ root = "look", to = "peek", forms = { s = "peeks", ing = "peeking", ed = "peeked" } },
-			{ root = "find", to = "find", sourceForms = { s = "finds", ing = "finding", ed = "found" } },
-			{ root = "start", to = "kick {obj} off", obj = true, forms = { s = "kicks {obj} off", ing = "kicking {obj} off", ed = "kicked {obj} off" } },
+			{ root = "see", to = "see", sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, forms = { s = "sees", ing = "seeing", ed = "saw" } }, -- plain: "see if"/"let's see"/"see you" aren't noticing; sighting phrases below
+			{ root = "find", to = "find", sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "finds", ing = "finding", ed = "found" } },
+			{ root = "start", to = "start", forms = { s = "starts", ing = "starting", ed = "started" } }, -- plain: "start to"/"start running" are not kicking something off; "start the" is phrased below
 			{ root = "finish", to = "wrap {obj} up", obj = true, forms = { s = "wraps {obj} up", ing = "wrapping {obj} up", ed = "wrapped {obj} up" } },
 			{ root = "worry", to = "fret", forms = { s = "frets", ing = "fretting", ed = "fretted" } },
 			{ root = "decide", to = "decide" },
@@ -232,22 +233,22 @@ ns.RegisterVoiceV2({
 			{ root = "open", to = "open" },
 			{ root = "close", to = "close" },
 			{ root = "push", to = "shove", forms = { s = "shoves", ing = "shoving", ed = "shoved" } },
-			{ root = "hold", to = "hold", sourceForms = { s = "holds", ing = "holding", ed = "held" } },
+			{ root = "hold", to = "hold", sourceForms = { s = "holds", ing = "holding", ed = "held" }, forms = { s = "holds", ing = "holding", ed = "held" } },
 			{ root = "drop", to = "drop" },
 			{ root = "pick", to = "pick" },
-			{ root = "give", to = "slip", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "slips", ing = "slipping", ed = "slipped" } },
-			{ root = "take", to = "take", sourceForms = { s = "takes", ing = "taking", ed = "took" } },
-			{ root = "bring", to = "bring", sourceForms = { s = "brings", ing = "bringing", ed = "brought" } },
-			{ root = "send", to = "send", sourceForms = { s = "sends", ing = "sending", ed = "sent" } },
+			{ root = "give", to = "give", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "gives", ing = "giving", ed = "gave" } }, -- plain: only "give <person>" becomes "slip" (phrases below)
+			{ root = "take", to = "take", sourceForms = { s = "takes", ing = "taking", ed = "took" }, forms = { s = "takes", ing = "taking", ed = "took" } },
+			{ root = "bring", to = "bring", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "brings", ing = "bringing", ed = "brought" } },
+			{ root = "send", to = "send", sourceForms = { s = "sends", ing = "sending", ed = "sent" }, forms = { s = "sends", ing = "sending", ed = "sent" } },
 			{ root = "listen", to = "lend an ear", forms = { s = "lends an ear", ing = "lending an ear", ed = "lent an ear" } },
 			{ root = "read", to = "read" },
-			{ root = "write", to = "write", sourceForms = { s = "writes", ing = "writing", ed = "wrote" } },
+			{ root = "write", to = "write", sourceForms = { s = "writes", ing = "writing", ed = "wrote" }, forms = { s = "writes", ing = "writing", ed = "wrote" } },
 			{ root = "measure", to = "weigh", forms = { s = "weighs", ing = "weighing", ed = "weighed" } },
 			{ root = "guess", to = "take a stab at", obj = true, forms = { s = "takes a stab at", ing = "taking a stab at", ed = "took a stab at" } },
 			{ root = "explain", to = "unpack", forms = { s = "unpacks", ing = "unpacking", ed = "unpacked" } },
 			{ root = "suggest", to = "float", forms = { s = "floats", ing = "floating", ed = "floated" } },
 			{ root = "suppose", to = "figure", forms = { s = "figures", ing = "figuring", ed = "figured" } },
-			{ root = "mean", to = "mean", sourceForms = { s = "means", ing = "meaning", ed = "meant" } },
+			{ root = "mean", to = "mean", sourceForms = { s = "means", ing = "meaning", ed = "meant" }, forms = { s = "means", ing = "meaning", ed = "meant" } },
 			{ root = "matter", to = "matter" },
 			{ root = "deserve", to = "earn", forms = { s = "earns", ing = "earning", ed = "earned" } },
 			{ root = "respect", to = "look up to", obj = true, forms = { s = "looks up to", ing = "looking up to", ed = "looked up to" } },
@@ -311,8 +312,9 @@ ns.RegisterVoiceV2({
 			wealthy = "flush",
 			beautiful = "pretty",
 			ugly = "rough-looking",
-			big = "big",
-			small = "small",
+			big = "hefty",
+			small = "slight",
+			new = "fresh",
 			hot = "sweltering",
 			cold = "chill",
 			easy = "easy",
@@ -529,11 +531,82 @@ ns.RegisterVoiceV2({
 			{ "hut", "safehouse" },
 			{ "the help", "the hand" }, { "your help", "your hand" }, { "my help", "my hand" },
 			{ "my home", "my hideout" }, { "your home", "your hideout" }, { "our home", "our hideout" },
-			{ "in town", "about the streets" }, { "the town", "the streets" },
+			{ "in town", "about the streets" }, { "the town", "the burg" },
 			{ "thanks for", "much obliged for" }, { "thank you for", "much obliged for" },
 			{ "see you later", "catch you later" }, { "see you soon", "catch you soon" },
 			{ "well fought", "well played" }, { "a fine fight", "a fine bit of work" },
 			{ "give up", "fold" }, { "gave up", "folded" }, { "giving up", "folding" }, { "gives up", "folds" },
+
+			-- more nouns (Lexicon pre-renames: group -> band, pet -> companion, healer -> mender, guild -> warband, child -> youngling)
+			{ "band", "crew" }, { "bands", "crews" },
+			{ "warband", "outfit" }, { "warbands", "outfits" },
+			{ "mender", "sawbones" }, { "menders", "sawbones" },
+			{ "companion", "sidekick" }, { "companions", "sidekicks" },
+			{ "sword", "blade" }, { "swords", "blades" },
+			{ "armor", "kit" },
+			{ "city", "burg" }, { "cities", "burgs" },
+			{ "road", "trail" }, { "roads", "trails" },
+			{ "dungeon", "den" }, { "dungeons", "dens" },
+			{ "player", "hand" }, { "players", "hands" }, { "adventurer", "hand" }, { "adventurers", "hands" },
+			{ "people", "folk" }, { "man", "fella" }, { "men", "fellas" },
+			{ "woman", "dame" }, { "women", "dames" },
+			{ "kid", "nipper" }, { "kids", "nippers" }, { "youngling", "nipper" }, { "younglings", "nippers" },
+			{ "his home", "his hideout" }, { "her home", "her hideout" }, { "their home", "their hideout" },
+			{ "at night", "after nightfall" }, { "by night", "by nightfall" }, { "in the night", "in the dead of night" },
+			{ "my mount", "my ride" }, { "your mount", "your ride" }, { "a mount", "a ride" }, { "the mount", "the ride" },
+
+			-- movement collocations (go/leave/come/get/stay are kept plain and phrased by sense)
+			{ "go back", "circle back" }, { "went back", "circled back" }, { "going back", "circling back" }, { "goes back", "circles back" },
+			{ "go in", "slip in" }, { "went in", "slipped in" }, { "going in", "slipping in" },
+			{ "go out", "slip out" }, { "went out", "slipped out" }, { "going out", "slipping out" },
+			{ "go away", "slip away" }, { "went away", "slipped away" },
+			{ "go ahead", "go on ahead" },
+			{ "go to", "head to" }, { "goes to", "heads to" }, { "went to", "headed to" }, { "going to the", "heading to the" }, { "going to a", "heading to a" },
+			{ "go home", "head home" }, { "went home", "headed home" }, { "going home", "heading home" },
+			{ "wait for", "hang back for" }, { "waits for", "hangs back for" }, { "waited for", "hung back for" }, { "waiting for", "hanging back for" },
+			{ "wait here", "hang back here" }, { "waiting here", "hanging back here" }, { "wait until", "hang back until" }, { "wait outside", "hang back outside" },
+			{ "have to leave", "have to slip away" }, { "has to leave", "has to slip away" }, { "need to leave", "need to slip away" },
+			{ "must leave", "must slip away" }, { "want to leave", "want to slip away" }, { "time to leave", "time to slip away" },
+			{ "leave now", "slip away now" }, { "leaving now", "slipping away now" }, { "left already", "slipped away already" },
+			{ "leave me alone", "leave me be" }, { "leave him alone", "leave him be" }, { "leave her alone", "leave her be" }, { "leave them alone", "leave them be" },
+			{ "come here", "slip over here" }, { "come in", "slip in" }, { "come out", "slip out" }, { "come back", "circle back" }, { "came back", "circled back" },
+			{ "come with", "tag along with" }, { "come along", "tag along" },
+			{ "get out", "slip out" }, { "get away", "slip away" }, { "get in", "slip in" }, { "get back", "slip back" },
+			{ "got away", "slipped away" }, { "got out", "slipped out" }, { "got in", "slipped in" },
+			{ "get going", "get moving" }, { "got it", "noted" },
+			{ "stay here", "lie low here" }, { "stay behind", "hang back behind" }, { "stay close", "keep close" },
+			{ "stay quiet", "keep quiet" }, { "stay alive", "keep breathing" }, { "stay with me", "stick with me" },
+			{ "stop it", "knock it off" }, { "stop that", "knock that off" }, { "stop here", "hold up here" },
+			{ "hurry up", "make it quick" }, { "make sure", "be sure" },
+
+			{ "start the", "kick off the" }, { "starts the", "kicks off the" }, { "started the", "kicked off the" }, { "starting the", "kicking off the" },
+			{ "start a", "kick off a" }, { "started a", "kicked off a" }, { "start it", "kick it off" }, { "start now", "kick off now" },
+			{ "meet me", "link up with me" }, { "meet us", "link up with us" }, { "meet up", "link up" }, { "meet at", "link up at" }, { "meet in", "link up in" },
+			{ "meets me", "links up with me" }, { "met me", "linked up with me" }, { "meeting at", "linking up at" }, { "meeting up", "linking up" },
+			{ "meet you at", "link up with you at" }, { "meet you in", "link up with you in" }, { "meet you there", "link up with you there" }, { "meet you outside", "link up with you outside" },
+
+			-- give / see / look / think / help / call collocations
+			{ "give me a hand", "lend me a hand" }, { "give me a minute", "give me a minute" }, { "give me a moment", "give me a moment" },
+			{ "give me a second", "give me a second" }, { "give me a sec", "give me a sec" }, { "give it a try", "give it a go" },
+			{ "give me", "slip me" }, { "give him", "slip him" }, { "give her", "slip her" }, { "give them", "slip them" }, { "give us", "slip us" },
+			{ "gave me", "slipped me" }, { "gave him", "slipped him" }, { "gave her", "slipped her" }, { "gave them", "slipped them" }, { "gave us", "slipped us" },
+			{ "giving me", "slipping me" }, { "giving him", "slipping him" }, { "giving her", "slipping her" }, { "giving them", "slipping them" },
+			{ "gives me", "slips me" }, { "gives him", "slips him" }, { "gives her", "slips her" }, { "gives them", "slips them" },
+			{ "let us see", "let us find out" }, { "see if", "check if" }, { "see whether", "check whether" }, { "see what", "check what" }, { "see how", "check how" },
+			{ "see him", "spot him" }, { "see her", "spot her" }, { "see them", "spot them" }, { "see it", "spot it" },
+			{ "saw him", "spotted him" }, { "saw her", "spotted her" }, { "saw them", "spotted them" }, { "saw it", "spotted it" }, { "saw you", "spotted you" },
+			{ "can see", "can make out" }, { "could see", "could make out" },
+			{ "look at", "peek at" }, { "looked at", "peeked at" }, { "looking at", "peeking at" }, { "looks at", "peeks at" },
+			{ "look around", "scout around" }, { "looked around", "scouted around" }, { "looking around", "scouting around" },
+			{ "look for", "hunt for" }, { "looked for", "hunted for" }, { "looking for", "hunting for" }, { "looks for", "hunts for" },
+			{ "think about", "mull over" }, { "thinking about", "mulling over" }, { "thought about", "mulled over" },
+			{ "help with", "lend a hand with" }, { "helping with", "lending a hand with" }, { "helped with", "lent a hand with" },
+			{ "call for", "holler for" }, { "called for", "hollered for" }, { "calling for", "hollering for" },
+			{ "great spirits", "damn it all" }, { "by the ancestors", "damn it all" },
+
+			-- smalltalk / sloppy texting (post-Lexicon forms)
+			{ "my fault", "my mistake" }, { "my apologies", "my mistake" }, { "very well", "fine" },
+			{ "thanks a lot", "much obliged" }, { "thanks", "cheers" }, { "maybe", "perhaps" },
 		},
 
 		-- ===================================================================
@@ -541,6 +614,9 @@ ns.RegisterVoiceV2({
 		-- ===================================================================
 		guards = {
 			{ word = "right", to = "true", after = { "is", "are", "that's", "thats" } },
+			{ word = "ready", to = "set", after = { "is", "are", "am", "be", "get", "getting", "not", "you", "we" } },
+			{ word = "dead", to = "done for", after = { "is", "are", "was", "were", "be", "he", "she", "they" } },
+			{ word = "hard", to = "tricky", after = { "is", "are", "was", "be", "looks", "seems" } },
 			{ word = "like", to = "fancy", before = { "that", "this", "it" } },
 			{ word = "like", to = "like", notBefore = { "that", "this", "it" } },
 			{ word = "run", to = "manage", before = { "the", "this", "that" } },
@@ -726,7 +802,7 @@ ns.RegisterVoiceV2({
 			},
 			apology = {
 				mode = "replace",
-				triggers = { "sorry", "my bad", "apologies", "my apologies" },
+				triggers = { "sorry", "my bad", "my fault", "apologies", "my apologies" },
 				phrases = { "My mistake, won't happen again", "Sorry", "Oops" },
 			},
 			warning = {
@@ -780,8 +856,23 @@ ns.RegisterVoiceV2({
 			},
 			wow = {
 				mode = "replace",
-				triggers = { "wow", "whoa", "woah", "omg", "by the ancestors" },
+				triggers = { "wow", "whoa", "woah", "omg", "by the ancestors", "great spirits" },
 				phrases = { "Well, well", "Huh, impressive" },
+			},
+			wtf = {
+				mode = "replace",
+				triggers = { "wtf", "what the hell", "what in the nether" },
+				phrases = { "What the blazes", "Since when", "Who did that" },
+			},
+			maybe = {
+				mode = "replace",
+				triggers = { "maybe", "perhaps", "mayhap" },
+				phrases = { "Could be", "Perhaps", "Maybe, maybe not" },
+			},
+			please = {
+				mode = "replace",
+				triggers = { "please", "pls", "plz", "if you would" },
+				phrases = { "If you would", "Quietly, if you would" },
 			},
 			congrats = {
 				mode = "replace",
