@@ -54,6 +54,9 @@ Voices\Gangster.lua
 Voices\Corporate.lua
 Voices\Noble.lua
 Voices\Prophet.lua
+Voices\Veteran.lua
+Voices\Actor.lua
+Voices\DetachedScholar.lua
 Data\Settings.lua
 Data\Feedback.lua
 Data\CustomWords.lua
