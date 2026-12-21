@@ -392,6 +392,17 @@ local PHRASES = {
 	{ "the enemy", L("the enemy", "the enemy", "the test subject", "the enemy", "the rival") },
 	{ "enemies", L("enemies", "enemies", "test subjects", "enemies", "rivals") },
 	{ "enemy", L("enemy", "enemy", "test subject", "enemy", "rival") },
+	-- the Lexicon pre-renames boss -> champion and tank -> shield-bearer
+	{ "champions", L("bosses", "bosses", "abominations", "abominations", "abominations") },
+	{ "champion", L("boss", "boss", "abomination", "abomination", "abomination") },
+	{ "shield-bearers", L("tanks", "tanks", "bulwarks", "bulwarks", "bulwarks") },
+	{ "shield-bearer", L("tank", "tank", "bulwark", "bulwark", "bulwark") },
+	{ "weapons", L("weapons", "weapons", "instruments", "weapons", "blades") },
+	{ "weapon", L("weapon", "weapon", "instrument", "weapon", "blade") },
+	{ "group", L("group", "group", "cohort", "host", "court") },
+	{ "money", L("money", "money", "funds", "tribute", "tribute") },
+	{ "town", L("town", "town", "hamlet", "settlement", "township") },
+	{ "spoils", L("spoils", "spoils", "spoils", "plunder", "tribute") },
 	{ "friends", L({ "friends", "kinsmen" }, "friends", "colleagues", "vessels", "mortals") },
 	{ "friend", L({ "friend", "kinsman" }, "friend", "colleague", "vessel", "mortal") },
 	{ "secret", L("buried truth", "secret", "classified finding", "secret", "secret") },
@@ -439,11 +450,11 @@ ns.RegisterVoiceV2({
 		allLower = false,
 		levelOrder = LEVELS,
 		levels = {
-			light = { densityCap = 0.60, randomFlavorChance = 0.08 },
-			heavy = { densityCap = 0.65, randomFlavorChance = 0.15 },
-			apothecary = { densityCap = 0.55, randomFlavorChance = 0.12 },
-			scourge = { densityCap = 1.0, randomFlavorChance = 0.10 },
-			lich = { densityCap = 0.55, randomFlavorChance = 0.10 },
+			light = { densityCap = 0.60, randomFlavorChance = 0.01 },
+			heavy = { densityCap = 0.65, randomFlavorChance = 0.02 },
+			apothecary = { densityCap = 0.55, randomFlavorChance = 0.02 },
+			scourge = { densityCap = 1.0, randomFlavorChance = 0.015 },
+			lich = { densityCap = 0.55, randomFlavorChance = 0.02 },
 		},
 	},
 
@@ -460,8 +471,8 @@ ns.RegisterVoiceV2({
 			myself = L("myself", "meself", "myself", "ourselves", "myself"),
 		},
 		auxiliaries = {
-			["i am"] = L("i am", "me", "i am", "we are", "i am"),
-			["i was"] = L("i was", "me", "i was", "we were", "i was"),
+			["i am"] = L("I am", "me", "I am", "we are", "I am"),
+			["i was"] = L("I was", "me", "I was", "we were", "I was"),
 			["we are"] = L("we are", "we", "we are", "we are", "we are"),
 			["is"] = L("is", "", "is", "is", "is"),
 			["are"] = L("are", "", "are", "are", "are"),
@@ -495,7 +506,10 @@ ns.RegisterVoiceV2({
 	semantics = {
 		verbs = {
 			-- movement
-			{ root = "go", to = "go", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "goes", ing = "going", ed = "went" } },
+			{ root = "go", to = L("go", "go", "proceed", "go", "proceed"), sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = L("goes", "goes", "proceeds", "goes", "proceeds"), ing = L("going", "going", "proceeding", "going", "proceeding"), ed = L("went", "went", "proceeded", "went", "proceeded") } },
+			{ root = "find", to = L("find", "find", "locate", "locate", "uncover"), sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = L("finds", "finds", "locates", "locates", "uncovers"), ing = L("finding", "finding", "locating", "locating", "uncovering"), ed = L("found", "found", "located", "located", "uncovered") } },
+			{ root = "give", to = L("give", "give", "provide", "grant", "bestow"), obj = true, sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = L("gives", "gives", "provides", "grants", "bestows"), ing = L("giving", "giving", "providing", "granting", "bestowing"), ed = L("gave", "gave", "provided", "granted", "bestowed") } },
+			{ root = "want", to = L("want", "want", "desire", "require", "desire"), regular = true },
 			{ root = "climb", to = "climb", regular = true },
 			{ root = "jump", to = "jump", regular = true },
 			{ root = "move", to = L("move", "move", "move", "advance", "proceed"), regular = true },
@@ -776,6 +790,12 @@ ns.RegisterVoiceV2({
 			soon = L("soon", "soon", "shortly", "soon", "presently"),
 			very = L("very", "", "most", "very", "most"),
 			really = L("really", "", "truly", "truly", "truly"),
+			brave = L("brave", "brave", "bold", "obedient", "valiant"),
+			fast = L("fast", "fast", "swift", "swift", "swift"),
+			slow = L("slow", "slow", "unhurried", "slow", "unhurried"),
+			dark = L("dark", "dark", "shadowed", "dark", "shadowed"),
+			new = L("new", "new", "fresh", "new", "fresh"),
+			lazy = L("lazy", "lazy", "indolent", "idle", "indolent"),
 			probably = L("probably", "likely", "presumably", "probably", "doubtless"),
 		},
 
@@ -838,8 +858,8 @@ ns.RegisterVoiceV2({
 		{ pattern = "^[Ll]et us (.+)", replace = only("heavy", "tk, we %1"), chance = 0.3 },
 
 		-- Locked jaw: suggestions are floated plainly.
-		{ pattern = "^[Ll]et us (.+)", replace = only("light", "perhaps we %1"), chance = 0.25 },
-		{ pattern = "^[Ww]e should (.+)", replace = only("light", "perhaps we should %1"), chance = 0.25 },
+		{ pattern = "^[Ll]et us (.+)", replace = only("light", "perhaps we %1"), chance = 0.06 },
+		{ pattern = "^[Ww]e should (.+)", replace = only("light", "perhaps we should %1"), chance = 0.06 },
 
 		-- Apothecary and lich: the formal "shall".
 		{ pattern = "^[Ii] will not (.+)", replace = only({ "apothecary", "lich" }, "I shall not %1") },
@@ -861,7 +881,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^[Ww]hat do you think about (.+)%?$", replace = only("apothecary", "what are your findings on %1?") },
 		{ pattern = "^[Pp]lease (.+)", replace = only("apothecary", "do %1"), chance = 0.5 },
 		{ pattern = "^[Ww]e should (.+)", replace = only("apothecary", "we ought to %1"), chance = 0.5 },
-		{ pattern = "^[Ll]et us (.+)", replace = only("apothecary", "let us, for science, %1"), chance = 0.25 },
+		{ pattern = "^[Ll]et us (.+)", replace = only("apothecary", "let us, for science, %1"), chance = 0.06 },
 
 		-- Scourge: the hive-mind speaks in commands.
 		{ pattern = "^[Ii] think (.+)", replace = only("scourge", "we calculate %1"), chance = 0.6 },
@@ -885,6 +905,11 @@ ns.RegisterVoiceV2({
 		{ pattern = "^[Cc]ould you (.+)%?$", replace = only("lich", "will you deign to %1?") },
 		{ pattern = "^[Ww]ill you (.+)%?$", replace = only("lich", "will you deign to %1?") },
 		{ pattern = "^[Pp]lease (.+)", replace = only("lich", "I require that you %1"), chance = 0.5 },
+
+		-- the Lexicon's tank noun that the verb fixes above did not claim
+		{ pattern = "shield%-bearers", replace = L("tanks", "tanks", "bulwarks", "bulwarks", "bulwarks") },
+		{ pattern = "shield%-bearer", replace = L("tank", "tank", "bulwark", "bulwark", "bulwark") },
+		{ pattern = "Shield%-bearer", replace = L("Tank", "Tank", "Bulwark", "Bulwark", "Bulwark") },
 	}),
 
 	-- ===================================================================
@@ -918,6 +943,7 @@ ns.RegisterVoiceV2({
 			"you", "your", "yours", "would", "could", "should", "four", "hour", "hours",
 			"undead", "head", "read", "lead", "heal", "heals", "healed", "healer", "healers", "healing",
 			"fall", "falls", "mount", "mounted", "mounts", "loot", "park", "farm", "tk",
+			"nobody", "nowhere", "none", "know", "tank", "tanks", "tanking", "boss", "bosses", "gold", "home",
 		},
 	},
 
@@ -934,8 +960,8 @@ ns.RegisterVoiceV2({
 	-- every everyday group, per level) plus cooldown-gated flavor: strains, clicks, openers, closers.
 	-- ===================================================================
 	pragmatics = {
-		cooldownMessages = 4,
-		cooldownSeconds = 30,
+		cooldownMessages = 15,
+		cooldownSeconds = 300,
 		intents = mergeIntents({
 			flavorOpener = {
 				mode = "prefix",
