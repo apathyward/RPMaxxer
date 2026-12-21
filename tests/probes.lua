@@ -68,6 +68,33 @@ local probes = {
     "The ritual must be finished before the moon sets.",
     "Who goes there? Show yourself or I will loose an arrow!",
     "I remember when this valley was green.",
+    -- negation / meaning-flip risks
+    "I never asked for this war, and I will not die for it.",
+    "Don't tell me it's hopeless, I refuse to believe that.",
+    "Nobody here has seen him since the storm.",
+    -- questions that must stay questions
+    "Have you ever seen a sky that red before?",
+    "Would you really leave them behind?",
+    "Why would the king send us here alone?",
+    -- object after verb, pronoun vs NP
+    "Give me the letter and I will carry it to the captain.",
+    "Show them what happens when you cross us.",
+    "Bring me the elder's staff before the bells ring.",
+    -- contractions, possessives, elision
+    "It's not the gold I want, it's the truth behind his lies.",
+    "They've taken everything, and we're all that's left.",
+    -- lore proper nouns / titles must survive
+    "Lord Arthas would never have fallen if the Light had answered him.",
+    "The Horde and the Alliance both bled at Hyjal.",
+    -- long compound sentence with subordinate clauses
+    "If the bridge falls before we cross it, we will be trapped between the river and the army.",
+    -- quoted speech and vocatives
+    "\"Brother,\" he said, \"I forgive you.\"",
+    "Listen, friend, the road north is closed.",
+    -- tender / grief register
+    "She smiled once more before the light left her eyes.",
+    "I miss the sound of her laughter in the morning.",
+    "He sat alone by the fire, whispering the names of the fallen.",
   },
   social = {
     "hello everyone",
@@ -90,6 +117,26 @@ local probes = {
     "stop that right now!",
     "nice to meet you, my name is Barry",
     "what's going on over there?",
+    "good morning, did you sleep well?",
+    "thanks a lot, you really saved me back there",
+    "I'm sorry for your loss, truly.",
+    "no problem, happy to help anytime",
+    "what do you mean you don't remember?",
+    "sure, why not, let's do it",
+    "see you later, take care of yourself",
+    "happy birthday! hope it's a great one",
+    "how was your day? mine was awful",
+    "you're kidding, right?",
+    "please don't leave without me",
+    "good luck out there, you'll do great!",
+    "hey, are you still there?",
+    "I don't think that's a good idea.",
+    "can I ask you something personal?",
+    "no, I haven't eaten yet, have you?",
+    "congrats, you deserve it!",
+    "sorry to bother you, but is this seat taken?",
+    "oh no, I forgot my keys again",
+    "ha, you got me there",
   },
   slang = {
     "gg wp everyone, ty for the run",
@@ -112,6 +159,26 @@ local probes = {
     "dm me if you want to join the guild",
     "can u invite me? thx",
     "that's cap, you did not solo that",
+    "bruh that boss one-shot me",
+    "lol no way, that's actually insane",
+    "tbh the new patch is kinda mid",
+    "pls res me, I'm dead on the floor",
+    "g2g, my mom is calling",
+    "can someone tank? I'm dps only",
+    "ur dps is trash, no offense",
+    "sry for the wipe guys, lag spike",
+    "afk 2 min, bio break",
+    "inv pls, I'm lvl 70 healer",
+    "gl hf everyone!",
+    "that's sus, why is he stealing the kill",
+    "pog, finally got the mount drop",
+    "lowkey the best run we've had all week",
+    "whoever ninja'd that chest is getting reported",
+    "w8 for me at the entrance",
+    "np, thx for waiting",
+    "rofl he really fell off the bridge",
+    "oof, that hurt",
+    "yolo pull, what could go wrong",
   },
   verbshape = {
     "I will heal.",
@@ -142,6 +209,32 @@ local probes = {
     "Let me carry that for you.",
     "He carried the wounded man to safety.",
     "I will teach you how to fight.",
+    -- a second batch of common RP verbs across bare / pronoun / NP / past / -ing
+    "I will protect.",
+    "I will protect you.",
+    "I will protect the caravan from bandits.",
+    "He protected the caravan all night.",
+    "They are protecting the old bridge.",
+    "I will find.",
+    "I will find him.",
+    "I will find the missing child before dark.",
+    "She found the lost relic in the ruins.",
+    "We are finding it hard to trust anyone.",
+    "I will ask.",
+    "I will ask him about the map.",
+    "She asked the guards to open the gate.",
+    "I will bring it.",
+    "I will bring the supplies to the camp.",
+    "They brought the prisoner to the keep.",
+    "I will watch.",
+    "I will watch the road tonight.",
+    "He was watching us the whole time.",
+    "I will not forget.",
+    "We will not forget you.",
+    "I want to see the sea again.",
+    "You must be careful with that.",
+    "Tell her I am sorry.",
+    "Let him go.",
   },
   traps = {
     "I will mount my horse.",
@@ -186,6 +279,46 @@ local probes = {
     "I will check on the guards.",
     "He is a spot of bother.",
     "That is a nice glade.",
+    -- word-sense collisions: noun vs verb, plain word vs renamed jargon
+    "The guard will watch the gate.",
+    "I wear a watch on my wrist.",
+    "He is going to stand guard.",
+    "I will cast the stone.",
+    "She will cast a spell.",
+    "The cast on his arm itched.",
+    "I will fire the arrow.",
+    "Light the fire before dark.",
+    "He was fired from the guild.",
+    "I will ride the wind.",
+    "I will ride with you.",
+    "Stay in the light.",
+    "I will light the lantern.",
+    "The light armor was too thin.",
+    "Heal me quickly, I am dying.",
+    "I need a heal.",
+    "She is a priest of the Light.",
+    "He can't tank this, he's too squishy.",
+    "Give the tank a heal.",
+    "A second pull would kill us.",
+    "He kicked me out of the group.",
+    "I will spot you the gold.",
+    "Spot the enemy before they spot us.",
+    "I will drop the quest.",
+    "The boss will drop a sword.",
+    "Don't drop the torch.",
+    "We will rest at the inn.",
+    "The rest of us will stay.",
+    "A fair price for a fair sword.",
+    "I will mine the ore.",
+    "That ore is mine!",
+    "Pick the lock.",
+    "Take the pick and dig.",
+    "I'll bear it.",
+    "The bear charged the camp.",
+    "I will address the council.",
+    "What is your address?",
+    "The mage will summon a storm.",
+    "She was summoned to the throne room.",
   },
   combat = {
     "I will hit him with my sword.",
@@ -223,6 +356,31 @@ local probes = {
     "Banish the demon and fear the adds.",
     "Sneak past the guards, then ambush the leader.",
     "Mind your threat or the boss will eat the healer.",
+    "Taunt the boss and hold him against the wall.",
+    "Don't stand in the fire, you'll die!",
+    "Pop your trinket and go all in.",
+    "Kill the healer first, then the mage.",
+    "My shield is cracked, I can't block anymore.",
+    "He disarmed me and I lost my sword.",
+    "Backstab from behind, then vanish.",
+    "The priest is mind controlling our tank!",
+    "Dispel the shield, then burst him down.",
+    "CC the add, I'll focus the boss.",
+    "I'm getting kited, someone peel for me.",
+    "Don't break the sheep, he's polymorphed.",
+    "Save your big cooldowns for the final phase.",
+    "The totem is healing them, destroy it.",
+    "Eat the poison, do not wipe us.",
+    "He ran out of range so I used my bow.",
+    "I got stunlocked and couldn't move.",
+    "Charge in, then retreat behind the tank.",
+    "Use a potion if you're below half health.",
+    "He parried every strike I threw.",
+    "Do not attack until I give the signal.",
+    "Rez the healer, quick, before the boss resets!",
+    "The warlock's pet is tanking the adds.",
+    "Stop casting, you're pulling more mobs.",
+    "Seal of Light is still on cooldown.",
   },
   group = {
     "LFM for the dungeon, need a tank and a healer.",
@@ -250,6 +408,31 @@ local probes = {
     "Does anyone have a summon?",
     "Wait for me, I'm still running here.",
     "Nice pull, you made that look easy.",
+    "Does anyone have a free spot for a healer?",
+    "We need one more DPS and we can start.",
+    "Sorry, my internet dropped, I'm back.",
+    "Don't release, I'll resurrect you.",
+    "Who wants to be the main tank this time?",
+    "Pass the loot, I don't need that one.",
+    "I'll need on the ring if no one else does.",
+    "Stay behind the tank until I say go.",
+    "Kill the shaman first, he keeps healing.",
+    "Let's take five and drink before the next pack.",
+    "We aren't ready yet, please wait.",
+    "Group up at the flight master.",
+    "You are standing in the bad, move!",
+    "Can you not pull until everyone is here?",
+    "Gather everyone near the stairs.",
+    "Mark the skull first, then the cross.",
+    "The healer is out of mana again.",
+    "Thank you all, that was a great run.",
+    "Vote to kick him, he's afk.",
+    "We have two wipes left before the raid ends.",
+    "Please invite me, I've been waiting ten minutes.",
+    "Tell me if you see anything at all.",
+    "Run back and rez at the entrance.",
+    "Who's the leader? I need to ask a question.",
+    "Time to go, last boss is down!",
   },
   world = {
     "I have a quest to kill ten wolves.",
@@ -272,10 +455,35 @@ local probes = {
     "Can someone port me to the capital city?",
     "Hearthstone is on cooldown, so I'll walk.",
     "My guild is recruiting, join us tonight!",
+    "Do you know where the blacksmith is?",
+    "I'll trade you two bolts of cloth for that sword.",
+    "The inn is full, so we will sleep in the stable.",
+    "Take the road east until you reach the river.",
+    "I need ten bear pelts for the tanner.",
+    "The merchant overcharged me again.",
+    "They say the old tower is haunted.",
+    "My bags are full, I should sell this junk.",
+    "Learn a trade, it will pay for your travels.",
+    "The ferry only runs at dawn and dusk.",
+    "Fly to the next town, it's faster than walking.",
+    "He's selling a staff for fifty gold, is that fair?",
+    "I'm stuck in the wall, can someone help?",
+    "The guards will arrest you if you steal here.",
+    "I forgot to train my new skills.",
+    "My mount is slower than yours.",
+    "Whisper me if you want to join the raid.",
+    "The battleground starts in two minutes.",
+    "I'm saving up for a better weapon.",
+    "We should escort the caravan through the pass.",
   },
   edge = {
     "Ok.",
     "No.",
+    "I never said I would not come.",
+    "Don't go in there, it isn't safe!",
+    "Can you not do that?",
+    "Is anyone there? Hello?",
+    "Meet me at 5pm with 100 gold, not a copper less.",
     "?",
     "WHAT ARE YOU DOING?!",
     "I... I don't know.",
@@ -289,17 +497,88 @@ local probes = {
     "I will give you a gold coin for it.",
     "An old man waited at an inn near an orchard.",
     "Meet me at the east gate at midnight, and bring everyone you trust, the whole company, every sword and every spell, because the fight ahead of us will decide whether this valley survives the winter.",
+    -- negation and question preservation under every punctuation style
+    "I never said I would not come.",
+    "Don't go in there, it isn't safe!",
+    "Can you not do that?",
+    "Is anyone there? Hello?",
+    -- numbers, percents, links and names that must survive untouched
+    "Meet me at 5pm with 100 gold, not a copper less.",
+    "I need [Linen Cloth] x20 and [Copper Ore] x5.",
+    "He hit for 12,345 damage and crit again for 20%!",
+    "Barry, is that you? It's Barry!",
+    -- punctuation stress
+    "Wait... what?!",
+    "Yes, no, maybe; I really can't decide.",
+    "(Whispers) I think he knows.",
+    "STOP. RIGHT. NOW.",
+    "Hmm... well... maybe...",
+    "ok but why tho",
+    -- lengths
+    "Go.",
+    "Ready?",
+    "I see you.",
+    "No, wait, listen: if we go left, we lose the bridge; if we go right, we lose the wagon, and either way someone has to stay behind to hold the line while the rest of us get across, so who is it going to be?",
+    -- whitespace and case quirks
+    "   hello   there   ",
+    "heLLo ThErE",
+    "I'M NOT KIDDING, DON'T TOUCH THAT.",
   },
 }
 
 local order = { "rp", "social", "slang", "verbshape", "traps", "combat", "group", "world", "edge" }
 
 local preps = { ["for"]=1, ["at"]=1, ["with"]=1, ["of"]=1, ["on"]=1, ["in"]=1, ["into"]=1, ["from"]=1, ["by"]=1, ["upon"]=1, ["about"]=1 } -- "to" excluded: "I didn't mean to." is valid
-local bad = { "steed my", "steed his", "the gather ", "a gather ", "astride his", "glade the", "glade my", "gathering the farm", "moonberry wine a ", "bore the burden the" }
+local bad = { "steed my", "steed his", "the gather ", "a gather ", "astride his", "glade the", "glade my", "gathering the farm", "moonberry wine a ", "bore the burden the",
+  "will shield-bearer", "shall shield-bearer", "to shield-bearer", "channel healing", "the do battle", "you place my", "ye place my", "an wrathful", "a wrathful" } -- mangled jargon/Lexicon renames seen in past audits
 
-local function flags(out)
+-- Negation surface forms a voice may legitimately render a "not/never/no" as.
+local negWords = { "not", "never", "no", "nay", "nae", "nah", "nope", "nothing", "none", "nobody", "neither", "nor", "cannot", "ain", "without", "naught", "nowt", "nothin", "nuthin", "nuh", "noo", "nooo", "nay" }
+local function hasNegation(s)
+  local l = " " .. s:lower():gsub("[^%a']", " ") .. " "
+  if l:find("n't", 1, true) then return true end
+  -- dialect negatives: dinnae/willnae/cannae, nae, ne'er, ain't-style, "nay", "-na" contractions
+  if l:find("%a+nae ") or l:find("ne'er", 1, true) or l:find("%a+n'[ts] ") then return true end
+  for _, w in ipairs(negWords) do
+    if l:find(" " .. w .. " ", 1, true) then return true end
+  end
+  return false
+end
+-- Input negation: only unambiguous markers, so "no" as an answer/interjection is not demanded back.
+local function inputNegates(s)
+  local l = " " .. s:lower():gsub("[^%a']", " ") .. " "
+  return l:find("n't ", 1, true) or l:find(" not ", 1, true) or l:find(" never ", 1, true)
+      or l:find(" cannot ", 1, true) or l:find(" nothing ", 1, true) or l:find(" nobody ", 1, true)
+end
+
+-- Tokens that must survive verbatim: [item links], numbers/percentages, and the player's own name.
+local function mustSurvive(line)
+  local t = {}
+  for link in line:gmatch("%b[]") do t[#t + 1] = link end
+  for num in line:gmatch("%d[%d,%.]*%%?") do
+    num = num:gsub("[%.,]+$", "")
+    if #num > 0 then t[#t + 1] = num end
+  end
+  if line:find("Barry", 1, true) then t[#t + 1] = "Barry" end
+  return t
+end
+
+local function flags(out, line)
   local f = {}
   local lower = out:lower()
+  if line then
+    for _, tok in ipairs(mustSurvive(line)) do
+      if not out:find(tok, 1, true) and not out:lower():find(tok:lower(), 1, true) then
+        f[#f + 1] = "dropped/changed protected token '" .. tok .. "'"
+      end
+    end
+    if inputNegates(line) and not hasNegation(out) then f[#f + 1] = "negation lost (meaning may have flipped)" end
+    local ql, qo = line:match("%?%s*[\"']?%s*$"), out:match("[%?]%s*[\"']?%s*$") or out:match("%.%.%.%s*[\"']?%s*$")
+    if ql and not qo then f[#f + 1] = "question mark lost" end
+    if out:match("^%s*$") then f[#f + 1] = "empty output" end
+    local lw, ow = select(2, line:gsub("%a+", "")), select(2, out:gsub("%a+", ""))
+    if lw >= 4 and ow * 3 < lw then f[#f + 1] = "output far shorter than input (" .. ow .. " vs " .. lw .. " words) - content dropped?" end
+  end
   for a, b in lower:gmatch("(%a+)%s+(%a+)") do
     if a == b and #a > 1 then f[#f + 1] = "doubled word '" .. a .. "'" end
   end
@@ -310,6 +589,7 @@ local function flags(out)
     if w and not w:match("^u[nl]i") and not w:match("^one") and not w:match("^use") then f[#f + 1] = "'a " .. w .. "' should be 'an'" end
   end
   if lower:find("[%.%,][%.%,]") and not lower:find("%.%.%.") then f[#f + 1] = "double punctuation" end
+  if lower:find("%.[%!%?]") or lower:find("[%!%?]%.") or lower:find("%,[%!%?%.]") then f[#f + 1] = "mixed terminal punctuation" end
   for _, s in ipairs(bad) do
     if lower:find(s, 1, true) then f[#f + 1] = "known-bad fragment '" .. s .. "'" end
   end
@@ -329,7 +609,7 @@ for _, cat in ipairs(order) do
           print(string.format("ERROR [%s/%s] %s -> %s", cat, level, line, tostring(out)))
         else
           if out == line then unchanged = unchanged + 1 end
-          local f = flags(out)
+          local f = flags(out, line)
           if #f > 0 then
             flagged = flagged + 1
             print(string.format("FLAG [%s/%s] %s\n      -> %s\n      (%s)", cat, level, line, out, table.concat(f, "; ")))

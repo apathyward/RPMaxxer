@@ -57,9 +57,14 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
 
 ## Post-migration backlog (do AFTER all voices are on V2, not before)
 1. Build the 7 new personalities and add their `.toc` lines.
-2. Probe-quality pass: improve `tests/probes.lua` (10+ strong probes per category, smarter flags for
-   mangled jargon, dropped objects, changed meaning), then re-verify ALL voices against it, then fix.
-   Do NOT re-verify finished voices before then.
+2. Probe-quality pass: DONE for the probes themselves (`tests/probes.lua` now has ~20 new probes per
+   category plus smarter flags: protected tokens, negation lost, question mark lost, mixed terminal
+   punctuation, far-shorter output, more mangled-jargon fragments). NOT yet done: fixing what it flags.
+   Baseline flag counts per voice (run `lua5.1 tests/probes.lua <key> --flag-only`): ~4-8 for most
+   personalities/classes (common causes: Lexicon "tank" -> "shield-bearer", "Ready?" losing its "?",
+   "go all in" dangling "in"); worst: Troll 73, Undead 60, Dwarf 56, Ghostwolf 29, Mage 29, Walrus 22,
+   Chicken 21, Bear 20. Fix pass is a separate step; the voice expansion (item 7) is delayed until the
+   user says go.
 3. Update `Voices/context.md` / `Loom/context.md` (still lists some voices as unmigrated; document
    `tests/probes.lua`, `tests/shapecheck.lua`, the allLower stash lowercase rule).
 4. Engine fixes noted by agents: `E.Speak` should lowercase allLower output AFTER restoring the stash
