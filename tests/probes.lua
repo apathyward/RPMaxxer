@@ -597,6 +597,11 @@ local function hasNegation(s)
   for _, w in ipairs(negWords) do
     if l:find(" " .. w .. " ", 1, true) then return true end
   end
+  -- vowel-shifted dialect spellings ("cennot", "cannut", "nubudy"): same consonant skeleton as a negation word
+  for w in l:gmatch("%a+") do
+    local sk = w:gsub("[aeiouy]", "")
+    if #sk >= 3 and (sk == "cnnt" or sk == "nbdy" or sk == "nthng" or sk == "nvr" or sk == "nvh" or sk == "nthn") then return true end
+  end
   return false
 end
 local function learnNegations()
