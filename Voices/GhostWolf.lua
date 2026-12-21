@@ -7,7 +7,7 @@ local E = ns.Loom
 -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
-  _tails = { ", pack-mate", ", *ears flat*" },
+  _tails = { ", spirit-kin", ", *ears flat*" },
   yes = { "*huffs* yes", "yes, the spirits agree", "*nods* yes" },
   no = { "*growls low* no", "no, the spirits say no" },
   ok = { "*huffs* fine", "very well, the spirits allow" },
@@ -65,6 +65,8 @@ local greetBye = { "run with the ancestors", "until the spirits call again", "th
 local greetMorning, greetEvening, greetNight = { "the sun spirit rises, good morning", "the sun spirit wakes with you" }, { "the spirits gather at dusk, good evening", "the pack gathers as the light fades" }, { "rest, the ancestors keep watch", "good night, spirit-kin", "the stars watch over the pack tonight" }
 local greetWhatNews = { "what calls the spirit", "what stirs the wind", "what do the ancestors say", "speak, packmate", "what troubles the pack", "what does the pack need", "speak, the spirits are listening" }
 local rules = E.Everyday(everyday, {
+  { "why not", "why not" }, { "to see you", "to see you" }, { "to see u", "to see you" },
+  { "the kill", "the prey" }, { "my kill", "my prey" }, { "your kill", "your prey" }, { "his kill", "his prey" }, { "her kill", "her prey" }, { "our kill", "our prey" }, { "a kill", "a prey" },
   { "you all", { "all of you", "the pack" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
@@ -88,7 +90,7 @@ local rules = E.Everyday(everyday, {
   { "very well", "the spirits agree" }, { "alright", "the spirits agree" }, { "all right", "the spirits agree" },
   { "sure", "aye" }, { "indeed", "aye" }, { "no", "nay" }, { "no problem", "no trouble on the wind" },
   { "thank you", "my spirit thanks you" }, { "thanks", "my spirit thanks you" },
-  { "sorry", "my apologies, packmate" }, { "my apologies", "my apologies, packmate" },
+  { "sorry", "my apologies" }, { "my apologies", "my apologies" },
   { "good luck", "may the wind guide you" }, { "see you later", "until our paths cross the wind again" },
   { "wow", "the spirits stir" }, { "ha", "hah" }, { "ha ha", "hah" }, { "heh", "hah" },
   -- the world, spirit-touched
@@ -107,10 +109,11 @@ local rules = E.Everyday(everyday, {
 })
 
 local closers = {
-  ["!"] = { "*howls*", "Aooooo!", "*bares teeth to the wind*" },
-  ["?"] = { "*ears perk to the wind*", "*tilts head*" },
+  ["!"] = { "*howls*", "Awooo!", "*bares teeth to the wind*" },
+  ["?"] = {},
   ["."] = { "The wind sighs.", "*ghostly howl*", "The spirits stir." },
 }
+local questionLeads = { "*ears perk to the wind*", "*tilts head*" }
 local openers = { "The wind whispers.", "The spirits stir.", "The ancestors listen." }
 
 -- Spirit-touched: questions put to the wind, exclamations a howl, suggestions guided by the pack.
@@ -154,8 +157,13 @@ ns.RegisterVoiceV2({
     if ctx.extras and isThick and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
     if ctx.extras and math.random() < (isThick and 0.3 or 0.15) then
       local mark = s:match("([%.!%?])[\"']?$") or "."
-      if not E.EndsWithMark(s) then s = s .. "." end
-      s = s .. " " .. E.Pick(closers[mark])
+      if mark == "?" then
+        -- a trailing action would bury the question mark, so it leads instead
+        s = E.Pick(questionLeads) .. " " .. s
+      else
+        if not E.EndsWithMark(s) then s = s .. "." end
+        s = s .. " " .. E.Pick(closers[mark])
+      end
     end
     return s
   end,
