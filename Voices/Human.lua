@@ -76,22 +76,22 @@ ns.RegisterVoiceV2({
 			{ root = "attack", to = "strike", regular = true },
 			{ root = "kill", to = "slay", regular = true, forms = { s = "slays", ing = "slaying", ed = "slew" } },
 			{ root = "die", to = "fall", regular = true, forms = { s = "falls", ing = "falling", ed = "fell" } },
-			{ root = "block", to = "turn aside the blow", regular = true, forms = { s = "turns aside the blow", ing = "turning aside the blow", ed = "turned aside the blow" } },
+			{ root = "block", to = "turn aside the blow from", obj = true, regular = true, forms = { s = "turns aside the blow from", ing = "turning aside the blow from", ed = "turned aside the blow from" } },
 			{ root = "dodge", to = "sidestep", regular = true },
-			{ root = "parry", to = "turn the blade", regular = true, forms = { s = "turns the blade", ing = "turning the blade", ed = "turned the blade" } },
+			{ root = "parry", to = "turn the blade from", obj = true, regular = true, forms = { s = "turns the blade from", ing = "turning the blade from", ed = "turned the blade from" } },
 			{ root = "charge", to = "charge", regular = true },
 			{ root = "retreat", to = "fall back", regular = true, forms = { s = "falls back", ing = "falling back", ed = "fell back" } },
 			{ root = "defend", to = "ward", regular = true },
 			{ root = "shoot", to = "loose an arrow at", obj = true, sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses an arrow at", ing = "loosing an arrow at", ed = "loosed an arrow at" } },
 			{ root = "throw", to = "hurl", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, regular = true },
 			{ root = "hit", to = "strike", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, forms = { s = "strikes", ing = "striking", ed = "struck" } },
-			{ root = "punch", to = "strike with a fist", regular = true, forms = { s = "strikes with a fist", ing = "striking with a fist", ed = "struck with a fist" } },
+			{ root = "punch", to = "deliver a fist to", obj = true, regular = true, forms = { s = "delivers a fist to", ing = "delivering a fist to", ed = "delivered a fist to" } },
 			{ root = "smash", to = "shatter", regular = true },
 			{ root = "crush", to = "grind down", regular = true, forms = { ed = "ground down" } },
 			{ root = "stab", to = "run through", regular = true, forms = { s = "runs through", ing = "running through", ed = "ran through" } },
 			{ root = "ambush", to = "lay in wait for", obj = true, regular = true, forms = { s = "lays in wait for", ing = "laying in wait for", ed = "laid in wait for" } },
 			{ root = "surrender", to = "yield", regular = true },
-			{ root = "win", to = "carry the day", sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "carries the day", ing = "carrying the day", ed = "carried the day" } },
+			{ root = "win", to = "carry the day against", obj = true, sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "carries the day against", ing = "carrying the day against", ed = "carried the day against" } },
 			{ root = "lose", to = "suffer defeat", sourceForms = { s = "loses", ing = "losing", ed = "lost" }, forms = { s = "suffers defeat", ing = "suffering defeat", ed = "suffered defeat" } },
 			{ root = "provoke", to = "provoke", regular = true }, -- shared Lexicon normalizes taunt -> provoke upstream
 			{ root = "silence", to = "quell", regular = true }, -- shared Lexicon normalizes interrupt -> silence upstream
@@ -120,14 +120,14 @@ ns.RegisterVoiceV2({
 			{ root = "whisper", to = "murmur", regular = true },
 			{ root = "laugh", to = "laugh heartily", regular = true, forms = { s = "laughs heartily", ing = "laughing heartily", ed = "laughed heartily" } },
 			{ root = "cry", to = "weep", sourceForms = { s = "cries", ing = "crying", ed = "cried" }, forms = { s = "weeps", ing = "weeping", ed = "wept" } },
-			{ root = "smile", to = "offer a smile", regular = true, forms = { s = "offers a smile", ing = "offering a smile", ed = "offered a smile" } },
+			{ root = "smile", to = "offer a smile to", obj = true, regular = true, forms = { s = "offers a smile to", ing = "offering a smile to", ed = "offered a smile to" } },
 			{ root = "greet", to = "greet", regular = true },
 			{ root = "thank", to = "give thanks to", obj = true, regular = true, forms = { s = "gives thanks to", ing = "giving thanks to", ed = "gave thanks to" } },
 			{ root = "apologize", to = "beg pardon", regular = true, forms = { s = "begs pardon", ing = "begging pardon", ed = "begged pardon" } },
 			{ root = "warn", to = "give warning to", obj = true, regular = true, forms = { s = "gives warning to", ing = "giving warning to", ed = "gave warning to" } },
 			{ root = "agree", to = "stand in agreement", regular = true, forms = { s = "stands in agreement", ing = "standing in agreement", ed = "stood in agreement" } },
 			{ root = "disagree", to = "beg to differ", regular = true, forms = { s = "begs to differ", ing = "begging to differ", ed = "begged to differ" } },
-			{ root = "argue", to = "dispute the matter", regular = true, forms = { s = "disputes the matter", ing = "disputing the matter", ed = "disputed the matter" } },
+			{ root = "argue", to = "dispute the matter with", obj = true, regular = true, forms = { s = "disputes the matter with", ing = "disputing the matter with", ed = "disputed the matter with" } },
 			{ root = "joke", to = "jest", regular = true },
 			{ root = "trust", to = "place my trust in", regular = true, forms = { s = "places my trust in", ing = "placing my trust in", ed = "placed my trust in" } },
 			{ root = "promise", to = "vow", regular = true },
@@ -138,7 +138,7 @@ ns.RegisterVoiceV2({
 			{ root = "welcome", to = "bid welcome", regular = true, forms = { s = "bids welcome", ing = "bidding welcome", ed = "bade welcome" } },
 			{ root = "hug", to = "embrace", regular = true },
 			{ root = "kiss", to = "kiss", regular = true },
-			{ root = "wave", to = "offer a wave", regular = true, forms = { s = "offers a wave", ing = "offering a wave", ed = "offered a wave" } },
+			{ root = "wave", to = "offer a wave to", obj = true, regular = true, forms = { s = "offers a wave to", ing = "offering a wave to", ed = "offered a wave to" } },
 			{ root = "remember", to = "recall", regular = true },
 			{ root = "forget", to = "let slip my mind", sourceForms = { s = "forgets", ing = "forgetting", ed = "forgot" }, forms = { s = "lets slip my mind", ing = "letting slip my mind", ed = "let slip my mind" } },
 
@@ -152,7 +152,7 @@ ns.RegisterVoiceV2({
 			{ root = "build", to = "raise", sourceForms = { s = "builds", ing = "building", ed = "built" }, regular = true },
 			{ root = "repair", to = "set to rights", regular = true, forms = { s = "sets to rights", ing = "setting to rights", ed = "set to rights" } },
 			{ root = "brew", to = "brew", regular = true },
-			{ root = "cook", to = "prepare a meal", regular = true, forms = { s = "prepares a meal", ing = "preparing a meal", ed = "prepared a meal" } },
+			{ root = "cook", to = "prepare a meal for", obj = true, regular = true, forms = { s = "prepares a meal for", ing = "preparing a meal for", ed = "prepared a meal for" } },
 			{ root = "collect", to = "gather up", regular = true, forms = { s = "gathers up", ing = "gathering up", ed = "gathered up" } },
 			{ root = "carry", to = "bear", regular = true, forms = { s = "bears", ing = "bearing", ed = "bore" } },
 			{ root = "lift", to = "hoist", regular = true },
@@ -168,7 +168,7 @@ ns.RegisterVoiceV2({
 			{ root = "queue", to = "take my place in line", regular = true, forms = { s = "takes my place in line", ing = "taking my place in line", ed = "took my place in line" } },
 			{ root = "interrupt", to = "cut them short", regular = true, forms = { s = "cuts them short", ing = "cutting them short", ed = "cut them short" } },
 			{ root = "count", to = "count down", regular = true, forms = { s = "counts down", ing = "counting down", ed = "counted down" } },
-			{ root = "signal", to = "give the signal", regular = true, forms = { s = "gives the signal", ing = "giving the signal", ed = "gave the signal" } },
+			{ root = "signal", to = "give the signal to", obj = true, regular = true, forms = { s = "gives the signal to", ing = "giving the signal to", ed = "gave the signal to" } },
 
 			-- miscellaneous useful
 			{ root = "think", to = "deem", sourceForms = { s = "thinks", ing = "thinking", ed = "thought" }, regular = true },
@@ -184,7 +184,7 @@ ns.RegisterVoiceV2({
 			{ root = "try", to = "endeavor", sourceForms = { s = "tries", ing = "trying", ed = "tried" }, regular = true },
 			{ root = "help", to = "aid", regular = true },
 			{ root = "work", to = "labor", regular = true },
-			{ root = "sing", to = "raise a song", sourceForms = { s = "sings", ing = "singing", ed = "sang" }, forms = { s = "raises a song", ing = "raising a song", ed = "raised a song" } },
+			{ root = "sing", to = "raise a song to", obj = true, sourceForms = { s = "sings", ing = "singing", ed = "sang" }, forms = { s = "raises a song to", ing = "raising a song to", ed = "raised a song to" } },
 			{ root = "dance", to = "dance", regular = true },
 			{ root = "sleep", to = "seek my bed", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "seeks my bed", ing = "seeking my bed", ed = "sought my bed" } },
 			{ root = "wake", to = "rouse", sourceForms = { s = "wakes", ing = "waking", ed = "woke" }, regular = true },
@@ -195,7 +195,7 @@ ns.RegisterVoiceV2({
 			{ root = "finish", to = "conclude", regular = true },
 			{ root = "worry", to = "trouble myself", sourceForms = { s = "worries", ing = "worrying", ed = "worried" }, forms = { s = "troubles myself", ing = "troubling myself", ed = "troubled myself" } },
 			{ root = "decide", to = "resolve", regular = true },
-			{ root = "plan", to = "devise a plan", regular = true, forms = { s = "devises a plan", ing = "devising a plan", ed = "devised a plan" } },
+			{ root = "plan", to = "devise a plan for", obj = true, regular = true, forms = { s = "devises a plan for", ing = "devising a plan for", ed = "devised a plan for" } },
 			{ root = "change", to = "change", regular = true },
 			{ root = "break", to = "break", sourceForms = { s = "breaks", ing = "breaking", ed = "broke" } },
 			{ root = "fix", to = "set right", regular = true, forms = { s = "sets right", ing = "setting right", ed = "set right" } },
@@ -211,7 +211,7 @@ ns.RegisterVoiceV2({
 			{ root = "read", to = "read", sourceForms = { s = "reads", ing = "reading", ed = "read" } },
 			{ root = "write", to = "pen", sourceForms = { s = "writes", ing = "writing", ed = "wrote" } },
 			{ root = "measure", to = "size up", regular = true, forms = { s = "sizes up", ing = "sizing up", ed = "sized up" } },
-			{ root = "guess", to = "hazard a guess", regular = true, forms = { s = "hazards a guess", ing = "hazarding a guess", ed = "hazarded a guess" } },
+			{ root = "guess", to = "hazard a guess about", obj = true, regular = true, forms = { s = "hazards a guess about", ing = "hazarding a guess about", ed = "hazarded a guess about" } },
 			{ root = "explain", to = "clarify", regular = true },
 			{ root = "suggest", to = "propose", regular = true },
 			{ root = "suppose", to = "daresay", regular = true },
@@ -328,7 +328,6 @@ ns.RegisterVoiceV2({
 			dangerous = "perilous",
 			safe = "safe",
 			easy = "simple",
-			hard = "difficult",
 			smart = "sharp-witted",
 			clever = "clever",
 			dumb = "foolish",
@@ -418,7 +417,7 @@ ns.RegisterVoiceV2({
 			-- Stormwind life
 			{ "god", "the Light" }, { "gods", "the Light" }, { "church", "the Cathedral" },
 			{ "priest", "priest of the Light" }, { "pray", "pray to the Light" },
-			{ "king", "the King" }, { "work", "duty", chance = 0.5 },
+			{ "king", "the King" },
 			{ "castle", "the Keep" }, { "soldier", "footman" }, { "soldiers", "footmen" },
 			{ "guard", "guardsman" }, { "guards", "guardsmen" }, { "army", "the King's army" },
 			{ "horse", "charger" }, { "money", "coin" }, { "food", "a meal" }, { "beer", "ale" },
@@ -441,6 +440,7 @@ ns.RegisterVoiceV2({
 			{ "my name is", { "I am called", "my name is", "they call me", "I am", "you may call me" } },
 			{ "i do not know", "I could not say" },
 			{ "come on", "come, friends" }, { "calm down", "steady yourself" }, { "relax", "be at ease" },
+			{ "take it easy", "take your ease" }, { "go easy on", "go gently on" },
 			{ "be careful", "have a care" }, { "take care", "Light keep you" },
 			{ "right now", "at once" }, { "soon", "ere long" }, { "tomorrow", "on the morrow" },
 			{ "tonight", "this night" }, { "later", "anon" },
@@ -514,6 +514,54 @@ ns.RegisterVoiceV2({
 			{ word = "order", to = "command", after = { "i", "we" } },
 			{ word = "mind", to = "have a care about", before = { "your", "yourself" } },
 			{ word = "spare", to = "grant", before = { "a", "me", "us" } },
+
+			-- The shared Lexicon's own gaming-slang normalization pass (ns.Azerothize) runs
+			-- before this voice's own semantics.verbs ever sees the text, and it already
+			-- renames "mount"/"mounts"/"mounted" -> "steed"/"steeds"/"astride" and bare
+			-- "loot" -> "spoils" as flavor nouns, so this voice's own mount/loot verb entries
+			-- above never get a chance to fire on those forms ("I will mount my horse." comes
+			-- out "I will steed my steed." before it even reaches our rules). These guards
+			-- catch the verb-context occurrence by its neighbor (a modal/subject pronoun
+			-- immediately before it, never seen before a genuine noun use of the word) and
+			-- restore the verb reading, letting whatever object already follows (a pronoun, a
+			-- full noun phrase, or nothing) attach exactly as it would have to the real verb.
+			{ word = "steed", to = "mount", after = { "will", "shall" } },
+			{ word = "steeds", to = "mounts", after = { "he", "she", "it" } },
+			{ word = "astride", to = "mounted", after = { "i", "you", "he", "she", "it", "we", "they" } },
+			{ word = "spoils", to = "loot", after = { "i", "you", "we", "they", "will", "shall", "to" } },
+
+			-- Same upstream-collision shape, but for "carried": the shared Lexicon's own
+			-- "carry" -> "bear the burden for" (obj = true) handles present tense fine, but its
+			-- separate "carried" -> "bore the burden" entry has no connecting preposition and
+			-- no obj = true, so a trailing object runs straight into the bare noun ("I carried
+			-- the bags." -> "I bore the burden the packs."). A noun phrase or pronoun object
+			-- immediately after "burden" with nothing in between is otherwise vanishingly rare
+			-- in ordinary English, so this is a safe signal to splice "for" back in.
+			{ word = "burden", to = "burden for", before = {
+				"the", "a", "an", "my", "your", "his", "her", "their", "our", "its",
+				"this", "that", "these", "those", "him", "them", "me", "us", "you", "it",
+			} },
+
+			-- "hard" is adjective ("a hard task") and adverb ("fight hard") alike; only the
+			-- old modifier swap to "difficult" worked for the former ("I shall labor difficult."
+			-- for "I will work hard." is ungrammatical). Only swap it ahead of a noun that makes
+			-- the adjective reading unambiguous; leave the adverbial use as plain "hard", which
+			-- already reads fine untouched ("strike hard", "try hard").
+			{ word = "hard", to = "difficult", before = {
+				"task", "time", "times", "day", "days", "fight", "battle", "choice", "decision",
+				"life", "truth", "year", "week", "road", "path", "journey", "question", "problem",
+				"situation", "part", "thing", "way", "work",
+			} },
+
+			-- "work" moved here from the old unconditioned phrase swap (it clashed with the
+			-- root = "work" verb entry above: "I work." came out "I duty." since this fired
+			-- first as a bare noun swap). Only swap the clear noun use (preceded by a
+			-- possessive/determiner/intensifying adjective, or "at"), leaving bare subject+verb
+			-- "I work"/"I will work"/"I worked" alone so the verb rule above gets a turn.
+			{ word = "work", to = "duty", chance = 0.5, after = {
+				"my", "your", "his", "her", "our", "their", "its", "this", "that",
+				"hard", "good", "nice", "fine", "great", "much", "at", "such", "some", "more", "less",
+			} },
 		},
 	},
 
