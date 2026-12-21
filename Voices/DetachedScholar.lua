@@ -9,12 +9,14 @@ local _, ns = ...
 -- adjective, because phrases run before the verb table; bare uses fall through to the verbs.
 local nounPhrases = {}
 local function addNoun(from, fromPlural, to, toPlural, article)
-	local dets = { "the", "this", "that", "my", "your", "our", "his", "her", "their", "some", "any", "no", "more", "another", "each", "every", "good", "great", "big", "hard", "tough", "long", "epic", "nice", "fine", "bad", "first", "last", "final", "next", "quick", "same", "whole" }
+	local dets = { "the", "this", "that", "my", "your", "our", "his", "her", "their", "some", "any", "no", "more", "another", "each", "every", "good", "great", "big", "hard", "tough", "long", "epic", "nice", "fine", "bad", "first", "last", "final", "next", "quick", "same", "whole", "easy", "simple", "mighty", "small", "brutal", "clean", "lucky", "huge" }
 	for _, d in ipairs(dets) do
 		nounPhrases[#nounPhrases + 1] = { d .. " " .. from, d .. " " .. to }
 		if fromPlural then nounPhrases[#nounPhrases + 1] = { d .. " " .. fromPlural, d .. " " .. toPlural } end
 	end
 	nounPhrases[#nounPhrases + 1] = { "a " .. from, (article or "a") .. " " .. to }
+	nounPhrases[#nounPhrases + 1] = { "an simple " .. from, "a trivial " .. to }
+	nounPhrases[#nounPhrases + 1] = { "an easy " .. from, "a trivial " .. to }
 	if fromPlural then
 		for _, d in ipairs({ "these", "those", "many", "all", "two", "three", "few", "several", "of", "for", "with" }) do
 			nounPhrases[#nounPhrases + 1] = { d .. " " .. fromPlural, d .. " " .. toPlural }
@@ -26,9 +28,127 @@ addNoun("help", nil, "assistance", nil)
 addNoun("plan", "plans", "protocol", "protocols")
 addNoun("drink", "drinks", "beverage", "beverages")
 addNoun("attack", "attacks", "assault", "assaults", "an")
+addNoun("win", "wins", "success", "successes")
+addNoun("look", "looks", "observation", "observations", "an")
+addNoun("call", "calls", "summons", "summonses")
+addNoun("stay", "stays", "residency", "residencies")
+addNoun("sleep", nil, "period of dormancy", nil)
+addNoun("trade", "trades", "craft", "crafts")
+addNoun("use", nil, "utilization", nil)
+addNoun("mount", "mounts", "conveyance", "conveyances")
+addNoun("sword", "swords", "bladed instrument", "bladed instruments")
+addNoun("road", "roads", "thoroughfare", "thoroughfares")
+addNoun("city", "cities", "urban center", "urban centers", "an")
+addNoun("king", "kings", "sovereign", "sovereigns")
+addNoun("leader", "leaders", "principal investigator", "principal investigators")
+addNoun("player", "players", "participant", "participants")
+addNoun("woman", "women", "female individual", "female individuals")
+addNoun("man", "men", "male individual", "male individuals")
+addNoun("kid", "kids", "juvenile", "juveniles")
+addNoun("run", "runs", "traversal", "traversals")
+addNoun("task", "tasks", "assignment", "assignments")
+addNoun("pet", "pets", "companion animal", "companion animals")
+for _, d in ipairs({ "the", "this", "that", "my", "our", "your", "his", "her", "their" }) do
+	for _, f in ipairs({ { "leave", "depart from" }, { "leaves", "departs from" }, { "leaving", "departing from" }, { "left", "departed from" } }) do
+		nounPhrases[#nounPhrases + 1] = { f[1] .. " " .. d, f[2] .. " " .. d }
+	end
+end
+for _, p in ipairs({ "me", "him", "her", "us", "them", "you", "it" }) do
+	for _, f in ipairs({ { "leave", "abandon", "refrain from disturbing", "depart from" }, { "leaves", "abandons", "refrains from disturbing", "departs from" }, { "leaving", "abandoning", "refraining from disturbing", "departing from" }, { "left", "abandoned", "refrained from disturbing", "departed from" } }) do
+		nounPhrases[#nounPhrases + 1] = { f[1] .. " " .. p .. " behind", f[2] .. " " .. p }
+		nounPhrases[#nounPhrases + 1] = { f[1] .. " " .. p .. " alone", f[3] .. " " .. p }
+		nounPhrases[#nounPhrases + 1] = { f[1] .. " " .. p, f[4] .. " " .. p }
+	end
+end
+for _, r in ipairs({ "mana", "gold", "coin", "time", "food", "water", "health", "ammo", "arrows", "potions", "patience", "energy", "rage" }) do
+	for _, f in ipairs({ { "run out of", "exhaust the supply of" }, { "runs out of", "exhausts the supply of" }, { "ran out of", "exhausted the supply of" }, { "running out of", "exhausting the supply of" } }) do
+		nounPhrases[#nounPhrases + 1] = { f[1] .. " " .. r, f[2] .. " " .. r }
+	end
+end
+addNoun("heal", "heals", "restoration", "restorations")
+addNoun("kill", "kills", "elimination", "eliminations", "an")
+addNoun("fall as one", "falls as one", "total failure", "total failures")
+for _, a in ipairs({ "we", "i", "they", "you", "to", "will", "can", "should", "must", "shall", "could", "would", "let us" }) do
+	nounPhrases[#nounPhrases + 1] = { a .. " war party", a .. " conduct a large-scale trial" }
+end
+nounPhrases[#nounPhrases + 1] = { "war party", "large-scale trial" }
+nounPhrases[#nounPhrases + 1] = { "war parties", "large-scale trials" }
+for _, s in ipairs({ "i", "we", "you", "they", "he", "she", "" }) do
+	local subj = s == "" and "" or (s .. " ")
+	local out = s == "i" and "I " or subj
+	for _, a in ipairs({ { "need to", "must" }, { "have to", "must" }, { "want to", "wish to" }, { "will", "will" }, { "can", "can" }, { "must", "must" }, { "should", "should" }, { "gotta", "must" }, { "got to", "must" }, { "am", "am" }, { "are", "are" }, { "is", "is" }, { "was", "was" } }) do
+		for _, f in ipairs({ "away for a moment", "stepping away a moment", "away from my post" }) do
+			local to = (a[2] == "am" or a[2] == "are" or a[2] == "is" or a[2] == "was") and "briefly stepping away" or "step away briefly"
+			nounPhrases[#nounPhrases + 1] = { subj .. a[1] .. " " .. f, out .. a[2] .. " " .. to }
+		end
+	end
+end
+for _, p in ipairs({ "it", "that", "this", "them", "him", "her", "you", "me", "us" }) do
+	for _, f in ipairs({ { "make", "render" }, { "makes", "renders" }, { "made", "rendered" }, { "making", "rendering" } }) do
+		nounPhrases[#nounPhrases + 1] = { f[1] .. " " .. p .. " look", f[2] .. " " .. p }
+	end
+end
+for _, e in ipairs({ "everyone", "everybody" }) do
+	for _, f in ipairs({ { "is", "are" }, { "was", "were" }, { "has", "have" }, { "does", "do" }, { "wants", "want" }, { "needs", "need" }, { "gets", "get" }, { "goes", "go" }, { "knows", "know" }, { "takes", "take" }, { "comes", "come" }, { "seems", "seem" }, { "thinks", "think" }, { "sees", "see" }, { "likes", "like" }, { "gets", "get" } }) do
+		nounPhrases[#nounPhrases + 1] = { e .. " " .. f[1], "all subjects " .. f[2] }
+	end
+end
+for _, x in ipairs({ "road", "wyvern", "path", "ferry", "boat", "zeppelin", "portal", "stairs", "bridge", "exit", "trail", "route", "tunnel", "gate", "flight" }) do
+	for _, f in ipairs({ { "take", "proceed via" }, { "took", "proceeded via" }, { "taking", "proceeding via" }, { "takes", "proceeds via" } }) do
+		nounPhrases[#nounPhrases + 1] = { f[1] .. " the " .. x, f[2] .. " the " .. (x == "road" and "thoroughfare" or x) }
+	end
+end
+nounPhrases[#nounPhrases + 1] = { "how come", "how is it that" }
+nounPhrases[#nounPhrases + 1] = { "what brings you", "what prompts you" }
+for _, e in ipairs({ "everyone", "everybody" }) do
+	for _, f in ipairs({ { "is", "are" }, { "was", "were" }, { "does", "do" }, { "has", "have" }, { "did", "did" } }) do
+		nounPhrases[#nounPhrases + 1] = { f[1] .. " " .. e, f[2] .. " all subjects" }
+	end
+end
+for _, f in ipairs({ { "do", "do" }, { "did", "did" }, { "does", "does" }, { "doing", "doing" }, { "done", "done" } }) do
+	nounPhrases[#nounPhrases + 1] = { f[1] .. " great", f[2] .. " exceptionally" }
+end
+nounPhrases[#nounPhrases + 1] = { "i am my apologies", "I offer my apologies" }
+nounPhrases[#nounPhrases + 1] = { "we are my apologies", "we offer our apologies" }
+nounPhrases[#nounPhrases + 1] = { "take care of", "attend to" }
+nounPhrases[#nounPhrases + 1] = { "took care of", "attended to" }
+nounPhrases[#nounPhrases + 1] = { "taking care of", "attending to" }
+nounPhrases[#nounPhrases + 1] = { "takes care of", "attends to" }
+nounPhrases[#nounPhrases + 1] = { "happy birthday", "felicitations on the occasion" }
+nounPhrases[#nounPhrases + 1] = { "happy name day", "felicitations on the occasion" }
+nounPhrases[#nounPhrases + 1] = { "what is going on", "what is occurring" }
+nounPhrases[#nounPhrases + 1] = { "what was going on", "what was occurring" }
+for _, w in ipairs({ "here", "there", "now", "in", "outside", "inside" }) do
+	nounPhrases[#nounPhrases + 1] = { "going on " .. w, "occurring " .. w }
+end
+nounPhrases[#nounPhrases + 1] = { "nice to meet you", "a pleasure to make your acquaintance" }
+nounPhrases[#nounPhrases + 1] = { "nice to meet", "a pleasure to make the acquaintance of" }
+for _, w in ipairs({ { "you", "your" }, { "we", "our" }, { "they", "their" } }) do
+	nounPhrases[#nounPhrases + 1] = { "where are " .. w[1] .. " going", "what is " .. w[2] .. " destination" }
+end
+nounPhrases[#nounPhrases + 1] = { "where is he going", "what is his destination" }
+nounPhrases[#nounPhrases + 1] = { "where is she going", "what is her destination" }
+nounPhrases[#nounPhrases + 1] = { "what brought you", "what prompted you" }
+nounPhrases[#nounPhrases + 1] = { "an simple", "a trivial" }
+nounPhrases[#nounPhrases + 1] = { "an easy", "a trivial" }
+nounPhrases[#nounPhrases + 1] = { "an wrathful", "an agitated" }
 nounPhrases[#nounPhrases + 1] = { "for help", "for assistance" }
+nounPhrases[#nounPhrases + 1] = { "call for help", "request assistance" }
+nounPhrases[#nounPhrases + 1] = { "calls for help", "requests assistance" }
+nounPhrases[#nounPhrases + 1] = { "called for help", "requested assistance" }
+nounPhrases[#nounPhrases + 1] = { "calling for help", "requesting assistance" }
+nounPhrases[#nounPhrases + 1] = { "ask for help", "request assistance" }
+nounPhrases[#nounPhrases + 1] = { "asked for help", "requested assistance" }
+nounPhrases[#nounPhrases + 1] = { "asking for help", "requesting assistance" }
+nounPhrases[#nounPhrases + 1] = { "make indeed to", "take care to" }
+nounPhrases[#nounPhrases + 1] = { "made indeed to", "took care to" }
+nounPhrases[#nounPhrases + 1] = { "making indeed to", "taking care to" }
+nounPhrases[#nounPhrases + 1] = { "makes indeed to", "takes care to" }
+nounPhrases[#nounPhrases + 1] = { "make indeed", "ensure" }
+nounPhrases[#nounPhrases + 1] = { "made indeed", "ensured" }
+nounPhrases[#nounPhrases + 1] = { "making indeed", "ensuring" }
+nounPhrases[#nounPhrases + 1] = { "marching to war", "conducting a large-scale trial" }
 nounPhrases[#nounPhrases + 1] = { "need help", "need assistance" }
-nounPhrases[#nounPhrases + 1] = { "a bad", "an unfavorable" }
 nounPhrases[#nounPhrases + 1] = { "a problem", "an anomaly" }
 nounPhrases[#nounPhrases + 1] = { "a friend", "an associate" }
 nounPhrases[#nounPhrases + 1] = { "an enemy", "a hostile specimen" }
@@ -49,7 +169,7 @@ nounPhrases[#nounPhrases + 1] = { "a team", "a cohort" }
 nounPhrases[#nounPhrases + 1] = { "food and drink", "sustenance and beverages" }
 
 -- "tank" / the Lexicon's "shield-bearer" used as a verb ("I will tank the champion").
-local auxes = { "will", "shall", "can", "could", "should", "would", "must", "to", "i", "we", "you", "they", "let", "gonna", "not" }
+local auxes = { "will", "shall", "can", "could", "should", "would", "must", "to", "i", "we", "you", "they", "let", "gonna", "not", "and", "then", "also" }
 local objs = { "the", "it", "them", "this", "that", "these", "those", "him", "her", "my", "your", "our", "his", "their" }
 for _, form in ipairs({ "shield-bearer", "tank" }) do
 	for _, a in ipairs(auxes) do
@@ -100,6 +220,72 @@ local baseSwaps = {
 	{ "problem", "anomaly" }, { "problems", "anomalies" },
 	{ "plans", "protocols" },
 	{ "the best", "the optimal" },
+	{ "task", "assignment" }, { "tasks", "assignments" },
+	{ "warband", "institute" }, { "warbands", "institutes" },
+	{ "sword", "bladed instrument" }, { "swords", "bladed instruments" },
+	{ "blade", "bladed instrument" }, { "blades", "bladed instruments" },
+	{ "armors", "sets of protective equipment" },
+	{ "city", "urban center" }, { "cities", "urban centers" },
+	{ "road", "thoroughfare" }, { "roads", "thoroughfares" },
+	{ "homes", "residences" }, { "hut", "dwelling" }, { "huts", "dwellings" },
+	{ "tavern", "refreshment establishment" }, { "taverns", "refreshment establishments" },
+	{ "chapel", "ceremonial site" }, { "ale", "fermented beverage" },
+	{ "drinks", "beverages" },
+	{ "steed", "equine conveyance" }, { "steeds", "equine conveyances" },
+	{ "mounts", "conveyances" },
+	{ "companion", "companion animal" }, { "companions", "companion animals" },
+	{ "pets", "companion animals" },
+	{ "dungeon", "experimental site" }, { "dungeons", "experimental sites" },
+	{ "mender", "restorative specialist" }, { "menders", "restorative specialists" },
+	{ "healer", "restorative specialist" }, { "healers", "restorative specialists" },
+	{ "leader", "principal investigator" }, { "leaders", "principal investigators" },
+	{ "player", "participant" }, { "players", "participants" },
+	{ "woman", "female individual" }, { "women", "female individuals" },
+	{ "men", "male individuals" },
+	{ "youngling", "juvenile" }, { "younglings", "juveniles" }, { "kid", "juvenile" }, { "kids", "juveniles" },
+	{ "king", "sovereign" }, { "kings", "sovereigns" }, { "queen", "sovereign" },
+	{ "fowl", "avian specimen" },
+	{ "all day long", "throughout the diurnal cycle" }, { "all night long", "throughout the nocturnal period" },
+	{ "all day", "throughout the diurnal cycle" }, { "every day", "each diurnal cycle" },
+	{ "all night", "throughout the nocturnal period" }, { "every night", "each nocturnal period" },
+	{ "come home", "return to the residence" }, { "came home", "returned to the residence" },
+	{ "coming home", "returning to the residence" }, { "comes home", "returns to the residence" },
+	{ "go back", "return" }, { "going back", "returning" }, { "went back", "returned" }, { "come back", "return" },
+	{ "came back", "returned" }, { "coming back", "returning" },
+	{ "make sure to", "be certain to" }, { "make sure", "ensure" }, { "made sure", "ensured" }, { "making sure", "ensuring" },
+	{ "take care", "exercise caution" }, { "take a break", "take a recess" },
+	{ "take a look at", "make an observation of" }, { "take a look", "make an observation" },
+	{ "have a look at", "make an observation of" }, { "have a look", "make an observation" },
+	{ "i need to", "I must" }, { "we need to", "we must" }, { "you need to", "you must" }, { "they need to", "they must" },
+	{ "i have to", "I am obliged to" }, { "we have to", "we are obliged to" }, { "you have to", "you are obliged to" },
+	{ "i want to", "I wish to" }, { "we want to", "we wish to" }, { "you want to", "you wish to" },
+	{ "do you want", "do you desire" },
+	{ "look like", "resemble" }, { "looks like", "resembles" }, { "looked like", "resembled" }, { "looking like", "resembling" },
+	{ "look for", "search for" }, { "looks for", "searches for" }, { "looked for", "searched for" }, { "looking for", "searching for" },
+	{ "looks at", "observes" }, { "looked at", "observed" }, { "looking at", "observing" },
+	{ "watch for", "monitor for" }, { "watching for", "monitoring for" }, { "watched for", "monitored for" },
+	{ "call for", "request" }, { "calls for", "requests" }, { "called for", "requested" }, { "calling for", "requesting" },
+	{ "call out", "announce" }, { "called out", "announced" }, { "calling out", "announcing" },
+	{ "is called", "is designated" }, { "are called", "are designated" }, { "was called", "was designated" },
+	{ "were called", "were designated" }, { "be called", "be designated" }, { "been called", "been designated" },
+	{ "ask a question", "pose a query" }, { "asked a question", "posed a query" }, { "ask for", "request" },
+	{ "asked for", "requested" }, { "asking for", "requesting" }, { "asks for", "requests" },
+	{ "meet up", "convene" }, { "meet at", "convene at" }, { "meet in", "convene in" }, { "meet me at", "convene with me at" },
+	{ "meet me in", "convene with me in" }, { "meet me", "convene with me" }, { "meet us at", "convene with us at" },
+	{ "meet us", "convene with us" }, { "meeting up", "convening" }, { "met up", "convened" },
+	{ "hurry up", "accelerate" }, { "hurried up", "accelerated" }, { "hurrying up", "accelerating" },
+	{ "run to", "sprint to" }, { "ran to", "sprinted to" }, { "running to", "sprinting to" },
+	{ "go to sleep", "enter dormancy" }, { "going to sleep", "entering dormancy" }, { "went to sleep", "entered dormancy" },
+	{ "fall asleep", "lapse into dormancy" }, { "fell asleep", "lapsed into dormancy" }, { "asleep", "dormant" },
+	{ "sign up", "enroll" }, { "signed up", "enrolled" }, { "log in", "authenticate" }, { "log out", "conclude the session" },
+	{ "pick up", "collect" }, { "picked up", "collected" }, { "picking up", "collecting" },
+	{ "get ready", "prepare" }, { "getting ready", "preparing" }, { "got ready", "prepared" },
+	{ "tired of", "weary of" }, { "happy to", "pleased to" }, { "happy with", "satisfied with" }, { "happy for", "pleased for" },
+	{ "is hard", "is arduous" }, { "was hard", "was arduous" }, { "are hard", "are arduous" }, { "too hard", "excessively arduous" },
+	{ "how old are", "what age are" }, { "how old is", "what age is" },
+	{ "slowly", "at a reduced pace" }, { "carefully", "with due diligence" }, { "suddenly", "without precedent" },
+	{ "i guess", "my provisional hypothesis is" },
+	{ "i see", "I observe" }, { "i saw", "I observed" }, { "we saw", "we observed" },
 
 	-- states and attitudes
 	{ "angry", "agitated" }, { "wrathful", "agitated" },
@@ -152,6 +338,12 @@ ns.RegisterVoiceV2({
 			worst = "least favorable", many = "numerous", big = "substantial", huge = "substantial",
 			strong = "robust", weak = "deficient", easy = "trivial", important = "significant",
 			dangerous = "hazardous", weird = "anomalous", crazy = "statistically irregular",
+			great = "exceptional", mighty = "exceptional", small = "modest", tiny = "minuscule", quick = "rapid",
+			simple = "trivial", new = "novel", old = "aged", ready = "prepared", terrible = "deleterious",
+			awful = "deleterious", amazing = "remarkable", lucky = "fortuitous", unlucky = "unfortunate",
+			rich = "affluent", poor = "impoverished", smart = "analytically capable", brave = "undaunted", safe = "secure",
+			sad = "despondent", lonely = "isolated", hungry = "nutritionally deficient", thirsty = "dehydrated",
+			wounded = "injured", sick = "afflicted", alive = "viable", loud = "high-amplitude", cold = "frigid",
 		},
 
 		verbs = {
@@ -179,6 +371,19 @@ ns.RegisterVoiceV2({
 			{ root = "wait", to = "remain stationary", forms = { s = "remains stationary", ing = "remaining stationary", ed = "remained stationary" } },
 			{ root = "defeat", to = "overcome", forms = { s = "overcomes", ing = "overcoming", ed = "overcame" } },
 			{ root = "protect", to = "safeguard", forms = { s = "safeguards", ing = "safeguarding", ed = "safeguarded" } },
+			{ root = "come", to = "arrive", sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = "arrives", ing = "arriving", ed = "arrived" } },
+			{ root = "say", to = "state", sourceForms = { s = "says", ing = "saying", ed = "said" }, forms = { s = "states", ing = "stating", ed = "stated" } },
+			{ root = "ask", to = "query", forms = { s = "queries", ing = "querying", ed = "queried" } },
+			{ root = "stay", to = "remain", forms = { s = "remains", ing = "remaining", ed = "remained" } },
+			{ root = "leave", to = "depart", sourceForms = { s = "leaves", ing = "leaving", ed = "leaved" }, forms = { s = "departs", ing = "departing", ed = "departed" } },
+			{ root = "join", to = "affiliate with", obj = true, forms = { s = "affiliates with", ing = "affiliating with", ed = "affiliated with" } },
+			{ root = "follow", to = "accompany", sourceForms = { s = "follows", ing = "followingly", ed = "followed" }, forms = { s = "accompanies", ing = "accompanying", ed = "accompanied" } },
+			{ root = "win", to = "prevail in", obj = true, sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "prevails in", ing = "prevailing in", ed = "prevailed in" } },
+			{ root = "lose", to = "forfeit", sourceForms = { s = "loses", ing = "losing", ed = "losed" }, forms = { s = "forfeits", ing = "forfeiting", ed = "forfeited" } },
+			{ root = "defend", to = "shield", forms = { s = "shields", ing = "shielding", ed = "shielded" } },
+			{ root = "sleep", to = "rest", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "rests", ing = "resting", ed = "rested" } },
+			{ root = "hurry", to = "expedite", sourceForms = { s = "hurries", ing = "hurrying", ed = "hurried" }, forms = { s = "expedites", ing = "expediting", ed = "expedited" } },
+			{ root = "meet", to = "encounter", sourceForms = { s = "meets", ing = "meeting", ed = "met" }, forms = { s = "encounters", ing = "encountering", ed = "encountered" } },
 		},
 
 		-- Neighbor-checked: ambiguous words only change in the context that shows their reading.
@@ -195,11 +400,68 @@ ns.RegisterVoiceV2({
 			{ word = "run", to = "oversee", before = { "the", "this", "that" } },
 			{ word = "yield", to = "harvest", after = { "i", "you", "we", "they", "will", "shall", "to", "can", "must", "should", "could", "would" } },
 			{ word = "yields", to = "harvests", after = { "he", "she", "it" } },
+			{ word = "see", to = "observe", before = { "the", "a", "an", "that", "this", "these", "those", "my", "your", "his", "her", "their", "it", "them", "what", "how", "if", "who", "where", "why", "whether", "some", "any" } },
+			{ word = "sees", to = "observes", before = { "the", "a", "an", "that", "this", "it", "them", "what", "how", "if", "my", "your", "his", "her", "their" } },
+			{ word = "saw", to = "observed", before = { "the", "a", "an", "that", "this", "these", "those", "my", "your", "his", "her", "their", "it", "them", "what", "how", "some", "any" } },
+			{ word = "seen", to = "observed", before = { "the", "a", "an", "that", "this", "my", "your", "his", "her", "their", "it", "them", "what", "any" } },
+			{ word = "seeing", to = "observing", before = { "the", "a", "an", "that", "this", "my", "your", "his", "her", "their", "it", "them" } },
+			{ word = "know", to = "comprehend", before = { "what", "how", "where", "why", "who", "if", "whether", "that", "which", "when" } },
+			{ word = "knows", to = "comprehends", before = { "what", "how", "where", "why", "who", "if", "whether", "that", "which", "when" } },
+			{ word = "knew", to = "comprehended", before = { "what", "how", "where", "why", "who", "if", "whether", "that", "which", "when" } },
+			{ word = "get", to = "obtain", before = { "the", "a", "an", "some", "any", "my", "your", "his", "her", "their", "our", "all" } },
+			{ word = "gets", to = "obtains", before = { "the", "a", "an", "some", "any", "my", "your", "his", "her", "their", "all" } },
+			{ word = "got", to = "obtained", before = { "the", "a", "an", "some", "any", "my", "your", "his", "her", "their", "our", "all" } },
+			{ word = "getting", to = "obtaining", before = { "the", "a", "an", "some", "any", "my", "your", "his", "her", "their", "our", "all" } },
+			{ word = "make", to = "produce", before = { "the", "some", "more", "this", "that", "these", "those" } },
+			{ word = "makes", to = "produces", before = { "the", "some", "more", "this", "that" } },
+			{ word = "made", to = "produced", before = { "the", "some", "more", "this", "that", "these", "those" } },
+			{ word = "use", to = "utilize", before = { "the", "a", "an", "that", "this", "these", "those", "my", "your", "his", "her", "their", "our", "it", "them", "some", "any", "all" } },
+			{ word = "uses", to = "utilizes", before = { "the", "a", "an", "that", "this", "my", "your", "his", "her", "their", "it", "them", "some", "any" } },
+			{ word = "used", to = "utilized", before = { "the", "a", "an", "that", "this", "these", "those", "my", "your", "his", "her", "their", "our", "it", "them", "some", "any", "all" } },
+			{ word = "using", to = "utilizing", before = { "the", "a", "an", "that", "this", "these", "those", "my", "your", "his", "her", "their", "our", "it", "them", "some", "any", "all" } },
+			{ word = "lost", to = "forfeited", before = { "the", "a", "an", "my", "your", "his", "her", "their", "our", "it", "them", "some", "all", "this", "that", "another", "more", "everything" } },
+			{ word = "lost", to = "forfeited", after = { "we", "i", "they", "you", "he", "she", "have", "had", "has", "just", "already", "also", "who" } },
+			{ word = "trade", to = "exchange", before = { "with", "for", "it", "them", "my", "your", "the", "some", "a" } },
+			{ word = "trades", to = "exchanges", before = { "with", "for", "it", "them", "my", "your", "the", "some", "a" } },
+			{ word = "traded", to = "exchanged", before = { "with", "for", "it", "them", "my", "your", "the", "some", "a" } },
+			{ word = "trading", to = "exchanging", before = { "with", "for", "it", "them", "my", "your", "the", "some", "a" } },
+			{ word = "watch", to = "observe", before = { "the", "this", "that", "it", "them", "him", "her", "me", "us", "my", "your", "our", "his", "their", "how", "what" } },
+			{ word = "watches", to = "observes", before = { "the", "this", "that", "it", "them", "him", "her", "my", "your", "his", "their" } },
+			{ word = "watched", to = "observed", before = { "the", "this", "that", "it", "them", "him", "her", "me", "us", "my", "your", "our", "his", "their", "how", "what" } },
+			{ word = "watching", to = "observing", before = { "the", "this", "that", "it", "them", "him", "her", "me", "us", "my", "your", "our", "his", "their", "how", "what" } },
+			{ word = "following", to = "accompanying", after = { "am", "is", "are", "was", "were", "be", "been", "still", "now", "just", "already", "i", "we", "they", "you", "he", "she" } },
+			{ word = "cast", to = "deploy", after = { "will", "to", "can", "could", "should", "would", "must", "shall", "let", "not", "gonna", "may", "might", "cannot", "did", "do", "does" } },
+			{ word = "casts", to = "deploys", after = { "he", "she", "it" } },
+			{ word = "casting", to = "deploying", before = { "a", "the", "my", "your", "this", "that", "it", "them", "some", "spells", "spell" } },
 		},
 	},
 
 	-- Heavy-only effects; each rule's output cannot re-match its own pattern.
 	syntax = {
+		{ pattern = "%f[%a]war%-bands%f[%A]", replace = "large-scale trials" },
+		{ pattern = "%f[%a]war%-band%f[%A]", replace = "large-scale trial" },
+		{ pattern = "%f[%a]War%-band%f[%A]", replace = "Large-scale trial" },
+		{ pattern = "%f[%a]war%-bander%f[%A]", replace = "trial participant" },
+		{ pattern = "%f[%a]warband%-mates?%f[%A]", replace = "institute colleagues" },
+		{ pattern = "%f[%a]shield%-bearing the%f[%A]", replace = "holding the aggression of the" },
+		{ pattern = "%f[%a]shield%-bearing it%f[%A]", replace = "holding the aggression of it" },
+		{ pattern = "%f[%a]shield%-bearing them%f[%A]", replace = "holding the aggression of them" },
+		{ pattern = "%f[%a]shield%-bearing this%f[%A]", replace = "holding the aggression of this" },
+		{ pattern = "%f[%a]shield%-bearing that%f[%A]", replace = "holding the aggression of that" },
+		{ pattern = "%f[%a]shield%-bearing%f[%A]", replace = "holding aggression" },
+		{ pattern = "%f[%a]an bone%-%a+", replace = "an exhausted" },
+		{ pattern = "%f[%a]a bone%-%a+", replace = "an exhausted" },
+		{ pattern = "%f[%a]An bone%-%a+", replace = "An exhausted" },
+		{ pattern = "%f[%a]bone%-%a+", replace = "exhausted" },
+		{ pattern = "%f[%a]someone shield%-bearer%f[%A]", replace = "someone hold aggression" },
+		{ pattern = "%f[%a]anyone shield%-bearer%f[%A]", replace = "anyone hold aggression" },
+		{ pattern = "%f[%a]somebody shield%-bearer%f[%A]", replace = "somebody hold aggression" },
+		{ pattern = "%f[%a]you shield%-bearer%f[%A]", replace = "you hold aggression" },
+		{ pattern = "%f[%a]can shield%-bearer%f[%A]", replace = "can hold aggression" },
+		{ pattern = "%f[%a]cannot shield%-bearer%f[%A]", replace = "cannot hold aggression" },
+		{ pattern = "%f[%a]shield%-bearers%f[%A]", replace = "defensive specialists" },
+		{ pattern = "%f[%a]shield%-bearer%f[%A]", replace = "defensive specialist" },
+		{ pattern = "%f[%a]Shield%-bearer%f[%A]", replace = "Defensive specialist" },
 		{ pattern = "(%?)!+$", replace = "%1" },
 		{ pattern = "([^%?!])!+$", replace = "%1." },
 		{ pattern = "(%d%a?)%s+coins?%f[%A]", replace = "%1 units of currency" },
@@ -284,6 +546,11 @@ ns.RegisterVoiceV2({
 			howlong = { mode = "replace", triggers = { "how long", "how much longer", "how long will this take" }, phrases = { "What is the estimated duration?", "How long, per the schedule?", "How long will the trial run?" } },
 			who = { mode = "replace", triggers = { "who", "who is that", "who was that", "who are you" }, phrases = { "Who is the subject?", "Identify the subject", "Who is that, for the record?" } },
 			anyone = { mode = "replace", triggers = { "anyone", "anybody", "anyone there", "anybody there" }, phrases = { "Are there any subjects present?", "Is anyone recording?", "Any colleague in range?" } },
+			wtf = { mode = "replace", triggers = { "wtf", "what the hell", "what in the nether", "what the" }, phrases = { "That result defies the model", "An unexpected deviation; noted", "The data do not explain this" } },
+			gotit = { mode = "replace", triggers = { "got it", "understood", "i see", "makes sense", "i understand" }, phrases = { "Understood; the findings are logged", "Comprehension confirmed", "Logical; noted" } },
+			onit = { mode = "replace", triggers = { "on it", "i am on it", "i will do it", "leave it to me" }, phrases = { "Proceeding with the task", "The procedure is underway", "Handled; the results will follow" } },
+			honestly = { mode = "replace", triggers = { "tbh", "honestly" }, phrases = { "Candidly", "For the record, candidly" } },
+			np = { mode = "replace", triggers = { "np" }, phrases = { "No anomaly", "No cost incurred" } },
 
 			questionLead = { mode = "prefix", sentenceTypes = { question = true }, phrases = { "For the record:", "A query:" } },
 			suggestiveLead = { mode = "prefix", sentenceTypes = { suggestive = true }, phrases = { "A proposed protocol:", "Hypothesis:" } },
