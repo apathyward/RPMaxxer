@@ -154,11 +154,11 @@ can get oriented in one read instead of re-deriving process from scratch.
 ### Migration status (V1 dictionary/translate() -> V2 `ns.RegisterVoiceV2` Loom Pipeline)
 Done (migrated + thematic-fluency audit complete, full vocabulary calibrated to lore personality):
 Dwarf, Troll, Tauren, Human, Gnome, NightElf, Orc, Skyborne, Hunter, Paladin, Warrior, Rogue,
-Priest, Shaman, Mage, Warlock, DruidClass, Undead (5 levels), Bear (form voices need only light grammar). (All 7 races' full-vocabulary audits complete.)
+Priest, Shaman, Mage, Warlock, DruidClass, Undead (5 levels), Cat, Walrus, Bear (form voices need only light grammar). (All 7 races' full-vocabulary audits complete.)
 
 Not yet migrated (still V1 dictionary style): the remaining 12 voices (animal Forms:
-Cat/Walrus/Chicken/GhostWolf; Personalities: Flirty/Aggressive/Cutesy/Hype/Gloomy/Chaotic/
-Paranoid/Warm/Cold). Next batch: Cat + Walrus + Chicken + GhostWolf.
+Chicken/GhostWolf; Personalities: Flirty/Aggressive/Cutesy/Hype/Gloomy/Chaotic/
+Paranoid/Warm/Cold). Next batch: Chicken + GhostWolf.
 
 **Lesson (Warlock/DruidClass):** guards are subject to the per-sentence density budget and can be
 skipped on short sentences, so for Lexicon pre-rename restores (steed->mount, gather->farm,
