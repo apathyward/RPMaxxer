@@ -517,6 +517,51 @@ end
 E.RegisterStage(80, "cadence-pragmatics", stageCadence)
 
 ---------------------------------------------------------------------------
+-- Personality voices (meta.kind == "personality") can be layered as a tone-only overlay on top
+-- of whatever race/class/form voice is actually picked (see Loom.lua's E.Speak), which needs two
+-- extra pieces hand-written voices supplied directly (`.everyday`/`.overlay`): a standalone
+-- whole-remark reply table and a tone-only pass over someone else's already-translated text.
+-- Both are derived straight from the same `pragmatics.intents` a pipeline voice already declares
+-- for its own stand-alone translate(), so a personality author writes the table once.
+---------------------------------------------------------------------------
+
+-- `.everyday`: every mode == "replace" intent's triggers/phrases, compiled the same way
+-- `E.Everyday` compiles a legacy voice's table (whole-clause only), resolved at the voice's
+-- first declared level (this lookup runs before the base voice's own level is known/applied).
+local function buildPersonalityEveryday(bp)
+  local levelIds = levelIdsOf(bp.meta)
+  local intents = (bp.pragmatics or {}).intents or {}
+  local rules = {}
+  for _, intent in pairs(intents) do
+    if intent.mode == "replace" or intent.mode == nil then
+      local phrases = resolveLevel(intent.phrases, levelIds[1], levelIds)
+      for _, trig in ipairs(intent.triggers or {}) do
+        rules[#rules + 1] = { trig, phrases, whole = true }
+      end
+    end
+  end
+  return E.Compile(rules)
+end
+
+-- `.overlay`: just the cadence/pragmatics stage (punctuation shaping, cooldown-gated prefix/
+-- suffix flavor lines) run over text some other voice already translated - no vocabulary swaps,
+-- so it can never fight with the base voice's own word choices.
+local function buildPersonalityOverlay(bp)
+  return function(text, level, ctx)
+    local levelIds = levelIdsOf(bp.meta)
+    if not E.LevelValid(bp.meta.id, level) then level = levelIds[1] end
+    local compiled = compileLevel(bp, level)
+    local job = {
+      text = text, level = level, ctx = ctx, blueprint = bp, compiled = compiled,
+      voiceKey = bp.meta.id, levelIds = levelIds, sentenceType = E.SentenceType(text),
+      budget = { cap = 1000, total = 0, used = 0 },
+    }
+    stageCadence(job)
+    return job.text
+  end
+end
+
+---------------------------------------------------------------------------
 -- ns.RegisterVoiceV2(blueprint): compiles the schema's translate() and registers it exactly
 -- like a hand-written voice (ns.RegisterVoice), so Loom.lua's E.Speak needs no changes at all to
 -- run a pipeline-built voice alongside legacy ones.
@@ -542,10 +587,13 @@ function ns.RegisterVoiceV2(bp)
     end
     return job.text
   end
+  local isPersonality = meta.kind == "personality"
   ns.RegisterVoice({
     key = meta.id, label = meta.label or meta.id, kind = meta.kind or "race",
     raceTokens = meta.raceTokens, classTokens = meta.classTokens, faction = meta.faction,
     levels = levelIds, allLower = meta.allLower, disclaimer = meta.disclaimer,
     translate = translate,
+    everyday = isPersonality and buildPersonalityEveryday(bp) or nil,
+    overlay = isPersonality and buildPersonalityOverlay(bp) or nil,
   })
 end
