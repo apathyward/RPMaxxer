@@ -660,7 +660,7 @@ local function flags(out, line)
     if ql and not qo then f[#f + 1] = "question mark lost" end
     if out:match("^%s*$") then f[#f + 1] = "empty output" end
     local lw, ow = select(2, line:gsub("%a+", "")), select(2, out:gsub("%a+", ""))
-    if lw >= 4 and ow * 3 < lw then f[#f + 1] = "output far shorter than input (" .. ow .. " vs " .. lw .. " words) - content dropped?" end
+    if lw >= 4 and ow * 3 < lw and not line:lower():match("^%s*(%a+)[%s%p]+%1[%s%p]+%1") then f[#f + 1] = "output far shorter than input (" .. ow .. " vs " .. lw .. " words) - content dropped?" end
   end
   for a, b in lower:gmatch("(%a+)%s+(%a+)") do
     if a == b and #a > 1 and not (line and line:lower():find("(%a+)%s+%1")) then f[#f + 1] = "doubled word '" .. a .. "'" end
