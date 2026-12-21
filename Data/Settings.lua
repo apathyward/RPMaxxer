@@ -8,7 +8,8 @@ local _, ns = ...
 local E = ns.Loom
 
 local charDefaults = {
-  enabled = true, ic = true, forms = true, race = "auto", level = "light", personality = "none", gender = "auto",
+  enabled = true, ic = true, forms = true, voiceType = "race", race = "auto", class = "auto", personality = "none",
+  level = "light", gender = "auto",
   -- OOC-gloss WoW racial sayings ("Lok'tar ogar") with a plain-English aside right after them.
   racialGloss = false,
   channels = { SAY = true, YELL = true, PARTY = true, RAID = true, GUILD = false, OFFICER = false,
@@ -55,15 +56,21 @@ function ns.GetDB()
     -- existing pick (apothecary, Undead's third level, is unaffected).
     if RPMaxxerCharDB.level == "normal" then RPMaxxerCharDB.level = "light"
     elseif RPMaxxerCharDB.level == "thick" then RPMaxxerCharDB.level = "heavy" end
+    local firstTypedLoad = RPMaxxerCharDB.voiceType == nil
     fill(RPMaxxerCharDB, charDefaults)
     -- Sarcastic was replaced by Chaotic (1.12.0): carry over anyone's existing pick.
     renameVoiceKey(RPMaxxerCharDB, "sarcastic", "chaotic")
-    -- Personalities are no longer layered over a race/class voice: you pick exactly one voice.
-    -- Anyone with an old overlay pick (and no explicit voice) gets it as their voice instead.
-    local oldPick = RPMaxxerCharDB.personality
-    if oldPick and oldPick ~= "none" then
-      if RPMaxxerCharDB.race == "auto" and ns.voices[oldPick] then RPMaxxerCharDB.race = oldPick end
-      RPMaxxerCharDB.personality = "none"
+    -- Voice type (race / class / personality) is new: a saved voice pick that is a class or
+    -- personality voice moves under its own type. The old layered personality overlay is
+    -- dropped; only one voice is ever active.
+    if firstTypedLoad then
+      local pick = RPMaxxerCharDB.race
+      local kind = ns.voices[pick] and ns.voices[pick].kind
+      if kind == "class" then
+        RPMaxxerCharDB.voiceType, RPMaxxerCharDB.class, RPMaxxerCharDB.race = "class", pick, "auto"
+      elseif kind == "personality" then
+        RPMaxxerCharDB.voiceType, RPMaxxerCharDB.personality, RPMaxxerCharDB.race = "personality", pick, "auto"
+      end
     end
     ns.db = RPMaxxerCharDB
   end
@@ -213,18 +220,44 @@ function ns.RaceVoice()
   return nil
 end
 
+-- The class voice for the selected class ("auto" follows the character), or nil if the class
+-- has no voice. Voice keys are the lowercased class token, except Druid ("druidclass").
+function ns.ClassVoice()
+  local d = ns.GetDB()
+  if d.class ~= "auto" then return ns.voices[d.class] and d.class or nil end
+  local token = ns.PlayerClass()
+  if not token then return nil end
+  local key = token == "DRUID" and "druidclass" or token:lower()
+  return ns.voices[key] and key or nil
+end
+
+-- The chosen voice type decides which single voice speaks: race, class or personality.
+-- Falls back to the race voice if the class or personality pick has nothing usable.
+function ns.BaseVoice()
+  local d = ns.GetDB()
+  if d.voiceType == "class" then
+    local v = ns.ClassVoice()
+    if v then return v end
+  elseif d.voiceType == "personality" then
+    if d.personality ~= "none" and ns.voices[d.personality] then return d.personality end
+  end
+  return ns.RaceVoice()
+end
+
 -- Voice for what the player is right now. With a chat type, that channel's override applies:
 -- "race" always speaks as the race, a voice key (e.g. "bear") always speaks as that voice.
+-- Shapeshift forms (druid forms, Ghost Wolf) take over when enabled, but never on top of a
+-- personality, since personality is its own voice type.
 function ns.ActiveVoice(chatType)
   local d = ns.GetDB()
   local pick = chatType and d.channelVoice[chatType == "OFFICER" and "GUILD" or chatType]
   if pick == "race" then return ns.RaceVoice() end
   if pick and ns.voices[pick] then return pick end
-  if d.forms then
+  if d.forms and d.voiceType ~= "personality" then
     local form = ns.FormVoice()
     if form then return form end
   end
-  return ns.RaceVoice()
+  return ns.BaseVoice()
 end
 
 function ns.ActiveLevel(voice)
