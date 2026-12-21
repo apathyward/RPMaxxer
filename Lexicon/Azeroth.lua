@@ -13,7 +13,7 @@ ns.AddLexicon({
   { "dps is", "damage dealing is" }, { "dps are", "damage-dealers are" },
   { "congrats", "congratulations" }, { "my internet", "my connection to the ether" },
   { "the internet", "the ether" }, { "internet", "the ether" },
-  { "texting", "sending word to", obj = true }, { "dungeon", "deep delve" }, { "dungeons", "deep delves" },
+  { "texting", "sending word to", obj = true },
   -- the world itself ("game" is never "world": a game is a contest, a good game is a good fight)
   { "world of warcraft", "Azeroth" }, { "wow", { "by the spirits", "by the ancestors" } },
   { "in game", "in Azeroth" }, { "in-game", "in Azeroth" }, { "ingame", "in Azeroth" },
@@ -41,7 +41,7 @@ ns.AddLexicon({
   { "dps", "damage dealers" }, { "dd", "damage dealer" }, { "caster", "spell-slinger" },
   { "pet", "companion" }, { "pets", "companions" },
   { "guild", "warband" }, { "guildies", "warband" }, { "guildmates", "warband-mates" },
-  { "raid", "war party" }, { "raiding", "marching to war" }, { "dungeon", "depths" }, { "dungeons", "depths" },
+  { "raid", "war party" }, { "raiding", "marching to war" },
   { "group", "band" }, { "lfg", "seeking a band" },
   { "lfm", "seeking more hands" }, { "pug", "stranger band" }, { "pugs", "stranger bands" },
   { "pvp", "honor combat" }, { "pve", "hunting beasts" }, { "bg", "battleground" }, { "bgs", "battlegrounds" },
