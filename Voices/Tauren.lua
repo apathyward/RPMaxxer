@@ -19,8 +19,8 @@ ns.RegisterVoiceV2({
 		-- (priority 15) can run first and every rule below only ever has to match clean English.
 		levelOrder = { "light", "heavy" },
 		levels = {
-			light = { densityCap = 0.30, randomFlavorChance = 0.05 },
-			heavy = { densityCap = 0.55, randomFlavorChance = 0.18 },
+			light = { densityCap = 0.30, randomFlavorChance = 0 },
+			heavy = { densityCap = 0.55, randomFlavorChance = 0.03 },
 		},
 	},
 
@@ -180,7 +180,6 @@ ns.RegisterVoiceV2({
 			{ root = "sell", to = "trade away", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "trades away", ing = "trading away", ed = "traded away" } },
 			{ root = "trade", to = "trade", regular = true },
 			{ root = "barter", to = "bargain", regular = true },
-			{ root = "mine", to = "dig", regular = true },
 			{ root = "smith", to = "shape metal", regular = true, forms = { s = "shapes metal", ing = "shaping metal", ed = "shaped metal" } },
 			{ root = "forge", to = "forge", regular = true },
 			{ root = "build", to = "raise", sourceForms = { s = "builds", ing = "building", ed = "built" }, regular = true },
@@ -231,7 +230,7 @@ ns.RegisterVoiceV2({
 			{ root = "hate", to = "scorn", regular = true },
 			{ root = "hope", to = "hope", regular = true },
 			{ root = "try", to = "make the attempt", sourceForms = { s = "tries", ing = "trying", ed = "tried" }, forms = { s = "makes the attempt", ing = "making the attempt", ed = "made the attempt" } },
-			{ root = "help", to = "lend strength", regular = true, forms = { s = "lends strength", ing = "lending strength", ed = "lent strength" } },
+			{ root = "help", to = "lend a hand to", obj = true, regular = true, forms = { s = "lends a hand to", ing = "lending a hand to", ed = "lent a hand to" } },
 			{ root = "work", to = "labor", regular = true },
 			{ root = "drink", to = "drink", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" } },
 			{ root = "eat", to = "take sustenance", sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "takes sustenance", ing = "taking sustenance", ed = "took sustenance" } },
@@ -241,7 +240,7 @@ ns.RegisterVoiceV2({
 			{ root = "wake", to = "rise", sourceForms = { s = "wakes", ing = "waking", ed = "woke" }, regular = true },
 			{ root = "see", to = "see", sourceForms = { s = "sees", ing = "seeing", ed = "saw" } },
 			{ root = "look", to = "look", regular = true },
-			{ root = "find", to = "find", sourceForms = { s = "finds", ing = "finding", ed = "found" } },
+			{ root = "find", to = { light = "find", heavy = "seek" }, sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = { light = "finds", heavy = "seeks" }, ing = { light = "finding", heavy = "seeking" }, ed = { light = "found", heavy = "sought" } } },
 			{ root = "start", to = "begin", regular = true },
 			{ root = "finish", to = "see it through", regular = true, forms = { s = "sees it through", ing = "seeing it through", ed = "saw it through" } },
 			{ root = "check", to = "look to", obj = true, regular = true, forms = { s = "looks to", ing = "looking to", ed = "looked to" } },
@@ -257,7 +256,7 @@ ns.RegisterVoiceV2({
 			{ root = "hold", to = "hold", sourceForms = { s = "holds", ing = "holding", ed = "held" } },
 			{ root = "drop", to = "drop", regular = true },
 			{ root = "pick", to = "take up", regular = true, forms = { s = "takes up", ing = "taking up", ed = "took up" } },
-			{ root = "give", to = "give", sourceForms = { s = "gives", ing = "giving", ed = "gave" } },
+			{ root = "give", to = { light = "give", heavy = "grant" }, sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = { light = "gives", heavy = "grants" }, ing = { light = "giving", heavy = "granting" }, ed = { light = "gave", heavy = "granted" } } },
 			{ root = "take", to = "take", sourceForms = { s = "takes", ing = "taking", ed = "took" } },
 			{ root = "bring", to = "bring", sourceForms = { s = "brings", ing = "bringing", ed = "brought" } },
 			{ root = "send", to = "send", sourceForms = { s = "sends", ing = "sending", ed = "sent" } },
@@ -423,6 +422,21 @@ ns.RegisterVoiceV2({
 			humble = "humble",
 			worthy = "worthy",
 			unworthy = "unworthy",
+			huge = "vast",
+			large = "great",
+			dark = "shadowed",
+			bright = "radiant",
+			terrible = "grievous",
+			horrible = "grievous",
+			awful = "grievous",
+			amazing = "wondrous",
+			perfect = "fitting",
+			careful = "watchful",
+			hurt = "wounded",
+			fresh = "new-risen",
+			lonely = "alone on the plains",
+			holy = "blessed",
+			hairy = "shaggy",
 		},
 
 		-- ===================================================================
@@ -505,8 +519,15 @@ ns.RegisterVoiceV2({
 			{ "years", "winters" }, { "year", "winter" }, { "months", "moons" }, { "month", "moon" },
 			{ "tomorrow", "when the sun rises again" }, { "yesterday", "before the last sunrise" },
 			{ "morning", "sunrise" }, { "evening", "dusk" }, { "noon", "high sun" }, { "midnight", "deep moon" },
-			{ "week", "seven suns" }, { "minute", "moment" }, { "later", "when the sun has moved" },
-			{ "forever", "until the sun fades" }, { "always", "beneath every sun", chance = 0.5 },
+			{ "week", "seven suns" }, { "minute", "moment" },
+			{ "forever", "until the sun fades" }, { "always", "beneath every sun", chance = 0.15 },
+			{ "mining", "digging" },
+			{ "need help", "need aid" }, { "needs help", "needs aid" }, { "needed help", "needed aid" },
+			{ "some help", "some aid" }, { "your help", "your aid" }, { "my help", "my aid" },
+			{ "for help", "for aid" }, { "any help", "any aid" }, { "more help", "more aid" }, { "the help", "the aid" },
+			{ "group", "herd" }, { "groups", "herds" }, { "team", "herd" }, { "guild", "tribe" },
+			{ "battle", "struggle" }, { "battles", "struggles" }, { "weapons", "arms" },
+			{ "drinks", "cups" }, { "village", "camp" }, { "villagers", "folk" },
 			{ "i understand", "I hear your words" },
 			{ "sorry", "forgive me" }, { "my apologies", "forgive me" },
 			{ "problem", "burden" }, { "idea", "thought" },
@@ -561,6 +582,9 @@ ns.RegisterVoiceV2({
 			{ word = "back", to = "away", after = { "get", "go", "come", "head", "turn", "step", "fall", "pull", "sit", "stand", "move" } },
 			{ word = "run", to = "race", before = { "the", "this", "that" } },
 			{ word = "run", to = "flee", after = { "they", "them", "we", "you" } },
+			-- "mine" is the digging verb only after a verb-slot word; otherwise noun or pronoun.
+			{ word = "mine", to = "dig", after = { "to", "will", "shall", "must", "may", "can", "could", "should", "would", "we", "i", "you", "they", "let's", "go" } },
+			{ word = "mine", to = "mine", notAfter = { "to", "will", "shall", "must", "may", "can", "could", "should", "would", "we", "i", "you", "they", "let's", "go" } },
 			{ word = "pull", to = "pull", before = { "the", "it", "them" } },
 			{ word = "pull", to = "haul", notBefore = { "the", "it", "them" } },
 			{ word = "tank", to = "tank", before = { "it", "this", "them" } },
@@ -681,8 +705,8 @@ ns.RegisterVoiceV2({
 	-- PRAGMATICS -- whole-remark replies and cooldown-gated flavor lines.
 	-- ===================================================================
 	pragmatics = {
-		cooldownMessages = 6,
-		cooldownSeconds = 60,
+		cooldownMessages = 15,
+		cooldownSeconds = 300,
 		intents = {
 			greeting = {
 				mode = "replace",
@@ -790,25 +814,13 @@ ns.RegisterVoiceV2({
 				triggers = { "ugh", "argh", "grr" },
 				phrases = { "Bah, ", "Hmm, " },
 			},
-			flavorOpener = {
-				mode = "prefix",
-				sentenceTypes = { statement = true },
-				phrases = { "Hmm, ", "Ah, " },
-			},
-			flavorQuestion = {
-				mode = "prefix",
-				sentenceTypes = { question = true },
-				phrases = { "Tell me, young one, ", "The Earth Mother asks, " },
-			},
-			flavorExclaim = {
+			-- Battle cry, only on exclamations that mention a fight; no stock openers or leads.
+			exclaimTail = {
 				mode = "suffix",
 				sentenceTypes = { exclamation = true },
-				phrases = { " The spirits hear you.", " So the Earth Mother wills it." },
-			},
-			flavorSuggest = {
-				mode = "prefix",
-				sentenceTypes = { suggestive = true },
-				phrases = { "Perhaps the herd should consider: ", "I counsel that we think on this: " },
+				requiresCombatVerb = true,
+				combatPattern = "fight",
+				phrases = { " For the Earth Mother!", " The spirits hear you!", " Strike true!" },
 			},
 		},
 	},
