@@ -61,6 +61,11 @@ function E.Protect(text)
   text = text:gsub("|r", stash)
   text = text:gsub("{%a+}", stash)
   text = text:gsub("%%t", stash)
+  text = text:gsub("%f[%w]%d[%d:]*%s?[AaPp][Mm]%f[%W]", stash)
+  text = text:gsub("%b()", stash)
+  text = text:gsub("<[^<>\n]+>", stash)
+  text = text:gsub("^//.*$", stash)
+  text = text:gsub("(%s)(//.*)$", function(sp, rest) return sp .. stash(rest) end)
   return text, saved
 end
 

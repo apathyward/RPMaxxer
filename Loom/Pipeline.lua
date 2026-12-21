@@ -387,7 +387,9 @@ local function stagePragmaticsWhole(job)
   if not intents then return end
   local name, intent = wholeRemarkMatch(job.text, intents)
   if intent then
-    job.text = pickPhrase(intent, job.level, job.levelIds) or job.text
+    local phrase = pickPhrase(intent, job.level, job.levelIds)
+    if phrase and job.text:find("%?%s*$") and not phrase:find("[%.!?%*]%s*$") then phrase = phrase .. "?" end
+    job.text = phrase or job.text
     job.shortCircuit = true
   end
 end
@@ -471,7 +473,7 @@ local function applyPunctuation(s, cfg)
   if cfg.stripTrailingFiller then
     for _, pat in ipairs(cfg.stripTrailingFiller) do s = s:gsub(pat .. "%s*$", "") end
   end
-  if cfg.exclamationChance and s:find("%.%s*$") and math.random() <= cfg.exclamationChance then
+  if cfg.exclamationChance and s:find("[^.]%.%s*$") and math.random() <= cfg.exclamationChance then
     s = s:gsub("%.%s*$", "!")
   end
   return s
