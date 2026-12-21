@@ -11,9 +11,9 @@ Skyborne, Hunter, Paladin, Warrior, Rogue, Priest, Shaman, Mage, Warlock, DruidC
 Cat, Walrus, Bear, Chicken, GhostWolf (all 5 animal forms; form voices need only light grammar). All 7
 races' full-vocabulary audits complete.
 
-**Done**: Flirty, Aggressive, Cutesy (migrated to V2 - see below for the engine piece this needed).
+**Done**: Flirty, Aggressive, Cutesy, Gloomy, Hype (migrated to V2 - see below for the engine piece this needed).
 
-**Not yet migrated** (V1 style): Hype, Gloomy, Chaotic, Paranoid, Warm, Cold.
+**Not yet migrated** (V1 style): Chaotic, Paranoid (in progress), Warm, Cold.
 
 **Order of remaining work:** the remaining 8 V1 personalities -> the 7 new personalities
 (`docs/PERSONALITIES.md`) -> probe-quality pass + full re-verification -> backlog below.
