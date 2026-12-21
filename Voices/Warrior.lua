@@ -80,7 +80,7 @@ ns.RegisterVoiceV2({
 			{ root = "march", to = "march", regular = true },
 
 			-- combat
-			{ root = "fight", to = "do battle", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "does battle", ing = "doing battle", ed = "did battle" } },
+			{ root = "fight", to = "fight", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "fights", ing = "fighting", ed = "fought" } },
 			{ root = "attack", to = "strike", regular = true },
 			{ root = "kill", to = "cut down", regular = true, forms = { s = "cuts down", ing = "cutting down", ed = "cut down" } },
 			{ root = "die", to = "fall", regular = true },
@@ -604,7 +604,8 @@ ns.RegisterVoiceV2({
 			{ word = "need", to = "need roll", before = { "it", "that", "this" } },
 			{ word = "need", to = "need", notBefore = { "it", "that", "this" } },
 			{ word = "pass", to = "pass loot", before = { "it", "that", "on" } },
-			{ word = "pass", to = "go by", notBefore = { "it", "that", "on" } },
+			{ word = "pass", to = "go by", notBefore = { "it", "that", "on" }, notAfter = { "the", "a", "this", "that", "mountain", "narrow" } },
+			{ word = "fight", to = "do battle", before = { "now", "back", "on", "with", "for", "the", "them", "him", "her", "us", "it", "again", "together", "alongside" }, notAfter = { "the", "a", "this", "that", "my", "your", "our", "his", "her", "their", "big", "good", "hard", "last", "next" } },
 			{ word = "focus", to = "focus target", before = { "it", "them", "target" } },
 			{ word = "focus", to = "concentrate", notBefore = { "it", "them", "target" } },
 			{ word = "spot", to = "spot", before = { "the", "a" } },
@@ -680,7 +681,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^does anyone need (.+)%?$", replace = "does anybody need %1?", sentenceType = "question" },
 		-- the old file forced a trailing "." into "!" at heavy unconditionally; reproduced here
 		-- as a heavy-only statement rule instead of a level-blind cadence punctuation tweak.
-		{ pattern = "^(.-)%.$", replace = "%1!", minLevel = "heavy", sentenceType = "statement" },
+		{ pattern = "^(.-[^.])%.$", replace = "%1!", minLevel = "heavy", sentenceType = "statement" },
 	},
 
 	-- ===================================================================
@@ -861,7 +862,7 @@ ns.RegisterVoiceV2({
 			},
 			readyCheck = {
 				mode = "replace",
-				triggers = { "ready", "im ready", "i am ready", "ready check" },
+				triggers = { "im ready", "i am ready", "ready check" },
 				phrases = { "Ready.", "Steel's ready.", "Ready for battle." },
 			},
 			idk = {
