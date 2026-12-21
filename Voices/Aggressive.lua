@@ -21,34 +21,120 @@ ns.RegisterVoiceV2({
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
 		levels = {
-			light = { densityCap = 1000, randomFlavorChance = 0.25 },
-			heavy = { densityCap = 1000, randomFlavorChance = 0.35 },
+			light = { densityCap = 1000, randomFlavorChance = 0.12 },
+			heavy = { densityCap = 1000, randomFlavorChance = 0.2 },
 		},
 		disclaimer = "Aggressive rewrites your message with a sharp, confrontational edge as your main voice - check the preview before sending anything you don't want to sound like a threat. Layered on top of a race/class voice, it only adds blunt leads/tails and sharper punctuation.",
 	},
 
-	morphology = {},
+	-- "going to" must stay a future marker, not turn into "moving to".
+	morphology = {
+		determiners = {
+			["going to"] = { light = "going to", heavy = "going to" },
+		},
+	},
 
 	-- ===================================================================
-	-- VOCABULARY -- running mid-sentence word/phrase swaps, always applied (no grammar engine
-	-- to carry the flavor otherwise, same convention as the animal-form voices).
+	-- VOCABULARY -- the voice lives in the word choices: commands, clipped threats, contempt for
+	-- the situation (never the listener), and no slurs. Mid-sentence swaps are always applied.
 	-- ===================================================================
 	semantics = {
+		verbs = {
+			-- movement
+			{ root = "go", to = "move", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "moves", ing = "moving", ed = "moved" } },
+			{ root = "walk", to = "march", regular = true },
+			{ root = "wait", to = "hold it", sourceForms = { s = "waits", ing = "waiting", ed = "waited" }, forms = { s = "stands around", ing = "standing around", ed = "stood around" } },
+
+			-- combat
+			{ root = "kill", to = "crush", regular = true },
+			{ root = "slay", to = "wreck", sourceForms = { s = "slays", ing = "slaying", ed = "slew" }, forms = { s = "wrecks", ing = "wrecking", ed = "wrecked" } },
+			{ root = "destroy", to = "wreck", regular = true },
+			{ root = "defeat", to = "flatten", regular = true },
+			{ root = "fight", to = "brawl with", obj = true, sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "brawls with", ing = "brawling with", ed = "brawled with" } },
+			{ root = "attack", to = "hit", regular = true },
+			{ root = "ambush", to = "jump", regular = true },
+			{ root = "defend", to = "hold the line for", obj = true, regular = true, forms = { s = "holds the line for", ing = "holding the line for", ed = "held the line for" } },
+
+			-- healing / support
+			{ root = "heal", to = "stitch {obj} up", obj = true, regular = true, forms = { s = "stitches {obj} up", ing = "stitching {obj} up", ed = "stitched {obj} up" } },
+			{ root = "bandage", to = "stitch {obj} up", obj = true, regular = true, forms = { s = "stitches {obj} up", ing = "stitching {obj} up", ed = "stitched {obj} up" } },
+
+			-- give / take / find / bring
+			{ root = "give", to = "hand", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "hands", ing = "handing", ed = "handed" } },
+			{ root = "take", to = "grab", sourceForms = { s = "takes", ing = "taking", ed = "took" }, forms = { s = "grabs", ing = "grabbing", ed = "grabbed" } },
+			{ root = "find", to = "track down", obj = true, sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "tracks down", ing = "tracking down", ed = "tracked down" } },
+			{ root = "bring", to = "fetch", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "fetches", ing = "fetching", ed = "fetched" } },
+		},
+
+		modifiers = {
+			good = { light = "decent", heavy = "not garbage" },
+			great = { light = "decent", heavy = "not bad" },
+			awesome = "not bad", amazing = "not bad", excellent = "not bad", wonderful = "not bad", fantastic = "not bad",
+			bad = "garbage", terrible = "garbage", awful = "garbage", worst = "most pathetic",
+			angry = "furious", wrathful = "furious", mad = "furious", happy = "fired up",
+			tired = "worn out", weary = "worn out", afraid = "spooked", scared = "spooked",
+			prepared = "ready", quickly = "fast",
+		},
+
 		phrases = {
 			{ "you all", { "all of you", "the lot of you", "every one of you" } }, -- yall / y'all / you guys arrive here as "you all"
-			{ "my name is", { "name's", "the name's", "remember it:", "they call me", "it's" } },
-			{ "friend", "ally, don't push it" }, { "friends", "allies, don't push it" },
-			{ "enemy", "target" }, { "enemies", "targets" },
-			{ "everyone", "all of you" }, { "people", "lot of you" },
-			{ "home", "base" }, { "house", "base" },
-			{ "fast", "fast, obviously" }, { "quickly", "fast, obviously" },
-			{ "run", "move" }, { "kill", "crush" },
-			{ "angry", "furious" }, { "mad", "furious" },
-			{ "happy", "fired up" },
-			{ "tired", "still standing" }, { "weary", "still standing" },
-			{ "gold", "spoils" }, { "money", "spoils" },
-			{ "hurry", "move it" },
-			{ "afraid", "on edge, not scared" }, { "scared", "on edge" },
+			{ "my name is", { "name's", "the name's", "remember it:", "they call me" } },
+
+			-- people
+			{ "dear friend", "pal" }, { "friend", { "pal", "buddy" } }, { "friends", { "pals", "buddies" } },
+			{ "enemy", "punk" }, { "enemies", { "punks", "idiots" } },
+			{ "monster", "brute" }, { "monsters", "brutes" }, { "mob", "thug" }, { "mobs", "thugs" },
+			-- the shared Lexicon renders a boss as "champion" and a tank as "shield-bearer"
+			{ "champion", "big brute" }, { "champions", "big brutes" },
+			{ "boss", "big brute" }, { "bosses", "big brutes" },
+			{ "shield-bearer", "meat shield" }, { "shield-bearers", "meat shields" },
+			{ "everyone else", "the rest of them" }, { "everyone", "the whole lot" }, { "everybody", "the whole lot" },
+			{ "guild", "outfit" },
+			-- the shared Lexicon renders group as "band"
+			{ "band", "gang" }, { "bands", "gangs" }, { "group", "gang" }, { "groups", "gangs" },
+
+			-- money and loot (the Lexicon renders gold as "coin")
+			{ "gold", "cash" }, { "coin", "cash" }, { "coins", "cash" }, { "money", "cash" },
+			{ "spoils", "haul" }, { "treasure", "haul" }, { "reward", "payout" }, { "rewards", "payouts" },
+
+			-- places and things
+			{ "go home", "get home" }, { "going home", "getting home" }, { "went home", "got home" },
+			{ "my home", "my turf" }, { "our home", "our base" }, { "your home", "your place" },
+			{ "town", "dump" }, { "towns", "dumps" }, { "village", "dump" }, { "villages", "dumps" },
+			{ "inn", "dive" }, { "inns", "dives" }, { "tavern", "dive" }, { "taverns", "dives" },
+			{ "deep delve", "pit" }, { "deep delves", "pits" }, { "dungeon", "pit" }, { "dungeons", "pits" },
+			{ "weapon", "blade" }, { "weapons", "blades" },
+			{ "battle", "brawl" }, { "battles", "brawls" }, { "fights", "brawls" },
+			{ "food", "grub" }, { "ale", "booze" }, { "an ale", "some booze" },
+
+			-- frames
+			{ "wait for", "stand around for" }, { "waiting for", "standing around for" },
+			{ "waited for", "stood around for" }, { "waits for", "stands around for" },
+			{ "find out", "figure out" }, { "found out", "figured out" }, { "finding out", "figuring out" },
+			{ "bring it on", "bring it on" }, { "well fought", "nicely done" }, { "a fine fight", "a decent brawl" },
+			{ "come here", "get over here" }, { "come back", "get back here" }, { "come with me", "move with me" },
+			{ "give up", "quit" }, { "gave up", "quit" }, { "giving up", "quitting" }, { "gives up", "quits" },
+			{ "take care", "watch yourself" }, { "take it easy", "cool it" },
+			{ "run away", "clear out" }, { "ran away", "cleared out" }, { "running away", "clearing out" },
+			{ "need to", "have to" }, { "needs to", "has to" }, { "needed to", "had to" },
+			{ "hurry up", "move it" }, { "hurry", "move it" },
+			{ "i want a", "I demand a" }, { "i want an", "I demand an" }, { "i want the", "I demand the" },
+			{ "i want some", "I demand some" }, { "i want more", "I demand more" },
+			{ "we want a", "we demand a" }, { "we want the", "we demand the" },
+			{ "thanks for the help", "thanks for the backup" }, { "thank you for the help", "thanks for the backup" },
+		},
+
+		guards = {
+			-- "tank" the verb (the noun is pre-renamed by the Lexicon)
+			{ word = "tank", to = "take the hits from", before = { "it", "this", "them", "the", "that", "these", "champion", "boss", "big" } },
+			{ word = "tank", to = "soak up hits", notBefore = { "it", "this", "them", "the", "that", "these", "champion", "boss", "big" } },
+			-- the Lexicon turns the verb "loot" into "spoils" too
+			{ word = "spoils", to = "grab", after = { "will", "to", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "let's", "please", "just" } },
+			{ word = "help", to = "backup", after = { "the", "some", "your", "my", "any", "more", "for", "need", "needs", "needed", "a", "no", "their", "our", "his", "her", "of", "with" } },
+			{ word = "help", to = "get over here and help", after = { "will", "to", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "and", "gotta", "wanna", "shall", "might", "just" } },
+			{ word = "run", to = "move", after = { "to", "will", "should", "must", "can", "we", "i", "they", "you", "would", "could", "let", "and", "gotta", "wanna", "just" }, notBefore = { "the", "this", "that", "a", "it", "them" } },
+			{ word = "fight", to = "brawl", after = { "a", "the", "that", "this", "good", "great", "big", "hard", "epic", "fine", "our", "my", "your", "no" } },
+			{ word = "drink", to = "swig", after = { "a", "the", "that", "this", "one", "another" } },
 		},
 	},
 
@@ -58,14 +144,14 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	syntax = {
 		{ pattern = "^(.-[^.])%.$", replace = "%1!", minLevel = "heavy" },
-		{ pattern = "%f[%a][Pp]lease,?%s*", replace = "", minLevel = "heavy" },
-		{ pattern = "%f[%a][Kk]indly%s*", replace = "", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ii] think%f[%A]%s*", replace = "", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ii] believe%f[%A]%s*", replace = "", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ww]ould you%f[%A]", replace = "will you", minLevel = "heavy" },
-		{ pattern = "%f[%a][Cc]ould you%f[%A]", replace = "can you", minLevel = "heavy" },
+		{ pattern = "%f[%a]([Ww])ould you kindly%f[%A]", replace = "can you just" },
+		{ pattern = "%f[%a][Ii]f you would,?%s*", replace = "" },
+		{ pattern = "%f[%a][Pp]lease,?%s*", replace = "" },
+		{ pattern = "%f[%a][Kk]indly%s*", replace = "" },
+		{ pattern = "%f[%a][Cc]ould you%f[%A]", replace = "can you just" },
+		{ pattern = "%f[%a][Cc]an you%f[%A]", replace = "can you just" },
+		{ pattern = "%f[%a]just just%f[%A]", replace = "just" },
 		{ pattern = "%f[%a][Ii] am%f[%A]", replace = "I'm", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ii] would%f[%A]", replace = "I", minLevel = "heavy" },
 	},
 
 	-- ===================================================================
@@ -73,8 +159,8 @@ ns.RegisterVoiceV2({
 	-- cooldown-gated tone flavor (stand in for the old sentenceStyles/openers table).
 	-- ===================================================================
 	pragmatics = {
-		cooldownMessages = 6,
-		cooldownSeconds = 60,
+		cooldownMessages = 12,
+		cooldownSeconds = 240,
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "yeah", "what do you want", "what", "yeah, what" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "get lost then", "whatever, I'm out", "later" } },
@@ -84,9 +170,9 @@ ns.RegisterVoiceV2({
 			-- "what news"/"how fare you" get pre-rewritten by the shared lexicon to "what tidings"
 			-- before this voice ever sees them, and "sup"/"wassup" to "how fare you" - list every
 			-- raw and post-lexicon form so the intent actually fires.
-			whatsup = { mode = "replace", triggers = { "what news", "how fare you", "what tidings", "what's up", "what is up", "sup", "wassup", "whassup", "wazzup" }, phrases = { "what do you want", "spit it out", "say your piece", "what now", "talk fast" } },
+			whatsup = { mode = "replace", triggers = { "what news", "how fare you", "what tidings", "what's up", "what is up", "sup", "wassup", "whassup", "wazzup" }, phrases = { "what do you want", "what now", "what is it this time", "what's it to you", "what do you need" } },
 			nicetomeet = { mode = "replace", triggers = { "nice to meet you", "pleased to meet you" }, phrases = { "don't waste my time", "we'll see if you're worth it", "hmph, fine", "try not to disappoint me", "good, now prove it" } },
-			smalltalk = { mode = "replace", triggers = { "how are you", "how are you today", "how are you doing", "how's it going", "hows it going" }, phrases = { "ready to fight, what about you", "fine, why do you care", "still standing, obviously", "never better, bring it on", "good enough to wreck something" } },
+			smalltalk = { mode = "replace", triggers = { "how are you", "how are you today", "how are you doing", "how's it going", "hows it going" }, phrases = { "why do you care", "what's it to you", "how do I look, pal", "does it matter", "why are you asking" } },
 			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye", "indeed" }, phrases = { "obviously" } },
 			ok = { mode = "replace", triggers = { "ok", "okay", "very well", "alright", "all right" }, phrases = { "fine, whatever" } },
 			sure = { mode = "replace", triggers = { "sure", "certainly" }, phrases = { "fine" } },
@@ -130,8 +216,9 @@ ns.RegisterVoiceV2({
 			-- raw "please" is always pre-rewritten by the shared lexicon to "if you would".
 			please = { mode = "replace", triggers = { "please", "i beg you", "if you would" }, phrases = { "oh, manners. there, I said it", "just do it", "do it. now." } },
 			help = { mode = "replace", triggers = { "help", "help me" }, phrases = { "help, now", "need a hand here", "help me, come on" } },
-			ready = { mode = "replace", triggers = { "ready", "i'm ready", "i am ready", "are we ready" }, phrases = { "ready", "been ready", "ready, let's go" } },
-			where = { mode = "replace", triggers = { "where are you", "where is everyone", "where are you all" }, phrases = { "where the hell are you?", "where is everyone?" } },
+			ready = { mode = "replace", triggers = { "ready", "i'm ready", "i am ready" }, phrases = { "ready", "ready now" } },
+			areready = { mode = "replace", triggers = { "are we ready" }, phrases = { "are we ready or what", "are we ready yet" } },
+			where = { mode = "replace", triggers = { "where are you", "where is everyone", "where are you all" }, phrases = { "where the hell are you", "where is everyone" } },
 			follow = { mode = "replace", triggers = { "follow me" }, phrases = { "follow me", "on me, now", "keep up" } },
 			omw = { mode = "replace", triggers = { "on my way", "on the way" }, phrases = { "on my way", "coming, hold on" } },
 			-- raw "incoming" is always pre-rewritten by the shared lexicon to "they approach".
@@ -144,17 +231,19 @@ ns.RegisterVoiceV2({
 			-- (same trap the shared "let's go" group already defends against with "let us go").
 			-- bare "fight" is left alone: it's just vocabulary, not a whole-remark reply.
 			fight = { mode = "replace", triggers = { "let's fight", "let us fight", "to battle" }, phrases = { "let's fight", "bring it" } },
-			why = { mode = "replace", triggers = { "why", "why not", "but why" }, phrases = { "why?", "why? spit it out", "give me one good reason" } },
-			what = { mode = "replace", triggers = { "what", "what now", "what happened", "what is it" }, phrases = { "what?", "what now?", "what do you want?" } },
-			howlong = { mode = "replace", triggers = { "how long", "how much longer", "how long will this take" }, phrases = { "how long?", "how long are we going to stand around?" } },
-			who = { mode = "replace", triggers = { "who", "who is that", "who was that", "who are you" }, phrases = { "who's that?", "who wants to know?" } },
-			anyone = { mode = "replace", triggers = { "anyone", "anybody", "anyone there", "anybody there" }, phrases = { "anyone there?", "anyone? speak up" } },
+			why = { mode = "replace", triggers = { "why", "why not", "but why" }, phrases = { "why", "why, exactly", "what's your reason" } },
+			what = { mode = "replace", triggers = { "what", "what now", "what happened", "what is it" }, phrases = { "what", "what now", "what do you want" } },
+			howlong = { mode = "replace", triggers = { "how long", "how much longer", "how long will this take" }, phrases = { "how long", "how long are we going to stand around" } },
+			who = { mode = "replace", triggers = { "who", "who is that", "who was that", "who are you" }, phrases = { "who's that", "who wants to know" } },
+			anyone = { mode = "replace", triggers = { "anyone", "anybody", "anyone there", "anybody there" }, phrases = { "anyone there", "anyone, speak up" } },
 
-			questionLead = { mode = "prefix", sentenceTypes = { question = true }, phrases = { "Answer me:", "Spit it out:", "Cut to it:", "Make it quick:" } },
-			suggestiveLead = { mode = "prefix", sentenceTypes = { suggestive = true }, phrases = { "We're doing this:", "Here's the plan, like it or not:" } },
-			imperativeTail = { mode = "suffix", sentenceTypes = { imperative = true }, phrases = { "Now!", "Move!", "No excuses!" } },
-			exclamationTail = { mode = "suffix", sentenceTypes = { exclamation = true }, phrases = { "Don't test me!", "Deal with it!" } },
-			opener = { mode = "prefix", sentenceTypes = { statement = true }, phrases = { "Tch.", "Hmph.", "Grr.", "Enough.", "Move." } },
+			-- Rare, context-triggered tags only (no stock openers/closers); the pattern may be tested
+			-- against the source or the translated text, so each trigger lists both wordings.
+			fightTail = { mode = "suffix", sentenceTypes = { exclamation = true, statement = true }, requiresCombatVerb = true, combatPattern = "brawl", phrases = { "Bring it!", "Don't test me!" } },
+			fightTail2 = { mode = "suffix", sentenceTypes = { exclamation = true, statement = true }, requiresCombatVerb = true, combatPattern = "crush", phrases = { "Enough talk!", "Bring it!" } },
+			fightTail3 = { mode = "suffix", sentenceTypes = { exclamation = true, statement = true }, requiresCombatVerb = true, combatPattern = "brute", phrases = { "Enough!", "Wreck it!" } },
+			moveTail = { mode = "suffix", sentenceTypes = { imperative = true }, requiresCombatVerb = true, combatPattern = "move", phrases = { "Now!", "No excuses!" } },
+			waitTail = { mode = "suffix", sentenceTypes = { imperative = true, statement = true }, requiresCombatVerb = true, combatPattern = "hold it", phrases = { "Damn it!", "Enough!" } },
 		},
 	},
 })
