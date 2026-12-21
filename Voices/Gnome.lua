@@ -137,9 +137,9 @@ ns.RegisterVoiceV2({
 			{ root = "believe", to = "theorize", regular = true },
 			{ root = "guess", to = "estimate", regular = true },
 			{ root = "wonder", to = "ponder", regular = true },
-			{ root = "love", to = "am highly compatible with", obj = true, regular = true,
+			{ root = "love", to = "be highly compatible with", obj = true, regular = true,
 				forms = { s = "is highly compatible with", ing = "being highly compatible with", ed = "was highly compatible with" } },
-			{ root = "hate", to = "am highly incompatible with", obj = true, regular = true,
+			{ root = "hate", to = "be highly incompatible with", obj = true, regular = true,
 				forms = { s = "is highly incompatible with", ing = "being highly incompatible with", ed = "was highly incompatible with" } },
 			{ root = "want", to = "require", regular = true },
 			{ root = "worry", to = "overclock", regular = true },
@@ -148,6 +148,11 @@ ns.RegisterVoiceV2({
 			{ root = "doubt", to = "question", regular = true },
 			{ root = "remind", to = "notify", regular = true },
 			{ root = "argue", to = "debate", regular = true },
+			-- bare "calm" stays an identity no-op here so the guard pass below can still see
+			-- the literal word and pick "stabilize" (verb) vs "stable" (adjective) by neighbor;
+			-- the conjugated forms are never ambiguous with the adjective, so they translate
+			-- directly.
+			{ root = "calm", to = "calm", forms = { s = "stabilizes", ing = "stabilizing", ed = "stabilized" } },
 
 			-- trade & crafting
 			{ root = "buy", to = "acquire", sourceForms = { s = "buys", ing = "buying", ed = "bought" } },
@@ -277,7 +282,8 @@ ns.RegisterVoiceV2({
 			smart = "well-calibrated",
 			curious = "inquisitive",
 			nervous = "jittery",
-			calm = "stable",
+			-- "calm" is ambiguous with the verb below ("calm you" vs "I am calm"); resolved by
+			-- the neighbor-aware guard entry instead of a flat modifier mapping.
 			excited = "charged",
 			bored = "idle",
 			confused = "errant",
@@ -385,7 +391,10 @@ ns.RegisterVoiceV2({
 			{ "house", "workshop" },
 			{ "city", "Gnomeregan" },
 			{ "town", "the settlement" },
-			{ "work", "research" },
+			-- "work" (the noun, "my work"/"good work") is ambiguous with the extremely common
+			-- intransitive verb sense ("will this work?", "it works!"); resolved by the
+			-- neighbor-aware guard entry below instead of a blanket swap (see Voices/context.md
+			-- on keeping vocabulary swaps narrow/safe).
 			{ "job", "project" },
 			{ "boss", "the head engineer" },
 			{ "money", "funding" },
@@ -545,6 +554,41 @@ ns.RegisterVoiceV2({
 			{ word = "focus", to = "target-lock", before = { "it", "them", "target" } },
 			{ word = "spot", to = "detect", before = { "the", "a" } },
 			{ word = "spot", to = "notice", after = { "i", "you", "we" } },
+			{ word = "calm", to = "stabilize", before = { "you", "him", "her", "them", "it", "me", "us" } },
+			{ word = "calm", to = "stable", notBefore = { "you", "him", "her", "them", "it", "me", "us" } },
+			-- "work" (the noun) is ambiguous with the extremely common intransitive verb sense
+			-- ("will this work?", "it works", "that will not work"); only swap after an
+			-- unambiguous possessive, where the noun reading is the only one possible.
+			{ word = "work", to = "research", after = { "my", "your", "his", "her", "their", "our", "its" } },
+
+			-- The shared Lexicon's own world-noun normalization pass (ns.Azerothize) runs
+			-- before this voice's own semantics.verbs ever sees the text, and it already
+			-- renames bare "park" -> "glade" as a world-noun flavor swap (Lexicon/Life.lua),
+			-- so this voice's own "park -> dock" verb entry above never gets a chance to fire
+			-- on it ("I will park the car." comes out "I will glade the wagon." before it even
+			-- reaches our rules -- "glade" isn't a verb at all, so this reads as nonsense). This
+			-- guard restores the plain "park" reading by right-context shape instead of a fixed
+			-- modal lookback (the heavy accent's "I shall proceed to <verb>" framing puts a
+			-- filler word between the modal and the verb, so a left-context `after`/`notAfter`
+			-- check is unreliable both ways - "a nice glade" also fooled a notAfter-determiner
+			-- check since the adjective sits between "a" and "glade"): the verb-slot occurrence
+			-- is always immediately followed by a determiner or pronoun opening its object noun
+			-- phrase ("glade the wagon", "glade my cart", "glade it"), while a genuine noun use
+			-- is never followed by one (it's the end of its own noun phrase). Fire only then.
+			{ word = "glade", to = "park", before = { "the", "a", "an", "my", "your", "his", "her", "its", "their", "our", "this", "that", "you", "him", "them", "us", "me", "it" } },
+
+			-- Same upstream-collision shape, but for "carried": the shared Lexicon's own
+			-- "carry" -> "bear the burden for" (obj = true) handles present tense fine, but its
+			-- separate "carried" -> "bore the burden" entry has no connecting preposition and
+			-- no obj = true, so a trailing object runs straight into the bare noun ("I carried
+			-- the wounded soldier." -> "I bore the burden the wounded soldier."). A noun phrase
+			-- or pronoun object immediately after "burden" with nothing in between is otherwise
+			-- vanishingly rare in ordinary English, so this is a safe signal to splice "for"
+			-- back in.
+			{ word = "burden", to = "burden for", before = {
+				"the", "a", "an", "my", "your", "his", "her", "their", "our", "its",
+				"this", "that", "these", "those", "him", "them", "me", "us", "you", "it",
+			} },
 		},
 	},
 

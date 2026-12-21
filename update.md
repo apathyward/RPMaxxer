@@ -185,4 +185,35 @@ Hype/Gloomy/Chaotic/Paranoid/Warm/Cold).
   dangling preposition when nothing follows the verb at all — see `Loom/context.md`'s "dangling
   trailing preposition" entry. Never set `obj = true` on an intransitive idiom that already reads
   fine bare (e.g. "wait"->"haud on").
+- Use `tests/shapecheck.lua <voicekey> [--flag-only] [--level light|heavy]` as the standard
+  full-vocabulary checker — introspects a V2 voice's own blueprint for its real, current verb-root
+  list and runs every root through bare/pronoun/full-noun-phrase shapes at every declared level,
+  auto-flagging dangling prepositions, missing object connectors, and doubled words. Agents must
+  use this and `tests/selftest.lua` instead of writing their own one-off throwaway test/check
+  scripts, and must never create scratch/temp files anywhere (not in the repo, not in `/tmp`) to do
+  this kind of verification — everything needed is printed straight to stdout by the two standard
+  tools. Some shapecheck flags are expected false positives for genuinely intransitive idioms (e.g.
+  "wait"->"haud on", "dismount"/"smith" not taking a person object) — use judgment, don't blindly
+  rewrite every flag.
+- **Every background-agent prompt must pre-authorize its expected actions up front** (running any
+  `lua5.1` test command, editing its one assigned voice file, running git scoped to that file) so
+  the agent never has to pause mid-task to ask the user for routine permission — that pausing is
+  exactly the babysitting this whole batching workflow exists to avoid. Only a genuine judgment
+  call outside what was pre-authorized should ever surface to the user, and the orchestrator should
+  make that call itself wherever possible rather than leaving an agent blocked.
+- **Every git command in an agent prompt must carry an explicit path argument scoped to its own
+  voice file** (`git diff -- Voices/X.lua`, `git diff --stat -- Voices/X.lua`, `git checkout --
+  Voices/X.lua`) — never a bare/unscoped form (`git diff`, `git status`, `git diff --stat` with no
+  path, `git checkout .`, `git stash`, `git reset`, `git add -A`). A bare git command exceeds a
+  single-file-scoped agent's declared authorization and triggers a permission prompt even when run
+  alongside a properly-scoped one in the same shell invocation — so scope *every* git invocation,
+  with no exceptions, not just the "main" one.
+- **A single-token lookahead/lookbehind guard condition (`before`/`after`/`notBefore`/`notAfter`) is
+  not always enough to disambiguate a word's part of speech** — an intervening filler word (a
+  heavy-accent framing phrase between the modal and the verb; an adjective between a determiner and
+  its noun) can slip past a one-word check. When the left-context side is unreliable, check the
+  right-context side instead (e.g. a verb-slot word is reliably followed immediately by a
+  determiner/pronoun opening its object noun phrase, whereas the same word used as a bare noun
+  isn't followed by anything of the kind) — found and fixed in Gnome's "glade"/"park" collision
+  guard this session.
 

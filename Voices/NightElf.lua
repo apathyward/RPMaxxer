@@ -57,7 +57,10 @@ ns.RegisterVoiceV2({
 			{ root = "leave", to = "depart", regular = true },
 			{ root = "arrive", to = "appear", regular = true },
 			{ root = "return", to = "come back", sourceForms = { s = "returns", ing = "returning", ed = "returned" }, forms = { s = "comes back", ing = "coming back", ed = "came back" } },
-			{ root = "enter", to = "pass into", obj = true, sourceForms = { s = "enters", ing = "entering", ed = "entered" }, forms = { s = "passes into", ing = "passing into", ed = "passed into" } },
+			-- "venture into" (not "pass into"): the WoW loot-jargon "pass" guard below
+			-- (notBefore "it"/"that"/"on") would otherwise hijack this bare "pass" into "let
+			-- pass into", reading like declining loot rather than entering a place.
+			{ root = "enter", to = "venture into", obj = true, sourceForms = { s = "enters", ing = "entering", ed = "entered" }, forms = { s = "ventures into", ing = "venturing into", ed = "ventured into" } },
 			{ root = "hide", to = "meld with the shadows", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "melds with the shadows", ing = "melding with the shadows", ed = "melded with the shadows" } },
 			{ root = "sneak", to = "creep", regular = true, forms = { ed = "crept" } },
 			{ root = "climb", to = "scale", regular = true },
@@ -85,7 +88,11 @@ ns.RegisterVoiceV2({
 			{ root = "defend", to = "guard", regular = true },
 			{ root = "protect", to = "shield", regular = true },
 			{ root = "kill", to = "slay", regular = true, forms = { ed = "slew" } },
-			{ root = "die", to = "pass into shadow", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "passes into shadow", ing = "passing into shadow", ed = "passed into shadow" } },
+			-- "fade into the Emerald Dream" (not "pass into shadow"): the WoW loot-jargon
+			-- "pass" guard below (notBefore "it"/"that"/"on") would otherwise hijack a bare
+			-- "pass" that is immediately followed by "into", turning this into the nonsensical
+			-- "let pass into shadow".
+			{ root = "die", to = "fade into the Emerald Dream", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "fades into the Emerald Dream", ing = "fading into the Emerald Dream", ed = "faded into the Emerald Dream" } },
 			{ root = "wound", to = "wound", regular = true },
 			{ root = "shoot", to = "loose an arrow at", obj = true, sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses an arrow at", ing = "loosing an arrow at", ed = "loosed an arrow at" } },
 			{ root = "aim", to = "take aim", regular = true, forms = { s = "takes aim", ing = "taking aim", ed = "took aim" } },
@@ -378,7 +385,9 @@ ns.RegisterVoiceV2({
 			late = "belated",
 			far = "distant",
 			near = "close by",
-			close = "close by",
+			-- "close" is handled as a guard below instead of a blanket modifier mapping -- it
+			-- collides with the verb "close" (to shut), and "I will close the door." must not
+			-- become "I will close by the door." (see semantics.guards).
 			deep = "profound",
 			shallow = "scant",
 			bright = "luminous",
@@ -402,6 +411,22 @@ ns.RegisterVoiceV2({
 		phrases = {
 			{ "you all", { "all of you", "friends" } },
 			{ "my name is", { "I am called", "I am", "I am known as", "the name I carry is", "you may call me" } },
+			-- The shared Lexicon's own slang/jargon normalization pass runs before this voice's
+			-- own phrase table ever sees the text, and it already renames several of the plain
+			-- nouns below into its own generic Azeroth-flavored words, so the Kaldorei-specific
+			-- entries further down this table for the same source word would otherwise never
+			-- fire ("my horse" comes out "my steed" rather than "my nightsaber" -- see
+			-- Voices/Human.lua for the first instance of this fix). These catch the already-
+			-- renamed word and carry it the rest of the way into this voice's own flavor.
+			{ "hut", "dwelling" }, { "huts", "dwellings" }, -- house/houses -> hut/huts upstream
+			{ "youngling", "young one" }, { "younglings", "young ones" }, -- child(ren)/kid(s) -> youngling(s) upstream
+			{ "chapel", "the temple" }, -- church -> chapel upstream
+			{ "fowl", "hippogryph" }, -- bird(s) -> fowl upstream
+			{ "tavern", "the inn" }, -- bar/pub -> tavern upstream
+			{ "ale", "moonberry wine" }, -- beer -> ale upstream
+			{ "pupil", { light = "student", heavy = "thero'shan" } }, { "pupils", { light = "students", heavy = "thero'shan" } }, -- student(s) -> pupil(s) upstream
+			{ "tutor", { light = "teacher", heavy = "shan'do" } }, { "tutors", { light = "teachers", heavy = "shan'do" } }, -- teacher(s) -> tutor(s) upstream
+			{ "my fault", "the fault is mine" }, -- "my bad" -> "my fault" upstream
 			-- address
 			{ "man", "friend" }, { "dude", "friend" }, { "bro", "brother" }, { "guys", "friends" }, { "guy", "one" },
 			{ "kid", "young one" }, { "kids", "young ones" }, { "child", "young one" }, { "children", "young ones" },
@@ -434,7 +459,12 @@ ns.RegisterVoiceV2({
 			{ "year", "season" }, { "years", "seasons" }, { "hour", "passing of the moon" },
 			{ "minute", "moment" }, { "minutes", "moments" }, { "week", "turning of the moon" },
 			-- drink and food
-			{ "beer", "moonberry wine" }, { "drink", "moonberry wine" }, { "alcohol", "moonberry wine" },
+			-- "drink" itself is left alone (not swapped to "moonberry wine") -- it's ambiguous
+			-- between the noun ("a drink") and the verb ("to drink"), and swapping it
+			-- unconditionally broke the verb usage ("I will drink a beer." -> "I will moonberry
+			-- wine a moonberry wine."). "beer"/"alcohol" already carry the Kaldorei flavor for
+			-- the noun case without touching the verb.
+			{ "beer", "moonberry wine" }, { "alcohol", "moonberry wine" },
 			{ "bar", "the inn" }, { "pub", "the inn" }, { "food", "forest fare" },
 			{ "i'm hungry", "I am wanting forest fare" }, { "i'm starving", "I could eat my fill and more" },
 			{ "i'm tired", "I am sorely weary" }, { "i'm cold", "the chill has found me" },
@@ -555,6 +585,36 @@ ns.RegisterVoiceV2({
 			{ word = "queue", to = "take your place in line", before = { "for", "up" } },
 			{ word = "invite", to = "bid welcome", before = { "me", "us", "to" } },
 			{ word = "tag", to = "mark", before = { "it", "them" } },
+			-- adjective "close" ("nearby"), not the verb "close" (to shut) -- only swap when a
+			-- linking verb/predicate context precedes it (see semantics.modifiers' note above).
+			-- notBefore also blocks the word "by" so "close by the gate" (already carrying its
+			-- own "by") doesn't double into "close by by the gate".
+			{ word = "close", to = "close by", after = { "is", "are", "am", "was", "were", "stay", "staying", "remain", "remains", "keep", "keeping", "get", "gets", "getting", "came", "come", "comes", "too", "so", "very", "quite" }, notBefore = { "to", "by" } },
+
+			-- The shared Lexicon's own gaming-slang normalization pass runs before this voice's
+			-- own semantics.verbs ever sees the text, and it already renames
+			-- "mount"/"mounts"/"mounted" -> "steed"/"steeds"/"astride" and bare "loot" -> "spoils"
+			-- as flavor nouns, so this voice's own "mount"/"dismount" verb entries above never
+			-- get a chance to fire on those forms ("I will mount my nightsaber." comes out
+			-- "I will steed my steed." before it even reaches our rules; see Voices/Human.lua for
+			-- the first instance of this fix). These guards catch the verb-context occurrence by
+			-- its neighbor (a modal/subject pronoun immediately before it, never seen before a
+			-- genuine noun use of the word) and restore the verb reading in this voice's own
+			-- flavor, letting whatever object already follows attach exactly as it would have to
+			-- the real verb.
+			{ word = "steed", to = "mount the nightsaber", after = { "will", "shall" }, atEnd = true },
+			{ word = "steed", to = "mount", after = { "will", "shall" } },
+			{ word = "steeds", to = "mounts the nightsaber", after = { "he", "she", "it" }, atEnd = true },
+			{ word = "steeds", to = "mounts", after = { "he", "she", "it" } },
+			{ word = "astride", to = "mounted the nightsaber", after = { "i", "you", "he", "she", "it", "we", "they" }, atEnd = true },
+			{ word = "astride", to = "mounted", after = { "i", "you", "he", "she", "it", "we", "they" } },
+			{ word = "spoils", to = "loot", after = { "i", "you", "we", "they", "will", "shall", "to" } },
+			-- Same upstream collision, but for the noun: "horse"/"horses" are *also* renamed to
+			-- "steed"/"steeds" by the shared Lexicon, so this voice's own "horse" -> "nightsaber"
+			-- phrase entry is equally dead. Anything that isn't the verb-context match above
+			-- (i.e. not immediately after "will"/"shall"/"he"/"she"/"it") is the noun sense.
+			{ word = "steed", to = "nightsaber", notAfter = { "will", "shall" } },
+			{ word = "steeds", to = "nightsabers", notAfter = { "he", "she", "it" } },
 		},
 	},
 
