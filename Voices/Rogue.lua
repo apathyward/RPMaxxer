@@ -558,7 +558,7 @@ ns.RegisterVoiceV2({
 			{ word = "need", to = "claim need", before = { "it", "that", "this" } },
 			{ word = "need", to = "need", notBefore = { "it", "that", "this" } },
 			{ word = "pass", to = "pass on it", before = { "it", "that", "on" } },
-			{ word = "pass", to = "go by", notBefore = { "it", "that", "on" } },
+			{ word = "pass", to = "go by", notBefore = { "it", "that", "on" }, notAfter = { "the", "a", "this", "that", "mountain", "narrow", "through", "over", "of" } },
 			{ word = "focus", to = "focus the mark on", before = { "it", "them", "target" } },
 			{ word = "focus", to = "concentrate", notBefore = { "it", "them", "target" } },
 			{ word = "spot", to = "spot", before = { "the", "a" } },
