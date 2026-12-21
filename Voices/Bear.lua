@@ -35,56 +35,56 @@ local n = NAME
 -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
-  _tails = { ", cub", ", rawr" },
-  yes = { "yes", "rawr, yes", "*nods*" },
-  no = { "no", "*grunts* no", "bear say no" },
-  ok = { "okay", "fine", "*grunts* okay" },
-  nice = { "good", "*happy rumble*", "good, good", "shiny" },
-  laugh = { "huff huff", "*snorts*", "rawr ha" },
-  careful = { "careful cub", "*sniffs* danger", "watch out cub" },
-  behind = { "behind cub" },
-  heal = { "bear hurt. heal", "ow. heal bear", "heal bear now" },
-  mana = { "bear tired", "bear no magic" },
-  back = { "bear back", "bear here again" },
-  brb = { "bear go, come back soon", "bear back soon" },
-  afk = { "bear go nap", "bear away bit" },
-  wp = { "good hunt", "cub did good", "*approving grunt*" },
-  yw = { "*grunts*", "cub welcome" },
-  idk = { "bear not know", "*tilts head*" },
-  agree = { "same", "bear agree", "*nods*" },
-  maybe = { "maybe", "*shrugs*" },
-  ofcourse = { "of course", "yes, yes" },
-  noway = { "no way", "never" },
-  really = { "really?", "*tilts head* really?" },
-  wow = { "rawr", "*wide eyes*" },
-  damn = { "grr", "*growls*" },
-  ohno = { "oh no", "*whines*" },
-  stop = { "stop", "*growls* stop" },
-  go = { "go now", "come cub", "hurry cub" },
-  attack = { "bear smash", "rawr, attack", "*charges*" },
-  run = { "run cub", "run, run" },
-  whatever = { "*shrugs*", "bear not care" },
+  _tails = { ", cub" },
+  yes = { "yes", "yes, cub", "beary sure", "yes, yes" },
+  no = { "no", "bear say no", "no, cub", "not beary likely" },
+  ok = { "okay", "fine", "fine, cub", "beary well" },
+  nice = { "beary good", "good, good", "grizzly good", "good as honey" },
+  laugh = { "huff huff", "ha, beary funny", "ha ha, cub", "heh" },
+  careful = { "careful cub", "danger, cub", "watch out cub", "tread soft, cub" },
+  behind = { "behind cub", "behind bear, cub" },
+  heal = { "bear hurt. heal", "ow. heal bear", "heal bear now", "bear need mending" },
+  mana = { "bear tired", "bear no magic", "bear out of blue juice" },
+  back = { "bear back", "bear here again", "bear out of den again" },
+  brb = { "bear go, come back soon", "bear back soon", "bear go sniff, back soon" },
+  afk = { "bear go hibernate", "bear away bit", "bear nap, back soon" },
+  wp = { "good hunt", "cub did good", "beary well done", "good maul, cub" },
+  yw = { "cub welcome", "no trouble, cub", "bear glad to help", "anything for cub" },
+  idk = { "bear not know", "bear no idea", "bear not sure, cub" },
+  agree = { "same", "bear agree", "same here, cub" },
+  maybe = { "maybe", "maybe, cub", "bear think maybe" },
+  ofcourse = { "of course", "yes, yes", "of course, cub" },
+  noway = { "no way", "never", "never, cub" },
+  really = { "really?", "bear not believe. really?", "truly?" },
+  wow = { "wow", "grizzly big", "paws-itively wow" },
+  damn = { "grr", "bear mad", "un-bear-able" },
+  ohno = { "oh no", "this un-bear-able", "bear not like this" },
+  stop = { "stop", "stop, cub", "bear say stop" },
+  go = { "go now", "come cub", "hurry cub", "lumber on, cub" },
+  attack = { "bear maul", "maul it", "maul them, cub" },
+  run = { "run cub", "run, run", "bolt, cub" },
+  whatever = { "bear not care", "whatever, cub", "bear not bothered" },
   friend = { "cub", "brother", "sister" },
   friends = { "cubs", "all cubs" },
   please = { "please", "please cub" },
-  wait = { "wait", "wait cub", "*sits* wait" },
-  help = { "help bear", "help, cub" },
-  ready = { "bear ready", "ready, rawr" },
+  wait = { "wait", "wait cub", "bear with bear, cub", "hold on, cub" },
+  help = { "help bear", "help, cub", "lend bear paw" },
+  ready = { "bear ready", "ready, cub" },
   where = { "where cub?", "where all cubs?" },
   follow = { "follow bear", "this way cub" },
-  omw = { "bear coming", "bear come now" },
-  inc = { "danger come", "*growls* incoming" },
-  sorry = { "sorry cub", "*ears droop* sorry" },
-  wb = { "cub back, good", "welcome back cub" },
-  welcome = { "welcome cub", "welcome to cave" },
-  goodluck = { "good hunt cub", "luck, cub" },
-  gtg = { "bear go now", "bear must go" },
-  fight = { "fight", "rawr, fight" },
+  omw = { "bear coming", "bear come now", "bear lumber over" },
+  inc = { "danger come", "danger lumber close", "enemy come" },
+  sorry = { "sorry cub", "bear sorry", "bear feel un-bear-able sorry" },
+  wb = { "cub back, good", "welcome back cub", "cub back in den, good" },
+  welcome = { "welcome cub", "welcome to den" },
+  goodluck = { "good hunt cub", "luck, cub", "good luck. bear hug" },
+  gtg = { "bear go now", "bear must go", "bear must lumber off" },
+  fight = { "fight", "maul time", "fight, cub" },
   why = { "why?", "bear not understand why", "why, cub?" },
-  what = { "what?", "what happen?", "*tilts head* what?" },
-  howlong = { "how long?", "bear wait how long?" },
-  who = { "who dat?", "*sniffs* who?" },
-  anyone = { "anyone here?", "*sniffs around* anyone?" },
+  what = { "what?", "what happen?", "what, cub?" },
+  howlong = { "how long?", "bear wait how long?", "bear can not bear wait. how long?" },
+  who = { "who dat?", "who?", "who that, cub?" },
+  anyone = { "anyone here?", "anybear here?" },
 }
 
 local rules = E.Everyday(everyday, {
@@ -92,14 +92,15 @@ local rules = E.Everyday(everyday, {
   -- "you all" -> "all cubs" rule further down (never a random choice, so it can never leak
   -- the untranslated "all of you" back out).
   -- Greetings in bear-speak, ahead of the lexicon's generic forms (greetings/ho/hail/farewell).
-  { "hello there", { "rawr, hello", "hello cub", n .. " sniff cub, hello", "*grunts* hello" } }, { "hello", { "rawr, hello", "hello cub", n .. " sniff cub, hello", "*grunts* hello", n .. " sniff, hello cub", "rawr, " .. n .. " here" } },
-  { "hi there", { "rawr, hello", "hello cub" } }, { "hi", { "rawr, hello", "hello cub", "*grunts* hello" } }, { "hiya", { "rawr, hello", "hello cub" } },
-  { "hey there", { "rawr, hello", "hello cub" } }, { "hey", { "rawr", "hello cub", "*grunts*" } }, { "howdy", { "rawr, hello", "hello cub" } },
-  { "yo", { "rawr", "hello cub" } }, { "greetings", { "rawr, hello", "hello cub" } }, { "hail", { "rawr, hello", "hello cub" } }, { "ho", { "rawr", "hello cub" } }, { "well met", { "hello cub", n .. " sniff cub, hello" } },
-  { "goodbye", { "bear go now", n .. " go cave", "rawr, bye cub", n .. " sleep now" } }, { "bye", { "bear go now", n .. " go cave", "rawr, bye cub", n .. " go sniff now", "cave call. bye cub" } }, { "farewell", { "bear go now", n .. " go cave", "rawr, bye cub" } },
-  { "see you later", { n .. " see cub later", "bear go now" } }, { "until next time", { n .. " see cub later", "bear go now" } }, { "cya", { "bear go now", n .. " go cave" } },
+  { "why not", { "why not", "why not, cub" }, whole = true },
+  { "hello there", { "hello cub", n .. " sniff cub, hello", "well met, cub", "hello, den-mate" } }, { "hello", { "hello cub", n .. " sniff cub, hello", n .. " sniff, hello cub", "beary good day, cub", "hello, den-mate" } },
+  { "hi there", { "hello cub", "hello, den-mate" } }, { "hi", { "hello cub", "hello, den-mate", "beary good day, cub" } }, { "hiya", { "hello cub", "hello, den-mate" } },
+  { "hey there", { "hello cub", "hello, den-mate" } }, { "hey", { "hello cub", "hey, cub", "hello, den-mate" } }, { "howdy", { "hello cub", "hello, den-mate" } },
+  { "yo", { "hello cub", "hey, cub" } }, { "greetings", { "hello cub", "hello, den-mate" } }, { "hail", { "hello cub", "hello, den-mate" } }, { "ho", { "hello cub", "hey, cub" } }, { "well met", { "hello cub", n .. " sniff cub, hello" } },
+  { "goodbye", { "bear go now", n .. " go den", "bye cub", n .. " hibernate now", "bear hug, cub. bye" } }, { "bye", { "bear go now", n .. " go den", "bye cub", n .. " go sniff now", "den call. bye cub" } }, { "farewell", { "bear go now", n .. " go den", "bye cub" } },
+  { "see you later", { n .. " see cub later", "bear go now" } }, { "until next time", { n .. " see cub later", "bear go now" } }, { "cya", { "bear go now", n .. " go den" } },
   { "good morning", { "sun up. good", "good sun-up cub", n .. " smell sun. good", "sun up, cub up too" } }, { "good day", { "sun up. good", "good sun-up cub" } },
-  { "good evening", { "sun go down soon", "dark come. good", "dark come. good, cub" } }, { "good afternoon", { "sun high. good", "good sun cub" } }, { "good night", { "dark time. sleep cub", n .. " sleep now. cub sleep too", n .. " go cave. sleep tight cub", "dark now. dream of honey" } },
+  { "good evening", { "sun go down soon", "dark come. good", "dark come. good, cub" } }, { "good afternoon", { "sun high. good", "good sun cub" } }, { "good night", { "dark time. sleep cub", n .. " sleep now. cub sleep too", n .. " go den. hibernate well cub", "dark now. dream of honey" } },
   { "what news", { "what cub smell?", "what cub bring " .. n .. "?" } },
   { "i will mine", n .. " dig" }, { "i can mine", n .. " can dig" }, { "mine the", "dig" },
   { "i am", n }, { "i will", n }, { "i shall", n }, { "i have", n }, { "i would", n .. " would" },
@@ -133,11 +134,12 @@ local rules = E.Everyday(everyday, {
   { "you are a good friend", n .. " like cub much" }, { "you are friend", n .. " like cub" },
   { "we are friends", n .. " like cub" }, { "you are friends", "cubs good cubs" },
   -- polite words keep the caveman as the speaker
-  { "thank you very much", n .. " thank cub much" }, { "thank you", n .. " thank cub" },
-  { "thanks", n .. " thank" }, { "my apologies", n .. " sorry" }, { "my apology", n .. " sorry" },
+  { "thank you very much", { n .. " thank cub beary much", n .. " thank cub much", n .. " owe cub honey" } },
+  { "thank you", { n .. " thank cub", n .. " thank cub, beary much", n .. " thank cub. cub good cub", n .. " thank cub. cub worth honey" } },
+  { "thanks", { n .. " thank", n .. " thank, beary much", n .. " owe cub honey", n .. " glad. thank" } }, { "my apologies", n .. " sorry" }, { "my apology", n .. " sorry" },
   { "sorry", n .. " sorry" }, { "pardon me", n .. " sorry" }, { "excuse me", n .. " sorry" },
   { "i think", n .. " think" }, { "i believe", n .. " think" }, { "i understand", n .. " understand" },
-  { "i see", n .. " see" }, { "well fought", "good fight" }, { "fine fight", "good fight" },
+  { "i see", n .. " see" }, { "well fought", "good maul" }, { "fine fight", "good maul" },
   { "well done", "good work" }, { "back in a moment", n .. " back soon" }, { "back shortly", n .. " back soon" },
   { "back in moment", n .. " back soon" },
   { "see you", n .. " see cub" }, { "going to", "go to" },
@@ -155,27 +157,39 @@ local rules = E.Everyday(everyday, {
   { "nice to meet you", { n .. " like cub", n .. " happy, new cub", n .. " smell good cub", n .. " smell friend", "good, new cub" } },
   { "pleased to meet you", { n .. " like cub", n .. " happy, new cub", n .. " smell good cub", n .. " smell friend", "good, new cub" } },
   -- the bear's world: honey, caves, cubs, cold time
-  { "food", "honey" }, { "gold", "shiny" }, { "coin", "shiny" }, { "money", "shiny" }, { "home", "cave" },
-  { "house", "cave" }, { "hut", "cave" }, { "inn", "cave" }, { "tavern", "cave" },
-  { "shop", "cave of shiny" }, { "market", "shiny place" },
+  { "for the help", { "for paw", "for help", "for good paw" } }, { "without you", { "without cub", "without cub's bear hug" } },
+  { "wait for me", { "wait for " .. n, "bear with " .. n, "bear with " .. n .. " a bit" } },
+  { "bear with", "bear with" }, { "can not stand", "not can bear" }, { "cannot stand", "not can bear" },
+  { "very good", "beary good" }, { "very much", "beary much" }, { "very", { "beary", "beary", "very" } },
+  { "barely", "bear-ly" }, { "definitely", "paws-itively" }, { "positively", "paws-itively" }, { "absolutely", "paws-itively" },
+  { "unbearable", "un-bear-able" }, { "awful", "un-bear-able" }, { "terrible", "un-bear-able" },
+  { "tough", "grizzly" }, { "brutal", "grizzly" }, { "gruesome", "grizzly" }, { "scary", "grizzly" }, { "grisly", "grizzly" },
+  { "hibernate", "hibernate" }, { "nap", "hibernate" }, { "reward", "honey" }, { "rewards", "honey" }, { "spoils", "honey" }, { "treasure", "honey" },
+  { "feast", "salmon feast" }, { "meal", "salmon" }, { "fish", "salmon" }, { "ale", "honey mead" }, { "drink", "honey mead" },
+  { "hair", "fur" }, { "coat", "fur" }, { "gear", "fur and claws" }, { "sword", "big claw" }, { "dagger", "small claw" },
+  { "battle", "brawl" }, { "war", "big brawl" }, { "town", "den-town" }, { "city", "big den-town" }, { "village", "den-town" }, { "camp", "den" },
+  { "food", { "honey", "salmon" } }, { "gold", { "shiny", "honey-coin" } }, { "coin", { "shiny", "shiny", "honey-coin" } }, { "money", { "shiny", "honey-coin" } }, { "home", "den" },
+  { "house", "den" }, { "hut", "den" }, { "inn", "den" }, { "tavern", "den" },
+  { "shop", "den of shiny" }, { "market", "shiny place" },
   { "look at", "sniff at" }, { "look for", "sniff for" }, { "look after", "guard" }, { "look out", "watch out" },
   { "look", "sniff" }, { "notice", "smell" },
   { "letter", "scratch" }, { "book", "paper" }, { "tome", "paper" },
   { "mom", "mama bear" }, { "mother", "mama bear" },
   { "dad", "papa bear" }, { "father", "papa bear" }, { "kids", "cubs" }, { "kid", "cub" }, { "baby", "cub" },
   { "children", "cubs" }, { "child", "cub" }, { "younglings", "cubs" }, { "youngling", "cub" },
-  { "champion", "big enemy" }, { "boss", "big enemy" }, { "enemy", "enemy" }, { "tomorrow", "next sun" },
+  { "champion", { "big enemy", "grizzly foe" } }, { "boss", "big enemy" }, { "enemy", "enemy" }, { "tomorrow", "next sun" },
   { "yesterday", "last sun" }, { "morning", "sun-up" }, { "night", "dark time" }, { "winter", "cold time" },
-  { "tired", "sleepy" }, { "weary", "sleepy" }, { "famished", "need honey" }, { "hungry", "need honey" },
-  { "lol", n .. " laugh" }, { "ha", n .. " laugh" }, { "wow", "rawr" }, { "ok", "ok" }, { "very well", "ok" },
-  { "mighty", "strong" }, { "great", "strong" }, { "awesome", "strong" }, { "dangerous", "danger" },
-  { "dungeon", "deep cave" }, { "raid", "big hunt" }, { "quest", "hunt" }, { "party", "pack" },
-  { "group", "pack" }, { "guild", "clan" }, { "monster", "beast" }, { "monsters", "beast" },
-  { "weapon", "claw" }, { "armor", "thick hide" }, { "potion", "magic juice" }, { "forest", "woods" },
+  { "tired", "sleepy" }, { "weary", "sleepy" }, { "famished", { "need honey", "need salmon" } }, { "starving", { "need honey", "need salmon" } }, { "hungry", { "need honey", "need salmon" } },
+  { "lol", n .. " laugh" }, { "ha", n .. " laugh" }, { "wow", "wow" }, { "ok", "ok" }, { "very well", "beary well" },
+  { "mighty", "strong" }, { "great", { "strong", "beary good" } }, { "awesome", { "strong", "beary good" } }, { "dangerous", "danger" },
+  { "dungeon", "deep den" }, { "raid", "big hunt" }, { "quest", "hunt" }, { "party", "pack" },
+  { "group", "pack" }, { "band", "pack" }, { "guild", "clan" }, { "monster", "beast" }, { "monsters", "beast" },
+  { "weapon", "claw" }, { "armor", "thick fur" }, { "potion", "magic juice" }, { "forest", "woods" },
   { "right now", "now" }, { "give up", "quit" }, { "run away", "flee" }, { "of course", "sure" },
-  -- Lexicon pre-renames (steed/spoils/glade/bore the burden) that read badly in cave-man
-  { "bore the burden", "carry" }, { "greetings there", { "rawr, hello", "hello cub" } },
-  { "ho there", { "rawr", "hello cub" } },
+  -- Lexicon pre-renames (steed/spoils/glade/shield-bearer/bore the burden) that read badly in cave-man
+  { "bore the burden", "carry" }, { "greetings there", { "hello cub", "hello, den-mate" } },
+  { "ho there", { "hello cub", "hey, cub" } },
+  { "the shield-bearer", "wall of fur" }, { "a shield-bearer", "wall of fur" }, { "shield-bearer", "hold line against" },
   { "need to steed", "need ride" }, { "need steed", "need ride" }, { "must steed", "must ride" },
   { "will steed", "ride" }, { "to steed", "ride" }, { "can steed", "can ride" },
   { "steed up", "ride" }, { "i steed", n .. " ride" }, { "i will steed", n .. " ride" },
@@ -187,51 +201,54 @@ for _, r in ipairs(rules) do r[2] = dyn(r[2]) end
 
 -- Past/-ing/-s forms of a verb all collapse to the base form in cave-man speech. Irregulars
 -- supply their source forms; regular verbs get them from the engine's own heuristics.
-local function verb(root, to, src)
+local function verb(root, to, src, obj)
   local f = E.RegularVerbForms(root)
   return {
-    root = root, to = to,
+    root = root, to = to, obj = obj,
     sourceForms = src or { s = f.s, ing = f.ing, ed = f.ed },
     forms = { s = to, ing = to, ed = to },
   }
 end
 
-local function irregular(root, ed, ing, s)
+local function irregular(root, ed, ing, s, to)
   local f = E.RegularVerbForms(root)
-  return verb(root, root, { s = s or f.s, ing = ing or f.ing, ed = ed })
+  return verb(root, to or root, { s = s or f.s, ing = ing or f.ing, ed = ed })
 end
 
 local verbs = {
-  irregular("go", "went", "going", "goes"), irregular("come", "came", "coming"),
+  irregular("go", "went", "going", "goes", "lumber"), irregular("come", "came", "coming"),
   irregular("see", "saw", "seeing"), irregular("eat", "ate", "eating"),
   irregular("have", "had", "having", "has"), irregular("do", "did", "doing", "does"),
   irregular("say", "said", "saying"), irregular("get", "got", "getting"),
-  irregular("take", "took", "taking"), irregular("make", "made", "making"),
-  irregular("find", "found", "finding"), irregular("give", "gave", "giving"),
+  irregular("take", "took", "taking", nil, "grab"), irregular("make", "made", "making"),
+  irregular("find", "found", "finding", nil, "sniff out"), irregular("give", "gave", "giving", nil, "share"),
   irregular("know", "knew", "knowing"), irregular("think", "thought", "thinking"),
   irregular("feel", "felt", "feeling"), irregular("run", "ran", "running"),
   irregular("fight", "fought", "fighting"), irregular("hear", "heard", "hearing"),
-  irregular("hold", "held", "holding"), irregular("bring", "brought", "bringing"),
+  irregular("hold", "held", "holding"), irregular("bring", "brought", "bringing", nil, "haul"),
   irregular("fall", "fell", "falling"), irregular("win", "won", "winning"),
   irregular("buy", "bought", "buying"),
   irregular("sell", "sold", "selling"), irregular("tell", "told", "telling"),
-  irregular("sleep", "slept", "sleeping"), irregular("sit", "sat", "sitting"),
+  irregular("sleep", "slept", "sleeping", nil, "hibernate"), irregular("sit", "sat", "sitting"),
   irregular("stand", "stood", "standing"), irregular("keep", "kept", "keeping"),
   irregular("drink", "drank", "drinking"), irregular("swim", "swam", "swimming"),
   irregular("begin", "began", "beginning"), irregular("die", "died", "dying"),
-  irregular("hit", "hit", "hitting"),
+  irregular("hit", "hit", "hitting", nil, "swat"),
   -- regular verbs; the object-taking ones read fine bare, so none needs `obj`
-  verb("attack", "smash"), verb("kill", "kill"), verb("hunt", "hunt"), verb("heal", "heal"),
+  verb("attack", "maul"), verb("kill", "maul"), verb("hunt", "hunt"), verb("heal", "heal"),
   verb("help", "help"), verb("hurt", "hurt"), verb("need", "need"), verb("want", "want"),
   verb("like", "like"), verb("love", "love"), verb("hate", "hate"), verb("fear", "fear"),
-  verb("walk", "walk"), verb("talk", "talk"), verb("wait", "wait"), verb("stay", "stay"),
-  verb("follow", "follow"), verb("protect", "guard"), verb("defend", "guard"),
+  verb("walk", "lumber"), verb("talk", "talk"), verb("wait", "wait"), verb("stay", "stay"),
+  verb("follow", "follow"), verb("protect", "bear hug"), verb("defend", "guard"),
   verb("watch", "watch"), verb("listen", "listen"), verb("smell", "smell"),
   verb("look", "sniff"), verb("try", "try"), verb("use", "use"), verb("carry", "carry"),
   verb("move", "move"), verb("call", "call"), verb("ask", "ask"), verb("answer", "answer"),
-  verb("jump", "jump"), verb("climb", "climb"), verb("rest", "rest"), verb("play", "play"),
+  verb("jump", "jump"), verb("climb", "climb"), verb("rest", "hibernate"), verb("play", "play"),
   verb("work", "work"), verb("kick", "kick"), verb("bite", "bite"),
+  verb("slay", "maul"), verb("destroy", "maul"), verb("scratch", "claw"),
 }
+-- "sniff out" ends in a bare particle and is transitive
+for _, v in ipairs(verbs) do if v.root == "find" then v.obj = true end end
 
 -- Words that are neither plain plural/-ly strips nor verbs: irregular forms and cave-man swaps.
 local modifiers = {
@@ -266,6 +283,7 @@ local keep = {
   holy = true, ugly = true, belly = true, daily = true, lonely = true, friendly = true, lovely = true,
   silly = true, likely = true, unlikely = true, jelly = true, bully = true, rally = true, assembly = true,
   july = true, italy = true, fly = true, lily = true, butterfly = true, anomaly = true,
+  ["bear-ly"] = true, ["paws-itively"] = true, ["un-bear-able"] = true,
 }
 
 -- Words the caveman drops entirely.
@@ -304,14 +322,22 @@ local function simple(w)
   return stem
 end
 
-local closers = { "Rawr.", "*growl*", "*huffs*", "*grunts*" }
-local openers = { "*grunts*", "Rawr.", "*huffs*" }
+-- A growl is a rare, context-triggered reaction (never a default wrapper): only on a line about
+-- fighting or danger, and only once enough messages have passed since the last one.
+local growlWords = { "maul", "danger", "enemy", "brawl", "grizzly" }
+local growls = { "grr", "*growls low*", "*bares claws*" }
+local sinceGrowl = 99
 
--- Bear keeps third-person self-reference, so only tails (no name-dependent lead-ins) are added.
-local sentenceStyles = {
-  question = { lead = { "*tilts head*" }, chance = 0.2 },
-  exclamation = { tail = { "Rawr!" }, chance = 0.2 },
-}
+local function maybeGrowl(s)
+  sinceGrowl = sinceGrowl + 1
+  if sinceGrowl < 12 or math.random() >= 0.12 then return s end
+  local hit = false
+  for _, w in ipairs(growlWords) do if s:find(w, 1, true) then hit = true break end end
+  if not hit then return s end
+  sinceGrowl = 0
+  if not E.EndsWithMark(s) then s = s .. "." end
+  return s .. " " .. E.Pick(growls)
+end
 
 ns.RegisterVoiceV2({
   meta = {
@@ -345,15 +371,8 @@ ns.RegisterVoiceV2({
       end
       local s = dropTo(text)
       s = E.MapWords(s, simple)
-      if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
       s = E.Tidy(s)
-      if ctx.extras then
-        if math.random() < 0.08 then s = E.Pick(openers) .. " " .. s end
-        if math.random() < 0.15 and not s:find("%?%s*$") then
-          if not E.EndsWithMark(s) then s = s .. "." end
-          s = s .. " " .. E.Pick(closers)
-        end
-      end
+      if ctx.extras and not s:find("%?%s*$") then s = maybeGrowl(s) end
       return s
     end,
     addressForTarget = {
