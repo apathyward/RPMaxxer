@@ -52,6 +52,8 @@ Voices\Warm.lua
 Voices\Cold.lua
 Voices\Gangster.lua
 Voices\Corporate.lua
+Voices\Noble.lua
+Voices\Prophet.lua
 Data\Settings.lua
 Data\Feedback.lua
 Data\CustomWords.lua

@@ -15,7 +15,7 @@ races' full-vocabulary audits complete.
 
 **Not yet migrated** (V1 style): none. All 9 legacy personalities are on V2.
 
-**New personalities built** (V2, wired in `.toc`): Gangster, Corporate. Still to build: Noble, Prophet,
+**New personalities built** (V2, wired in `.toc`): Gangster, Corporate, Noble, Prophet. Still to build:
 Veteran, Actor, Detached Scholar.
 
 **Design decision (user):** personalities are NOT layered over a race/class voice. The player picks exactly
