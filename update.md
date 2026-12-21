@@ -171,6 +171,25 @@ Paranoid/Warm/Cold). Next batch: Chicken + GhostWolf.
   probe-quality pass + full re-verification (see the deferred item under the probe tool below).
 - Spawn agents in pairs with the pre-authorized, plain-single-command, own-file-only rules above.
 
+**Post-migration backlog (do AFTER all voices are on V2 — not before):**
+1. Build the 7 new personalities (see Queued section above) and add their `.toc` lines.
+2. Probe-quality pass: improve `tests/probes.lua` (10+ strong probes per category, smarter flags for
+   mangled jargon, dropped objects, changed meaning), then re-verify ALL voices against it, then fix.
+3. Update `Voices/context.md` / `Loom/context.md` (still lists some voices as unmigrated; document
+   `tests/probes.lua`, `tests/shapecheck.lua`, the allLower stash lowercase rule).
+4. Engine fixes noted by agents: `E.Speak` should lowercase allLower output AFTER restoring the stash
+   (removes the per-voice workaround); `RegisterVoiceV2` should pass `levelNotes` through (Undead sets
+   it manually); `tests/selftest.lua` should accept custom sentences at every level (it only does
+   light/heavy, so Undead's apothecary/scourge/lich rely on probes); confirm the pipeline applies
+   nicknames (Cat dropped its V1 `E.Nicknames` call); lich should skip nicknames as in V1.
+5. Known open voice issues: Undead "I will farm it" stays "gather it"; heavy "It's 3 o'clock" ->
+   "It 3 o'clock"; Walrus/Chicken "angry" -> "an wrathful" (Lexicon), "tank" -> "shield-bearer" is not
+   restorable (hyphen defeats matching), "hello/hi there" two-word rules not matching.
+6. Shared-Lexicon cleanup: audit remaining pre-renames that break grammar (heal -> "channel healing",
+   pull, guys, etc.) once at the Lexicon level instead of per voice.
+7. Final: full regression (`tests/run.lua`, `tests/samples.lua`, shapecheck over everything), then
+   finish PR #13 (check for a PR template first) and update docs/changelog.
+
 **Lesson (Warlock/DruidClass):** guards are subject to the per-sentence density budget and can be
 skipped on short sentences, so for Lexicon pre-rename restores (steed->mount, gather->farm,
 astride->mounted) add deterministic two-word `phrases` entries ("must steed"->"must mount",
