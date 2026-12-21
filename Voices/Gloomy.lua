@@ -22,13 +22,16 @@ ns.RegisterVoiceV2({
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
 		levels = {
-			light = { densityCap = 1000, randomFlavorChance = 0.2 },
-			heavy = { densityCap = 1000, randomFlavorChance = 0.3 },
+			light = { densityCap = 1000, randomFlavorChance = 0.04 },
+			heavy = { densityCap = 1000, randomFlavorChance = 0.08 },
 		},
 		disclaimer = "Gloomy rewrites your message with resigned, deflated phrasing as your main voice - check the preview if you want the point to still land. Layered on top of a race/class voice, it only adds sighing leads/tails and trailing punctuation.",
 	},
 
-	morphology = {},
+	morphology = {
+		-- keeps "going to" (future) from being read as the verb "go" -> "trudging"
+		determiners = { ["going to"] = "going to" },
+	},
 
 	-- ===================================================================
 	-- VOCABULARY -- running mid-sentence word/phrase swaps, always applied (no grammar engine
@@ -39,21 +42,132 @@ ns.RegisterVoiceV2({
 	-- whole-remark replies.
 	-- ===================================================================
 	semantics = {
+		-- the Lexicon pre-renames some words before these rules run (boss -> champion, tank ->
+		-- shield-bearer, gold -> coin, group -> band, loot -> spoils, house -> hut, dungeon -> deep
+		-- delve, beer -> ale, bar/pub -> tavern); both the raw and renamed forms are mapped.
+		verbs = {
+			-- movement
+			{ root = "go", to = "trudge", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "trudges", ing = "trudging", ed = "trudged" } },
+			{ root = "walk", to = "trudge", regular = true },
+			{ root = "travel", to = "trudge", regular = true },
+			{ root = "run", to = "shuffle", sourceForms = { s = "runs", ing = "running", ed = "ran" }, forms = { s = "shuffles", ing = "shuffling", ed = "shuffled" } },
+			{ root = "move", to = "shuffle", regular = true },
+			{ root = "wait", to = "linger", regular = true },
+			{ root = "stay", to = "linger", regular = true },
+			{ root = "die", to = "perish", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "perishes", ing = "perishing", ed = "perished" } },
+			-- combat
+			{ root = "fight", to = "struggle against", obj = true, sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "struggles against", ing = "struggling against", ed = "struggled against" } },
+			{ root = "attack", to = "assail", regular = true },
+			{ root = "kill", to = "put {obj} down", obj = true, regular = true, forms = { s = "puts {obj} down", ing = "putting {obj} down", ed = "put {obj} down" } },
+			{ root = "slay", to = "put {obj} down", obj = true, sourceForms = { s = "slays", ing = "slaying", ed = "slew" }, forms = { s = "puts {obj} down", ing = "putting {obj} down", ed = "put {obj} down" } },
+			{ root = "defeat", to = "narrowly outlast", obj = true, regular = true, forms = { s = "narrowly outlasts", ing = "narrowly outlasting", ed = "narrowly outlasted" } },
+			{ root = "win", to = "delay the inevitable", sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "delays the inevitable", ing = "delaying the inevitable", ed = "delayed the inevitable" } },
+			-- support / social / trade
+			{ root = "help", to = "try to help", regular = true, forms = { s = "tries to help", ing = "trying to help", ed = "tried to help" } },
+			{ root = "heal", to = "try to mend", regular = true, forms = { s = "tries to mend", ing = "trying to mend", ed = "tried to mend" } },
+			{ root = "give", to = "grudgingly give", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "grudgingly gives", ing = "grudgingly giving", ed = "grudgingly gave" } },
+			{ root = "take", to = "grudgingly take", sourceForms = { s = "takes", ing = "taking", ed = "took" }, forms = { s = "grudgingly takes", ing = "grudgingly taking", ed = "grudgingly took" } },
+			{ root = "bring", to = "grudgingly bring", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "grudgingly brings", ing = "grudgingly bringing", ed = "grudgingly brought" } },
+			{ root = "need", to = "have need of", obj = true, regular = true, forms = { s = "has need of", ing = "having need of", ed = "had need of" } },
+			{ root = "want", to = "wish for", obj = true, regular = true, forms = { s = "wishes for", ing = "wishing for", ed = "wished for" } },
+		},
+
+		modifiers = {
+			good = "passable", great = "less terrible", wonderful = "tolerable", lovely = "tolerable",
+			awesome = "less terrible", amazing = "less terrible", excellent = "passable",
+			mighty = "less terrible", perfect = "adequate", nice = "tolerable",
+			better = "less awful", best = "least bad", fun = "tolerable",
+			happy = "less miserable", sad = "miserable", easy = "less hopeless", hard = "punishing",
+			dangerous = "doom-laden", danger = "doom", lucky = "briefly lucky", hopeful = "foolishly hopeful",
+			tired = "worn through", weary = "worn through", angry = "wrathful, to no end",
+			afraid = "resigned to it", scared = "resigned to it",
+			safe = "temporarily safe", quickly = "hastily", fast = "hasty",
+			eventually = "inevitably", finally = "at long last, inevitably", unfortunately = "alas",
+			really = "", very = "",
+		},
+
 		phrases = {
 			{ "you all", { "all of you", "the rest of you" } }, -- yall / y'all / you guys arrive here as "you all"
-			{ "my name is", { "they call me", "it's, for what it's worth", "I'm", "I suppose I'm", "I go by" } },
-			{ "friend", "the one who puts up with me" }, { "friends", "the few who put up with me" },
-			{ "enemy", "another thing going wrong" }, { "enemies", "more things going wrong" },
+			{ "my name is", { "they call me", "I'm", "I suppose I'm", "I go by" } },
+			-- people
+			{ "friend", "fellow sufferer" }, { "friends", "fellow sufferers" }, { "dear friend", "fellow sufferer" },
+			{ "buddy", "fellow sufferer" }, { "pal", "fellow sufferer" }, { "mate", "fellow sufferer" },
+			{ "ally", "unfortunate ally" }, { "allies", "unfortunate allies" },
+			{ "enemy", "agent of doom" }, { "enemies", "agents of doom" },
 			{ "everyone", "everyone, apparently" }, { "people", "everyone, apparently" },
-			{ "home", "wherever I end up" }, { "house", "wherever I end up" },
-			{ "fast", "fast, not that it helps" }, { "quickly", "fast, not that it helps" },
-			{ "run", "shuffle along" }, { "fight", "deal with it, somehow" }, { "kill", "deal with, eventually" },
-			{ "angry", "tired of it, mostly" }, { "mad", "tired of it, mostly" },
-			{ "happy", "not unhappy, for once" },
-			{ "tired", "always tired, really" }, { "weary", "always tired, really" },
-			{ "gold", "a little something, I guess" }, { "money", "a little something, I guess" },
-			{ "hurry", "hurry, I suppose, if it matters" },
-			{ "afraid", "resigned to it" }, { "scared", "it was bound to happen" },
+			{ "champion", "looming dread" }, { "champions", "looming dreads" },
+			{ "boss", "looming dread" }, { "bosses", "looming dreads" },
+			{ "shield-bearer", "shield-bearer" }, { "shield-bearers", "shield-bearers" },
+			{ "band", "doomed band" }, { "group", "doomed band" }, { "groups", "doomed bands" },
+			{ "party", "doomed party" }, { "team", "doomed band" }, { "guild", "doomed guild" },
+			-- things
+			{ "coin", "meager coin" }, { "coins", "meager coins" }, { "gold", "meager coin" },
+			{ "money", "meager coin" }, { "gold coins", "meager coin" },
+			{ "spoils", "meager spoils" }, { "loot", "meager spoils" }, { "reward", "small mercy" }, { "rewards", "small mercies" },
+			{ "weapon", "rusting weapon" }, { "weapons", "rusting weapons" }, { "sword", "rusting sword" }, { "swords", "rusting swords" },
+			{ "food", "stale food" }, { "ale", "flat ale" }, { "an ale", "a flat ale" }, { "beer", "flat ale" }, { "a drink", "a bitter drink" },
+			{ "hut", "leaky hut" }, { "an inn", "a damp inn" }, { "the inn", "the damp inn" }, { "tavern", "dingy tavern" },
+			{ "town", "dreary town" }, { "village", "dreary village" }, { "city", "grey city" },
+			{ "deep delve", "doomed delve" }, { "deep delves", "doomed delves" },
+			{ "quest", "doomed errand" }, { "quests", "doomed errands" },
+			{ "problem", "calamity" }, { "problems", "calamities" }, { "mistake", "disaster" }, { "mistakes", "disasters" },
+			{ "a plan", "a doomed plan" }, { "the plan", "the doomed plan" }, { "our plan", "our doomed plan" },
+			{ "my plan", "my doomed plan" }, { "your plan", "your doomed plan" }, { "this plan", "this doomed plan" }, { "that plan", "that doomed plan" },
+			{ "a raid", "a doomed raid" }, { "the raid", "the doomed raid" },
+			{ "victory", "brief reprieve" }, { "success", "brief success" },
+			{ "my home", "my drafty home" }, { "your home", "your drafty home" }, { "our home", "our drafty home" }, { "the home", "the drafty home" },
+			-- battle nouns (the verb forms live in semantics.verbs)
+			{ "a fight", "a doomed struggle" }, { "the fight", "the doomed struggle" }, { "this fight", "this doomed struggle" },
+			{ "that fight", "that doomed struggle" }, { "fights", "doomed struggles" },
+			{ "good fight", "passable struggle" }, { "fine fight", "fine struggle" }, { "great fight", "less terrible struggle" },
+			{ "hard fight", "punishing struggle" }, { "long fight", "long struggle" }, { "tough fight", "punishing struggle" },
+			{ "epic fight", "grim struggle" }, { "big fight", "grim struggle" }, { "close fight", "close struggle" },
+			{ "loot the", "pick over the" },
+			{ "well fought", "grimly endured" }, { "fought well", "endured grimly" },
+			{ "fight back", "struggle uselessly" }, { "fight on", "struggle on" }, { "fight now", "struggle now" },
+			{ "fight together", "struggle together" }, { "fight again", "struggle again" }, { "fight here", "struggle here" },
+			{ "fight yet", "struggle yet" }, { "fight alone", "struggle alone" }, { "spoils the", "pick over the" },
+			{ "a battle", "a doomed battle" }, { "the battle", "the doomed battle" }, { "this battle", "this doomed battle" },
+			{ "battles", "doomed battles" },
+			{ "win the", "narrowly avoid losing the" }, { "won the", "narrowly avoided losing the" },
+			{ "winning the", "narrowly avoiding losing the" }, { "wins the", "narrowly avoids losing the" },
+			{ "to the death", "to the inevitable end" },
+			-- going home / leaving
+			{ "go home", "trudge home" }, { "going home", "trudging home" }, { "went home", "trudged home" }, { "goes home", "trudges home" },
+			{ "go ahead", "go ahead" }, { "go on", "go on" }, { "go for it", "go for it" },
+			{ "give up", "surrender to the inevitable" }, { "gave up", "surrendered to the inevitable" },
+			{ "run away", "slink away" }, { "ran away", "slunk away" }, { "running away", "slinking away" },
+			{ "stay alive", "stay alive" }, { "take care", "try to stay alive" },
+			-- help as a noun must stay a noun
+			{ "need help", "need aid" }, { "needs help", "needs aid" }, { "needed help", "needed aid" },
+			{ "some help", "some futile aid" }, { "your help", "your futile aid" }, { "my help", "my futile aid" },
+			{ "the help", "the futile aid" }, { "any help", "any aid at all" }, { "for help", "for aid" },
+			-- need / want before an infinitive
+			{ "do not need to", "do not have to" }, { "does not need to", "does not have to" }, { "did not need to", "did not have to" },
+			{ "need to", "must" }, { "needs to", "must" }, { "needed to", "had to" },
+			{ "want to", "wish to" }, { "wants to", "wishes to" }, { "wanted to", "wished to" },
+			-- time and hope
+			{ "today", "this grey day" }, { "how are you today", "how are you holding up under this grey sky" },
+			{ "see you tomorrow", "see you on another grey day" }, { "until tomorrow", "until another grey day" },
+			{ "tomorrow", "tomorrow, if it comes" },
+			{ "i hope", "I foolishly hope" }, { "we hope", "we foolishly hope" },
+			{ "some hope", "some false hope" }, { "any hope", "any hope at all" }, { "no hope", "no hope" },
+			{ "good luck", "what luck there is" }, { "bad luck", "the usual luck" },
+			{ "is good", "is passable, for now" }, { "are good", "are passable, for now" },
+			{ "was good", "was passable, for once" }, { "looks good", "looks passable, for now" },
+			{ "feels good", "feels passable, for now" }, { "sounds good", "sounds passable, for now" },
+			{ "is great", "is less terrible than most" }, { "are great", "are less terrible than most" },
+			{ "sooner or later", "inevitably" }, { "soon", "all too soon" },
+			{ "i am tired", "I am worn through" }, { "i am hungry", "I am hungry, naturally" },
+			{ "of course", "naturally" }, { "by the way", "for what it's worth" },
+		},
+
+		guards = {
+			-- "tank" arrives un-renamed as a verb ("tank the boss") and renamed as a noun
+			{ word = "tank", to = "shield-bearer", after = { "a", "the", "our", "my", "your", "no", "any", "another", "one", "good", "great", "proper" } },
+			{ word = "tank", to = "take the blows from", before = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her", "you" } },
+			{ word = "tank", to = "take the blows", notBefore = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her", "you" } },
+			{ word = "run", to = "endure", before = { "the", "this", "that" } },
 		},
 	},
 
@@ -63,12 +177,12 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	syntax = {
 		{ pattern = "([^!?])!$", replace = "%1...", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ii] am%f[%A]", replace = "I am, for what it's worth,", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ii] will%f[%A]", replace = "I suppose I will", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ii] would%f[%A]", replace = "I suppose I would", minLevel = "heavy" },
-		{ pattern = "%f[%a][Tt]hat is%f[%A]", replace = "that is, I guess,", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ii] think%f[%A]", replace = "I suppose", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ii] believe%f[%A]", replace = "I suppose", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ii] am%f[%A]", replace = "I am, for what it's worth,", minLevel = "heavy", chance = 0.3 },
+		{ pattern = "%f[%a][Ii] will%f[%A]", replace = "I suppose I will", minLevel = "heavy", chance = 0.4 },
+		{ pattern = "%f[%a][Ii] would%f[%A]", replace = "I suppose I would", minLevel = "heavy", chance = 0.4 },
+		{ pattern = "%f[%a][Tt]hat is%f[%A]", replace = "that is, I guess,", minLevel = "heavy", chance = 0.3 },
+		{ pattern = "%f[%a][Ii] think%f[%A]", replace = "I fear", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ii] believe%f[%A]", replace = "I fear", minLevel = "heavy" },
 	},
 
 	-- ===================================================================
@@ -76,8 +190,8 @@ ns.RegisterVoiceV2({
 	-- cooldown-gated tone flavor (stand in for the old sentenceStyles/openers table).
 	-- ===================================================================
 	pragmatics = {
-		cooldownMessages = 6,
-		cooldownSeconds = 60,
+		cooldownMessages = 20,
+		cooldownSeconds = 600,
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "oh. hello", "hi, if you must", "greetings, for what it's worth", "oh. it's you" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "goodbye, I guess", "farewell, not that it changes much", "bye, I suppose" } },
@@ -134,7 +248,7 @@ ns.RegisterVoiceV2({
 			-- raw "please" is always pre-rewritten by the shared lexicon to "if you would".
 			please = { mode = "replace", triggers = { "please", "i beg you", "if you would" }, phrases = { "Please", "Please, if it's not too much" } },
 			help = { mode = "replace", triggers = { "help", "help me" }, phrases = { "Help, if anyone cares", "Help me, I suppose" } },
-			ready = { mode = "replace", triggers = { "ready", "i'm ready", "i am ready", "are we ready" }, phrases = { "Ready, I suppose", "As ready as I'll ever be" } },
+			ready = { mode = "replace", triggers = { "i'm ready", "i am ready" }, phrases = { "Ready, I suppose", "As ready as I'll ever be" } },
 			where = { mode = "replace", triggers = { "where are you", "where is everyone", "where are you all" }, phrases = { "Where are you?", "Where did everyone go? Typical" } },
 			follow = { mode = "replace", triggers = { "follow me" }, phrases = { "Follow me, if you like", "This way, I think" } },
 			omw = { mode = "replace", triggers = { "on my way", "on the way" }, phrases = { "On my way, slowly", "Coming, I suppose" } },
@@ -156,11 +270,9 @@ ns.RegisterVoiceV2({
 			who = { mode = "replace", triggers = { "who", "who is that", "who was that", "who are you" }, phrases = { "Who's that? Probably bad news", "Who? Oh. Someone" } },
 			anyone = { mode = "replace", triggers = { "anyone", "anybody", "anyone there", "anybody there" }, phrases = { "Anyone there? No, of course not", "Anyone? Didn't think so" } },
 
-			questionTail = { mode = "suffix", sentenceTypes = { question = true }, phrases = { "not that it matters, but...", "for what it's worth." } },
-			suggestiveLead = { mode = "prefix", sentenceTypes = { suggestive = true }, phrases = { "I suppose we could", "not that it'll help, but we could" } },
-			imperativeTail = { mode = "suffix", sentenceTypes = { imperative = true }, phrases = { "if that even helps.", "for all the good it'll do.", "Not that it'll help." } },
-			exclamationTail = { mode = "suffix", sentenceTypes = { exclamation = true }, phrases = { "I suppose that's something.", "well, there it is." } },
-			opener = { mode = "prefix", sentenceTypes = { statement = true }, phrases = { "Oh.", "Well.", "Hm.", "Ugh.", "Figures." } },
+			-- rare, context-triggered gloom (the cooldown and flavor chance keep these occasional)
+			fightTail = { mode = "suffix", sentenceTypes = { exclamation = true }, requiresCombatVerb = true, combatPattern = "fight", phrases = { "It will end badly.", "Doom, as ever." } },
+			deathTail = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "die", phrases = { "Inevitably.", "It was always going to." } },
 		},
 	},
 })
