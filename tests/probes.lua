@@ -489,7 +489,7 @@ local probes = {
     "I... I don't know.",
     "Well, well, well... what do we have here?",
     "Go to the inn, then the market, then the harbor, and finally the old tower on the hill.",
-    "I found [Thunderfury, Blessed Blade of the Windseeker] in the cave!",
+    "I found |cffff8000|Hitem:19019::::::::60:::::|h[Thunderfury, Blessed Blade of the Windseeker]|h|r in the cave!",
     "I scored 1,234 points in 5.5 minutes, and my friend got 20% more.",
     "It's 3 o'clock and they're not here yet; we can't wait forever.",
     "He said 'run' and we ran.",
@@ -504,7 +504,7 @@ local probes = {
     "Is anyone there? Hello?",
     -- numbers, percents, links and names that must survive untouched
     "Meet me at 5pm with 100 gold, not a copper less.",
-    "I need [Linen Cloth] x20 and [Copper Ore] x5.",
+    "I need |cffffffff|Hitem:2589::::::::60:::::|h[Linen Cloth]|h|r x20 and |cffffffff|Hitem:2770::::::::60:::::|h[Copper Ore]|h|r x5.",
     "He hit for 12,345 damage and crit again for 20%!",
     "Barry, is that you? It's Barry!",
     -- punctuation stress
@@ -534,8 +534,15 @@ local bad = { "steed my", "steed his", "the gather ", "a gather ", "astride his"
 
 -- Negation surface forms a voice may legitimately render a "not/never/no" as.
 local negWords = { "not", "never", "no", "nay", "nae", "nah", "nope", "nothing", "none", "nobody", "neither", "nor", "cannot", "ain", "without", "naught", "nowt", "nothin", "nuthin", "nuh", "noo", "nooo", "nay" }
+-- Dialect negatives are learned per voice: words this voice produces for "not/never/nothing/..."
+-- (e.g. Troll "nevah"/"nuttin'", Undead "notk") that start with the same letter as the plain word
+-- and don't appear in positive control sentences. Filled in below once the voice is loaded.
+local voiceNeg = {}
 local function hasNegation(s)
   local l = " " .. s:lower():gsub("[^%a']", " ") .. " "
+  for w in pairs(voiceNeg) do
+    if l:find(" " .. w .. " ", 1, true) then return true end
+  end
   if l:find("n't", 1, true) then return true end
   -- dialect negatives: dinnae/willnae/cannae, nae, ne'er, ain't-style, "nay", "-na" contractions
   if l:find("%a+nae ") or l:find("ne'er", 1, true) or l:find("%a+n'[ts] ") then return true end
@@ -544,6 +551,29 @@ local function hasNegation(s)
   end
   return false
 end
+local function learnNegations()
+  local neg = { "not", "never", "nothing", "nobody", "cannot", "no" }
+  local control = {}
+  for _, line in ipairs({ "I will go with you", "I have the sword", "somebody came here", "I can go home", "yes I will", "I saw something there" }) do
+    for _, level in ipairs(levels) do
+      local ok, out = pcall(E.Speak, key, level, line, 255, { ic = true })
+      if ok and out then for w in out:lower():gmatch("[%a']+") do control[w] = true end end
+    end
+  end
+  for _, n in ipairs(neg) do
+    for _, level in ipairs(levels) do
+      local line = n == "no" and "no, I will go there" or ("I said " .. n .. " to him and I will go there")
+      local ok, out = pcall(E.Speak, key, level, line, 255, { ic = true })
+      if ok and out then
+        for w in out:lower():gmatch("[%a']+") do
+          if w:sub(1, 1) == n:sub(1, 1) and not control[w] then voiceNeg[w] = true end
+        end
+      end
+    end
+  end
+end
+learnNegations()
+
 -- Input negation: only unambiguous markers, so "no" as an answer/interjection is not demanded back.
 local function inputNegates(s)
   local l = " " .. s:lower():gsub("[^%a']", " ") .. " "
@@ -554,8 +584,8 @@ end
 -- Tokens that must survive verbatim: [item links], numbers/percentages, and the player's own name.
 local function mustSurvive(line)
   local t = {}
-  for link in line:gmatch("%b[]") do t[#t + 1] = link end
-  for num in line:gmatch("%d[%d,%.]*%%?") do
+  for link in line:gmatch("|H.-|h.-|h") do t[#t + 1] = link end
+  for num in line:gsub("|H.-|h.-|h", ""):gmatch("%d[%d,%.]*%%?") do
     num = num:gsub("[%.,]+$", "")
     if #num > 0 then t[#t + 1] = num end
   end
@@ -583,7 +613,8 @@ local function flags(out, line)
     if a == b and #a > 1 then f[#f + 1] = "doubled word '" .. a .. "'" end
   end
   local last = lower:match("(%a+)[%.%!%?]*[\"']?%s*$")
-  if last and preps[last] then f[#f + 1] = "dangling preposition '" .. last .. "'" end
+  local inLast = line and line:lower():match("(%a+)[%.%!%?]*[\"']?%s*$")
+  if last and preps[last] and last ~= inLast then f[#f + 1] = "dangling preposition '" .. last .. "'" end
   if lower:find(" a [aeiou]%a") and not lower:find(" a [aeiou]%a*%s*u") then
     local w = lower:match(" a ([aeiou]%a*)")
     if w and not w:match("^u[nl]i") and not w:match("^one") and not w:match("^use") then f[#f + 1] = "'a " .. w .. "' should be 'an'" end
