@@ -19,8 +19,8 @@ ns.RegisterVoiceV2({
 		allLower = false,
 		levelOrder = { "light", "heavy" },
 		levels = {
-			light = { densityCap = 0.30, randomFlavorChance = 0.03 },
-			heavy = { densityCap = 0.55, randomFlavorChance = 0.15 },
+			light = { densityCap = 0.30, randomFlavorChance = 0.01 },
+			heavy = { densityCap = 0.55, randomFlavorChance = 0.04 },
 		},
 	},
 
@@ -58,13 +58,13 @@ ns.RegisterVoiceV2({
 	semantics = {
 		verbs = {
 			-- movement
-			{ root = "go", to = "journey onward", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "journeys onward", ing = "journeying onward", ed = "journeyed onward" } },
+			{ root = "go", to = "proceed", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "proceeds", ing = "proceeding", ed = "proceeded" } },
 			{ root = "walk", to = "walk", regular = true },
 			{ root = "climb", to = "climb", regular = true },
 			{ root = "jump", to = "leap", regular = true, forms = { s = "leaps", ing = "leaping", ed = "leapt" } },
 			{ root = "move", to = "move", regular = true },
 			{ root = "follow", to = "trail after", regular = true, forms = { s = "trails after", ing = "trailing after", ed = "trailed after" } },
-			{ root = "wait", to = "pause a moment", regular = true, forms = { s = "pauses a moment", ing = "pausing a moment", ed = "paused a moment" } },
+			{ root = "wait", to = "tarry", regular = true, forms = { s = "tarries", ing = "tarrying", ed = "tarried" } },
 			{ root = "stop", to = "halt", regular = true },
 			{ root = "leave", to = "take my leave of", obj = true, sourceForms = { s = "leaves", ing = "leaving", ed = "left" }, forms = { s = "takes leave of", ing = "taking leave of", ed = "took leave of" } },
 			{ root = "arrive", to = "arrive", regular = true },
@@ -85,7 +85,7 @@ ns.RegisterVoiceV2({
 			{ root = "blink", to = "blink away", regular = true, forms = { s = "blinks away", ing = "blinking away", ed = "blinked away" } },
 
 			-- combat (sparing, more a scholar's measured tactics than a warrior's glory in it)
-			{ root = "fight", to = "do battle", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "does battle", ing = "doing battle", ed = "did battle" } },
+			{ root = "fight", to = "engage", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "engages", ing = "engaging", ed = "engaged" } },
 			{ root = "attack", to = { light = "strike", heavy = "unleash the arcane upon" }, regular = true, forms = { s = { light = "strikes", heavy = "unleashes the arcane upon" }, ing = { light = "striking", heavy = "unleashing the arcane upon" }, ed = { light = "struck", heavy = "unleashed the arcane upon" } } },
 			{ root = "kill", to = "unmake", regular = true },
 			{ root = "die", to = "fall", regular = true },
@@ -124,7 +124,7 @@ ns.RegisterVoiceV2({
 			{ root = "heal", to = "channel restoration into", regular = true, obj = true, forms = { s = "channels restoration into", ing = "channeling restoration into", ed = "channeled restoration into" } },
 			{ root = "cure", to = "unravel the affliction from", regular = true, forms = { s = "unravels the affliction from", ing = "unraveling the affliction from", ed = "unraveled the affliction from" } },
 			{ root = "bandage", to = "wrap a ward around", regular = true, forms = { s = "wraps a ward around", ing = "wrapping a ward around", ed = "wrapped a ward around" } },
-			{ root = "protect", to = "weave a ward around", regular = true, forms = { s = "weaves a ward around", ing = "weaving a ward around", ed = "weaved a ward around" } },
+			{ root = "protect", to = "weave a ward around", regular = true, forms = { s = "weaves a ward around", ing = "weaving a ward around", ed = "wove a ward around" } },
 			{ root = "rescue", to = "pull from the brink for", regular = true, obj = true, forms = { s = "pulls from the brink for", ing = "pulling from the brink for", ed = "pulled from the brink for" } },
 			{ root = "save", to = "preserve", regular = true },
 			{ root = "comfort", to = "comfort", regular = true },
@@ -155,8 +155,8 @@ ns.RegisterVoiceV2({
 			-- social
 			{ root = "talk", to = "discourse", regular = true },
 			{ root = "chat", to = "converse", regular = true },
-			{ root = "say", to = "say", sourceForms = { s = "says", ing = "saying", ed = "said" } },
-			{ root = "tell", to = "tell", sourceForms = { s = "tells", ing = "telling", ed = "told" } },
+			{ root = "say", to = "say", sourceForms = { s = "says", ing = "saying", ed = "said" }, forms = { s = "says", ing = "saying", ed = "said" } },
+			{ root = "tell", to = "tell", sourceForms = { s = "tells", ing = "telling", ed = "told" }, forms = { s = "tells", ing = "telling", ed = "told" } },
 			{ root = "ask", to = "ask", regular = true },
 			{ root = "shout", to = "proclaim", regular = true },
 			{ root = "whisper", to = "murmur an incantation", regular = true, forms = { s = "murmurs an incantation", ing = "murmuring an incantation", ed = "murmured an incantation" } },
@@ -189,7 +189,7 @@ ns.RegisterVoiceV2({
 
 			-- trade / crafting
 			{ root = "buy", to = "procure", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, regular = true },
-			{ root = "sell", to = "sell", sourceForms = { s = "sells", ing = "selling", ed = "sold" } },
+			{ root = "sell", to = "sell", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "sells", ing = "selling", ed = "sold" } },
 			{ root = "trade", to = "trade", regular = true },
 			{ root = "barter", to = "barter", regular = true },
 			{ root = "mine", to = "mine", regular = true },
@@ -225,7 +225,7 @@ ns.RegisterVoiceV2({
 
 			-- cognition / miscellaneous everyday verbs
 			{ root = "think", to = "hypothesize", regular = true },
-			{ root = "know", to = "know", sourceForms = { s = "knows", ing = "knowing", ed = "knew" } },
+			{ root = "know", to = "know", sourceForms = { s = "knows", ing = "knowing", ed = "knew" }, forms = { s = "knows", ing = "knowing", ed = "knew" } },
 			{ root = "believe", to = "postulate", regular = true },
 			{ root = "understand", to = "comprehend", sourceForms = { s = "understands", ing = "understanding", ed = "understood" }, regular = true },
 			{ root = "learn", to = "come to know", regular = true, forms = { s = "comes to know", ing = "coming to know", ed = "came to know" } },
@@ -236,9 +236,9 @@ ns.RegisterVoiceV2({
 			{ root = "hate", to = "find intolerable", regular = true, forms = { s = "finds intolerable", ing = "finding intolerable", ed = "found intolerable" } },
 			{ root = "hope", to = "hope", regular = true },
 			{ root = "try", to = "attempt the working", sourceForms = { s = "tries", ing = "trying", ed = "tried" }, forms = { s = "attempts the working", ing = "attempting the working", ed = "attempted the working" } },
-			{ root = "help", to = "lend arcane aid to", regular = true, obj = true, forms = { s = "lends arcane aid to", ing = "lending arcane aid to", ed = "lent arcane aid to" } },
+			{ root = "help", to = "aid", regular = true },
 			{ root = "work", to = "labor", regular = true },
-			{ root = "drink", to = "drink", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" } },
+			{ root = "drink", to = "drink", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, forms = { s = "drinks", ing = "drinking", ed = "drank" } },
 			{ root = "eat", to = "take a meal", sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "takes a meal", ing = "taking a meal", ed = "took a meal" } },
 			{ root = "sing", to = "intone a chant", sourceForms = { s = "sings", ing = "singing", ed = "sang" }, forms = { s = "intones a chant", ing = "intoning a chant", ed = "intoned a chant" } },
 			{ root = "dance", to = "dance", regular = true },
@@ -246,7 +246,7 @@ ns.RegisterVoiceV2({
 			{ root = "wake", to = "rise", sourceForms = { s = "wakes", ing = "waking", ed = "woke" }, forms = { s = "rises", ing = "rising", ed = "rose" } },
 			{ root = "see", to = "observe", sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, regular = true },
 			{ root = "look", to = "look", regular = true },
-			{ root = "find", to = "find", sourceForms = { s = "finds", ing = "finding", ed = "found" } },
+			{ root = "find", to = "locate", sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "locates", ing = "locating", ed = "located" } },
 			{ root = "start", to = "begin", regular = true },
 			{ root = "finish", to = "complete the working", regular = true, forms = { s = "completes the working", ing = "completing the working", ed = "completed the working" } },
 			{ root = "worry", to = "find cause for concern", regular = true, forms = { s = "finds cause for concern", ing = "finding cause for concern", ed = "found cause for concern" } },
@@ -258,12 +258,12 @@ ns.RegisterVoiceV2({
 			{ root = "open", to = "open", regular = true },
 			{ root = "close", to = "close", regular = true },
 			{ root = "push", to = "press forward", regular = true, forms = { s = "presses forward", ing = "pressing forward", ed = "pressed forward" } },
-			{ root = "hold", to = "hold", sourceForms = { s = "holds", ing = "holding", ed = "held" } },
+			{ root = "hold", to = "hold", sourceForms = { s = "holds", ing = "holding", ed = "held" }, forms = { s = "holds", ing = "holding", ed = "held" } },
 			{ root = "pick", to = "pick", regular = true },
-			{ root = "give", to = "give", sourceForms = { s = "gives", ing = "giving", ed = "gave" } },
-			{ root = "take", to = "take", sourceForms = { s = "takes", ing = "taking", ed = "took" } },
-			{ root = "bring", to = "bring", sourceForms = { s = "brings", ing = "bringing", ed = "brought" } },
-			{ root = "send", to = "send", sourceForms = { s = "sends", ing = "sending", ed = "sent" } },
+			{ root = "give", to = { light = "give", heavy = "grant" }, sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = { light = "gives", heavy = "grants" }, ing = { light = "giving", heavy = "granting" }, ed = { light = "gave", heavy = "granted" } } },
+			{ root = "take", to = "take", sourceForms = { s = "takes", ing = "taking", ed = "took" }, forms = { s = "takes", ing = "taking", ed = "took" } },
+			{ root = "bring", to = { light = "bring", heavy = "convey" }, sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = { light = "brings", heavy = "conveys" }, ing = { light = "bringing", heavy = "conveying" }, ed = { light = "brought", heavy = "conveyed" } } },
+			{ root = "send", to = "send", sourceForms = { s = "sends", ing = "sending", ed = "sent" }, forms = { s = "sends", ing = "sending", ed = "sent" } },
 			{ root = "read", to = "study", regular = true },
 			{ root = "write", to = "inscribe", sourceForms = { s = "writes", ing = "writing", ed = "wrote" }, regular = true },
 			{ root = "measure", to = "calculate", regular = true },
@@ -271,7 +271,7 @@ ns.RegisterVoiceV2({
 			{ root = "explain", to = "elucidate", regular = true },
 			{ root = "suggest", to = "propose", regular = true },
 			{ root = "suppose", to = "postulate", regular = true },
-			{ root = "mean", to = "mean", sourceForms = { s = "means", ing = "meaning", ed = "meant" } },
+			{ root = "mean", to = "mean", sourceForms = { s = "means", ing = "meaning", ed = "meant" }, forms = { s = "means", ing = "meaning", ed = "meant" } },
 			{ root = "matter", to = "matter", regular = true },
 			{ root = "deserve", to = "have earned", regular = true, forms = { s = "has earned", ing = "earning", ed = "earned" } },
 			{ root = "respect", to = "hold in high esteem", regular = true, forms = { s = "holds in high esteem", ing = "holding in high esteem", ed = "held in high esteem" } },
@@ -416,12 +416,56 @@ ns.RegisterVoiceV2({
 			content = "intellectually satisfied",
 			grateful = "appreciative",
 			obvious = "self-evident",
+			smart = "erudite", clever = "astute", stupid = "ill-informed", crazy = "unhinged", weird = "anomalous",
+			strange = "anomalous", amazing = "extraordinary", awesome = "remarkable", nice = "agreeable",
+			simple = "elementary", wrong = "erroneous", important = "significant", new = "novel",
+			different = "divergent", useless = "of no utility", curious = "inquisitive",
 		},
 
 		-- ===================================================================
 		-- PHRASES -- multi-word idioms, expressions, and arcane-theory sayings.
 		-- ===================================================================
 		phrases = {
+			-- nouns the verb table would otherwise mangle ("the help" -> "the lend arcane aid")
+			{ "thanks for the help", "my gratitude for the assistance" },
+			{ "thank you for the help", "my gratitude for the assistance" },
+			{ "thanks for", "my gratitude for" },
+			{ "thank you for", "my gratitude for" },
+			{ "well fought", "well executed" },
+			{ "to town", "to the settlement" }, { "in town", "in the settlement" }, { "into town", "into the settlement" },
+			{ "from town", "from the settlement" }, { "the town", "the settlement" },
+			{ "need help", "need assistance" }, { "needs help", "needs assistance" }, { "needed help", "needed assistance" },
+			{ "some help", "some assistance" }, { "your help", "your assistance" }, { "my help", "my assistance" },
+			{ "for help", "for assistance" }, { "any help", "any assistance" }, { "more help", "more assistance" },
+			{ "the help", "the assistance" },
+			{ "a fine fight", "a fine engagement" }, { "good fight", "good engagement" }, { "great fight", "remarkable engagement" },
+			{ "a fight", "an engagement" }, { "this fight", "this engagement" }, { "that fight", "that engagement" },
+			{ "boss fight", "encounter" }, { "big fight", "considerable engagement" }, { "hard fight", "arduous engagement" },
+			{ "our fight", "our engagement" }, { "your fight", "your engagement" }, { "my fight", "my engagement" },
+			{ "the wait", "the delay" }, { "a wait", "a delay" }, { "long wait", "protracted delay" },
+			{ "see you later", "until next we meet" }, { "see you soon", "until we meet again" },
+			{ "see you tomorrow", "until tomorrow's lecture" }, { "see ya", "until next we meet" },
+			{ "find out", "ascertain" }, { "found out", "ascertained" }, { "finds out", "ascertains" },
+			{ "go home", "return to my sanctum" }, { "going home", "returning to my sanctum" }, { "went home", "returned to my sanctum" },
+			{ "get home", "reach my sanctum" }, { "come home", "return to the sanctum" }, { "at home", "in my study" },
+			{ "food and drink", "sustenance and refreshment" }, { "a drink", "a draught" },
+			-- nouns
+			{ "friend", { light = "friend", heavy = "colleague" } }, { "friends", { light = "friends", heavy = "colleagues" } },
+			{ "my friend", { light = "my friend", heavy = "my esteemed colleague" } },
+			{ "gold", "coin" }, { "money", { light = "funds", heavy = "research funding" } },
+			{ "group", { light = "group", heavy = "circle" } }, { "groups", { light = "groups", heavy = "circles" } },
+			{ "party", { light = "party", heavy = "circle" } },
+			{ "champion", { light = "champion", heavy = "formidable adversary" } }, { "champions", { light = "champions", heavy = "formidable adversaries" } },
+			{ "shield-bearer", { light = "shield-bearer", heavy = "warden" } }, { "shield-bearers", { light = "shield-bearers", heavy = "wardens" } },
+			{ "spoils", { light = "spoils", heavy = "reagents" } },
+			{ "enemy", { light = "enemy", heavy = "adversary" } }, { "enemies", { light = "enemies", heavy = "adversaries" } },
+			{ "weapon", { light = "weapon", heavy = "arcane implement" } }, { "weapons", { light = "weapons", heavy = "arcane implements" } },
+			{ "battle", { light = "battle", heavy = "engagement" } }, { "battles", { light = "battles", heavy = "engagements" } },
+			{ "food", "sustenance" },
+			{ "town", "settlement" }, { "towns", "settlements" }, { "city", "metropolis" },
+			{ "book", "tome" }, { "books", "tomes" },
+			{ "teacher", "tutor" }, { "student", "apprentice" }, { "students", "apprentices" },
+			{ "mistake", "error in the working" }, { "idea", "hypothesis" },
 			{ "good luck", "may your variables align" },
 			{ "bad luck", "an unfavorable calculation" },
 			{ "low on health", "destabilizing rapidly" },
@@ -567,7 +611,7 @@ ns.RegisterVoiceV2({
 			{ word = "back", to = "in theoretical support", after = { "i", "we", "you'll" } },
 			{ word = "back", to = "retreat", after = { "get", "go", "come", "head", "turn", "step", "fall", "pull", "sit", "stand", "move" } },
 			{ word = "run", to = "oversee", before = { "the", "this", "that" } },
-			{ word = "run", to = "blink", notBefore = { "the", "this", "that" } },
+			{ word = "run", to = "dash", notBefore = { "the", "this", "that" } },
 			{ word = "pull", to = "draw their attention to", before = { "the", "it", "them" } },
 			{ word = "pull", to = "haul", notBefore = { "the", "it", "them" } },
 			{ word = "tank", to = "absorb", before = { "it", "this", "them" } },
@@ -588,8 +632,8 @@ ns.RegisterVoiceV2({
 			{ word = "mark", to = "take note of", notBefore = { "it", "them", "the" } },
 			{ word = "check", to = "verify", before = { "it", "this", "that" } },
 			{ word = "check", to = "mind", notBefore = { "it", "this", "that" } },
-			{ word = "need", to = "claim need on", before = { "it", "that", "this" } },
-			{ word = "need", to = "require", notBefore = { "it", "that", "this" } },
+			{ word = "need", to = "require", notBefore = { "it", "that", "this", "to" } },
+			{ word = "need", to = "need", before = { "it", "that", "this", "to" } },
 			{ word = "pass", to = "pass on it", before = { "it", "that", "on" } },
 			{ word = "pass", to = "pass", notBefore = { "it", "that", "on" } },
 			{ word = "focus", to = "concentrate my spells on", before = { "it", "them", "target" } },
@@ -680,7 +724,7 @@ ns.RegisterVoiceV2({
 	cadence = {
 		stripSofteners = {},
 		punctuation = {
-			exclamationChance = 0.1,
+			exclamationChance = 0.04,
 		},
 	},
 
@@ -688,8 +732,8 @@ ns.RegisterVoiceV2({
 	-- PRAGMATICS -- whole-remark replies and cooldown-gated flavor lines.
 	-- ===================================================================
 	pragmatics = {
-		cooldownMessages = 6,
-		cooldownSeconds = 60,
+		cooldownMessages = 20,
+		cooldownSeconds = 300,
 		intents = {
 			greeting = {
 				mode = "replace",
@@ -823,30 +867,35 @@ ns.RegisterVoiceV2({
 				triggers = { "ugh", "argh", "grr" },
 				phrases = { "An unfavorable variable, ", "Blast, " },
 			},
-			-- Precise, clinical sentence-style flavor: questions demand clarification,
-			-- exclamations read as findings, suggestions as logical proposals -- the old voice's
-			-- sentenceStyles leads/tails, now expressed as type-gated flavor intents.
-			questionLead = {
-				mode = "prefix",
-				sentenceTypes = { question = true },
-				phrases = { "State the problem:", "Clarify:" },
-			},
-			exclamationTail = {
+			-- Rare, context-gated asides (no stock wrapper): a smug remark only when the sentence
+			-- itself touches the arcane or a fight, a footnote only on arcane-flavored statements.
+			combatTail = {
 				mode = "suffix",
 				sentenceTypes = { exclamation = true },
-				phrases = { "Fascinating.", "A noteworthy result." },
+				requiresCombatVerb = true,
+				combatPattern = "engage",
+				phrases = { "A simple fireball would suffice.", "Do try to keep up.", "Textbook, really." },
 			},
-			suggestiveLead = {
-				mode = "prefix",
-				sentenceTypes = { suggestive = true },
-				phrases = { "I propose we", "Logically, we should" },
-			},
-			-- The old voice's occasional academic footnote tacked on at the end, now a
-			-- statement-type flavor intent.
-			footnote = {
+			arcaneFootnote = {
 				mode = "suffix",
 				sentenceTypes = { statement = true },
-				phrases = { "(approximately)", "(per my calculations)", "(assuming standard conditions)", "(pending peer review)", "(citation needed)", "(within acceptable margin of error)" },
+				requiresCombatVerb = true,
+				combatPattern = "arcane",
+				phrases = { "(as the texts predict)", "(elementary, really)", "(pending peer review)", "(a footnote for the uninitiated)" },
+			},
+			manaFootnote = {
+				mode = "suffix",
+				sentenceTypes = { statement = true },
+				requiresCombatVerb = true,
+				combatPattern = "mana",
+				phrases = { "(a trivial expenditure)", "(within acceptable margin of error)" },
+			},
+			proposalLead = {
+				mode = "prefix",
+				sentenceTypes = { suggestive = true },
+				requiresCombatVerb = true,
+				combatPattern = "should",
+				phrases = { "Theoretically,", "In principle," },
 			},
 		},
 	},
