@@ -79,6 +79,14 @@ arrays, wired into the voice's `translate` function via an `elseif level == "...
   override ahead of the generated rule in the table passed to `E.Everyday`.
 
 
+## Voice types and testing (current)
+A user picks exactly ONE voice type (race, class or personality), plus an optional druid-form/Ghost Wolf
+toggle that applies on race or class only. Personalities replace the race/class voice and never layer
+(`ns.BaseVoice`, `ns.ClassVoice`, `ns.ActiveVoice` in `Data/Settings.lua`). Every voice is on V2.
+Run `tests/probes.lua <key> --flag-only` (10 categories incl. `sloppy` bad grammar) and `tests/shapecheck.lua`
+before committing. The engine protects links, colour codes, `{marks}`, times like `5pm`, `(..)`, `//..` and
+`<..>` text; a whole-remark `replace` intent keeps a typed trailing "?".
+
 ## V2 migration: `ns.RegisterVoiceV2` (Loom/Pipeline.lua)
 Most voices have been rewritten from the legacy `translate(s, level, ctx)` function style above
 onto `ns.RegisterVoiceV2({...})`, a declarative schema (syntax/phrases/semantics.verbs/

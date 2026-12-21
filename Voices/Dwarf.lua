@@ -108,7 +108,7 @@ ns.RegisterVoiceV2({
 			{ root = "jump", to = "hop", regular = true },
 			{ root = "move", to = "shift", regular = true },
 			{ root = "follow", to = "tag along with", obj = true, regular = true, forms = { s = "tags along with", ing = "taggin' along with", ed = "tagged along with" } },
-			{ root = "wait", to = "haud on", regular = true, sourceForms = { s = "waits", ing = "waiting", ed = "waited" }, forms = { s = "hauds on", ing = "haudin' on", ed = "held on" } },
+			{ root = "wait", to = "haud fast", regular = true, sourceForms = { s = "waits", ing = "waiting", ed = "waited" }, forms = { s = "hauds fast", ing = "waitin'", ed = "waited" } },
 			{ root = "stop", to = "pack it in", regular = true, forms = { s = "packs it in", ing = "packin' it in", ed = "packed it in" } },
 			{ root = "leave", to = "sling yer hook", sourceForms = { s = "leaves", ing = "leaving", ed = "left" }, forms = { s = "slings the hook", ing = "slingin' the hook", ed = "slung the hook" } },
 			{ root = "arrive", to = "turn up", regular = true, forms = { s = "turns up", ing = "turnin' up", ed = "turned up" } },
@@ -127,7 +127,7 @@ ns.RegisterVoiceV2({
 			-- combat
 			{ root = "fight", to = "scrap", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, regular = true },
 			{ root = "attack", to = "clobber", regular = true },
-			{ root = "kill", to = { light = "finish", heavy = "do in" }, forms = { s = { light = "finishes", heavy = "does in" }, ing = { light = "finishing", heavy = "doin' in" }, ed = { light = "finished", heavy = "did in" } }, regular = true },
+			{ root = "kill", to = "finish", forms = { s = "finishes", ing = "finishing", ed = "finished" }, regular = true },
 			{ root = "die", to = "perish", regular = true },
 			{ root = "block", to = "weather it", regular = true, forms = { s = "weathers it", ing = "weatherin' it", ed = "weathered it" } },
 			{ root = "dodge", to = "duck oot the way", regular = true, forms = { s = "ducks oot the way", ing = "duckin' oot the way", ed = "ducked oot the way" } },
@@ -231,7 +231,6 @@ ns.RegisterVoiceV2({
 			{ root = "roll", to = "roll", regular = true },
 			{ root = "queue", to = "get in line", regular = true, forms = { s = "gets in line", ing = "gettin' in line", ed = "got in line" } },
 			{ root = "whisper", to = "send a quiet word", regular = true, forms = { s = "sends a quiet word", ing = "sendin' a quiet word", ed = "sent a quiet word" } },
-			{ root = "watch", to = "keep an eye on", obj = true, regular = true, forms = { s = "keeps an eye on", ing = "keepin' an eye on", ed = "kept an eye on" } },
 			{ root = "interrupt", to = "cut them aff", regular = true, forms = { s = "cuts them aff", ing = "cuttin' them aff", ed = "cut them aff" } },
 			{ root = "count", to = "count it doon", regular = true, forms = { s = "counts it doon", ing = "countin' it doon", ed = "counted it doon" } },
 			{ root = "signal", to = "gie the word", regular = true, forms = { s = "gies the word", ing = "giein' the word", ed = "gave the word" } },
@@ -427,6 +426,7 @@ ns.RegisterVoiceV2({
 		-- PHRASES -- idioms and multi-word (or single standout noun) swaps.
 		-- ===================================================================
 		phrases = {
+			{ "go all in", "stake everything" },
 			{ "khaz'goroth", "Khaz'goroth" },
 			{ "ironforge", "Ironforge" },
 			{ "my friend", "me pal" },
@@ -590,6 +590,9 @@ ns.RegisterVoiceV2({
 			{ word = "check", to = "mind", notBefore = { "it", "this", "that" } },
 			{ word = "need", to = "need roll", before = { "it", "that", "this" } },
 			{ word = "need", to = "require", notBefore = { "it", "that", "this" } },
+			{ word = "pass", to = "pass", after = { "the", "a", "mountain" } },
+			{ word = "kill", to = "kill", after = { "the", "a", "that", "this", "my", "your" } },
+			{ word = "watch", to = "keep an eye on", before = { "the", "him", "her", "them", "it", "me", "us", "you", "my", "your", "his", "our", "that", "this" } },
 			{ word = "pass", to = "pass loot", before = { "it", "that", "on" } },
 			{ word = "pass", to = "go by", notBefore = { "it", "that", "on" } },
 			{ word = "focus", to = "focus target", before = { "it", "them", "target" } },
@@ -608,6 +611,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^I am not (.+)", replace = "Ah'm nae %1", minLevel = "heavy" },
 		{ pattern = "^I am (.+)", replace = "Ah'm %1", minLevel = "heavy" },
 		{ pattern = "^I will not (.+)", replace = "Ah'll nae %1", minLevel = "heavy" },
+		{ pattern = "^I will shield%-bearer it(.*)", replace = "I will be the shield-bearer%1" },
 		{ pattern = "^I will (.+)", replace = "Ah'll %1", minLevel = "heavy" },
 		{ pattern = "^I would (.+)", replace = "Ah'd %1", minLevel = "heavy" },
 		{ pattern = "^I have (.+)", replace = "Ah've %1", minLevel = "heavy" },
@@ -682,10 +686,7 @@ ns.RegisterVoiceV2({
 	cadence = {
 		stripSofteners = { "please", "kindly", "just" },
 		punctuation = {
-			collapseTo = "...",
-			fewerCommas = true,
 			stripTrailingFiller = { "you know%??$", "right%??$", "okay%??$" },
-			exclamationChance = 0.2,
 		},
 	},
 
@@ -760,7 +761,7 @@ ns.RegisterVoiceV2({
 			},
 			readyCheck = {
 				mode = "replace",
-				triggers = { "ready", "im ready", "i am ready", "ready check" },
+				triggers = { "im ready", "i am ready", "ready check" },
 				phrases = { "Ready as I'll ever be.", "Aye, primed and ready.", "Set tae go." },
 			},
 			notReady = {

@@ -3,7 +3,7 @@
 Tools are listed in `docs/TOOLS.md`; status in `docs/STATUS.md`.
 
 ## Batching and review
-- Run agents in pairs of 2 concurrent background agents, each scoped to exactly one voice file. Agents
+- Run 2 (at most 3) concurrent background agents, each scoped to exactly one voice file. Agents
   share one git working directory, so a broad revert by one can destroy a sibling's uncommitted work.
 - **Mandatory exit review before committing:** the orchestrator re-verifies independently (loadfile,
   selftest plus manual bare/pronoun/NP sentences, probes, full `tests/run.lua` + `tests/samples.lua`)
@@ -28,6 +28,22 @@ Tools are listed in `docs/TOOLS.md`; status in `docs/STATUS.md`.
   bird->fowl, child->youngling, church->chapel, student->pupil, teacher->tutor, my bad->my fault,
   angry->wrathful after articles, etc.
 - Tell agents not to edit Lexicon or test files; they report issues instead.
+- **MANDATORY for every agent, every batch, no exceptions: paste this block verbatim into every agent prompt** (omitting it is what makes agents stop and ask
+  the user for authorization; Aggressive did, and also ran `git stash`, which is forbidden):
+  > PRE-AUTHORIZED (never ask for permission for these): edit ONLY `Voices/<X>.lua`; run
+  > `lua5.1 -e "local f,e=loadfile('Voices/<X>.lua') print(f and 'OK' or e)"`, `lua5.1 tests/selftest.lua <key> [sentences]`,
+  > `lua5.1 tests/shapecheck.lua <key> [--flag-only]`, `lua5.1 tests/probes.lua <key> [category] [--flag-only]`,
+  > `lua5.1 tests/run.lua`, `lua5.1 tests/samples.lua`; and `git diff --stat -- Voices/<X>.lua` (path-scoped
+  > only). NEVER: `git stash/checkout/reset/add/commit`, bare `git status/diff`, scratch files (repo or `/tmp`),
+  > heredocs/inline scripts, pipes/redirects/`&&` chains/`cd`, package installs, or edits to any other file.
+  > If you need anything outside this list, do not ask; skip it and note it in your final report.
+  > Pass multiple sentences as arguments to ONE selftest command, never a loop; never survey outputs
+  > across voices (the cross-voice review is reserved until all voices are on V2).
+  Also send this block to any already-running agent via `write_agent` if it starts asking for permission.
+  Agent prompts must also state: probes run in full for the `sloppy` category too (bad grammar must not get
+  worse); a voice must never drop a negation ("dont"), turn a question into a statement, or alter links,
+  numbers, times, `(..)`/`//` out-of-character text or `<tags>` (the engine protects those; don't rewrite
+  around it in the voice); one voice file per agent; never edit `Lexicon/`, `Loom/` or `tests/`, report instead.
 - When agent behavior needs tightening, update this file.
 
 ## Voice-writing conventions

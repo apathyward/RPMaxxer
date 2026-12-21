@@ -151,11 +151,17 @@ Everything below this spec now lives in separate, labeled files — **read these
 | File | Contents |
 |---|---|
 | `docs/STATUS.md` | what is migrated, what's next, handoff notes, post-migration backlog |
-| `docs/PERSONALITIES.md` | the 7 new personality voices to build from scratch |
+| `docs/PERSONALITIES.md` | the 7 new personality voices (all built) |
 | `docs/PROCESS.md` | batching/review workflow, agent prompt rules, voice-writing conventions |
 | `docs/TOOLS.md` | standard test tools (selftest, shapecheck, probes, run, samples) |
 
 Full engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
+
+**Current state (supersedes the older notes below):** every voice (race, class, form, personality) is on V2 and the
+7 new personalities exist. The user picks exactly one of race/class/personality (radio buttons; personalities never
+layer). Probes (`tests/probes.lua`, 10 categories incl. `sloppy`) are done; the per-voice fix pass is partly done.
+Next: finish the fix pass, then expand every voice with more words, then ask the user for an in-game test. See
+`docs/STATUS.md`. Background agents: 2 (max 3) concurrent, rules in `docs/PROCESS.md`.
 
 <!-- legacy conventions follow; superseded by docs/PROCESS.md and docs/TOOLS.md -->
 ### Established process conventions (legacy copy)
@@ -183,7 +189,7 @@ Full engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
   dangling preposition when nothing follows the verb at all — see `Loom/context.md`'s "dangling
   trailing preposition" entry. Never set `obj = true` on an intransitive idiom that already reads
   fine bare (e.g. "wait"->"haud on").
-- **Standard probe tool: `tests/probes.lua <voicekey> [rp|social|slang|verbshape|traps|combat|group|world|edge] [--flag-only]`**
+- **Standard probe tool: `tests/probes.lua <voicekey> [rp|social|slang|verbshape|traps|combat|group|world|edge|sloppy] [--flag-only]`**
   — a categorized corpus of realistic roleplay/MMO chat (in-character speech, everyday replies,
   internet/gaming slang, one verb in bare/pronoun/NP/passive/past/-ing shapes, known word-sense and
   Lexicon-rename traps, punctuation/link/length edge cases) run through EVERY level the voice
@@ -193,8 +199,8 @@ Full engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
   shapecheck/selftest. When a new bug class is found, add a line to its category instead of
   inventing a one-off probe. Unchanged output is counted, not flagged (light is intentionally
   sparse), but a voice with a very high unchanged count deserves a flavor review.
-- **Probe/test quality pass (deferred):** once every voice (incl. the 7 new personalities) is on V2,
-  (1) improve `tests/probes.lua` itself — grow each category toward high-quality coverage and add
+- **Probe/test quality pass (probes DONE, per-voice fix pass in progress):** every voice is on V2; the probes were
+  improved (dialect-aware negation, protected tokens, a `sloppy` bad-grammar category). Original plan: (1) improve `tests/probes.lua` itself — grow each category toward high-quality coverage and add
   smarter flags (jargon mangled, objects dropped, meaning changed) — then (2) re-verify ALL voices
   against it. Do NOT re-verify finished voices before then. Shared-Lexicon fixes already made:
   melee/ranged left as jargon; "mount my/the.." -> "ride ..", "mount up" -> "saddle up",

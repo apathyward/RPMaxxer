@@ -77,3 +77,27 @@ calls, which is what makes it runnable under plain `lua5.1` outside the game (se
 Changes here affect every voice at once — prefer putting voice-specific wording in `Voices/` and
 only touch `Loom.lua` for genuinely shared mechanics (as with the `E.LowerFirst` helper, added once
 and reused by three voices that had copy-pasted the same buggy inline lowercasing).
+
+## Personality voices on the Pipeline (`meta.kind == "personality"`)
+A personality (Flirty, Aggressive, ...) is picked as the main voice and replaces race/class (the UI no longer
+layers it, so `.overlay` and `.everyday` are derived but currently unused; layering was designed as: a tone-only
+overlay on top of whatever race/class/form voice is actually selected (see `ns.RegisterVoice`'s
+`.everyday`/`.overlay` fields and `E.Speak` in `Loom.lua`)). `ns.RegisterVoiceV2` derives both of
+those automatically from the blueprint's `pragmatics.intents` when `meta.kind == "personality"` -
+no extra fields needed:
+- `.everyday` — every `mode == "replace"` intent's triggers/phrases, compiled the same whole-
+  clause-only way `E.Everyday` compiles a legacy voice's table, resolved at the voice's first
+  declared level (this lookup runs before the base voice's own level is known).
+- `.overlay` — runs only the cadence/pragmatics stage (punctuation shaping, cooldown-gated
+  prefix/suffix flavor lines) over text the base voice already translated; no vocabulary swap, so
+  it can never fight with the base voice's own word choices. Sentence-type-gated flavor lines
+  (the old hand-written `sentenceStyles`/opener arrays) are just `pragmatics.intents` entries with
+  `mode = "prefix"`/`"suffix"` and a `sentenceTypes` filter, same mechanism every other voice uses
+  for its own cooldown-gated flavor (see `Voices/Dwarf.lua`'s `flavorOpener`/`flavorCloser`).
+- A personality voice still needs `semantics.phrases` (and, rarely, `syntax`) for its own vocabulary
+  when picked as the *main* voice; that part works exactly like any other Pipeline voice.
+- Pick trigger words defensively: several are pre-renamed by the shared global lexicon before any
+  voice ever sees them (`Lexicon/Texting.lua`: hello/hi -> "greetings", hey/yo -> "ho", bye/goodbye
+  -> "farewell", yes -> "aye", sorry -> "my apologies", okay/ok -> "very well" ...) - list both the
+  raw and the post-lexicon canonical form as triggers, the same defensive convention already used
+  in `Voices/Dwarf.lua`/`Voices/Troll.lua`.

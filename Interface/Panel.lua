@@ -1,12 +1,13 @@
 -- Settings window: /rpmaxxer or the minimap bear.
--- Laid out as a left-hand navigation list with one page per section (General, Personality,
+-- Laid out as a left-hand navigation list with one page per section (General,
 -- Channels, Preview, Custom Words, Feedback) rather than two tall columns, so the window is
 -- narrower, shorter, and each section has room to breathe.
 local _, ns = ...
 local E = ns.Loom
 
 local panel
-local checks, raceDD, genderDD, levelDD, personalityDD, previewOut, numChecks
+local checks, raceDD, genderDD, levelDD, previewOut, numChecks
+local typeRadios = {}
 local customFrom, customTo, customCategoryDD, customStatus, customRows, customCategory = nil, nil, nil, nil, {}, "other"
 local pages, navButtons = {}, {}
 
@@ -24,24 +25,11 @@ local CONTENT_X = NAV_W + 36 -- left edge of page content, inside the frame
 
 local navList = {
   { key = "general", label = "General" },
-  { key = "personality", label = "Personality" },
   { key = "channels", label = "Channels" },
   { key = "preview", label = "Preview" },
   { key = "custom", label = "Custom Words" },
   { key = "feedback", label = "Feedback" },
 }
-
-local function raceChoices()
-  local list = { "auto" }
-  for _, k in ipairs(ns.ListedVoices()) do list[#list + 1] = k end
-  return list
-end
-
-local function voiceChoices()
-  local list = { "auto", "race" }
-  for _, k in ipairs(ns.ListedVoices()) do list[#list + 1] = k end
-  return list
-end
 
 local function voiceLabel(key)
   local v = ns.voices[key]
@@ -49,17 +37,38 @@ local function voiceLabel(key)
   return label .. (v.disclaimer and " (dramatic rewrite)" or "")
 end
 
-local function personalityChoices()
-  local list = { "none" }
-  for _, k in ipairs(ns.voiceOrder) do
-    if ns.voices[k].kind == "personality" then list[#list + 1] = k end
+local voiceTypes = {
+  { key = "race", label = "Race" },
+  { key = "class", label = "Class" },
+  { key = "personality", label = "Personality" },
+}
+
+-- Voices of one kind for the voice dropdown. Race and class lists start with "auto" (follow the
+-- character); personality has no auto, so it always names a real voice.
+local function voiceListFor(kind)
+  local list = kind ~= "personality" and { "auto" } or {}
+  for _, k in ipairs(ns.ListedVoices()) do
+    if ns.voices[k].kind == kind then list[#list + 1] = k end
   end
   return list
 end
 
-local function personalityLabel(key)
-  if key == "none" then return "None" end
+local function voiceChoicesForType()
+  return voiceListFor(ns.GetDB().voiceType)
+end
+
+local function pickLabel(kind, key)
+  if key == "auto" then
+    local v = kind == "class" and ns.ClassVoice() or ns.RaceVoice()
+    return "Auto (" .. (v and voiceLabel(v) or "none") .. ")"
+  end
   return voiceLabel(key)
+end
+
+local function voiceChoices()
+  local list = { "auto", "race" }
+  for _, k in ipairs(ns.ListedVoices()) do list[#list + 1] = k end
+  return list
 end
 
 local function voiceText(mode)
@@ -142,9 +151,12 @@ function ns.RefreshPanel()
     UIDropDownMenu_SetText(row.dd, voiceText(d.channelVoice[row.key] or "auto"))
   end
   for n = 1, 10 do numChecks[n]:SetChecked(d.channels["CHANNEL" .. n]) end
-  local label = d.race == "auto" and ("Auto (" .. (ns.RaceVoice() and voiceLabel(ns.RaceVoice()) or "none") .. ")")
-    or voiceLabel(d.race)
-  UIDropDownMenu_SetText(raceDD, label)
+  for _, t in ipairs(voiceTypes) do typeRadios[t.key]:SetChecked(d.voiceType == t.key) end
+  local pick = d[d.voiceType]
+  UIDropDownMenu_SetText(raceDD, pick == "none" and "Choose a personality" or pickLabel(d.voiceType, pick))
+  if checks.forms then
+    if d.voiceType == "personality" then checks.forms:Disable() else checks.forms:Enable() end
+  end
   UIDropDownMenu_SetText(genderDD, genderLabelFor(d.gender or "auto"))
   local lvl = ns.ActiveLevel(voice)
   local note = voice and ns.voices[voice].levelNotes and ns.voices[voice].levelNotes[lvl]
@@ -159,9 +171,6 @@ function ns.RefreshPanel()
     UIDropDownMenu_EnableDropDown(levelDD)
   else
     UIDropDownMenu_DisableDropDown(levelDD)
-  end
-  if personalityDD then
-    UIDropDownMenu_SetText(personalityDD, personalityLabel(d.personality))
   end
   updatePreview(panel.input:GetText())
   refreshCustomList()
@@ -199,13 +208,6 @@ local function dropdown(parent, x, y, width, items, labelFn, onSelect)
     end
   end)
   return dd
-end
-
--- Grows a FontString's point size by `delta` without changing its font face or flags; used to
--- make the Personality page's text a couple of points larger than the rest of the window.
-local function growFont(fs, delta)
-  local path, size, flags = fs:GetFont()
-  if path and size then fs:SetFont(path, size + delta, flags) end
 end
 
 -- One blank page frame, sized to the content area to the right of the nav list.
@@ -302,7 +304,6 @@ local function build()
   buildNav(f)
 
   pages.general = newPage(f)
-  pages.personality = newPage(f)
   pages.channels = newPage(f)
   pages.preview = newPage(f)
   pages.custom = newPage(f)
@@ -332,42 +333,40 @@ local function build()
 
   local raceLabel = gp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
   raceLabel:SetPoint("TOPLEFT", 6, afterToggles)
-  raceLabel:SetText("Race / accent")
-  raceDD = dropdown(gp, 4, afterToggles - 18, 330, raceChoices, function(k)
-    return k == "auto" and "Auto (druid form, else race)" or voiceLabel(k)
-  end, function(k) d.race = k; ns.RefreshPanel() end)
+  raceLabel:SetText("Voice - pick one: race, class or personality")
+  for i, t in ipairs(voiceTypes) do
+    local rb = CreateFrame("CheckButton", nil, gp, "UIRadioButtonTemplate")
+    rb:SetPoint("TOPLEFT", 6 + (i - 1) * 110, afterToggles - 20)
+    local fs = rb.text or rb.Text or rb:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    if not (rb.text or rb.Text) then fs:SetPoint("LEFT", rb, "RIGHT", 2, 0) end
+    fs:SetText(t.label)
+    rb:SetScript("OnClick", function()
+      d.voiceType = t.key
+      -- A personality always names a real voice, so give it one the first time it's chosen.
+      if t.key == "personality" and d.personality == "none" then
+        d.personality = voiceListFor("personality")[1] or "none"
+      end
+      ns.RefreshPanel()
+    end)
+    typeRadios[t.key] = rb
+  end
+  raceDD = dropdown(gp, 4, afterToggles - 50, 330, voiceChoicesForType, function(k)
+    return pickLabel(d.voiceType, k)
+  end, function(k) d[d.voiceType] = k; ns.RefreshPanel() end)
 
   local genderLabel = gp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  genderLabel:SetPoint("TOPLEFT", 6, afterToggles - 60)
+  genderLabel:SetPoint("TOPLEFT", 6, afterToggles - 94)
   genderLabel:SetText("Gender (for words like \"brother\"/\"sister\"/\"sibling\")")
-  genderDD = dropdown(gp, 4, afterToggles - 78, 330, function() return { "auto", "male", "female", "neutral" } end, genderLabelFor,
+  genderDD = dropdown(gp, 4, afterToggles - 112, 330, function() return { "auto", "male", "female", "neutral" } end, genderLabelFor,
     function(k) d.gender = k; ns.RefreshPanel() end)
 
   local levelLabel = gp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  levelLabel:SetPoint("TOPLEFT", 6, afterToggles - 120)
+  levelLabel:SetPoint("TOPLEFT", 6, afterToggles - 154)
   levelLabel:SetText("Accent level")
-  levelDD = dropdown(gp, 4, afterToggles - 138, 330, function()
+  levelDD = dropdown(gp, 4, afterToggles - 172, 330, function()
     local voice = ns.ActiveVoice()
     return voice and ns.voices[voice].levels or {}
   end, function(lvl) return lvl end, function(lvl) d.level = lvl; ns.RefreshPanel() end)
-
-  ---------------------------------------------------------------------------
-  -- Personality page: its own page now, with larger text (label, explainer and dropdown are
-  -- all +2pt over the rest of the window) since it has the whole page to itself.
-  ---------------------------------------------------------------------------
-  local pp = pages.personality
-  local personalityLabel2 = pp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  personalityLabel2:SetPoint("TOPLEFT", 4, -8)
-  personalityLabel2:SetText("Personality overlay")
-  growFont(personalityLabel2, 2)
-  local personalitySub = pp:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-  personalitySub:SetPoint("TOPLEFT", 4, -32)
-  personalitySub:SetText("Layers on top of the race/accent on the General page (openers, tone) without changing its words. Pick one directly there instead for a full personality voice.")
-  personalitySub:SetWidth(460)
-  personalitySub:SetJustifyH("LEFT")
-  growFont(personalitySub, 2)
-  personalityDD = dropdown(pp, 4, -92, 330, personalityChoices, personalityLabel,
-    function(k) d.personality = k; ns.RefreshPanel() end)
 
   ---------------------------------------------------------------------------
   -- Channels page: per-channel toggle + voice, and the numbered channels.

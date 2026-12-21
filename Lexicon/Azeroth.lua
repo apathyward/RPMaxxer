@@ -33,6 +33,10 @@ ns.AddLexicon({
   { "alts", "other heroes" }, { "alt", "other hero" }, { "noob", "greenhorn" }, { "noobs", "greenhorns" },
   { "newbie", "greenhorn" }, { "newbies", "greenhorns" }, { "scrub", "greenhorn" },
   { "tank", "shield-bearer" }, { "tanks", "shield-bearers" }, { "tanking", "shield-bearing" },
+  -- "tank" as a verb ("I will tank it", "can tank") stays as is; only the role noun is renamed.
+  { "will tank", "will tank" }, { "shall tank", "shall tank" }, { "can tank", "can tank" }, { "could tank", "could tank" },
+  { "would tank", "would tank" }, { "to tank", "to tank" }, { "i tank", "I tank" }, { "we tank", "we tank" },
+  { "you tank", "you tank" }, { "let me tank", "let me tank" }, { "ill tank", "I will tank" }, { "i'll tank", "I will tank" },
   { "healer", "mender" }, { "healers", "menders" }, { "healing", "mending" },
   { "dps", "damage dealers" }, { "dd", "damage dealer" }, { "caster", "spell-slinger" },
   { "pet", "companion" }, { "pets", "companions" },
