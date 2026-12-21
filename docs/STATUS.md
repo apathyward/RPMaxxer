@@ -11,11 +11,22 @@ Skyborne, Hunter, Paladin, Warrior, Rogue, Priest, Shaman, Mage, Warlock, DruidC
 Cat, Walrus, Bear, Chicken, GhostWolf (all 5 animal forms; form voices need only light grammar). All 7
 races' full-vocabulary audits complete.
 
-**Not yet migrated** (V1 style): personalities Flirty, Aggressive, Cutesy, Hype, Gloomy, Chaotic,
-Paranoid, Warm, Cold.
+**Done**: Flirty (migrated to V2 - see below for the engine piece this needed).
 
-**Order of remaining work:** the 9 V1 personalities -> the 7 new personalities
+**Not yet migrated** (V1 style): Aggressive, Cutesy, Hype, Gloomy, Chaotic, Paranoid, Warm, Cold.
+
+**Order of remaining work:** the remaining 8 V1 personalities -> the 7 new personalities
 (`docs/PERSONALITIES.md`) -> probe-quality pass + full re-verification -> backlog below.
+
+**Personality migration note (read before migrating the next one):** personality voices (unlike
+races/classes/forms) can also be *layered* as a tone-only overlay on top of whatever base voice is
+picked (`.everyday`/`.overlay` on the registered voice, consumed by `Loom.lua`'s `E.Speak`). This
+didn't exist on the Pipeline before Flirty; `Loom/Pipeline.lua`'s `ns.RegisterVoiceV2` now derives
+both automatically from `pragmatics.intents` whenever `meta.kind == "personality"` - see
+`Loom/context.md`'s "Personality voices on the Pipeline" section and `Voices/Flirty.lua` for the
+worked example (whole-clause `pragmatics.intents` entries replace the old `everyday` table +
+`E.Everyday`; sentence-type-gated `mode = "prefix"`/`"suffix"` intents replace the old hand-written
+`sentenceStyles`/opener arrays). No further engine changes should be needed for the rest.
 
 ## Handoff notes for a fresh session
 - Verify any uncommitted agent work with loadfile, shapecheck, selftest, probes, `tests/run.lua`,
