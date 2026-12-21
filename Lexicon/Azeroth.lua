@@ -13,7 +13,7 @@ ns.AddLexicon({
   { "dps is", "damage dealing is" }, { "dps are", "damage-dealers are" },
   { "congrats", "congratulations" }, { "my internet", "my connection to the ether" },
   { "the internet", "the ether" }, { "internet", "the ether" },
-  { "texting", "sending word to" }, { "dungeon", "deep delve" }, { "dungeons", "deep delves" },
+  { "texting", "sending word to", obj = true }, { "dungeon", "deep delve" }, { "dungeons", "deep delves" },
   -- the world itself ("game" is never "world": a game is a contest, a good game is a good fight)
   { "world of warcraft", "Azeroth" }, { "wow", { "by the spirits", "by the ancestors" } },
   { "in game", "in Azeroth" }, { "in-game", "in Azeroth" }, { "ingame", "in Azeroth" },

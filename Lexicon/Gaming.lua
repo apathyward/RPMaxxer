@@ -19,7 +19,7 @@ ns.AddLexicon({
   { "raider", "war-bander" }, { "guild", "company" }, { "guildie", "company-mate" },
   { "guildies", "company-mates" }, { "guildmate", "company-mate" }, { "gm", "company-master", chance = 0 },
   { "alt", "other hero" }, { "alts", "other heroes" }, { "twink", "gifted youth" },
-  { "newb", "greenhorn" }, { "noobs", "greenhorns" }, { "scrub", "greenhorn" }, { "carry", "bear the burden for" },
+  { "newb", "greenhorn" }, { "noobs", "greenhorns" }, { "scrub", "greenhorn" }, { "carry", "bear the burden for", obj = true },
   { "carried", "bore the burden" }, { "afk", "away from my post" },
   -- lag/laggy/lagging/laggin are handled once, consistently, in Lexicon/Azeroth.lua.
   { "ping", "delay" }, { "fps", "swiftness of sight" },

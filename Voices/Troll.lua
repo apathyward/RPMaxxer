@@ -192,15 +192,40 @@ ns.RegisterVoiceV2({
 			{ root = "win", to = "win", sourceForms = { s = "wins", ing = "winning", ed = "won" } },
 			{ root = "lose", to = "lose", sourceForms = { s = "loses", ing = "losing", ed = "lost" } },
 
-			-- healing / support
-			{ root = "heal", to = "heal", regular = true },
-			{ root = "cure", to = "cure", regular = true },
-			{ root = "bandage", to = "bandage", regular = true },
-			{ root = "protect", to = "protect", regular = true },
+			-- healing / support -- witch doctor's juju at "heavy" (mined Bwonsamdi/juju lore,
+			-- matches the voice's own "witch doctor" nickname for healer); plain at "light".
+			{ root = "heal", to = { light = "heal", heavy = "work juju on" }, obj = true, regular = true, forms = {
+				s = { light = "heals", heavy = "works juju on" },
+				ing = { light = "healing", heavy = "working juju on" },
+				ed = { light = "healed", heavy = "worked juju on" },
+			} },
+			{ root = "cure", to = { light = "cure", heavy = "clear da sickness out of" }, obj = true, regular = true, forms = {
+				s = { light = "cures", heavy = "clears da sickness out of" },
+				ing = { light = "curing", heavy = "clearing da sickness out of" },
+				ed = { light = "cured", heavy = "cleared da sickness out of" },
+			} },
+			{ root = "bandage", to = { light = "bandage", heavy = "layer juju leaves on" }, obj = true, regular = true, forms = {
+				s = { light = "bandages", heavy = "layers juju leaves on" },
+				ing = { light = "bandaging", heavy = "layering juju leaves on" },
+				ed = { light = "bandaged", heavy = "layered juju leaves on" },
+			} },
+			{ root = "protect", to = { light = "protect", heavy = "throw up juju wards for" }, obj = true, regular = true, forms = {
+				s = { light = "protects", heavy = "throws up juju wards for" },
+				ing = { light = "protecting", heavy = "throwing up juju wards for" },
+				ed = { light = "protected", heavy = "threw up juju wards for" },
+			} },
 			{ root = "rescue", to = "rescue", regular = true },
 			{ root = "save", to = "save", regular = true },
-			{ root = "comfort", to = "comfort", regular = true },
-			{ root = "calm", to = "calm", regular = true },
+			{ root = "comfort", to = { light = "comfort", heavy = "offer a soothing chant to" }, obj = true, regular = true, forms = {
+				s = { light = "comforts", heavy = "offers a soothing chant to" },
+				ing = { light = "comforting", heavy = "offering a soothing chant to" },
+				ed = { light = "comforted", heavy = "offered a soothing chant to" },
+			} },
+			{ root = "calm", to = { light = "calm", heavy = "sing a hush upon" }, obj = true, regular = true, forms = {
+				s = { light = "calms", heavy = "sings a hush upon" },
+				ing = { light = "calming", heavy = "singing a hush upon" },
+				ed = { light = "calmed", heavy = "sang a hush upon" },
+			} },
 			{ root = "rest", to = "rest", regular = true },
 
 			-- social
@@ -350,8 +375,8 @@ ns.RegisterVoiceV2({
 			great = "strong",
 			good = "good",
 			awesome = "powerful",
-			cool = "smooth",
-			nice = "smooth",
+			cool = "irie",
+			nice = "irie",
 			beautiful = "beautiful",
 			pretty = "pretty",
 			handsome = "handsome",
@@ -571,7 +596,6 @@ ns.RegisterVoiceV2({
 			{ "nice to meet you", { "good to know ya, mon", "irie, new friend", "glad to meet ya", "good ta see ya, mon", "welcome, mon" } },
 			{ "pleased to meet you", { "good to know ya, mon", "irie, new friend", "glad to meet ya", "good ta see ya, mon", "welcome, mon" } },
 			{ "my name is", { "dey call me", "name's", "mon, dey call me", "ya can call me", "I go by" } },
-			{ "cool", "smooth" },
 			{ "amazing", "powerful" },
 			{ "hurt", "wounded" },
 			{ "ghost", "spirit" },
