@@ -373,6 +373,85 @@ local function withTankFixes(rules)
 	return fixed
 end
 
+---------------------------------------------------------------------------
+-- Verbs that are also common nouns ("a drink", "the rest", "keep watch", "a break") are swapped
+-- by neighbour guards instead of plain verb rules, so the noun sense is never touched.
+---------------------------------------------------------------------------
+local EXTRA_GUARDS = {}
+local AFTER_BASE = { "will", "shall", "to", "can", "could", "should", "would", "must", "may", "might", "cannot", "not", "never", "let's", "please", "gonna", "i", "we", "you", "they", "me", "and", "then", "just", "also", "always", "really", "still", "who" }
+local AFTER_S = { "he", "she", "it", "who", "everyone", "nobody", "someone" }
+local AFTER_ING = { "is", "are", "was", "were", "am", "been", "being", "be", "keep", "keeps", "kept", "stop", "stops", "stopped", "start", "starts", "started", "still", "he", "she", "it", "we", "you", "they", "i", "me" }
+local AFTER_ED = { "i", "we", "you", "they", "he", "she", "it", "who", "has", "have", "had", "me", "also", "just", "already", "then" }
+local AFTER_MODAL = { "will", "shall", "to", "can", "could", "should", "would", "must", "may", "might", "cannot", "not", "gonna", "let's", "please" }
+
+local function perLevel(f)
+	local t = {}
+	for _, id in ipairs(LEVELS) do t[id] = f(id) end
+	return t
+end
+
+-- opts: src (irregular source forms), forms ({ s, ing, ed } level tables), before / notBefore,
+-- afterBase (replaces the default base-form context), noPast (skip the -ed form).
+local function verbGuards(root, to, opts)
+	opts = opts or {}
+	local changed = false
+	for _, id in ipairs(LEVELS) do if to[id] ~= root then changed = true end end
+	if not changed then return end
+	local src = opts.src or E.RegularVerbForms(root)
+	local dst = opts.forms or {}
+	local function form(kind)
+		return perLevel(function(id) return dst[kind] and dst[kind][id] or E.RegularVerbForms(to[id])[kind] end)
+	end
+	local specs = { { root, to, opts.afterBase or AFTER_BASE }, { src.s, form("s"), AFTER_S }, { src.ing, form("ing"), AFTER_ING } }
+	if not opts.noPast then specs[#specs + 1] = { src.ed, form("ed"), AFTER_ED } end
+	for _, sp in ipairs(specs) do
+		EXTRA_GUARDS[#EXTRA_GUARDS + 1] = { word = sp[1], to = sp[2], after = sp[3], before = opts.before, notBefore = opts.notBefore }
+	end
+end
+
+local function withExtraGuards(list)
+	for _, g in ipairs(EXTRA_GUARDS) do list[#list + 1] = g end
+	return list
+end
+
+local NEED_BEFORE = { "a", "an", "the", "some", "more", "your", "my", "his", "her", "their", "another", "two", "three", "one", "healing", "help", "heals", "mana", "food", "water", "rest", "gold", "coin", "aid", "support", "backup" }
+local TAKE_BEFORE = { "the", "them", "this", "that", "these", "those", "all" }
+local USE_BEFORE = { "the", "a", "an", "your", "my", "this", "that", "it", "them", "some", "his", "her", "all", "any", "these", "those" }
+local CALL_BEFORE = { "the", "a", "an", "them", "everyone", "all", "my", "your", "his", "her" }
+local LEAVE_BEFORE = { "now", "soon", "early", "here", "already", "and", "at", "for", "in", "tomorrow", "tonight", "today", "without", "before", "after", "when", "if", "first" }
+
+verbGuards("talk", L("talk", "talk", "converse", "speak", "speak"), { forms = { ed = L("talked", "talked", "conversed", "spoke", "spoke") } })
+verbGuards("chat", L("chat", "chat", "converse", "speak", "speak"), { forms = { ed = L("chatted", "chatted", "conversed", "spoke", "spoke") }, src = { s = "chats", ing = "chatting", ed = "chatted" } })
+verbGuards("rest", L("rest", "rest", "recuperate", "rest", "rest"))
+verbGuards("break", L("break", "break", "fracture", "break", "shatter"), { src = { s = "breaks", ing = "breaking", ed = "broke" }, forms = { ed = L("broke", "broke", "fractured", "broke", "shattered") } })
+verbGuards("repair", L("repair", "mend", "mend", "repair", "restore"))
+verbGuards("love", L("love", "love", "adore", "love", "love"))
+verbGuards("watch", L("watch", "watch", "observe", "watch", "observe"))
+verbGuards("drink", L("drink", "drink", "imbibe", "drink", "sip"), { src = { s = "drinks", ing = "drinking", ed = "drank" }, forms = { ed = L("drank", "drank", "imbibed", "drank", "sipped") } })
+verbGuards("fight", L("fight", "fight", "engage", "battle", "duel"), { src = { s = "fights", ing = "fighting", ed = "fought" }, forms = { ed = L("fought", "fought", "engaged", "battled", "dueled") } })
+verbGuards("hurry", L("hurry", "hurry", "make haste", "make haste", "make haste"), { forms = {
+	s = L("hurries", "hurries", "makes haste", "makes haste", "makes haste"),
+	ing = L("hurrying", "hurrying", "making haste", "making haste", "making haste"),
+	ed = L("hurried", "hurried", "made haste", "made haste", "made haste"),
+} })
+verbGuards("run", L("run", "run", "hasten", "march", "stride"), { src = { s = "runs", ing = "running", ed = "ran" }, notBefore = { "out", "into", "low", "dry", "through", "away", "off" }, forms = { ed = L("ran", "ran", "hastened", "marched", "strode") } })
+verbGuards("cast", L("cast", "cast", "weave", "channel", "unleash"), { afterBase = AFTER_MODAL, noPast = true })
+verbGuards("need", L("need", "need", "require", "require", "require"), { before = NEED_BEFORE })
+verbGuards("take", L("take", "take", "collect", "claim", "seize"), { src = { s = "takes", ing = "taking", ed = "took" }, before = TAKE_BEFORE, forms = { ed = L("took", "took", "collected", "claimed", "seized") } })
+verbGuards("use", L("use", "use", "employ", "employ", "employ"), { before = USE_BEFORE })
+verbGuards("call", L("call", "call", "summon", "summon", "summon"), { before = CALL_BEFORE })
+verbGuards("defeat", L("defeat", "defeat", "vanquish", "vanquish", "vanquish"))
+verbGuards("make", L("make", "make", "concoct", "craft", "craft"), { src = { s = "makes", ing = "making", ed = "made" }, before = { "potions", "potion", "food", "bandages", "bandage", "elixirs", "elixir", "poison", "poisons", "tonic", "tonics", "flasks" }, forms = { ed = L("made", "made", "concocted", "crafted", "crafted") } })
+verbGuards("leave", L("leave", "leave", "leave", "withdraw", "depart"), { src = { s = "leaves", ing = "leaving", ed = "left" }, before = LEAVE_BEFORE, forms = { ed = L("left", "left", "left", "withdrew", "departed") } })
+-- nouns sharing the word
+local DRINK_NOUN_AFTER = { "a", "the", "some", "my", "your", "another", "free", "cold", "good", "quick", "this", "that", "any", "no", "stiff", "hot", "one" }
+local DRINK_NOUNS_AFTER = { "the", "some", "my", "your", "free", "cold", "few", "more", "two", "three", "those", "these", "all", "any", "buy", "bring" }
+EXTRA_GUARDS[#EXTRA_GUARDS + 1] = { word = "drink", to = L("drink", "drink", "draught", "draught", "libation"), after = DRINK_NOUN_AFTER }
+EXTRA_GUARDS[#EXTRA_GUARDS + 1] = { word = "drinks", to = L("drinks", "drinks", "draughts", "draughts", "libations"), after = DRINK_NOUNS_AFTER }
+EXTRA_GUARDS[#EXTRA_GUARDS + 1] = { word = "fight", to = L("fight", "fight", "skirmish", "battle", "contest"), after = { "a", "the", "this", "that", "boss", "champion", "abomination", "dungeon", "crypt", "catacomb", "tomb", "big", "tough", "hard", "long", "good", "great", "final", "first", "next", "last", "another" } }
+EXTRA_GUARDS[#EXTRA_GUARDS + 1] = { word = "fights", to = L("fights", "fights", "skirmishes", "battles", "contests"), after = { "the", "some", "my", "your", "two", "three", "many", "more", "boss", "these", "those", "all" } }
+EXTRA_GUARDS[#EXTRA_GUARDS + 1] = { word = "hard", to = L("hard", "hard", "arduous", "arduous", "grueling"), after = { "is", "was", "are", "were", "be", "very", "too", "so", "quite", "pretty", "extremely", "not", "a", "it", "this", "that" } }
+
 local PHRASES = {
 	{ "you all", L({ "all of you", "you living", "the lot of you" }, "all you", "all of you, colleagues", "all of you, vessels", "all of you, mortals") },
 	{ "my name is", MY_NAME },
@@ -431,6 +510,80 @@ local PHRASES = {
 	{ "ha ha", L("heh heh", "heh", "a delighted cackle", "ha", "ha ha") },
 	{ "ha", L("heh", "heh", "heh", "ha", "ha") },
 	{ "see you later", L("until we meet again", "tk, later", "until our next consultation", "you will be called", "begone") },
+
+	-- groups and places (the Lexicon pre-renames group -> band, raid -> war party, quest -> task, house -> hut)
+	{ "bands", L("bands", "bands", "cohorts", "hosts", "legions") },
+	{ "band", L("band", "band", "cohort", "host", "legion") },
+	{ "band up", L("band up", "band up", "assemble", "assemble", "assemble") },
+	{ "party up", L("party up", "party up", "assemble", "assemble", "assemble") },
+	{ "parties", L("parties", "parties", "companies", "hosts", "retinues") },
+	{ "party", L("party", "party", "company", "host", "retinue") },
+	{ "war parties", L("war parties", "war parties", "expeditions", "legions", "legions") },
+	{ "war party", L("war party", "war party", "expedition", "legion", "legion") },
+	{ "tasks", L("tasks", "tasks", "assignments", "directives", "errands") },
+	{ "task", L("task", "task", "assignment", "directive", "errand") },
+	{ "dungeons", L("dungeons", "dungeons", "catacombs", "crypts", "tombs") },
+	{ "dungeon", L("dungeon", "dungeon", "catacomb", "crypt", "tomb") },
+	{ "guilds", L("guilds", "guilds", "societies", "hosts", "orders") },
+	{ "guild", L("guild", "guild", "society", "host", "order") },
+	{ "leaders", L("leaders", "leaders", "directors", "overseers", "masters") },
+	{ "leader", L("leader", "leader", "director", "overseer", "master") },
+	{ "players", L("players", "players", "patients", "vessels", "mortals") },
+	{ "player", L("player", "player", "patient", "vessel", "mortal") },
+	{ "pets", L("pets", "pets", "companions", "thralls", "minions") },
+	{ "pet", L("pet", "pet", "companion", "thrall", "minion") },
+	{ "swords", L("swords", "swords", "blades", "blades", "blades") },
+	{ "sword", L("sword", "sword", "blade", "blade", "blade") },
+	{ "armor", L("armor", "armor", "protective garb", "plating", "plate") },
+	{ "huts", L("crypts", "crypts", "dwellings", "hovels", "keeps") },
+	{ "hut", L("crypt", "crypt", "dwelling", "hovel", "keep") },
+	{ "kids", L("kids", "kids", "juveniles", "fledglings", "younglings") },
+	{ "kid", L("kid", "kid", "juvenile", "fledgling", "youngling") },
+	{ "younglings", L("younglings", "younglings", "juveniles", "fledglings", "younglings") },
+	{ "youngling", L("youngling", "youngling", "juvenile", "fledgling", "youngling") },
+
+	-- sayings the Lexicon pre-renames from texting shorthand
+	{ "by the ancestors", L("by my bones", "bones", "good heavens", "by the will", "by my own power") },
+	{ "great spirits", L("by my bones", "bones", "good heavens", "by the will", "by my own power") },
+	{ "what in the nether", L("what in the grave", "what the grave", "what in the blazes", "what in the void", "what in the void") },
+	{ "away from my post", L("away from my post", "away from post", "away from the laboratory", "away from my post", "away from my throne") },
+	{ "in the waking world", L("among the living", "among living", "among the living", "among the flesh", "among the mortals") },
+
+	{ "no good", "no good" },
+	{ "for good", "for good" },
+	{ "take it easy", "take it easy" },
+	{ "go easy", "go easy" },
+	{ "easy on", "easy on" },
+	{ "good night", "good night" },
+	{ "good morning", "good morning" },
+	{ "good evening", "good evening" },
+	{ "good afternoon", "good afternoon" },
+	{ "good day", "good day" },
+	{ "good game", "good game" },
+
+	-- verb collocations
+	{ "hurry up", L("hurry along", "hurry", "make haste", "make haste", "make haste") },
+	{ "run away", L("run away", "run away", "flee", "retreat", "flee") },
+	{ "running away", L("running away", "running away", "fleeing", "retreating", "fleeing") },
+	{ "ran away", L("ran away", "ran away", "fled", "retreated", "fled") },
+	{ "stay safe", L("keep safe", "stay safe", "remain unharmed", "remain intact", "remain unharmed") },
+	{ "stay alive", L("hold together", "stay alive", "remain among the living", "remain functional", "endure") },
+	{ "stay calm", L("keep calm", "stay calm", "remain calm", "remain calm", "remain calm") },
+	{ "stay away", L("keep away", "stay away", "keep away", "keep away", "keep away") },
+	{ "stay out", L("keep out", "stay out", "keep out", "keep out", "keep out") },
+	{ "stay put", L("hold fast", "stay put", "remain here", "remain here", "remain here") },
+	{ "find out", L("find out", "find out", "ascertain", "ascertain", "learn") },
+	{ "found out", L("found out", "found out", "ascertained", "ascertained", "learned") },
+	{ "finding out", L("finding out", "finding out", "ascertaining", "ascertaining", "learning") },
+	{ "look at", L("peer at", "look at", "observe", "regard", "behold") },
+	{ "looked at", L("peered at", "looked at", "observed", "regarded", "beheld") },
+	{ "looking at", L("peering at", "looking at", "observing", "regarding", "beholding") },
+	{ "look for", L("look for", "look for", "search for", "seek", "seek") },
+	{ "looking for", L("seeking", "seeking", "searching for", "seeking", "seeking") },
+	{ "looked for", L("sought", "sought", "searched for", "sought", "sought") },
+	{ "meet up", L("meet up", "meet up", "convene", "assemble", "convene") },
+	{ "a break", L("a break", "a break", "a respite", "a pause", "a respite") },
+	{ "a heal", L("a mend", "a mend", "a treatment", "a mending", "a restoration") },
 }
 for _, r in ipairs(restores) do PHRASES[#PHRASES + 1] = r end
 for _, r in ipairs(clausePhrases) do PHRASES[#PHRASES + 1] = r end
@@ -483,6 +636,7 @@ ns.RegisterVoiceV2({
 		modals = {},
 		negatives = {
 			["never"] = L("never", "never", "never", "never", "never"),
+			["not"] = L("not", "notk", "not", "not", "not"),
 			["nothing"] = L("nothing", "naught", "nothing", "nothing", "nothing"),
 		},
 		articles = {
@@ -512,7 +666,7 @@ ns.RegisterVoiceV2({
 			{ root = "want", to = L("want", "want", "desire", "require", "desire"), regular = true },
 			{ root = "climb", to = "climb", regular = true },
 			{ root = "jump", to = "jump", regular = true },
-			{ root = "move", to = L("move", "move", "move", "advance", "proceed"), regular = true },
+			{ root = "move", to = L("move", "move", "move", "advance", "move"), regular = true },
 			{ root = "follow", to = L("follow", "follow", "follow", "heed", "follow"), regular = true },
 			{ root = "wait", to = L("wait", "wait", "wait", "wait", "wait"), forms = {
 				s = L("waits", "waits", "waits", "waits", "waits"),
@@ -520,7 +674,11 @@ ns.RegisterVoiceV2({
 				ed = L("waited", "waited", "waited", "waited", "waited"),
 			} },
 			{ root = "stop", to = "stop", regular = true },
-			{ root = "leave", to = L("leave", "leave", "leave", "withdraw", "depart"), sourceForms = { s = "leaves", ing = "leaving", ed = "left" }, forms = { ed = L("left", "left", "left", "withdrew", "departed") } },
+			{ root = "stay", to = L("linger", "stay", "remain", "remain", "remain"), forms = {
+				s = L("lingers", "stays", "remains", "remains", "remains"),
+				ing = L("lingering", "staying", "remaining", "remaining", "remaining"),
+				ed = L("lingered", "stayed", "remained", "remained", "remained"),
+			} },
 			{ root = "arrive", to = "arrive", regular = true },
 			{ root = "return", to = "return", regular = true },
 			{ root = "enter", to = "enter", regular = true },
@@ -580,11 +738,8 @@ ns.RegisterVoiceV2({
 			{ root = "save", to = L("save", "save", "preserve", "spare", "spare"), regular = true },
 			{ root = "comfort", to = L("comfort", "comfort", "soothe", "comfort", "console"), regular = true },
 			{ root = "calm", to = L("calm", "calm", "sedate", "quiet", "calm"), regular = true },
-			{ root = "rest", to = L("rest", "rest", "recuperate", "rest", "rest"), regular = true },
 
 			-- social
-			{ root = "talk", to = L("talk", "talk", "converse", "speak", "speak"), regular = true },
-			{ root = "chat", to = L("chat", "chat", "converse", "speak", "speak"), regular = true },
 			{ root = "say", to = L("say", "say", "say", "state", "declare"), sourceForms = { s = "says", ing = "saying", ed = "said" }, forms = { ed = L("said", "said", "said", "stated", "declared") } },
 			{ root = "tell", to = L("tell", "tell", "inform", "inform", "inform"), sourceForms = { s = "tells", ing = "telling", ed = "told" }, forms = { ed = L("told", "told", "informed", "informed", "informed") } },
 			{ root = "ask", to = "ask", regular = true },
@@ -622,7 +777,6 @@ ns.RegisterVoiceV2({
 			{ root = "smith", to = "smith", regular = true },
 			{ root = "forge", to = "forge", regular = true },
 			{ root = "build", to = "build", sourceForms = { s = "builds", ing = "building", ed = "built" }, forms = { s = "builds", ing = "building", ed = "built" } },
-			{ root = "repair", to = L("repair", "mend", "mend", "repair", "restore"), regular = true },
 			{ root = "brew", to = L("brew", "brew", "distill", "brew", "brew"), regular = true },
 			{ root = "cook", to = L("cook", "cook", "prepare", "cook", "cook"), regular = true },
 			{ root = "scrounge", to = "scrounge", regular = true },
@@ -632,14 +786,13 @@ ns.RegisterVoiceV2({
 			{ root = "lift", to = "lift", regular = true },
 			{ root = "pay", to = "pay", sourceForms = { s = "pays", ing = "paying", ed = "paid" }, forms = { s = "pays", ing = "paying", ed = "paid" } },
 			{ root = "cheat", to = "cheat", regular = true },
-			{ root = "steal", to = "steal", sourceForms = { s = "steals", ing = "stealing", ed = "stole" }, forms = { s = "steals", ing = "stealing", ed = "stole" } },
+			{ root = "steal", to = L("steal", "steal", "pilfer", "claim", "pilfer"), sourceForms = { s = "steals", ing = "stealing", ed = "stole" }, forms = { ed = L("stole", "stole", "pilfered", "claimed", "pilfered") } },
 
 			-- dungeon / raid callouts ("pull"/"mark"/"focus"/"roll"/"queue" are guard words below)
 			{ root = "gather", to = "gather", regular = true },
 			{ root = "spread", to = "spread", regular = true },
 			{ root = "position", to = "position", regular = true },
 			{ root = "loot", to = "loot", regular = true },
-			{ root = "watch", to = L("watch", "watch", "observe", "watch", "observe"), regular = true },
 			{ root = "interrupt", to = "interrupt", regular = true },
 			{ root = "count", to = "count", regular = true },
 			{ root = "signal", to = "signal", regular = true },
@@ -651,14 +804,9 @@ ns.RegisterVoiceV2({
 			{ root = "understand", to = "understand", sourceForms = { s = "understands", ing = "understanding", ed = "understood" }, forms = { s = "understands", ing = "understanding", ed = "understood" } },
 			{ root = "learn", to = L("learn", "learn", "study", "learn", "learn"), regular = true },
 			{ root = "teach", to = "teach", sourceForms = { s = "teaches", ing = "teaching", ed = "taught" }, forms = { s = "teaches", ing = "teaching", ed = "taught" } },
-			{ root = "want", to = L("want", "want", "desire", "require", "desire"), regular = true },
-			{ root = "love", to = L("love", "love", "adore", "love", "love"), regular = true },
 			{ root = "hate", to = L("hate", "hate", "abhor", "despise", "despise"), regular = true },
-			{ root = "hope", to = L("hope", "hope", "hope", "anticipate", "hope"), regular = true },
 			{ root = "try", to = L("try", "try", "attempt", "attempt", "endeavor"), sourceForms = { s = "tries", ing = "trying", ed = "tried" }, regular = true },
 			{ root = "help", to = L("help", "help", "assist", "aid", "aid"), regular = true },
-			{ root = "work", to = L("work", "work", "work", "serve", "work"), regular = true },
-			{ root = "drink", to = L("drink", "drink", "imbibe", "drink", "sip"), sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, forms = { ed = L("drank", "drank", "imbibed", "drank", "sipped") } },
 			{ root = "eat", to = L("eat", "eat", "sample", "consume", "feast on"), obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = {
 				s = L("eats", "eats", "samples", "consumes", "feasts on"),
 				ing = L("eating", "eating", "sampling", "consuming", "feasting on"),
@@ -675,23 +823,20 @@ ns.RegisterVoiceV2({
 				ed = L("saw", "saw", "observed", "saw", "beheld"),
 			} },
 			{ root = "look", to = "look", regular = true },
-			{ root = "find", to = L("find", "find", "locate", "find", "discover"), sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { ed = L("found", "found", "located", "found", "discovered") } },
 			{ root = "start", to = "start", regular = true },
 			{ root = "finish", to = "finish", regular = true },
 			{ root = "worry", to = "worry", regular = true },
 			{ root = "decide", to = "decide", regular = true },
 			{ root = "plan", to = "plan", regular = true },
 			{ root = "change", to = "change", regular = true },
-			{ root = "break", to = L("break", "break", "fracture", "break", "shatter"), sourceForms = { s = "breaks", ing = "breaking", ed = "broke" }, forms = { ed = L("broke", "broke", "fractured", "broke", "shattered") } },
 			{ root = "fix", to = L("fix", "fix", "mend", "fix", "restore"), regular = true },
 			{ root = "open", to = "open", regular = true },
 			{ root = "close", to = "close", regular = true },
 			{ root = "push", to = "push", regular = true },
 			{ root = "hold", to = "hold", sourceForms = { s = "holds", ing = "holding", ed = "held" }, forms = { s = "holds", ing = "holding", ed = "held" } },
 			{ root = "pick", to = "pick", regular = true },
-			{ root = "give", to = "give", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "gives", ing = "giving", ed = "gave" } },
 			{ root = "take", to = "take", sourceForms = { s = "takes", ing = "taking", ed = "took" }, forms = { s = "takes", ing = "taking", ed = "took" } },
-			{ root = "bring", to = "bring", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "brings", ing = "bringing", ed = "brought" } },
+			{ root = "bring", to = L("bring", "bring", "bring", "fetch", "bring"), sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = L("brings", "brings", "brings", "fetches", "brings"), ing = L("bringing", "bringing", "bringing", "fetching", "bringing"), ed = L("brought", "brought", "brought", "fetched", "brought") } },
 			{ root = "send", to = "send", sourceForms = { s = "sends", ing = "sending", ed = "sent" }, forms = { s = "sends", ing = "sending", ed = "sent" } },
 			{ root = "listen", to = "listen", regular = true },
 			{ root = "read", to = "read", regular = true },
@@ -724,6 +869,9 @@ ns.RegisterVoiceV2({
 			{ root = "cheer", to = "cheer", regular = true },
 			{ root = "mourn", to = "mourn", regular = true },
 			{ root = "bless", to = L("bless", "bless", "bless", "bless", "bless"), regular = true },
+			{ root = "fear", to = L("fear", "fear", "dread", "dread", "dread"), regular = true },
+			{ root = "survive", to = L("survive", "survive", "endure", "endure", "endure"), regular = true },
+			{ root = "resurrect", to = L("resurrect", "resurrect", "reanimate", "raise", "raise"), regular = true },
 		},
 
 		-- ===================================================================
@@ -786,6 +934,15 @@ ns.RegisterVoiceV2({
 			careful = L("careful", "careful", "meticulous", "careful", "careful"),
 			sneaky = L("sneaky", "sneaky", "furtive", "sneaky", "cunning"),
 			ready = L("ready", "ready", "prepared", "prepared", "prepared"),
+			good = L("good", "good", "excellent", "acceptable", "worthy"),
+			bad = L("rotten", "rotten", "unfortunate", "flawed", "pitiful"),
+			big = L("big", "big", "sizable", "large", "grand"),
+			small = L("small", "small", "modest", "small", "meager"),
+			easy = L("easy", "easy", "elementary", "elementary", "effortless"),
+			wrathful = L("wrathful", "angry", "irritated", "wrathful", "wrathful"),
+			maybe = L("perhaps", "maybe", "perhaps", "possibly", "perhaps"),
+			nay = L("no", "no", "I think not", "no", "I think not"),
+			aye = L("yes", "yes", "yesss", "yes", "indeed"),
 			annoying = L("annoying", "annoying", "tiresome", "inefficient", "tiresome"),
 			soon = L("soon", "soon", "shortly", "soon", "presently"),
 			very = L("very", "", "most", "very", "most"),
@@ -809,7 +966,7 @@ ns.RegisterVoiceV2({
 		-- before, `before` = the word that follows. Guards are subject to the density budget and
 		-- can be skipped on short sentences, so the restores above are phrase swaps first.
 		-- ===================================================================
-		guards = {
+		guards = withExtraGuards({
 			-- Lexicon pre-renames: the verb sense reaches here as the renamed noun.
 			{ word = "steed", to = "mount", after = VERBAL },
 			{ word = "steed", to = "mount", before = { "up", "my", "your", "his", "her", "their", "our", "the", "a" }, notAfter = { "a", "an", "the", "my", "your", "his", "her", "their", "our", "this", "that", "noble", "fine", "swift", "trusty", "black", "pale", "bone" } },
@@ -835,7 +992,7 @@ ns.RegisterVoiceV2({
 			{ word = "kite", to = L("kite", "kite", "lead astray", "lead astray", "lead astray"), before = { "it", "them" } },
 			{ word = "wipe", to = L("wipe", "wipe", "wipe", "fall as one", "fall"), after = { "we", "that's", "thats" } },
 			{ word = "back", to = L("back", "back", "away", "back", "back"), after = { "get", "go", "come", "head", "turn", "step", "fall", "sit", "stand", "move", "pull" }, before = { "off", "away", "up", "down" } },
-		},
+		}),
 	},
 
 	-- ===================================================================
@@ -942,7 +1099,7 @@ ns.RegisterVoiceV2({
 			-- words the vowel squeeze would turn into a different real word, or that must stay legible
 			"you", "your", "yours", "would", "could", "should", "four", "hour", "hours",
 			"undead", "head", "read", "lead", "heal", "heals", "healed", "healer", "healers", "healing",
-			"fall", "falls", "mount", "mounted", "mounts", "loot", "park", "farm", "tk",
+			"fall", "falls", "mount", "mounted", "mounts", "loot", "park", "farm", "tk", "notk", "band", "bands",
 			"nobody", "nowhere", "none", "know", "tank", "tanks", "tanking", "boss", "bosses", "gold", "home",
 		},
 	},
