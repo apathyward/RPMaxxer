@@ -18,8 +18,8 @@ ns.RegisterVoiceV2({
 		allLower = false,
 		levelOrder = { "light", "heavy" },
 		levels = {
-			light = { densityCap = 0.30, randomFlavorChance = 0.03 },
-			heavy = { densityCap = 0.55, randomFlavorChance = 0.15 },
+			light = { densityCap = 0.30, randomFlavorChance = 0 },
+			heavy = { densityCap = 0.55, randomFlavorChance = 0.03 },
 		},
 	},
 
@@ -31,7 +31,7 @@ ns.RegisterVoiceV2({
 		pronouns = {},
 		auxiliaries = {},
 		modals = {
-			must = { light = "must", heavy = "must, in the Light's grace," },
+			must = "must",
 		},
 		negatives = {
 			["nobody"] = { light = "nobody", heavy = "not a soul" },
@@ -53,14 +53,14 @@ ns.RegisterVoiceV2({
 	semantics = {
 		verbs = {
 			-- movement
-			{ root = "go", to = { light = "go", heavy = "journey forth" }, sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = { light = "goes", heavy = "journeys forth" }, ing = { light = "going", heavy = "journeying forth" }, ed = { light = "went", heavy = "journeyed forth" } } },
+			{ root = "go", to = { light = "go", heavy = "journey" }, sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = { light = "goes", heavy = "journeys" }, ing = "going", ed = { light = "went", heavy = "journeyed" } } },
 			{ root = "walk", to = "walk", regular = true },
 			{ root = "run", to = "hasten", regular = true }, -- plain movement sense only; the ambiguous sense is handled by guards
 			{ root = "climb", to = "climb", regular = true },
 			{ root = "jump", to = "leap", regular = true, forms = { s = "leaps", ing = "leaping", ed = "leapt" } },
 			{ root = "move", to = "move", regular = true },
 			{ root = "follow", to = "walk with", regular = true, obj = true, forms = { s = "walks with", ing = "walking with", ed = "walked with" } },
-			{ root = "wait", to = "wait a moment", regular = true, forms = { s = "waits a moment", ing = "waiting a moment", ed = "waited a moment" } },
+			{ root = "wait", to = { light = "wait", heavy = "tarry" }, regular = true, forms = { s = { light = "waits", heavy = "tarries" }, ing = { light = "waiting", heavy = "tarrying" }, ed = { light = "waited", heavy = "tarried" } } },
 			{ root = "stop", to = "be still", regular = true, forms = { s = "is still", ing = "being still", ed = "was still" } },
 			{ root = "leave", to = "take my leave", sourceForms = { s = "leaves", ing = "leaving", ed = "left" }, forms = { s = "takes leave", ing = "taking leave", ed = "took leave" } },
 			{ root = "arrive", to = "arrive", regular = true },
@@ -79,9 +79,9 @@ ns.RegisterVoiceV2({
 			{ root = "kneel", to = "kneel in prayer", regular = true, forms = { s = "kneels in prayer", ing = "kneeling in prayer", ed = "knelt in prayer" } },
 
 			-- combat (sparing and softer than a warrior's -- shadow and defense, not glory in it)
-			{ root = "fight", to = "stand firm", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "stands firm", ing = "standing firm", ed = "stood firm" } },
+			{ root = "fight", to = "fight", sourceForms = { s = "fights", ing = "fighting", ed = "fought" } },
 			{ root = "attack", to = { light = "strike", heavy = "smite" }, regular = true, forms = { s = { light = "strikes", heavy = "smites" }, ing = { light = "striking", heavy = "smiting" }, ed = { light = "struck", heavy = "smote" } } },
-			{ root = "kill", to = "grant peace to", regular = true, obj = true, forms = { s = "grants peace to", ing = "granting peace to", ed = "granted peace to" } },
+			{ root = "kill", to = { light = "slay", heavy = "vanquish" }, obj = true, sourceForms = { s = "kills", ing = "killing", ed = "killed" }, forms = { s = { light = "slays", heavy = "vanquishes" }, ing = { light = "slaying", heavy = "vanquishing" }, ed = { light = "slew", heavy = "vanquished" } } },
 			{ root = "die", to = "fall", regular = true },
 			{ root = "block", to = "shield against", regular = true, obj = true, forms = { s = "shields against", ing = "shielding against", ed = "shielded against" } },
 			{ root = "dodge", to = "turn aside", regular = true, forms = { s = "turns aside", ing = "turning aside", ed = "turned aside" } },
@@ -115,7 +115,7 @@ ns.RegisterVoiceV2({
 			{ root = "trap", to = "trap", regular = true },
 
 			-- healing / support (the heart of this voice -- kept transitive-safe throughout)
-			{ root = "heal", to = "channel the Light into {obj}", obj = true, regular = true, forms = { s = "channels the Light into {obj}", ing = "channeling the Light into {obj}", ed = "channeled the Light into {obj}" } },
+			{ root = "heal", to = { light = "heal", heavy = "mend" }, regular = true, forms = { s = { light = "heals", heavy = "mends" }, ing = { light = "healing", heavy = "mending" }, ed = { light = "healed", heavy = "mended" } } },
 			{ root = "cure", to = "cleanse", regular = true },
 			{ root = "bandage", to = "tend to", regular = true, obj = true, forms = { s = "tends to", ing = "tending to", ed = "tended to" } },
 			{ root = "protect", to = "watch over", regular = true, forms = { s = "watches over", ing = "watching over", ed = "watched over" } },
@@ -156,7 +156,7 @@ ns.RegisterVoiceV2({
 			{ root = "cry", to = "weep", regular = true },
 			{ root = "smile", to = "smile", regular = true },
 			{ root = "greet", to = "offer a blessing to", regular = true, obj = true, forms = { s = "offers a blessing to", ing = "offering a blessing to", ed = "offered a blessing to" } },
-			{ root = "thank", to = "give thanks to", regular = true, obj = true, forms = { s = "gives thanks to", ing = "giving thanks to", ed = "gave thanks to" } },
+			{ root = "thank", to = "thank", regular = true },
 			{ root = "apologize", to = "ask forgiveness", regular = true, forms = { s = "asks forgiveness", ing = "asking forgiveness", ed = "asked forgiveness" } },
 			{ root = "warn", to = "give fair warning to", regular = true, obj = true, forms = { s = "gives fair warning to", ing = "giving fair warning to", ed = "gave fair warning to" } },
 			{ root = "agree", to = "stand in accord", regular = true, forms = { s = "stands in accord", ing = "standing in accord", ed = "stood in accord" } },
@@ -226,13 +226,13 @@ ns.RegisterVoiceV2({
 			{ root = "learn", to = "come to know", regular = true, forms = { s = "comes to know", ing = "coming to know", ed = "came to know" } },
 			{ root = "teach", to = "instruct", sourceForms = { s = "teaches", ing = "teaching", ed = "taught" }, regular = true },
 			{ root = "need", to = "need", regular = true },
-			{ root = "want", to = "wish for", regular = true, obj = true, forms = { s = "wishes for", ing = "wishing for", ed = "wished for" } },
+			{ root = "want", to = { light = "want", heavy = "desire" }, regular = true },
 			{ root = "like", to = "like", regular = true },
 			{ root = "love", to = "hold dear", regular = true, forms = { s = "holds dear", ing = "holding dear", ed = "held dear" } },
 			{ root = "hate", to = "cannot abide", regular = true, forms = { s = "cannot abide", ing = "cannot abide", ed = "could not abide" } },
 			{ root = "hope", to = "hope", regular = true },
 			{ root = "try", to = "make the attempt", sourceForms = { s = "tries", ing = "trying", ed = "tried" }, forms = { s = "makes the attempt", ing = "making the attempt", ed = "made the attempt" } },
-			{ root = "help", to = "lend aid to", regular = true, obj = true, forms = { s = "lends aid to", ing = "lending aid to", ed = "lent aid to" } },
+			{ root = "help", to = { light = "help", heavy = "aid" }, regular = true },
 			{ root = "work", to = "labor", regular = true },
 			{ root = "drink", to = "drink", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" } },
 			{ root = "eat", to = "take a meal", sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "takes a meal", ing = "taking a meal", ed = "took a meal" } },
@@ -240,7 +240,7 @@ ns.RegisterVoiceV2({
 			{ root = "dance", to = "dance", regular = true },
 			{ root = "sleep", to = "take my rest", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "takes rest", ing = "taking rest", ed = "took rest" } },
 			{ root = "wake", to = "rise", sourceForms = { s = "wakes", ing = "waking", ed = "woke" }, forms = { s = "rises", ing = "rising", ed = "rose" } },
-			{ root = "see", to = "behold", sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, forms = { s = "beholds", ing = "beholding", ed = "beheld" } },
+			{ root = "see", to = { light = "see", heavy = "behold" }, sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, forms = { s = { light = "sees", heavy = "beholds" }, ing = { light = "seeing", heavy = "beholding" }, ed = { light = "saw", heavy = "beheld" } } },
 			{ root = "look", to = "look", regular = true },
 			{ root = "find", to = "find", sourceForms = { s = "finds", ing = "finding", ed = "found" } },
 			{ root = "start", to = "begin", regular = true },
@@ -418,6 +418,16 @@ ns.RegisterVoiceV2({
 			content = "content",
 			grateful = "grateful",
 			compassionate = "compassionate",
+			nice = "kind",
+			awesome = "wondrous",
+			amazing = "wondrous",
+			wonderful = "wondrous",
+			scary = "fearsome",
+			injured = "wounded",
+			crazy = "troubled",
+			stupid = "unwise",
+			rude = "unkind",
+			fearless = "steadfast",
 			soothing = "soothing",
 		},
 
@@ -425,6 +435,35 @@ ns.RegisterVoiceV2({
 		-- PHRASES -- multi-word idioms, expressions, and Light-themed sayings.
 		-- ===================================================================
 		phrases = {
+			-- the shared Lexicon renders a raid/dungeon boss as "champion" and a tank as "shield-bearer"
+			-- before voice rules run
+			{ "champion", { light = "champion", heavy = "great adversary" } },
+			{ "champions", { light = "champions", heavy = "great adversaries" } },
+			{ "shield-bearer", { light = "shield-bearer", heavy = "stalwart guardian" } },
+			{ "shield-bearers", { light = "shield-bearers", heavy = "stalwart guardians" } },
+			{ "need help", "need aid" }, { "needs help", "needs aid" }, { "needed help", "needed aid" },
+			{ "for help", "for aid" }, { "the help", "the aid" }, { "your help", "your aid" },
+			{ "some help", "some aid" }, { "any help", "any aid" }, { "my help", "my aid" },
+			{ "see you later", "peace until we meet again" }, { "see you soon", "peace until we meet again" },
+			{ "see you", "peace be with you" }, { "see ya", "peace be with you" },
+			{ "a good fight", "a fine fight" }, { "the fight", "the fight" }, { "a fight", "a fight" },
+			{ "friend", { light = "friend", heavy = "kindred spirit" } },
+			{ "friends", { light = "friends", heavy = "kindred spirits" } },
+			{ "enemy", { light = "enemy", heavy = "adversary" } },
+			{ "enemies", { light = "enemies", heavy = "adversaries" } },
+			{ "weapon", { light = "weapon", heavy = "staff" } },
+			{ "weapons", { light = "weapons", heavy = "staves" } },
+			{ "battle", { light = "battle", heavy = "conflict" } },
+			{ "battles", { light = "battles", heavy = "conflicts" } },
+			{ "food", { light = "food", heavy = "sustenance" } },
+			{ "money", "coin" },
+			{ "group", { light = "group", heavy = "flock" } },
+			{ "groups", { light = "groups", heavy = "flocks" } },
+			{ "town", { light = "town", heavy = "settlement" } },
+			{ "towns", { light = "towns", heavy = "settlements" } },
+			{ "healer", { light = "healer", heavy = "mender" } },
+			{ "healers", { light = "healers", heavy = "menders" } },
+			{ "my fault", "my fault, forgive me" },
 			{ "good luck", "the Light's blessing" },
 			{ "bad luck", "the Light's trial" },
 			{ "low on health", "fading from the Light" },
@@ -562,8 +601,8 @@ ns.RegisterVoiceV2({
 			{ word = "run", to = "hasten", notBefore = { "the", "this", "that" } },
 			{ word = "pull", to = "draw their ire toward", before = { "the", "it", "them" } },
 			{ word = "pull", to = "haul", notBefore = { "the", "it", "them" } },
-			{ word = "tank", to = "endure", before = { "it", "this", "them" } },
-			{ word = "tank", to = "bear the weight of", notBefore = { "it", "this", "them" } },
+			{ word = "tank", to = "bear the weight of", before = { "it", "this", "them", "the", "that", "champion" } },
+			{ word = "tank", to = "stand as the shield", notBefore = { "it", "this", "them", "the", "that", "champion" } },
 			{ word = "roll", to = "cast lots", after = { "i'll", "we'll", "just" } },
 			{ word = "roll", to = "tumble", notAfter = { "i'll", "we'll", "just" } },
 			{ word = "drop", to = "yield", after = { "boss", "the" } },
@@ -580,8 +619,8 @@ ns.RegisterVoiceV2({
 			{ word = "mark", to = "take heed of", notBefore = { "it", "them", "the" } },
 			{ word = "check", to = "check", before = { "it", "this", "that" } },
 			{ word = "check", to = "mind", notBefore = { "it", "this", "that" } },
-			{ word = "need", to = "claim need", before = { "it", "that", "this" } },
-			{ word = "need", to = "require", notBefore = { "it", "that", "this" } },
+			{ word = "need", to = "need", before = { "it", "that", "this", "to" } },
+			{ word = "need", to = "require", notBefore = { "it", "that", "this", "to" } },
 			{ word = "pass", to = "pass on it", before = { "it", "that", "on" } },
 			{ word = "pass", to = "pass", before = { "the", "a", "this", "my", "your", "out", "up", "around", "me", "him", "her", "them", "us" } },
 			{ word = "pass", to = "pass", after = { "the", "a", "this", "that", "mountain", "narrow", "through", "over" } },
@@ -602,20 +641,19 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	syntax = {
 		{ pattern = "^I am going to (.+)", replace = "I shall %1", minLevel = "heavy", sentenceType = "statement" },
-		{ pattern = "^I am not (.+)", replace = "I am not, by the Light's grace, %1", minLevel = "heavy" },
-		{ pattern = "^I am (.+)", replace = "I am, by grace, %1", minLevel = "heavy" },
+		{ pattern = "^I am not (.+)", replace = "I am not, by the Light's grace, %1", minLevel = "heavy", chance = 0.15 },
+		{ pattern = "^I am (.+)", replace = "I am, by grace, %1", minLevel = "heavy", chance = 0.12 },
 		{ pattern = "^I will not (.+)", replace = "I shall not %1", minLevel = "heavy" },
 		{ pattern = "^I will (.+)", replace = "I shall %1", minLevel = "heavy" },
-		{ pattern = "^I would (.+)", replace = "I shall %1", minLevel = "heavy" },
 		{ pattern = "^I think (.+)", replace = "I sense %1", chance = 0.7 },
 		{ pattern = "^I guess (.+)", replace = "I sense %1", chance = 0.6 },
 		{ pattern = "^I suppose (.+)", replace = "I believe %1", chance = 0.5 },
-		{ pattern = "^I do not know (.+)", replace = "the Light has not shown me %1", minLevel = "heavy" },
+		{ pattern = "^I do not know (.+)", replace = "the Light has not shown me %1", minLevel = "heavy", chance = 0.4 },
 		{ pattern = "^please (.+)", replace = "%1, if you would allow it", sentenceType = "imperative", minLevel = "heavy", chance = 0.4 },
 		{ pattern = "^would you (.+)%?$", replace = "would you kindly %1?", sentenceType = "question", minLevel = "heavy" },
 		{ pattern = "^going to (.+)", replace = "shall %1", minLevel = "heavy" },
 		{ pattern = "^want to (.+)", replace = "wish to %1", minLevel = "heavy" },
-		{ pattern = "^do you know (.+)%?$", replace = "do you know %1, child?", sentenceType = "question", minLevel = "heavy" },
+		{ pattern = "^do you know (.+)%?$", replace = "do you know %1, child?", sentenceType = "question", minLevel = "heavy", chance = 0.3 },
 		{ pattern = "^do you want (.+)%?$", replace = "do you wish for %1?", sentenceType = "question", chance = 0.6 },
 		{ pattern = "^would you like (.+)%?$", replace = "would you wish for %1?", sentenceType = "question", chance = 0.6 },
 		{ pattern = "^can you (.+)%?$", replace = "can you %1?", sentenceType = "question" },
@@ -630,7 +668,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^maybe we should (.+)", replace = "perhaps we ought to %1", sentenceType = "suggestive", chance = 0.6 },
 		{ pattern = "^we should (.+)", replace = "we ought to %1", sentenceType = "suggestive", chance = 0.5 },
 		{ pattern = "^you should (.+)", replace = "you ought to %1", sentenceType = "suggestive", chance = 0.5 },
-		{ pattern = "^let's (.+)", replace = "let us %1, in the Light's peace", sentenceType = "suggestive", chance = 0.4 },
+		{ pattern = "^let's (.+)", replace = "let us %1, in the Light's peace", sentenceType = "suggestive", chance = 0.08 },
 		{ pattern = "^can you please (.+)%?$", replace = "would you kindly %1?", sentenceType = "question" },
 		{ pattern = "^go (.+)!$", replace = "onward, and %1!", sentenceType = "imperative", minLevel = "heavy", chance = 0.5 },
 		{ pattern = "^stop (.+)!$", replace = "hold, and %1!", sentenceType = "imperative", minLevel = "heavy", chance = 0.5 },
@@ -638,8 +676,8 @@ ns.RegisterVoiceV2({
 		{ pattern = "^watch out!?$", replace = "mind yourself!", sentenceType = "exclamation" },
 		{ pattern = "^if I (.+), then (.+)", replace = "if I %1, then %2", sentenceType = "statement" },
 		{ pattern = "^if you (.+), I will (.+)", replace = "if you %1, I shall %2", minLevel = "heavy" },
-		{ pattern = "^even if (.+)", replace = "even if %1, come what may", chance = 0.3 },
-		{ pattern = "^unless (.+)", replace = "unless %1, mind you", chance = 0.3 },
+		{ pattern = "^even if (.+)", replace = "even if %1, come what may", chance = 0.1 },
+		{ pattern = "^unless (.+)", replace = "unless %1, mind you", chance = 0.1 },
 		{ pattern = "^kind of (.+)", replace = "somewhat %1", minLevel = "heavy" },
 		{ pattern = "^sort of (.+)", replace = "somewhat %1", minLevel = "heavy" },
 		{ pattern = "^this is so (.+)", replace = "this is truly %1", minLevel = "heavy" },
@@ -654,7 +692,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^over there!?$", replace = "mark, over there!", sentenceType = "exclamation", minLevel = "heavy" },
 		{ pattern = "^heal me!?$", replace = "mend me, child!", sentenceType = "exclamation" },
 		{ pattern = "^save your cooldowns", replace = "hold your strength in reserve", minLevel = "heavy" },
-		{ pattern = "^we need a tank", replace = "we are in need of a shield-bearer", minLevel = "heavy" },
+		{ pattern = "^we need a shield%-bearer", replace = "we are in need of a shield-bearer", minLevel = "heavy" },
 		{ pattern = "^we need a healer", replace = "we are in need of mending", minLevel = "heavy" },
 		{ pattern = "^does anyone need (.+)%?$", replace = "does anyone need %1?", sentenceType = "question" },
 	},
@@ -673,8 +711,8 @@ ns.RegisterVoiceV2({
 	-- PRAGMATICS -- whole-remark replies and cooldown-gated flavor lines.
 	-- ===================================================================
 	pragmatics = {
-		cooldownMessages = 6,
-		cooldownSeconds = 60,
+		cooldownMessages = 15,
+		cooldownSeconds = 300,
 		intents = {
 			greeting = {
 				mode = "replace",
@@ -811,30 +849,14 @@ ns.RegisterVoiceV2({
 				triggers = { "ugh", "argh", "grr" },
 				phrases = { "Light grant me patience, ", "Peace, " },
 			},
-			-- Gentle questions, blessed exclamations, and counsel-style suggestions -- the old
-			-- voice's sentenceStyles leads/tails, now expressed as type-gated flavor intents.
-			questionLead = {
-				mode = "prefix",
-				sentenceTypes = { question = true },
-				phrases = { "Tell me,", "Speak, child," },
-			},
-			exclamationTail = {
+			-- Blessing only on exclamations that mention a fight (no stock openers or leads:
+			-- the voice comes from word choice, see docs/VOICE_THEMES.md rule 1).
+			exclaimTail = {
 				mode = "suffix",
 				sentenceTypes = { exclamation = true },
-				phrases = { "Blessed be.", "The Light provides." },
-			},
-			suggestiveLead = {
-				mode = "prefix",
-				sentenceTypes = { suggestive = true },
-				phrases = { "I counsel that we", "Let us, in peace," },
-			},
-			-- The old voice's occasional unconditional blessing tacked on at the end, now a
-			-- statement-type flavor intent (the only candidate for statements, so it always
-			-- wins the roll).
-			flavorOpener = {
-				mode = "prefix",
-				sentenceTypes = { statement = true },
-				phrases = { "By the Light,", "In peace,", "As the Light wills,", "By grace,", "The Light provides:", "As I have prayed," },
+				requiresCombatVerb = true,
+				combatPattern = "fight",
+				phrases = { "The Light be with us!", "Stand firm in the Light!", "May mercy guide us!" },
 			},
 		},
 	},
