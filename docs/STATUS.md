@@ -31,8 +31,13 @@ outputs: `docs/VOICE_EXAMPLES.md`. Shared-Lexicon fixes: "gg" -> "well fought", 
 "run/do a dungeon" -> "delve into", "run a raid" -> "lead", loot verb -> "plunder" (noun stays "spoils")
 (`Lexicon/Azeroth.lua`). Known remaining: Bear is cave-man speech (`tests/run.lua` requires it), Tauren
 "shield-bearer" verb line, fight->duel turns "well fought" into "well dueled", "an mighty" article.
-**Voice expansion (more nouns/verbs per voice) is DELAYED until the user says go.** The in-game test of
-the radio-button voice picker is still needed.
+**Voice expansion: DONE for all 39 voices** (more verbs, nouns, modifiers, phrases, collocation guards per
+voice, in the theme from `docs/VOICE_THEMES.md`; each verified with 0 probe flags, `tests/run.lua` and
+`tests/samples.lua` passing). Known remaining issues (shared Lexicon, not fixed): Lexicon emits "an mighty"/
+"an simple"/"an bone-tired" (voices patch it locally); "raid" -> "war-band"/"war party" reads oddly as a verb;
+"wtf" -> "What in the Nether" matches no intent; "carry" -> "bear the burden for"; "make sure" -> "make
+indeed"; "afk for a sec" doubles "for a moment"; Prophet/Veteran `go`/`wait` + pronoun shapecheck notes.
+The in-game test of the radio-button voice picker is still needed.
 
 **Order of remaining work (superseded by the redo note above):** the remaining 8 V1 personalities -> the 7 new personalities
 (`docs/PERSONALITIES.md`) -> probe-quality pass + full re-verification -> backlog below.
