@@ -119,7 +119,7 @@ local everyday = {
 	afk = { "stepping away, do not touch my bones", "away a moment" },
 	wp = { "well done, for the living", "well fought", "you did not die, impressive", "adequate" },
 	yw = { "think nothing of it", "the dead ask nothing" },
-	idk = { "i do not know", "the grave keeps its secrets" },
+	idk = { "i do not know", "the grave tells me nothing" },
 	agree = { "agreed", "the dead concur", "as do i" },
 	maybe = { "perhaps", "who can say" },
 	ofcourse = { "of course", "naturally" },
@@ -223,7 +223,7 @@ local everydayLich = {
 	afk = { "I am stepping away. Mortal matters can wait", "attend yourselves a moment. I shall return" },
 	wp = { "adequately done", "well fought, for a mortal", "passable, truly" },
 	yw = { "you are welcome, as expected", "of course I helped. I am magnificent" },
-	idk = { "even I do not trouble myself with that", "a trivial question, and still unanswered" },
+	idk = { "even I do not trouble myself with that", "a trivial question, and I have no answer" },
 	agree = { "naturally, I agree", "as I already knew", "correct, as ever" },
 	maybe = { "perhaps, if it amuses me", "I shall decide in time" },
 	ofcourse = { "as I would expect", "naturally, as always" },
@@ -304,7 +304,7 @@ end
 
 -- Voice-specific lines that must win over the generic everyday group for the same trigger.
 clause("whoAreYou", { "who are you" }, L(everyday.who, everyday.who, everyday.who, everydayScourge.who, { "who stands before me", "give me your name" }))
-clause("areWeReady", { "are we ready" }, L(everyday.ready, everyday.ready, everyday.ready, everydayScourge.ready, { "are you prepared to proceed", "is everything prepared" }))
+clause("areWeReady", { "are we ready" }, L({ "are the dead ready?", "are we prepared?" }, { "ready?", "we ready?" }, { "are we prepared?", "is everything in order?" }, { "are we prepared?" }, { "are you prepared to proceed?", "is everything prepared?" }))
 
 clause("greeting", { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, HELLO)
 clause("parting", { "goodbye", "bye", "farewell", "see you later", "see you", "see ya", "until next time", "until we speak again", "cya", "ttyl" }, BYE)
@@ -317,8 +317,17 @@ clause("howAreYouDoing", { "how are you doing", "how's it going", "how is it goi
 clause("howAreYou", { "how are you" }, HOWARE)
 clause("niceToMeet", { "nice to meet you", "pleased to meet you" }, NICE_MEET)
 
+-- Triggers the whole-remark reply would answer wrongly: "ready?" must stay a question and
+-- "why not" is not a plain "why".
+local SKIP_TRIGGERS = { ["ready"] = true, ["why not"] = true }
 for _, g in ipairs(E.EverydayGroups) do
-	if everyday[g[1]] then clause("everyday_" .. g[1], g[2], levelReplies(g[1])) end
+	if everyday[g[1]] then
+		local triggers = {}
+		for _, t in ipairs(g[2]) do
+			if not SKIP_TRIGGERS[t] then triggers[#triggers + 1] = t end
+		end
+		clause("everyday_" .. g[1], triggers, levelReplies(g[1]))
+	end
 end
 
 ---------------------------------------------------------------------------
@@ -326,7 +335,7 @@ end
 -- park->glade, carried->"bore the burden", mounted->astride before any voice rule runs, so the
 -- original sense is restored with deterministic phrase swaps (guards below back them up).
 ---------------------------------------------------------------------------
-local VERB_MARKERS = { "will", "shall", "can", "could", "should", "would", "must", "may", "might", "to", "us", "i", "we", "you", "they", "me", "please", "gonna", "not", "never" }
+local VERB_MARKERS = { "will", "shall", "can", "could", "should", "would", "must", "may", "might", "to", "us", "i", "we", "you", "they", "me", "please", "gonna", "not", "never", "cannot" }
 local DETERMINERS = { "a", "an", "the", "my", "our", "your", "his", "her", "their", "its", "this", "that" }
 local POSSESSIVES = { "his", "her", "my", "your", "their", "our", "its", "the" }
 local LOOT_VERB = L("loot", "loot", "harvest", "claim", "plunder")
@@ -352,9 +361,24 @@ restores[#restores + 1] = { "bore the burden", "carried" }
 local VERBAL = { "will", "shall", "to", "can", "could", "should", "would", "must", "may", "might", "let's", "us", "i", "we", "you", "they", "me", "please", "gonna", "not", "never" }
 local OBJECT_STARTS = { "the", "him", "her", "them", "me", "you", "us", "it", "a", "an", "this", "that", "my", "your", "his", "their", "our" }
 
+-- The shared Lexicon turns the verb "tank" into "shield-bearer"; "-" splits phrase tokens, so the
+-- restore is a syntax pattern keyed on the verb markers instead of a phrase swap.
+local function withTankFixes(rules)
+	local fixed = {}
+	for _, m in ipairs({ "will", "shall", "to", "can", "could", "should", "would", "must", "may", "might", "cannot", "not", "gonna", "let us", "me", "i", "we", "you", "they", "he", "she" }) do
+		local first, rest = m:sub(1, 1), m:sub(2)
+		fixed[#fixed + 1] = { pattern = "(%f[%a][" .. first:upper() .. first .. "]" .. rest .. ") shield%-bearer%f[%A]", replace = "%1 tank" }
+	end
+	for _, r in ipairs(rules) do fixed[#fixed + 1] = r end
+	return fixed
+end
+
 local PHRASES = {
 	{ "you all", L({ "all of you", "you living", "the lot of you" }, "all you", "all of you, colleagues", "all of you, vessels", "all of you, mortals") },
 	{ "my name is", MY_NAME },
+	{ "i am my apologies", L("I am sorry", "me sorry", "I am sorry", "we are sorry", "I am sorry") },
+	{ "me my apologies", "me sorry" },
+	{ "coin coin", "gold coin" },
 	{ "thank you", L("thank you", "thanks", "most kind", "thank you", "thank you") },
 	{ "no problem", L("no problem", "no problem", "no trouble at all", "no problem", "no problem") },
 	{ "good luck", L("may the shadow keep you", "good luck", "good fortune", "good luck", "good fortune") },
@@ -501,10 +525,10 @@ ns.RegisterVoiceV2({
 			-- combat
 			{ root = "attack", to = L("attack", "attack", "attack", "assail", "smite"), regular = true },
 			{ root = "kill", to = L("kill", "kill", "dispatch", "claim", "destroy"), regular = true },
-			{ root = "die", to = L("die", "drop", "expire", "fall silent", "perish"), forms = {
-				s = L("dies", "drops", "expires", "falls silent", "perishes"),
-				ing = L("dying", "dropping", "expiring", "falling silent", "perishing"),
-				ed = L("died", "dropped", "expired", "fell silent", "perished"),
+			{ root = "die", to = L("die", "die", "expire", "fall silent", "perish"), forms = {
+				s = L("dies", "dies", "expires", "falls silent", "perishes"),
+				ing = L("dying", "dying", "expiring", "falling silent", "perishing"),
+				ed = L("died", "died", "expired", "fell silent", "perished"),
 			} },
 			{ root = "block", to = "block", regular = true },
 			{ root = "dodge", to = "dodge", regular = true },
@@ -797,7 +821,7 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	-- SYNTAX -- clause / sentence-structure reshaping, gated per level with `only`.
 	-- ===================================================================
-	syntax = {
+	syntax = withTankFixes({
 		-- Gutterspeak: short and clipped, "I" is "me", no future/linking words.
 		{ pattern = "^[Ii] will not (.+)", replace = only("heavy", "me no %1") },
 		{ pattern = "^[Ii] will (.+)", replace = only("heavy", "me %1") },
@@ -846,7 +870,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^[Ww]e should (.+)", replace = only("scourge", "the will commands that we %1"), chance = 0.6 },
 		{ pattern = "^[Ll]et us (.+)", replace = only("scourge", "the will directs us to %1"), chance = 0.5 },
 		{ pattern = "^[Pp]lease (.+)", replace = only("scourge", "it is requested that you %1"), chance = 0.5 },
-		{ pattern = "^[Cc]an you (.+)%?$", replace = only("scourge", "state whether you can %1.") },
+		{ pattern = "^[Cc]an you (.+)%?$", replace = only("scourge", "state whether you can %1?") },
 
 		-- Lich: grandiose and condescending.
 		{ pattern = "^[Ii] think (.+)", replace = only("lich", "I know %1"), chance = 0.5 },
@@ -859,7 +883,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^[Cc]ould you (.+)%?$", replace = only("lich", "will you deign to %1?") },
 		{ pattern = "^[Ww]ill you (.+)%?$", replace = only("lich", "will you deign to %1?") },
 		{ pattern = "^[Pp]lease (.+)", replace = only("lich", "I require that you %1"), chance = 0.5 },
-	},
+	}),
 
 	-- ===================================================================
 	-- PHONOLOGY -- per-word sound shifts, first matching rule wins per word. Light and heavy
@@ -926,7 +950,7 @@ ns.RegisterVoiceV2({
 				sentenceTypes = { statement = true },
 				phrases = L(
 					{ "Nngh.", "Mmf.", "Hkk.", "Tss.", "Hmmf.", "Grrk.", "Nngh-nngh.", "Kkh." },
-					{ "*click*", "*clack*", "*clickety-clack*", "*tk-tk*", "*rattle*", "*clack-clack*" },
+					{ "*click*", "*clack*", "*clickety-clack*", "*tk-clack*", "*rattle*", "*clack-clack*" },
 					{ "How fascinating.", "For science.", "Marvelous.", "The Dark Lady watches.", "The possibilities are endless.", "Simply delightful work." },
 					{ "The will is one.", "Service is eternal.", "Flesh is temporary.", "So it is commanded." },
 					{ "I am magnificent after all.", "Such is the nature of the deathless.", "Mortality is such a limitation.", "I remain superior as ever." }),
@@ -934,7 +958,7 @@ ns.RegisterVoiceV2({
 			questionTail = {
 				mode = "suffix",
 				sentenceTypes = { question = true },
-				phrases = L({ "Nngh?" }, { "*tk-tk?*" }, { "Pray, do answer." }, { "Answer, vessel.", "Speak plainly." }, { "Answer, mortal." }),
+				phrases = L({ "Nngh?" }, { "*tk-clack?*" }, { "Pray, do answer." }, { "Answer, vessel.", "Speak plainly." }, { "Answer, mortal." }),
 			},
 			exclamationTail = {
 				mode = "suffix",
