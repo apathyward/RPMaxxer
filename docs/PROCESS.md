@@ -3,7 +3,7 @@
 Tools are listed in `docs/TOOLS.md`; status in `docs/STATUS.md`.
 
 ## Batching and review
-- Run agents in pairs of 2 concurrent background agents, each scoped to exactly one voice file. Agents
+- Run 2 (at most 3) concurrent background agents, each scoped to exactly one voice file. Agents
   share one git working directory, so a broad revert by one can destroy a sibling's uncommitted work.
 - **Mandatory exit review before committing:** the orchestrator re-verifies independently (loadfile,
   selftest plus manual bare/pronoun/NP sentences, probes, full `tests/run.lua` + `tests/samples.lua`)
@@ -40,6 +40,10 @@ Tools are listed in `docs/TOOLS.md`; status in `docs/STATUS.md`.
   > Pass multiple sentences as arguments to ONE selftest command, never a loop; never survey outputs
   > across voices (the cross-voice review is reserved until all voices are on V2).
   Also send this block to any already-running agent via `write_agent` if it starts asking for permission.
+  Agent prompts must also state: probes run in full for the `sloppy` category too (bad grammar must not get
+  worse); a voice must never drop a negation ("dont"), turn a question into a statement, or alter links,
+  numbers, times, `(..)`/`//` out-of-character text or `<tags>` (the engine protects those; don't rewrite
+  around it in the voice); one voice file per agent; never edit `Lexicon/`, `Loom/` or `tests/`, report instead.
 - When agent behavior needs tightening, update this file.
 
 ## Voice-writing conventions

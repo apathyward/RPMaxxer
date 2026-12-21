@@ -79,9 +79,10 @@ only touch `Loom.lua` for genuinely shared mechanics (as with the `E.LowerFirst`
 and reused by three voices that had copy-pasted the same buggy inline lowercasing).
 
 ## Personality voices on the Pipeline (`meta.kind == "personality"`)
-A personality (Flirty, Aggressive, ...) can be picked as the main voice OR layered as a tone-only
+A personality (Flirty, Aggressive, ...) is picked as the main voice and replaces race/class (the UI no longer
+layers it, so `.overlay` and `.everyday` are derived but currently unused; layering was designed as: a tone-only
 overlay on top of whatever race/class/form voice is actually selected (see `ns.RegisterVoice`'s
-`.everyday`/`.overlay` fields and `E.Speak` in `Loom.lua`). `ns.RegisterVoiceV2` derives both of
+`.everyday`/`.overlay` fields and `E.Speak` in `Loom.lua`)). `ns.RegisterVoiceV2` derives both of
 those automatically from the blueprint's `pragmatics.intents` when `meta.kind == "personality"` -
 no extra fields needed:
 - `.everyday` — every `mode == "replace"` intent's triggers/phrases, compiled the same whole-

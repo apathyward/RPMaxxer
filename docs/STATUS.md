@@ -56,15 +56,16 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
   "a/the/my farm" kept, "carried the.." kept; "pull the X" voice rules now end in a preposition.
 
 ## Post-migration backlog (do AFTER all voices are on V2, not before)
-1. Build the 7 new personalities and add their `.toc` lines.
-2. Probe-quality pass: DONE for the probes themselves (`tests/probes.lua` now has ~20 new probes per
-   category plus smarter flags: protected tokens, negation lost, question mark lost, mixed terminal
-   punctuation, far-shorter output, more mangled-jargon fragments). NOT yet done: fixing what it flags.
-   Baseline flag counts per voice (run `lua5.1 tests/probes.lua <key> --flag-only`): ~4-8 for most
-   personalities/classes (common causes: Lexicon "tank" -> "shield-bearer", "Ready?" losing its "?",
-   "go all in" dangling "in"); worst: Troll 73, Undead 60, Dwarf 56, Ghostwolf 29, Mage 29, Walrus 22,
-   Chicken 21, Bear 20. Fix pass is a separate step; the voice expansion (item 7) is delayed until the
-   user says go.
+1. Build the 7 new personalities and add their `.toc` lines. DONE.
+2. Probe-quality pass: probes DONE (`tests/probes.lua`: 10 categories incl. `sloppy` bad grammar, ~900 runs
+   per voice; flags: protected tokens, dialect-aware negation lost, "?" lost, mixed terminal punctuation,
+   far-shorter output, leaked tokens, space before punctuation). Fix pass DONE for Dwarf, Troll, Undead and
+   the shared engine/Lexicon (verb "tank", OOC `(..)`/`//`/`<..>` text, times like 5pm, "?" kept on
+   whole-remark replies, ".!" bug). Remaining flags per voice (`lua5.1 tests/probes.lua <key> --flag-only`):
+   Mage 28, Ghostwolf 27, Walrus 19, Chicken 16, Bear 15, Hunter 10, Orc 9, Warrior 9, Priest 8, Cold 7,
+   Gnome 7, Nightelf 7, Undead 7, Human 6, rest 0-4. Many are false positives (form-voice noise, "ok ok ok"
+   collapsing); real ones: Troll "nooooo dont do it" drops "dont", "were is the bank at" -> "Be be". Next:
+   one agent per voice with the worst counts (own file only), then expansion (item 7).
 3. Update `Voices/context.md` / `Loom/context.md` (still lists some voices as unmigrated; document
    `tests/probes.lua`, `tests/shapecheck.lua`, the allLower stash lowercase rule).
 4. Engine fixes noted by agents: `E.Speak` should lowercase allLower output AFTER restoring the stash
@@ -83,4 +84,4 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
    an in-game test: they will install the addon in World of Warcraft and run it to see how it
    functions live. Do not skip this hand-off; wait for their feedback before finishing.
 8. Final: full regression (`tests/run.lua`, `tests/samples.lua`, shapecheck over everything), then finish
-   PR #13 (check for a PR template first) and update docs/changelog.
+   PR #13/#14 (check for a PR template first) and update docs/changelog.

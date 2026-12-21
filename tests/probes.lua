@@ -524,9 +524,57 @@ local probes = {
     "heLLo ThErE",
     "I'M NOT KIDDING, DON'T TOUCH THAT.",
   },
+  sloppy = {
+    -- bad grammar, typos and missing punctuation: the engine must stay stable and not make it worse
+    "me and him goes to the inn",
+    "i dont no where he is at",
+    "we was gonna go but they wasnt there",
+    "she dont got no gold",
+    "u shud of told me sooner",
+    "their going to attack when your not looking",
+    "its a good deal if you can get it",
+    "who's sword is this, its not mine",
+    "i seen him run off with the loot",
+    "him and her has been fighting all day",
+    "dont go there it aint safe",
+    "cant wait to see u tmrw lol",
+    "gotta go brb",
+    "i dunno what ur talkin about",
+    "wat r u doin",
+    "i havent eaten nothing since yesterday",
+    "me no like this place",
+    "how come you didnt tell me",
+    "everybody are here now",
+    "less people came then I expected",
+    "he go to the market yesterday",
+    "I has the key, you has the map",
+    "pls heal me i am dying",
+    "omg that was soooo good",
+    "nooooo dont do it",
+    "helllooo is anyone thereee",
+    "thx for the help m8",
+    "idk wat to do now",
+    "lets go there tomorow, ok",
+    "i think we should of gone left",
+    "WHY WONT HE LISTEN TO ME",
+    "ya i know, i no, i no",
+    "were is the bank at",
+    "this is the best day ever!!!!",
+    "what??? really???",
+    "ok ok ok ok ok",
+    "the the quick quick fox",
+    "i i i dont know",
+    "he said she said they said",
+    "u comin or not",
+    "kk see ya",
+    "dont u dare touch that",
+    "whos there",
+    "cmon man, hurry up",
+    "dis is not gud",
+  },
 }
 
-local order = { "rp", "social", "slang", "verbshape", "traps", "combat", "group", "world", "edge" }
+local order = { "rp", "social", "slang", "verbshape", "traps", "combat", "group", "world", "edge", "sloppy" }
 
 local preps = { ["for"]=1, ["at"]=1, ["with"]=1, ["of"]=1, ["on"]=1, ["in"]=1, ["into"]=1, ["from"]=1, ["by"]=1, ["upon"]=1, ["about"]=1 } -- "to" excluded: "I didn't mean to." is valid
 local bad = { "steed my", "steed his", "the gather ", "a gather ", "astride his", "glade the", "glade my", "gathering the farm", "moonberry wine a ", "bore the burden the",
@@ -610,7 +658,7 @@ local function flags(out, line)
     if lw >= 4 and ow * 3 < lw then f[#f + 1] = "output far shorter than input (" .. ow .. " vs " .. lw .. " words) - content dropped?" end
   end
   for a, b in lower:gmatch("(%a+)%s+(%a+)") do
-    if a == b and #a > 1 then f[#f + 1] = "doubled word '" .. a .. "'" end
+    if a == b and #a > 1 and not (line and line:lower():find("(%a+)%s+%1")) then f[#f + 1] = "doubled word '" .. a .. "'" end
   end
   local last = lower:match("(%a+)[%.%!%?]*[\"']?%s*$")
   local inLast = line and line:lower():match("(%a+)[%.%!%?]*[\"']?%s*$")
@@ -619,6 +667,9 @@ local function flags(out, line)
     local w = lower:match(" a ([aeiou]%a*)")
     if w and not w:match("^u[nl]i") and not w:match("^one") and not w:match("^use") then f[#f + 1] = "'a " .. w .. "' should be 'an'" end
   end
+  if out:find("[%z\1\2]") or lower:find("%f[%w]nil%f[%W]") or out:find("%%%d") then f[#f + 1] = "leaked placeholder/internal token" end
+  if out:find("%s[,%.!%?;:]") and not (line or ""):find("%s[,%.!%?;:]") then f[#f + 1] = "space before punctuation" end
+  if out:find("(%a)%1%1%1%1") and not (line or ""):find("(%a)%1%1%1%1") then f[#f + 1] = "runaway repeated letters" end
   if lower:find("[%.%,][%.%,]") and not lower:find("%.%.%.") then f[#f + 1] = "double punctuation" end
   if lower:find("%.[%!%?]") or lower:find("[%!%?]%.") or lower:find("%,[%!%?%.]") then f[#f + 1] = "mixed terminal punctuation" end
   for _, s in ipairs(bad) do
