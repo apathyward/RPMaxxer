@@ -153,12 +153,41 @@ can get oriented in one read instead of re-deriving process from scratch.
 
 ### Migration status (V1 dictionary/translate() -> V2 `ns.RegisterVoiceV2` Loom Pipeline)
 Done (migrated + thematic-fluency audit complete, full vocabulary calibrated to lore personality):
-Dwarf*, Troll*, Tauren, Human, Gnome, NightElf, Orc, Skyborne, Hunter, Paladin, Warrior, Rogue,
-Priest, Shaman, Mage. (*mid-audit as of this writing — see batch status below.)
+Dwarf, Troll, Tauren, Human, Gnome, NightElf, Orc, Skyborne, Hunter, Paladin, Warrior, Rogue,
+Priest, Shaman, Mage, Warlock, DruidClass. (All 7 races' full-vocabulary audits complete.)
 
-Not yet migrated (still V1 dictionary style): Undead, Warlock, DruidClass, and the remaining 13
-voices (animal Forms: Bear/Cat/Walrus/Chicken/GhostWolf; Personalities: Flirty/Aggressive/Cutesy/
-Hype/Gloomy/Chaotic/Paranoid/Warm/Cold).
+Not yet migrated (still V1 dictionary style): Undead and the remaining 14 voices (animal Forms:
+Bear/Cat/Walrus/Chicken/GhostWolf; Personalities: Flirty/Aggressive/Cutesy/Hype/Gloomy/Chaotic/
+Paranoid/Warm/Cold). Next batch: Undead + Bear + Cat + Walrus + Chicken + GhostWolf.
+
+**Lesson (Warlock/DruidClass):** guards are subject to the per-sentence density budget and can be
+skipped on short sentences, so for Lexicon pre-rename restores (steed->mount, gather->farm,
+astride->mounted) add deterministic two-word `phrases` entries ("must steed"->"must mount",
+"the gather"->"the farm") in addition to guards.
+
+**Queued — new personality voices (no V1 file exists yet; must be created from scratch, not
+migrated)**, to be added to the migration batch queue after the existing unmigrated voices above
+are done, unless reprioritized:
+- **Gangster/rapper** — braggadocio, boastful, rhythmic slang register.
+- **Corporate** — board-meeting speak, buzzword-heavy, overly formal business jargon.
+- **Noble** — condescending, overly formal, aristocratic disdain.
+- **Prophet** — cryptic, mystic, speaks in omens/prophecies/metaphors.
+- **Veteran** — grizzled, short clipped sentences, world-weary, constantly compares the current
+  fight to past wars.
+- **Actor** — over-the-top theatrical, turns every minor trash pull into a five-act tragedy,
+  Shakespearean/archaic language, dramatic asides.
+- **Detached Scholar** — treats every situation as an experiment, makes clinical/academic
+  observations, analytical and emotionally detached register.
+
+Since these have no existing V1 file to mine for established personality/vocabulary, each one needs
+a full personality spec worked out (voice/tone, sample everyday replies, greetings, flavor
+flourishes) before it can be handed to a background agent to build as a new V2 voice directly —
+unlike the migration-from-V1 agents, there is no "read the old file" step, so the agent prompt must
+supply the full personality brief itself. Wiring a new personality voice in requires only: (1)
+create `Voices/<Name>.lua` with `ns.RegisterVoiceV2({ meta = { kind = "personality", ... } })`, (2)
+add one `Voices\<Name>.lua` line to `RPMaxxer.toc` — the personality dropdown in
+`Interface/Panel.lua` already iterates `ns.voices` dynamically by `kind == "personality"`, so no
+other code changes are needed.
 
 ### Established process conventions
 - **Batches of 6, run as 3 pairs of 2 concurrent background agents.** Each agent is scoped to exactly
@@ -192,9 +221,22 @@ Hype/Gloomy/Chaotic/Paranoid/Warm/Cold).
   use this and `tests/selftest.lua` instead of writing their own one-off throwaway test/check
   scripts, and must never create scratch/temp files anywhere (not in the repo, not in `/tmp`) to do
   this kind of verification — everything needed is printed straight to stdout by the two standard
-  tools. Some shapecheck flags are expected false positives for genuinely intransitive idioms (e.g.
-  "wait"->"haud on", "dismount"/"smith" not taking a person object) — use judgment, don't blindly
-  rewrite every flag.
+  tools. **This ban covers inline/heredoc scripts too, not just separate files** — an agent piping
+  a multi-line Lua snippet into `lua5.1` via `lua5.1 - <<EOF ... EOF` (e.g. to stub the WoW API
+  and walk a voice's compiled blueprint looking for collisions) is the same anti-pattern as writing
+  a `.lua` file to disk and must not happen either; it trips the platform's own "one-off checker
+  script conflicts with the standard-checks instruction" permission dialog and blocks the user for
+  no reason (caught live during the DruidClass migration). If `shapecheck.lua`+`selftest.lua`
+  genuinely can't answer a verification question an agent needs, the agent should say so in its
+  report rather than writing throwaway code to work around it. **This ban is only about
+  agent-written ad-hoc scripts** — it never applies to the repo's own existing standard test
+  runners, `tests/run.lua` and `tests/samples.lua` (the full-regression pair), which every agent
+  must still run as part of full verification alongside `shapecheck.lua`/`selftest.lua`; a
+  corrective message narrowing an agent to "only shapecheck+selftest" wording previously caused an
+  agent to needlessly ask permission to run `tests/run.lua` too — be explicit that the standard
+  runners are always allowed when writing or correcting a prompt. Some shapecheck flags are
+  expected false positives for genuinely intransitive idioms (e.g. "wait"->"haud on", "dismount"/"smith" not
+  taking a person object) — use judgment, don't blindly rewrite every flag.
 - **Every background-agent prompt must pre-authorize its expected actions up front** (running any
   `lua5.1` test command, editing its one assigned voice file, running git scoped to that file) so
   the agent never has to pause mid-task to ask the user for routine permission — that pausing is

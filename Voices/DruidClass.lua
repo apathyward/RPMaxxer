@@ -1,137 +1,905 @@
--- Druid (class voice): calm, nature-and-balance speech used while NOT shapeshifted.
--- This is distinct from the Bear/Cat/Walrus/Chicken form voices, which take over
--- automatically while shapeshifted (see Data/Settings.lua's ns.FormVoice()); this is the
--- druid's everyday, humanoid-form voice.
--- Normal: nature vocabulary. Thick: leans harder on growth/season imagery.
 local _, ns = ...
-local E = ns.Loom
 
--- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
--- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
-local everyday = {
-  _tails = { ", friend", ", as the wilds will it" },
-  yes = { "Yes", "Indeed", "Nature agrees" },
-  no = { "No", "Nature says no", "It is not so" },
-  ok = { "Very well", "As nature wills", "So be it" },
-  nice = { "Nature smiles on that", "Good, good", "Wild and wonderful", "Well grown" },
-  laugh = { "Ha", "*laughs like rustling leaves*", "Heh" },
-  careful = { "Careful", "Tread lightly", "Mind the wilds" },
-  behind = { "Behind you" },
-  heal = { "I need healing", "Mend me, the roots run thin", "Heal me, friend" },
-  mana = { "My mana runs low", "I must drink", "Low on mana" },
-  back = { "I have returned", "Back from the wilds" },
-  brb = { "Back shortly", "A moment with the trees" },
-  afk = { "Away a moment", "Wandering a moment" },
-  wp = { "Well done", "Nature is pleased", "Good growth" },
-  yw = { "You are welcome", "Nature provides" },
-  idk = { "I do not know", "The wilds have not told me" },
-  agree = { "Agreed", "Nature agrees", "Indeed, same" },
-  maybe = { "Perhaps", "As the seasons turn, perhaps" },
-  ofcourse = { "Of course", "Naturally" },
-  noway = { "Never", "Nature forbids it" },
-  really = { "Truly?", "Is that so?" },
-  wow = { "By the wilds", "Elune's light" },
-  damn = { "Thorns", "Blast", "Bah" },
-  ohno = { "Oh no", "Nature protect us" },
-  stop = { "Hold", "Stop, be still" },
-  go = { "Let us go", "Come, friends", "Onward, like the wind" },
-  attack = { "Attack", "Let the wilds take them", "Strike" },
-  run = { "Fall back", "Retreat", "Run, like the deer" },
-  whatever = { "As nature wills", "It matters little" },
-  friend = { "friend", "brother", "sister" },
-  friends = { "friends", "everyone" },
-  please = { "Please", "I ask you, friend" },
-  wait = { "Wait", "A moment", "Patience, like the oak" },
-  help = { "Help", "Aid me", "I need aid" },
-  ready = { "Ready", "Rooted and ready", "I am ready" },
-  where = { "Where are you?", "Where has everyone gone?" },
-  follow = { "Follow me", "Walk the wild path with me" },
-  omw = { "On my way", "I come" },
-  inc = { "Incoming", "They come" },
-  sorry = { "Forgive me", "I am sorry", "My apologies" },
-  wb = { "Welcome back", "You return, good" },
-  welcome = { "Welcome", "Nature welcomes you" },
-  goodluck = { "Nature guide you", "Good fortune" },
-  gtg = { "I must go", "The wilds call me" },
-  fight = { "To battle", "Let the wilds loose" },
-  why = { "Why?", "Why, friend?", "For what reason?" },
-  what = { "What is it?", "What has happened?", "What stirs?" },
-  howlong = { "How long?", "How many turnings of the moon?" },
-  who = { "Who walks there?", "Who is that?" },
-  anyone = { "Is anyone there?", "Anyone? The wilds are quiet" },
-}
--- Greetings and partings in this voice's own idiom. They go first in the table so they win
--- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "Nature's greetings", "Well met", "The grove welcomes you", "Peace of the wilds to you", "The wild turns its eye to you", "Peace among the roots" }
-local greetBye = { "Grow well", "Walk gently", "The wilds keep you", "May your roots run deep" }
-local greetMorning, greetEvening, greetNight = { "Good morning. The grove stirs", "Good morning. The dew still clings to the leaves" }, { "Good evening. The wilds settle", "Good evening. The canopy settles" }, { "Good night. Sleep beneath the stars", "Rest in the grove's shade", "Good night. The owls keep their watch" }
-local greetWhatNews = { "what does the wild tell you", "what troubles the grove", "speak, what do you need", "what stirs in you", "what is it", "what does the grove ask of you", "tell me what stirs" }
-local normal = E.Compile(E.Everyday(everyday, {
-  { "you all", { "all of you", "friends" } }, -- yall / y'all / you guys arrive here as "you all"
-  { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
-  { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
-  { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
-  { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
-  { "hello there", "Nature's greetings" }, { "hello", "Nature's greetings" }, { "hi", "Well met" },
-  { "greetings", "Nature's greetings" }, { "goodbye", "Grow well" }, { "farewell", "Grow well" }, { "bye", "Grow well" },
-  { "how are you", { "rooted and well", "growing steady", "in balance with the wild", "well, and you", "at peace with the seasons" } },
-  { "how are you today", { "rooted and well today", "growing steady today", "in balance with the wild today", "well today, and you", "at peace with the seasons today" } },
-  { "how are you doing", { "rooted and well", "growing steady", "in balance with the wild", "well, and you", "at peace with the seasons" } },
-  { "how's it going", { "rooted and well", "growing steady", "in balance with the wild", "well, and you", "at peace with the seasons" } },
-  { "what's up", { "what does the wild tell you", "what troubles the grove", "speak, what do you need", "what stirs in you", "what is it" } },
-  { "what is up", { "what does the wild tell you", "what troubles the grove", "speak, what do you need", "what stirs in you", "what is it" } },
-  { "nice to meet you", { "the grove welcomes you", "well met, under the old trees", "glad our roots crossed", "welcome, kin of the wild", "a fine new growth, this" } },
-  { "pleased to meet you", { "the grove welcomes you", "well met, under the old trees", "glad our roots crossed", "welcome, kin of the wild", "a fine new growth, this" } },
-  { "my name is", { "the grove knows me as", "I am called", "my name, among the trees, is", "I go by", "call me" } },
-  { "yes", "aye" }, { "aye", "aye" }, { "ok", "the grove agrees" }, { "okay", "the grove agrees" },
-  { "very well", "the grove agrees" }, { "alright", "the grove agrees" }, { "all right", "the grove agrees" },
-  { "sure", "aye" }, { "indeed", "aye" }, { "no", "the balance forbids it" },
-  { "thank you", "the grove thanks you" }, { "thanks", "the grove thanks you" },
-  { "sorry", "my apologies, kin" }, { "my apologies", "my apologies, kin" },
-  { "good luck", "may you grow strong" }, { "see you later", "until our roots cross again" },
-  { "wow", "how the wild surprises" }, { "ha", "heh" }, { "ha ha", "heh heh" }, { "heh", "heh" },
-  { "friend", "kin of the wild" }, { "friends", "kin of the wild" }, { "enemy", "the blighted" }, { "enemies", "the blighted" },
-  { "everyone", "all the grove" }, { "people", "kin" }, { "home", "the grove" }, { "house", "the grove" },
-  { "fast", "swift as the wind through leaves" }, { "quickly", "swift as the wind through leaves" },
-  { "run", "race the wind" }, { "fight", "defend the balance" }, { "kill", "fell" },
-  { "angry", "stormy" }, { "mad", "stormy" }, { "happy", "in full bloom" }, { "tired", "wilted" }, { "weary", "wilted" },
-  { "gold", "offerings" }, { "money", "offerings" }, { "hurry", "swiftly, kin" }, { "afraid", "unsettled" }, { "scared", "unsettled" },
-  { "danger", "peril" }, { "forest", "deep wood" }, { "season", "turning" },
-}))
+-- Druid (class voice, out of form), rewritten on the declarative Pipeline engine (see
+-- Loom/Pipeline.lua). Mined from the old hand-written DruidClass.lua: calm, rooted speech full of
+-- grove/season/growth/balance imagery for the druid while NOT shapeshifted. Distinct from the
+-- Bear/Cat/Walrus/Chicken form voices, which take over automatically while shapeshifted (see
+-- Data/Settings.lua's ns.FormVoice()). Light is gentle nature vocabulary; heavy leans harder on
+-- growth/season imagery and elder-counsel grammar ("I shall", "the wild tells me"), and
+-- sometimes prefaces a line with "As the Druids of the Claw teach,". No sound-shift (same design
+-- as Mage/Priest/Paladin): the accent is carried by vocabulary and register.
+--
+-- Shared-Lexicon pre-renames (Lexicon/Azeroth.lua, Gaming.lua, Life.lua) run BEFORE this voice's
+-- rules, so the guards below watch the RENAMED word and restore the plain one where the plain
+-- sense was meant: farm->gather ("a farm"), mount->steed ("I will mount"), loot->spoils
+-- ("I will loot"), park->glade ("I will park"), carried->"bore the burden".
 
-local thick = E.Compile({
-  { "i am", "I am, as the seasons turn," }, { "i will", "I shall" }, { "i think", "the wild tells me" },
-  { "please", "if the balance allows" }, { "going to", "shall" }, { "want to", "wish to" },
-})
+local VERBAL = { "will", "shall", "to", "can", "could", "should", "would", "must", "may", "might", "i", "we", "you", "they", "let's", "let", "please", "then", "just", "not", "and", "gonna" }
+local DETERMINERS = { "a", "an", "the", "my", "our", "your", "his", "her", "their", "this", "that", "another", "no", "some", "one" }
+local OBJECT_STARTS = { "it", "them", "him", "her", "me", "us", "you", "the", "this", "that", "these", "those", "my", "your", "our", "his", "their", "a", "an", "some", "more", "all", "any", "every" }
 
-local preface = { "As the Druids of the Claw teach,", "As the seasons turn,", "The Wilds remember:", "The grove bears witness:" }
+ns.RegisterVoiceV2({
+	meta = {
+		id = "druidclass",
+		label = "Druid (out of form)",
+		kind = "class",
+		raceTokens = {},
+		allLower = false,
+		levelOrder = { "light", "heavy" },
+		levels = {
+			light = { densityCap = 0.35, randomFlavorChance = 0.03 },
+			heavy = { densityCap = 0.55, randomFlavorChance = 0.15 },
+		},
+	},
 
--- Calm and rooted: questions asked gently, exclamations in wonder, suggestions as counsel.
-local sentenceStyles = {
-  question = { lead = { "Tell me, kin,", "The grove asks:" }, chance = 0.25 },
-  exclamation = { tail = { "The wild rejoices!", "How the seasons turn!" }, chance = 0.2 },
-  suggestive = { lead = { "I counsel that we", "Let the grove guide: we should" }, chance = 0.25 },
-}
+	-- ===================================================================
+	-- MORPHOLOGY -- function words. Grammar stays calm and proper; heavy is the elder-counsel
+	-- register ("will" -> "shall", "should" -> "ought to").
+	-- ===================================================================
+	morphology = {
+		pronouns = {},
+		auxiliaries = {},
+		modals = {
+			will = { light = "will", heavy = "shall" },
+			should = { light = "should", heavy = "ought to" },
+		},
+		negatives = {
+			["nobody"] = { light = "nobody", heavy = "no soul" },
+			["nothing"] = { light = "nothing", heavy = "nothing at all" },
+		},
+		articles = {},
+		prepositions = {},
+		determiners = {},
+	},
 
-local genderSwaps = {
-  female = { brother = "sister" },
-  male = { sister = "brother" },
-}
+	-- ===================================================================
+	-- SEMANTICS: VERBS -- movement, combat, healing, social, trade, callouts, cognition.
+	-- Roots that double as common nouns (leave/leaves, plant, root, bloom, branch, heal, guard,
+	-- wound, wave, work, plan, drink, trade, build, charge, move, hunt...) are intentionally
+	-- NOT here; they are handled only by `semantics.guards` (or left alone) so a noun like
+	-- "the leaves" or "a heal" is never swapped as a verb.
+	-- ===================================================================
+	semantics = {
+		verbs = {
+			-- movement
+			{ root = "go", to = "wander", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "wanders", ing = "wandering", ed = "wandered" } },
+			{ root = "come", to = "draw near", sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = "draws near", ing = "drawing near", ed = "drew near" } },
+			{ root = "walk", to = "tread", forms = { s = "treads", ing = "treading", ed = "trod" } },
+			{ root = "climb", to = "scale", regular = true },
+			{ root = "jump", to = "leap", regular = true },
+			{ root = "follow", to = "trail", regular = true },
+			{ root = "wait", to = "abide", regular = true },
+			{ root = "stop", to = "hold still", forms = { s = "holds still", ing = "holding still", ed = "held still" } },
+			{ root = "arrive", to = "reach the grove", forms = { s = "reaches the grove", ing = "reaching the grove", ed = "reached the grove" } },
+			{ root = "return", to = "wend back", forms = { s = "wends back", ing = "wending back", ed = "wended back" } },
+			{ root = "enter", to = "step within", forms = { s = "steps within", ing = "stepping within", ed = "stepped within" } },
+			{ root = "hide", to = "go to ground", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "goes to ground", ing = "going to ground", ed = "went to ground" } },
+			{ root = "sneak", to = "tread softly", forms = { s = "treads softly", ing = "treading softly", ed = "trod softly" } },
+			{ root = "dismount", to = "step down", forms = { s = "steps down", ing = "stepping down", ed = "stepped down" } },
+			{ root = "swim", to = "wade", sourceForms = { s = "swims", ing = "swimming", ed = "swam" }, forms = { s = "wades", ing = "wading", ed = "waded" } },
+			{ root = "fly", to = "take wing", sourceForms = { s = "flies", ing = "flying", ed = "flew" }, forms = { s = "takes wing", ing = "taking wing", ed = "took wing" } },
+			{ root = "lead", to = "guide", sourceForms = { s = "leads", ing = "leading", ed = "led" }, forms = { s = "guides", ing = "guiding", ed = "guided" } },
+			{ root = "travel", to = "journey", regular = true },
+			{ root = "wander", to = "roam", regular = true },
+			{ root = "escape", to = "slip away from", obj = true, forms = { s = "slips away from", ing = "slipping away from", ed = "slipped away from" } },
+			{ root = "teleport", to = "step through the green paths", forms = { s = "steps through the green paths", ing = "stepping through the green paths", ed = "stepped through the green paths" } },
 
-ns.RegisterVoice({
-  key = "druidclass", label = "Druid (out of form)", kind = "class", raceTokens = {}, levels = { "light", "heavy" },
-  translate = function(text, level, ctx)
-    local kind = E.SentenceType(text)
-    local s = E.Apply(text, E.Uncontract)
-    s = E.Apply(s, normal)
-    s = E.Apply(s, E.Nicknames("druidclass"))
-    if level == "heavy" then s = E.Apply(s, thick) end
-    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-    s = E.Tidy(s)
-    if ctx.extras and math.random() < (level == "heavy" and 0.15 or 0.03) then
-      s = E.Pick(preface) .. " " .. E.LowerFirst(s)
-    end
-    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
-    return s
-  end,
+			-- combat
+			{ root = "attack", to = "strike", regular = true },
+			{ root = "kill", to = "fell", regular = true },
+			{ root = "die", to = "return to the soil", forms = { s = "returns to the soil", ing = "returning to the soil", ed = "returned to the soil" } },
+			{ root = "dodge", to = "slip aside", forms = { s = "slips aside", ing = "slipping aside", ed = "slipped aside" } },
+			{ root = "retreat", to = "fall back", forms = { s = "falls back", ing = "falling back", ed = "fell back" } },
+			{ root = "defend", to = "shield", regular = true },
+			{ root = "protect", to = "shelter", regular = true },
+			{ root = "shoot", to = "loose an arrow at", obj = true, sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses an arrow at", ing = "loosing an arrow at", ed = "loosed an arrow at" } },
+			{ root = "throw", to = "hurl", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, forms = { s = "hurls", ing = "hurling", ed = "hurled" } },
+			{ root = "hit", to = "strike", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, forms = { s = "strikes", ing = "striking", ed = "struck" } },
+			{ root = "smash", to = "shatter", regular = true },
+			{ root = "crush", to = "crush", regular = true },
+			{ root = "chop", to = "cleave", sourceForms = { s = "chops", ing = "chopping", ed = "chopped" }, forms = { s = "cleaves", ing = "cleaving", ed = "cleaved" } },
+			{ root = "stab", to = "pierce", sourceForms = { s = "stabs", ing = "stabbing", ed = "stabbed" }, forms = { s = "pierces", ing = "piercing", ed = "pierced" } },
+			{ root = "silence", to = "quiet", regular = true },
+			{ root = "weaken", to = "wither", regular = true },
+			{ root = "explode", to = "burst", regular = true },
+			{ root = "ambush", to = "spring upon", obj = true, forms = { s = "springs upon", ing = "springing upon", ed = "sprang upon" } },
+			{ root = "surrender", to = "yield", regular = true },
+			{ root = "win", to = "prevail", sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "prevails", ing = "prevailing", ed = "prevailed" } },
+			{ root = "burn", to = "scorch", sourceForms = { s = "burns", ing = "burning", ed = "burned" }, forms = { s = "scorches", ing = "scorching", ed = "scorched" } },
+			{ root = "poison", to = "blight", regular = true },
+			{ root = "slay", to = "lay low", sourceForms = { s = "slays", ing = "slaying", ed = "slew" }, forms = { s = "lays low", ing = "laying low", ed = "laid low" } },
+			{ root = "summon", to = "call forth", forms = { s = "calls forth", ing = "calling forth", ed = "called forth" } },
+			{ root = "cast", to = "weave", sourceForms = { s = "casts", ing = "casting", ed = "cast" }, forms = { s = "weaves", ing = "weaving", ed = "wove" } },
+			{ root = "taunt", to = "draw the eye of", obj = true, forms = { s = "draws the eye of", ing = "drawing the eye of", ed = "drew the eye of" } },
+			{ root = "dispel", to = "unravel", regular = true },
+			{ root = "stun", to = "entrance", regular = true },
+			{ root = "kick", to = "rake", regular = true },
+
+			-- healing / support
+			{ root = "cure", to = "cleanse", regular = true },
+			{ root = "bandage", to = "bind the wounds of", obj = true, forms = { s = "binds the wounds of", ing = "binding the wounds of", ed = "bound the wounds of" } },
+			{ root = "revive", to = "rekindle", regular = true },
+			{ root = "resurrect", to = "call back from the soil", forms = { s = "calls back from the soil", ing = "calling back from the soil", ed = "called back from the soil" } },
+			{ root = "rescue", to = "deliver", regular = true },
+			{ root = "comfort", to = "console", regular = true },
+			{ root = "recover", to = "mend", regular = true },
+			{ root = "strengthen", to = "fortify", forms = { s = "fortifies", ing = "fortifying", ed = "fortified" } },
+			{ root = "cleanse", to = "purify", forms = { s = "purifies", ing = "purifying", ed = "purified" } },
+			{ root = "nourish", to = "nourish", regular = true },
+			{ root = "feed", to = "nourish", sourceForms = { s = "feeds", ing = "feeding", ed = "fed" }, forms = { s = "nourishes", ing = "nourishing", ed = "nourished" } },
+			{ root = "pray", to = "commune with the wild", forms = { s = "communes with the wild", ing = "communing with the wild", ed = "communed with the wild" } },
+			{ root = "soothe", to = "soothe", regular = true },
+			{ root = "calm", to = "calm", forms = { s = "soothes", ing = "soothing", ed = "soothed" } },
+
+			-- social
+			{ root = "talk", to = "speak", regular = true },
+			{ root = "chat", to = "speak", sourceForms = { s = "chats", ing = "chatting", ed = "chatted" }, forms = { s = "speaks", ing = "speaking", ed = "spoke" } },
+			{ root = "shout", to = "call out", forms = { s = "calls out", ing = "calling out", ed = "called out" } },
+			{ root = "yell", to = "call out", forms = { s = "calls out", ing = "calling out", ed = "called out" } },
+			{ root = "whisper", to = "murmur", regular = true },
+			{ root = "laugh", to = "chuckle", regular = true },
+			{ root = "cry", to = "weep", sourceForms = { s = "cries", ing = "crying", ed = "cried" }, forms = { s = "weeps", ing = "weeping", ed = "wept" } },
+			{ root = "apologize", to = "ask forgiveness", forms = { s = "asks forgiveness", ing = "asking forgiveness", ed = "asked forgiveness" } },
+			{ root = "warn", to = "forewarn", regular = true },
+			{ root = "agree", to = "walk the same path", forms = { s = "walks the same path", ing = "walking the same path", ed = "walked the same path" } },
+			{ root = "disagree", to = "see it otherwise", forms = { s = "sees it otherwise", ing = "seeing it otherwise", ed = "saw it otherwise" } },
+			{ root = "argue", to = "dispute", regular = true },
+			{ root = "joke", to = "jest", regular = true },
+			{ root = "promise", to = "swear", regular = true },
+			{ root = "complain", to = "grumble", regular = true },
+			{ root = "invite", to = "bid welcome to", obj = true, forms = { s = "bids welcome to", ing = "bidding welcome to", ed = "bade welcome to" } },
+			{ root = "hug", to = "embrace", sourceForms = { s = "hugs", ing = "hugging", ed = "hugged" }, forms = { s = "embraces", ing = "embracing", ed = "embraced" } },
+			{ root = "remember", to = "recall", regular = true },
+			{ root = "forget", to = "lose sight of", obj = true, sourceForms = { s = "forgets", ing = "forgetting", ed = "forgot" }, forms = { s = "loses sight of", ing = "losing sight of", ed = "lost sight of" } },
+			{ root = "respect", to = "honor", regular = true },
+			{ root = "forgive", to = "pardon", sourceForms = { s = "forgives", ing = "forgiving", ed = "forgave" }, forms = { s = "pardons", ing = "pardoning", ed = "pardoned" } },
+			{ root = "listen", to = "hearken", regular = true },
+			{ root = "advise", to = "counsel", regular = true },
+			{ root = "celebrate", to = "rejoice", regular = true },
+			{ root = "mourn", to = "grieve", regular = true },
+			{ root = "dance", to = "sway", regular = true },
+			{ root = "greet", to = "bid welcome to", obj = true, forms = { s = "bids welcome to", ing = "bidding welcome to", ed = "bade welcome to" } },
+			{ root = "thank", to = "give thanks to", obj = true, forms = { s = "gives thanks to", ing = "giving thanks to", ed = "gave thanks to" } },
+
+			-- trade / crafting
+			{ root = "buy", to = "trade for", obj = true, sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "trades for", ing = "trading for", ed = "traded for" } },
+			{ root = "sell", to = "trade away", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "trades away", ing = "trading away", ed = "traded away" } },
+			{ root = "barter", to = "barter", regular = true },
+			{ root = "collect", to = "forage", regular = true },
+			{ root = "harvest", to = "reap", regular = true },
+			{ root = "carry", to = "bear", sourceForms = { s = "carries", ing = "carrying", ed = "carried" }, forms = { s = "bears", ing = "bearing", ed = "bore" } },
+			{ root = "drag", to = "haul", sourceForms = { s = "drags", ing = "dragging", ed = "dragged" }, forms = { s = "hauls", ing = "hauling", ed = "hauled" } },
+			{ root = "pay", to = "offer payment to", obj = true, sourceForms = { s = "pays", ing = "paying", ed = "paid" }, forms = { s = "offers payment to", ing = "offering payment to", ed = "offered payment to" } },
+			{ root = "cheat", to = "deceive", regular = true },
+			{ root = "steal", to = "pilfer", sourceForms = { s = "steals", ing = "stealing", ed = "stole" }, forms = { s = "pilfers", ing = "pilfering", ed = "pilfered" } },
+			{ root = "craft", to = "fashion", regular = true },
+			{ root = "brew", to = "steep", regular = true },
+			{ root = "forage", to = "forage", regular = true },
+			{ root = "sow", to = "sow", regular = true },
+			{ root = "prune", to = "prune", regular = true },
+			{ root = "water", to = "water", regular = true },
+
+			-- dungeon / raid callouts
+			{ root = "position", to = "take position", forms = { s = "takes position", ing = "taking position", ed = "took position" } },
+			{ root = "interrupt", to = "cut short", forms = { s = "cuts short", ing = "cutting short", ed = "cut short" } },
+			{ root = "signal", to = "give the sign to", obj = true, forms = { s = "gives the sign to", ing = "giving the sign to", ed = "gave the sign to" } },
+			{ root = "scout", to = "scout ahead", forms = { s = "scouts ahead", ing = "scouting ahead", ed = "scouted ahead" } },
+			{ root = "corral", to = "herd", regular = true },
+			{ root = "target", to = "fix your gaze on", obj = true, forms = { s = "fixes your gaze on", ing = "fixing your gaze on", ed = "fixed your gaze on" } },
+
+			-- cognition / daily life
+			{ root = "learn", to = "gain wisdom", forms = { s = "gains wisdom", ing = "gaining wisdom", ed = "gained wisdom" } },
+			{ root = "teach", to = "instruct", sourceForms = { s = "teaches", ing = "teaching", ed = "taught" }, forms = { s = "instructs", ing = "instructing", ed = "instructed" } },
+			{ root = "want", to = "wish for", obj = true, regular = true, forms = { s = "wishes for", ing = "wishing for", ed = "wished for" } },
+			{ root = "love", to = "cherish", regular = true },
+			{ root = "hate", to = "loathe", regular = true },
+			{ root = "help", to = "aid", regular = true },
+			{ root = "sleep", to = "slumber", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, regular = true },
+			{ root = "wake", to = "awaken", sourceForms = { s = "wakes", ing = "waking", ed = "woke" }, regular = true },
+			{ root = "see", to = "behold", sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, forms = { s = "beholds", ing = "beholding", ed = "beheld" } },
+			{ root = "start", to = "begin", regular = true },
+			{ root = "finish", to = "see it through", forms = { s = "sees it through", ing = "seeing it through", ed = "saw it through" } },
+			{ root = "worry", to = "fret", regular = true },
+			{ root = "decide", to = "resolve", regular = true },
+			{ root = "fix", to = "set right", forms = { s = "sets right", ing = "setting right", ed = "set right" } },
+			{ root = "write", to = "set down", sourceForms = { s = "writes", ing = "writing", ed = "wrote" }, forms = { s = "sets down", ing = "setting down", ed = "set down" } },
+			{ root = "guess", to = "venture a guess", forms = { s = "ventures a guess", ing = "venturing a guess", ed = "ventured a guess" } },
+			{ root = "explain", to = "make plain", forms = { s = "makes plain", ing = "making plain", ed = "made plain" } },
+			{ root = "suggest", to = "propose", regular = true },
+			{ root = "search", to = "seek", regular = true },
+			{ root = "refuse", to = "decline", regular = true },
+			{ root = "survive", to = "endure", regular = true },
+			{ root = "relax", to = "find stillness", forms = { s = "finds stillness", ing = "finding stillness", ed = "found stillness" } },
+			{ root = "enjoy", to = "delight in", obj = true, regular = true, forms = { s = "delights in", ing = "delighting in", ed = "delighted in" } },
+			{ root = "eat", to = "partake of", obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "partakes of", ing = "partaking of", ed = "partook of" } },
+			{ root = "dream", to = "dream", regular = true },
+			{ root = "meditate", to = "meditate", regular = true },
+			{ root = "balance", to = "bring into balance", forms = { s = "brings into balance", ing = "bringing into balance", ed = "brought into balance" } },
+			{ root = "restore", to = "restore", regular = true },
+			{ root = "renew", to = "renew", regular = true },
+		},
+
+		-- ===================================================================
+		-- MODIFIERS -- adjectives/adverbs. Rooted, seasonal, gentle. Words that are also verb
+		-- roots or common nouns (calm, close, deep, season) are resolved by guards instead.
+		-- ===================================================================
+		modifiers = {
+			big = { light = "big", heavy = "mighty" },
+			small = "slight",
+			tiny = "slight",
+			little = { light = "little", heavy = "small" },
+			old = { light = "old", heavy = "aged" },
+			great = "grand",
+			good = { light = "good", heavy = "fair" },
+			awesome = "wondrous",
+			amazing = "wondrous",
+			cool = "fine",
+			nice = "fair",
+			beautiful = "lovely",
+			pretty = "lovely",
+			ugly = "blighted",
+			strong = { light = "strong", heavy = "stout" },
+			tough = "hardy",
+			brave = "stout of heart",
+			weak = "frail",
+			stupid = "unwise",
+			dumb = "unwise",
+			smart = "wise",
+			clever = "keen of mind",
+			crazy = "wild",
+			angry = "stormy",
+			mad = "stormy",
+			furious = "tempestuous",
+			tired = "wilted",
+			exhausted = "wilted through",
+			sleepy = "drowsy",
+			happy = "glad",
+			sad = "sorrowful",
+			excited = "eager",
+			bored = "restless",
+			hungry = "famished",
+			thirsty = "parched",
+			drunk = "heady with drink",
+			fast = "swift",
+			quick = "swift",
+			quickly = "swiftly",
+			slow = "patient",
+			slowly = "with patience",
+			very = { light = "very", heavy = "truly", chance = 0.5 },
+			really = { light = "really", heavy = "truly" },
+			extremely = "deeply",
+			super = "greatly",
+			rich = "bountiful",
+			dirty = "soiled",
+			filthy = "soiled",
+			clean = "pure",
+			afraid = "unsettled",
+			scared = "unsettled",
+			nervous = "unsettled",
+			worried = "uneasy",
+			quiet = "still",
+			silent = "still",
+			loud = "clamorous",
+			noisy = "clamorous",
+			dangerous = "perilous",
+			easy = "simple",
+			honest = "true of word",
+			lucky = "fortunate",
+			unlucky = "ill-fated",
+			weird = "strange",
+			wild = "untamed",
+			gentle = "gentle",
+			cruel = "cold of heart",
+			greedy = "grasping",
+			foolish = "unwise",
+			ancient = "ancient",
+			shiny = "gleaming",
+			sharp = "keen",
+			valuable = "of great worth",
+			cheap = "meagerly priced",
+			expensive = "dear",
+			healthy = "hale",
+			sick = "ailing",
+			alive = "living",
+			friendly = "kindly",
+			hostile = "hostile",
+			suspicious = "wary",
+			polite = "mannered",
+			rude = "ill-mannered",
+			fake = "false",
+			real = "true",
+			annoying = "wearisome",
+			boring = "wearying",
+			funny = "amusing",
+			peaceful = "peaceful",
+			stubborn = "stubborn as an oak",
+			patient = "patient",
+			impatient = "restless",
+			comfortable = "settled",
+			uncomfortable = "unsettled",
+			proud = "proud",
+			humble = "humble",
+			worthy = "worthy",
+			sacred = "sacred",
+			blessed = "blessed by the wild",
+			cursed = "blighted",
+			corrupted = "blighted",
+			dead = "fallen",
+			dying = "withering",
+			almost = "nearly",
+			maybe = "perhaps",
+			also = "as well",
+			again = "once more",
+			soon = "ere long",
+			already = "already",
+			sometimes = "now and then",
+			never = { light = "never", heavy = "never, not in any season," },
+			suddenly = "of a sudden",
+			finally = "at long last",
+			together = "as one grove",
+			alone = "alone among the trees",
+			everywhere = "in every corner of the wild",
+			nearby = "close at hand",
+		},
+
+		-- ===================================================================
+		-- PHRASES -- idioms and multi-word (or standout noun) swaps.
+		-- ===================================================================
+		phrases = {
+			-- greetings / social openers (full-line versions live in pragmatics)
+			{ "good morning", { "fair dawn", "bright dawn" } },
+			{ "good day", { "fair day", "fair day to you" } },
+			{ "good evening", { "peaceful dusk", "a peaceful dusk" } },
+			{ "good afternoon", "fair afternoon" },
+			{ "good night", { "sleep well", "rest well beneath the stars" } },
+			{ "hello there", { "well met", "nature's greetings" } },
+			{ "hi there", { "well met", "nature's greetings" } },
+			{ "hey there", { "well met", "nature's greetings" } },
+			{ "nice to meet you", { "the grove welcomes you", "well met, under the old trees", "glad our roots crossed", "welcome, kin of the wild" } },
+			{ "pleased to meet you", { "the grove welcomes you", "well met, under the old trees", "glad our roots crossed", "welcome, kin of the wild" } },
+			{ "how are you today", { "are you rooted and well today", "does the day find you in balance" } },
+			{ "how are you doing", { "are you rooted and well", "are you growing steady" } },
+			{ "how are you", { "are you rooted and well", "are you in balance with the wild", "do the seasons treat you kindly" } },
+			{ "how's it going", { "are you growing steady", "how does the grove find you" } },
+			{ "what's up", { "what does the wild tell you", "what stirs in you" } },
+			{ "what is up", { "what does the wild tell you", "what stirs in you" } },
+			{ "my name is", { "the grove knows me as", "I am called", "I go by" } },
+			{ "see you later", { "until our roots cross again", "until the seasons bring us together" } },
+			{ "see you", { "until our paths cross", "until we meet again" } },
+			{ "goodbye", { "grow well", "walk gently" } },
+			{ "farewell", { "grow well", "walk gently" } },
+			{ "good luck", { "may you grow strong", "nature guide you" } },
+			{ "bad luck", "ill fortune" },
+			{ "thank you very much", "the grove thanks you deeply" },
+			{ "thank you", "the grove thanks you" },
+			{ "thanks", "the grove thanks you" },
+			{ "you are welcome", "nature provides" },
+			{ "no problem", "it is no burden" },
+			{ "no worries", "trouble yourself not" },
+			{ "don't worry", "trouble yourself not" },
+			{ "it's fine", "it is no burden" },
+			{ "it is fine", "it is no burden" },
+			{ "my bad", "forgive my misstep" },
+			{ "my apologies", "forgive me" },
+			{ "sorry", "forgive me" },
+			{ "of course", "naturally" },
+			{ "for sure", "truly" },
+			{ "oh no", "nature protect us" },
+			{ "oh well", "so be it" },
+			{ "oh my god", "by the wild" },
+			{ "oh my goodness", "by the wild" },
+			{ "thank goodness", "by the wild" },
+			{ "good heavens", "by Elune's light" },
+
+			-- friends / folk
+			{ "you all", { "all of you", "my friends" } },
+			{ "my friends", "my kin" },
+			{ "my friend", "my friend" },
+			{ "friend", { "friend", "friend", "brother", "sister" } },
+			{ "friends", { "friends", "kin of the wild" } },
+			{ "buddy", "friend" }, { "mate", "friend" }, { "pal", "friend" },
+			{ "everyone", { light = "everyone", heavy = "all the grove" } },
+			{ "everybody", { light = "everybody", heavy = "all the grove" } },
+			{ "people", "folk" },
+			{ "stranger", "wanderer" },
+			{ "enemy", "foe" }, { "enemies", "foes" },
+			{ "monster", "beast" }, { "monsters", "beasts" },
+			{ "shield-bearer", "guardian" },
+			{ "leader", "elder" }, { "boss", { light = "boss", heavy = "great beast" } },
+			{ "healer", "mender" }, { "healers", "menders" },
+			{ "kid", "sapling" }, { "kids", "saplings" }, { "child", "sapling" }, { "children", "saplings" }, { "baby", "seedling" },
+			{ "mom", "mother" }, { "dad", "father" },
+			{ "family", "kin" }, { "guild", "grove" }, { "group", "circle" }, { "party", "circle" },
+			{ "team", "circle" }, { "raid", "great circle" },
+
+			-- places / things
+			{ "forest", "wood" }, { "forests", "woods" },
+			{ "deep forest", "deep wood" },
+			{ "house", "dwelling" }, { "city", "settlement" }, { "town", "village" },
+			{ "gold", "coin" }, { "money", "coin" }, { "treasure", "hoard" },
+			{ "horse", "steed" }, { "horses", "steeds" },
+			{ "food", "sustenance" }, { "water", "water" },
+			{ "problem", "burden" }, { "idea", "thought" }, { "secret", "hidden truth" },
+			{ "danger", "peril" }, { "peace", "balance" },
+			{ "job", "calling" }, { "journey", "long walk" },
+			{ "bore the burden", "bore" },
+			-- Deterministic (not density-budgeted) restores of Lexicon pre-renames: farm->gather
+			-- after a determiner, mounted->astride before a possessive.
+			{ "the gather", "the farm" }, { "a gather", "a farm" }, { "my gather", "my farm" }, { "our gather", "our farm" },
+			{ "your gather", "your farm" }, { "his gather", "his farm" }, { "her gather", "her farm" }, { "their gather", "their farm" },
+			{ "astride his", "mounted his" }, { "astride her", "mounted her" }, { "astride my", "mounted my" },
+			{ "astride your", "mounted your" }, { "astride their", "mounted their" }, { "astride our", "mounted our" },
+			{ "months", "moons" }, { "month", "moon" },
+			{ "tomorrow", "when the sun rises again" }, { "yesterday", "before the last sunrise" },
+			{ "midnight", "deep moon" }, { "forever", "until the last leaf falls" },
+			{ "years", "winters" }, { "year", "winter" },
+
+			-- idioms and flourishes
+			{ "calm down", "find stillness" }, { "shut up", "be still" }, { "be quiet", "be still" },
+			{ "watch out", "tread lightly" }, { "look out", "tread lightly" },
+			{ "be careful", "tread lightly" }, { "take care", "walk gently" },
+			{ "run away", "flee" }, { "run for it", "flee" },
+			{ "right now", "this very moment" }, { "right away", "without delay" },
+			{ "as soon as possible", "swift as you are able" },
+			{ "a lot of", "a great many" }, { "a lot", "greatly" }, { "lots of", "a great many" },
+			{ "a little bit", "a little" }, { "kind of", "somewhat" }, { "sort of", "somewhat" },
+			{ "by the way", "mind you" }, { "in my opinion", "as I see it" },
+			{ "to be honest", "in truth" }, { "honestly", "in truth" },
+			{ "come on", "come, now" }, { "let's go", "let us walk on" }, { "let's do this", "let us begin" },
+			{ "good job", "well grown" }, { "well done", "well grown" }, { "nice work", "fair work" },
+			{ "good game", "a good hunt" }, { "well played", "well grown" },
+			{ "makes sense", "that follows" }, { "does not make sense", "that follows not" },
+			{ "i don't know", { "the wilds have not told me", "I do not know" } },
+			{ "i do not know", { "the wilds have not told me", "I do not know" } },
+			{ "i'm hungry", "my belly stirs" }, { "i'm tired", "I am wilted" }, { "i'm bored", "I grow restless" },
+			{ "once in a while", "now and again" }, { "every now and then", "now and again" },
+			{ "all the time", "in every season" }, { "most of the time", "most seasons" },
+			{ "little by little", "root by root" }, { "step by step", "root by root" },
+			{ "piece of cake", "no burden at all" }, { "easy as pie", "simple as sunlight" },
+			{ "once upon a time", "long ago, in an older season" },
+			{ "sooner or later", "in due season" },
+			{ "from now on", "from this turning on" },
+			{ "at the end of the day", "when the last light fades" },
+			{ "long story short", "the short of it is" },
+			{ "out of nowhere", "from the stillness" },
+			{ "better safe than sorry", "better rooted than uprooted" },
+			{ "break a leg", "may your roots hold" },
+			{ "cross your fingers", "ask the wild for favor" }, { "knock on wood", "ask the wild for favor" },
+			{ "hit the nail on the head", "strike true" },
+			{ "gut feeling", "a feeling in the roots" },
+			{ "hurry up", "make haste, kin" }, { "hurry", "make haste" },
+			{ "i guess", "I suppose" }, { "i suppose", "I suppose" },
+			{ "you need to", "you must" }, { "i need to", "I must" },
+			{ "you should", "you would do well to" },
+			{ "whatever you want", "as the wild wills" },
+			{ "no matter what", "whatever the season brings" },
+			{ "if i were you", "were I in your place" },
+			{ "want to", { light = "want to", heavy = "wish to" } },
+			{ "going to", { light = "going to", heavy = "shall" } },
+			{ "please", { light = "please", heavy = "if the balance allows" } },
+			{ "carried by", "borne by" },
+			{ "ha ha", "heh heh" }, { "haha", "heh" }, { "hah", "heh" },
+			{ "kill it", "fell it" },
+		},
+
+		-- ===================================================================
+		-- GUARDS -- single ambiguous words, resolved by immediate neighbor. Left-context is
+		-- fragile (an adjective can sit between determiner and noun), so verb-slot words
+		-- prefer right-context checks where possible.
+		-- ===================================================================
+		guards = {
+			-- shared-Lexicon pre-rename collisions (these watch the RENAMED word):
+			-- "farm" arrives as "gather": restore the noun, or make the verb a harvest.
+			{ word = "gather", to = "farm", after = { "a", "an", "the", "my", "our", "your", "his", "her", "their", "this", "that", "old", "big", "small", "little", "new", "family", "whole", "local", "nearby", "own", "another", "no", "mighty", "grand", "slight", "aged", "fair", "large", "huge", "sprawling", "lovely", "fine", "wide", "tiny", "hale", "bountiful" } },
+			{ word = "gather", to = "farm", before = { "is", "was", "are", "were", "has", "had", "yields", "produces", "grows" }, notAfter = { "i", "we", "you", "they", "to", "will", "shall", "can", "must", "let's" } },
+			{ word = "gather", to = "harvest", before = OBJECT_STARTS, notAfter = { "a", "an", "the", "my", "our", "your", "his", "her", "their", "this", "that", "old", "big", "small", "new", "mighty", "grand", "slight", "aged", "fair" } },
+			-- "mount" arrives as "steed": the verb restores to plain "mount" (heavy swaps will->shall).
+			{ word = "steed", to = "mount", after = VERBAL },
+			{ word = "steeds", to = "mounts", after = { "he", "she", "it" } },
+			-- "loot" arrives as "spoils": the verb becomes "claim".
+			{ word = "spoils", to = "claim", after = VERBAL },
+			-- "park" arrives as "glade": the verb restores to plain "park".
+			{ word = "glade", to = "park", after = VERBAL },
+			{ word = "glade", to = "park", before = { "the", "my", "your", "our", "it", "here", "there", "outside", "behind" }, notAfter = DETERMINERS },
+
+			-- word-sense collisions (verb vs noun/adjective):
+			{ word = "season", to = "turning", after = { "the", "this", "that", "each", "every", "last", "next", "one", "a", "per", "whole", "entire", "new", "early", "late", "early" } },
+			{ word = "root", to = "entangle", before = { "him", "her", "them", "it", "that", "target", "enemy", "foe", "boss", "mob", "mobs", "adds", "add" }, after = VERBAL },
+			{ word = "branch", to = "spread", before = { "out" } },
+			{ word = "branch", to = "spread", after = { "will", "shall", "to", "can", "could", "should", "would", "must" } },
+			{ word = "bloom", to = "flourish", after = { "will", "shall", "to", "can", "could", "would", "should", "must", "may", "might", "let" } },
+			{ word = "grow", to = "nurture", before = { "the", "a", "an", "my", "your", "our", "some", "more", "this", "that", "these", "those", "it", "them", "herbs", "plants", "trees", "seeds" } },
+			{ word = "plant", to = "sow", before = { "the", "a", "an", "some", "more", "my", "your", "our", "seeds", "trees", "herbs", "it" }, after = VERBAL },
+			{ word = "deep", to = "slow and deep", before = { "breath", "breaths" } },
+			{ word = "deep", to = "profound", before = { "sleep", "thought", "respect", "wisdom", "truth", "understanding", "gratitude" } },
+			{ word = "calm", to = "soothe", before = { "you", "him", "her", "them", "it", "me", "us" } },
+			{ word = "calm", to = "calm", notBefore = { "you", "him", "her", "them", "it", "me", "us" } },
+			{ word = "close", to = "near", after = { "stay", "stand", "keep", "get", "come", "move", "stick" } },
+			{ word = "heal", to = "healing", after = { "a", "an", "the", "my", "your", "our", "no", "more", "some", "big", "great", "another", "that", "this" } },
+			{ word = "heal", to = "tend", before = { "you", "me", "him", "her", "them", "us", "it", "the", "my", "your", "our", "everyone" } },
+			{ word = "heal", to = "tend", after = VERBAL },
+
+			-- ambiguous WoW slang / everyday words:
+			{ word = "right", to = "true", after = { "is", "are", "am", "was", "were", "be" }, notBefore = { "here", "there", "now", "away", "behind", "next", "after", "before", "over", "up", "down", "in", "on", "at", "back", "outside" } },
+			{ word = "well", to = "hale", after = { "doing", "feeling", "looking", "am", "is", "are", "feel" } },
+			{ word = "back", to = "returned to the grove", after = { "am", "is", "are" } },
+			{ word = "run", to = "race the wind", atStart = true, atEnd = true },
+			{ word = "run", to = "race the wind", atEnd = true, after = VERBAL },
+			{ word = "run", to = "flee", before = { "from" } },
+			{ word = "pull", to = "draw", before = { "the", "it", "them", "that", "this", "more", "all", "everything", "a" } },
+			{ word = "tank", to = "guardian", after = { "the", "our", "my", "your", "a", "no", "main", "off", "their", "his", "her" } },
+			{ word = "tank", to = "bear the brunt of", before = { "it", "this", "that", "them", "these", "those", "everything" } },
+			{ word = "roll", to = "cast lots", before = { "for", "on", "need", "greed" } },
+			{ word = "drop", to = "release", before = { "the", "it", "that", "them", "this", "your", "a" } },
+			{ word = "pop", to = "call upon", before = { "it", "the", "a", "your", "cooldowns", "trinket", "cd", "cds", "everything" } },
+			{ word = "stack", to = "group", before = { "up", "on", "with", "together" } },
+			{ word = "split", to = "divide", before = { "up", "the", "it", "spoils", "loot", "gold", "evenly" } },
+			{ word = "wipe", to = "fall as one", after = { "we", "they", "to", "will", "shall" } },
+			{ word = "wipe", to = "rout", after = { "a", "another", "the" } },
+			{ word = "kite", to = "lure", after = VERBAL },
+			{ word = "kite", to = "lure", before = { "it", "them", "the", "him", "her", "that", "this" } },
+			{ word = "spot", to = "espy", after = VERBAL },
+			{ word = "check", to = "look to", before = { "it", "this", "that", "them", "the", "your", "my" } },
+			{ word = "check", to = "look about", atEnd = true, after = VERBAL },
+			{ word = "pass", to = "hand", before = { "the", "it", "that", "them", "this" } },
+		},
+	},
+
+	-- ===================================================================
+	-- SYNTAX -- clause / sentence-structure reshaping. Calm counsel, gentle questions.
+	-- ===================================================================
+	syntax = {
+		{ pattern = "^I am going to (.+)", replace = "I shall %1", minLevel = "heavy" },
+		{ pattern = "^we are going to (.+)", replace = "we shall %1", minLevel = "heavy" },
+		{ pattern = "^I am (.+)", replace = "as the seasons turn, I am %1", minLevel = "heavy", chance = 0.2 },
+		{ pattern = "^I think (.+)", replace = "the wild tells me %1", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^I believe (.+)", replace = "the wild tells me %1", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^I feel (.+)", replace = "I sense %1", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^I guess (.+)", replace = "I suppose %1", chance = 0.5 },
+		{ pattern = "^I want to (.+)", replace = "I wish to %1", minLevel = "heavy" },
+		{ pattern = "^I need to (.+)", replace = "I must %1", minLevel = "heavy" },
+		{ pattern = "^you need to (.+)", replace = "you must %1", minLevel = "heavy" },
+		{ pattern = "^I do not know (.+)", replace = "the wilds have not told me %1", chance = 0.4 },
+		{ pattern = "^do you know (.+)%?$", replace = "do you know %1?", sentenceType = "question" },
+		{ pattern = "^can you (.+)%?$", replace = "might you %1?", minLevel = "heavy", sentenceType = "question" },
+		{ pattern = "^can I (.+)%?$", replace = "may I %1?", minLevel = "heavy", sentenceType = "question" },
+		{ pattern = "^could you (.+)%?$", replace = "would you be so kind as to %1?", minLevel = "heavy", sentenceType = "question" },
+		{ pattern = "^can you please (.+)%?$", replace = "would you be so kind as to %1?", sentenceType = "question" },
+		{ pattern = "^will you (.+)%?$", replace = "will you %1?", sentenceType = "question" },
+		{ pattern = "^are you (.+)%?$", replace = "are you %1?", sentenceType = "question" },
+		{ pattern = "^do you want (.+)%?$", replace = "do you wish for %1?", sentenceType = "question", chance = 0.5 },
+		{ pattern = "^would you like (.+)%?$", replace = "would you wish for %1?", sentenceType = "question", chance = 0.5 },
+		{ pattern = "^why do not we (.+)%?$", replace = "why do we not %1?", sentenceType = "question" },
+		{ pattern = "^why do not you (.+)%?$", replace = "why do you not %1?", sentenceType = "question" },
+		{ pattern = "^what do you think about (.+)%?$", replace = "what does the grove tell you of %1?", sentenceType = "question" },
+		{ pattern = "^how about we (.+)%?$", replace = "perhaps we should %1", sentenceType = "suggestive" },
+		{ pattern = "^how about (.+)%?$", replace = "perhaps %1?", sentenceType = "suggestive" },
+		{ pattern = "^maybe we should (.+)", replace = "perhaps the grove should %1", sentenceType = "suggestive", chance = 0.5 },
+		{ pattern = "^we should (.+)", replace = "we ought to %1", sentenceType = "suggestive", chance = 0.4 },
+		{ pattern = "^let us (.+)", replace = "let the grove guide us: we shall %1", sentenceType = "suggestive", minLevel = "heavy", chance = 0.3 },
+		{ pattern = "^please (.+)", replace = "I ask you, %1", sentenceType = "imperative", chance = 0.3 },
+		{ pattern = "^go (.+)!$", replace = "walk on and %1!", sentenceType = "imperative", minLevel = "heavy", chance = 0.4 },
+		{ pattern = "^stop (.+)!$", replace = "hold, and %1!", sentenceType = "imperative", minLevel = "heavy", chance = 0.4 },
+		{ pattern = "^watch out!?$", replace = "tread lightly!", sentenceType = "exclamation" },
+		{ pattern = "^look out!?$", replace = "tread lightly!", sentenceType = "exclamation" },
+		{ pattern = "^if you (.+), I will (.+)", replace = "if you %1, I shall %2", minLevel = "heavy" },
+		{ pattern = "^even if (.+)", replace = "even if %1, come what season may", chance = 0.3 },
+		{ pattern = "^unless (.+)", replace = "unless %1, mind you", chance = 0.3 },
+		{ pattern = "^kind of (.+)", replace = "somewhat %1", minLevel = "heavy" },
+		{ pattern = "^sort of (.+)", replace = "somewhat %1", minLevel = "heavy" },
+		{ pattern = "^this is so (.+)", replace = "this is truly %1", minLevel = "heavy" },
+		{ pattern = "^that is so (.+)", replace = "that is truly %1", minLevel = "heavy" },
+		{ pattern = "^why is this happening", replace = "why does this befall the grove", minLevel = "heavy" },
+		{ pattern = "^this is ridiculous", replace = "this is the work of a blighted mind", minLevel = "heavy" },
+		{ pattern = "^this is unfair", replace = "this unbalances the wild", minLevel = "heavy" },
+		{ pattern = "^in the morning", replace = "come first dew", chance = 0.4 },
+		{ pattern = "^at night", replace = "beneath the moon", chance = 0.4 },
+		{ pattern = "^right now, (.+)", replace = "this very moment, %1" },
+		{ pattern = "^over here!?$", replace = "over here, friend!", sentenceType = "exclamation", minLevel = "heavy" },
+		{ pattern = "^over there!?$", replace = "over there, look!", sentenceType = "exclamation", minLevel = "heavy" },
+		{ pattern = "^heal me!?$", replace = "mend me, the roots run thin!", sentenceType = "exclamation" },
+		{ pattern = "^save your cooldowns", replace = "hold your gifts in reserve", minLevel = "heavy" },
+		{ pattern = "^we need a tank", replace = "the grove is wanting a guardian", minLevel = "heavy" },
+		{ pattern = "^we need a healer", replace = "the grove is wanting a mender", minLevel = "heavy" },
+		{ pattern = "^does anyone need (.+)%?$", replace = "does anyone have need of %1?", sentenceType = "question" },
+	},
+
+	-- ===================================================================
+	-- PHONOLOGY -- no sound shift; the accent is vocabulary and register.
+	-- ===================================================================
+	phonology = {
+		rules = {},
+		exclude = {},
+	},
+
+	-- ===================================================================
+	-- CADENCE -- calm and unhurried; exclamations occasionally rise in wonder.
+	-- ===================================================================
+	cadence = {
+		stripSofteners = {},
+		punctuation = {
+			exclamationChance = 0.08,
+		},
+	},
+
+	-- ===================================================================
+	-- PRAGMATICS -- whole-remark replies (carried over from the old everyday table) and
+	-- cooldown-gated flavor lines (the old sentence styles and "As the Druids of the Claw teach").
+	-- ===================================================================
+	pragmatics = {
+		cooldownMessages = 6,
+		cooldownSeconds = 60,
+		intents = {
+			greeting = {
+				mode = "replace",
+				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "hail", "ho", "sup", "howdy", "hello there", "hi there", "hey there", "well met" },
+				phrases = { "Nature's greetings.", "Well met.", "The grove welcomes you.", "Peace of the wilds to you.", "The wild turns its eye to you.", "Peace among the roots." },
+			},
+			greetingMorning = {
+				mode = "replace",
+				triggers = { "good morning", "gm", "morning", "good day" },
+				phrases = { "Good morning. The grove stirs.", "Good morning. The dew still clings to the leaves." },
+			},
+			greetingEvening = {
+				mode = "replace",
+				triggers = { "good evening", "good afternoon" },
+				phrases = { "Good evening. The wilds settle.", "Good evening. The canopy settles." },
+			},
+			goodnight = {
+				mode = "replace",
+				triggers = { "good night", "gn", "night", "nighty night" },
+				phrases = { "Good night. Sleep beneath the stars.", "Rest in the grove's shade.", "Good night. The owls keep their watch." },
+			},
+			parting = {
+				mode = "replace",
+				triggers = { "bye", "goodbye", "see you", "see ya", "cya", "later", "farewell", "see you later", "until next time", "bb" },
+				phrases = { "Grow well.", "Walk gently.", "The wilds keep you.", "May your roots run deep.", "Until our roots cross again." },
+			},
+			agreement = {
+				mode = "replace",
+				triggers = { "yes", "yeah", "yep", "yup", "sure", "indeed", "agreed", "ok", "okay", "alright", "all right", "very well", "aye", "k" },
+				phrases = { "Yes.", "Indeed.", "Nature agrees.", "Very well.", "As nature wills.", "So be it.", "The grove agrees." },
+			},
+			disagreement = {
+				mode = "replace",
+				triggers = { "no", "nope", "nah", "no way", "never" },
+				phrases = { "No.", "Nature says no.", "It is not so.", "The balance forbids it.", "Nature forbids it." },
+			},
+			thanks = {
+				mode = "replace",
+				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm", "tyvm" },
+				phrases = { "The grove thanks you.", "My thanks, friend.", "Nature provides, and I thank you." },
+			},
+			youreWelcome = {
+				mode = "replace",
+				triggers = { "yw", "you are welcome", "you're welcome", "np", "no problem", "no worries" },
+				phrases = { "You are welcome.", "Nature provides.", "It is no burden." },
+			},
+			apology = {
+				mode = "replace",
+				triggers = { "sorry", "my bad", "apologies", "my apologies", "oops", "mb" },
+				phrases = { "Forgive me.", "I am sorry.", "My apologies, kin.", "Forgive my misstep, friend." },
+			},
+			warning = {
+				mode = "replace",
+				triggers = { "watch out", "look out", "careful", "be careful", "danger", "behind you" },
+				phrases = { "Careful.", "Tread lightly.", "Mind the wilds.", "Behind you." },
+			},
+			incoming = {
+				mode = "replace",
+				triggers = { "inc", "incoming", "here they come", "they come" },
+				phrases = { "Incoming.", "They come." },
+			},
+			battlecry = {
+				mode = "replace",
+				triggers = { "attack", "charge", "fight", "for the horde", "lets go", "let's go", "let's fight" },
+				phrases = { "Let the wilds take them.", "To battle.", "Strike true.", "Let the wilds loose." },
+			},
+			victory = {
+				mode = "replace",
+				triggers = { "we won", "victory", "gg", "good game", "well played", "wp", "well done" },
+				phrases = { "Well done.", "Nature is pleased.", "Good growth.", "A good hunt." },
+			},
+			congrats = {
+				mode = "replace",
+				triggers = { "congrats", "congratulations", "grats", "gz", "nice job", "good job", "nice", "nice work" },
+				phrases = { "Nature smiles on that.", "Well grown.", "Wild and wonderful.", "Good, good." },
+			},
+			waiting = {
+				mode = "replace",
+				triggers = {
+					"wait", "hold on", "one sec", "give me a sec", "brb", "afk", "back shortly", "back in a moment",
+					"back later", "back soon", "i will return shortly", "i will return later", "i will return soon",
+				},
+				phrases = { "Back shortly.", "A moment with the trees.", "Patience, like the oak.", "Away a moment." },
+			},
+			welcomeBack = {
+				mode = "replace",
+				triggers = { "wb", "welcome back", "back", "i'm back", "i am back" },
+				phrases = { "Welcome back.", "You return, good.", "I have returned.", "Back from the wilds." },
+			},
+			resources = {
+				mode = "replace",
+				triggers = { "oom", "no mana", "out of mana", "low on mana", "need mana" },
+				phrases = { "My mana runs low.", "I must drink.", "Low on mana." },
+			},
+			healMe = {
+				mode = "replace",
+				triggers = { "heal me", "need heals", "need a heal", "need healing", "healing please" },
+				phrases = { "I need healing.", "Mend me, the roots run thin.", "Heal me, friend." },
+			},
+			helpMe = {
+				mode = "replace",
+				triggers = { "help", "help me", "need help" },
+				phrases = { "Aid me.", "I need aid.", "Help, friend." },
+			},
+			readyCheck = {
+				mode = "replace",
+				triggers = { "ready", "im ready", "i am ready", "i'm ready", "ready check", "rdy" },
+				phrases = { "Ready.", "Rooted and ready.", "I am ready." },
+			},
+			notReady = {
+				mode = "replace",
+				triggers = { "not ready", "one moment", "not yet" },
+				phrases = { "Not quite yet.", "Give me a moment, friend." },
+			},
+			followMe = {
+				mode = "replace",
+				triggers = { "follow me", "come with me", "this way" },
+				phrases = { "Follow me.", "Walk the wild path with me.", "Come, friends." },
+			},
+			onMyWay = {
+				mode = "replace",
+				triggers = { "omw", "on my way", "coming" },
+				phrases = { "On my way.", "I come." },
+			},
+			goNow = {
+				mode = "replace",
+				triggers = { "go", "go go", "go now", "move" },
+				phrases = { "Let us go.", "Come, friends.", "Onward, like the wind." },
+			},
+			stop = {
+				mode = "replace",
+				triggers = { "stop", "halt", "hold" },
+				phrases = { "Hold.", "Stop, be still." },
+			},
+			retreat = {
+				mode = "replace",
+				triggers = { "run", "retreat", "fall back", "run away", "flee" },
+				phrases = { "Fall back.", "Retreat.", "Run, like the deer." },
+			},
+			goodluck = {
+				mode = "replace",
+				triggers = { "good luck", "gl", "glhf", "godspeed" },
+				phrases = { "Nature guide you.", "Good fortune.", "May you grow strong." },
+			},
+			gtg = {
+				mode = "replace",
+				triggers = { "gtg", "g2g", "got to go", "i have to go", "i must go", "ttyl", "i have to leave" },
+				phrases = { "I must go.", "The wilds call me." },
+			},
+			idk = {
+				mode = "replace",
+				triggers = { "idk", "i dont know", "i don't know", "i do not know", "dunno", "not sure" },
+				phrases = { "I do not know.", "The wilds have not told me." },
+			},
+			maybe = {
+				mode = "replace",
+				triggers = { "maybe", "perhaps", "possibly" },
+				phrases = { "Perhaps.", "As the seasons turn, perhaps." },
+			},
+			ofcourse = {
+				mode = "replace",
+				triggers = { "of course", "obviously", "naturally" },
+				phrases = { "Of course.", "Naturally." },
+			},
+			really = {
+				mode = "replace",
+				triggers = { "really", "really?", "seriously", "for real", "no way?" },
+				phrases = { "Truly?", "Is that so?" },
+			},
+			lol = {
+				mode = "replace",
+				triggers = { "lol", "lmao", "haha", "hahaha", "rofl", "heh" },
+				phrases = { "Ha.", "*laughs like rustling leaves*", "Heh." },
+			},
+			wow = {
+				mode = "replace",
+				triggers = { "wow", "whoa", "woah", "omg" },
+				phrases = { "By the wilds.", "Elune's light.", "How the wild surprises." },
+			},
+			cursing = {
+				mode = "replace",
+				triggers = { "damn", "dammit", "darn", "crap", "shit", "fuck" },
+				phrases = { "Thorns.", "Blast.", "Bah." },
+			},
+			ohno = {
+				mode = "replace",
+				triggers = { "oh no", "uh oh", "oh crap", "oh shit" },
+				phrases = { "Oh no.", "Nature protect us." },
+			},
+			whatever = {
+				mode = "replace",
+				triggers = { "whatever", "meh", "who cares" },
+				phrases = { "As nature wills.", "It matters little." },
+			},
+			questionWhy = {
+				mode = "replace",
+				triggers = { "why", "why?", "but why" },
+				phrases = { "Why?", "Why, friend?", "For what reason?" },
+			},
+			questionWhat = {
+				mode = "replace",
+				triggers = { "what", "what?", "huh", "wat" },
+				phrases = { "What is it?", "What has happened?", "What stirs?" },
+			},
+			questionWhere = {
+				mode = "replace",
+				triggers = { "where", "where?", "where are you", "where is everyone" },
+				phrases = { "Where are you?", "Where has everyone gone?" },
+			},
+			questionWho = {
+				mode = "replace",
+				triggers = { "who", "who?", "who is that" },
+				phrases = { "Who walks there?", "Who is that?" },
+			},
+			questionHowLong = {
+				mode = "replace",
+				triggers = { "how long", "how long?", "how much longer" },
+				phrases = { "How long?", "How many turnings of the moon?" },
+			},
+			anyone = {
+				mode = "replace",
+				triggers = { "anyone", "anyone?", "anybody", "anybody?", "is anyone there", "hello?" },
+				phrases = { "Is anyone there?", "Anyone? The wilds are quiet." },
+			},
+			smalltalk = {
+				mode = "replace",
+				triggers = { "how are you", "how are you today", "how are you doing", "how's it going", "hows it going", "whats up", "what's up", "what is up", "what news", "how fare you" },
+				phrases = { "Rooted and well, and you?", "Growing steady, friend.", "In balance with the wild.", "At peace with the seasons.", "What does the wild tell you?", "What troubles the grove?" },
+			},
+			introduction = {
+				mode = "replace",
+				triggers = { "nice to meet you", "pleased to meet you" },
+				phrases = { "The grove welcomes you.", "Well met, under the old trees.", "Glad our roots crossed.", "Welcome, kin of the wild.", "A fine new growth, this." },
+			},
+			cheers = {
+				mode = "replace",
+				triggers = { "cheers", "to your health", "bottoms up" },
+				phrases = { "To your health, friend.", "May the grove bless this cup.", "Drink well." },
+			},
+			annoyed = {
+				mode = "prefix",
+				triggers = { "ugh", "argh", "grr" },
+				phrases = { "Bah, ", "Hmm, " },
+			},
+			flavorPreface = {
+				mode = "prefix",
+				sentenceTypes = { statement = true },
+				phrases = { "As the Druids of the Claw teach,", "As the seasons turn,", "The Wilds remember:", "The grove bears witness:" },
+			},
+			flavorQuestion = {
+				mode = "prefix",
+				sentenceTypes = { question = true },
+				phrases = { "Tell me, kin,", "The grove asks:" },
+			},
+			flavorExclaim = {
+				mode = "suffix",
+				sentenceTypes = { exclamation = true },
+				phrases = { "The wild rejoices!", "How the seasons turn!" },
+			},
+			flavorSuggest = {
+				mode = "prefix",
+				sentenceTypes = { suggestive = true },
+				phrases = { "I counsel that we consider:", "Let the grove guide us:" },
+			},
+		},
+	},
+
+	hooks = {
+		addressForTarget = {
+			female = { brother = "sister" },
+			male = { sister = "brother" },
+		},
+	},
 })
