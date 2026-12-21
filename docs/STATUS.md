@@ -64,10 +64,10 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
    restorable (hyphen defeats matching), "hello/hi there" two-word rules not matching.
 6. Shared-Lexicon cleanup: audit remaining pre-renames that break grammar (heal -> "channel healing",
    pull, guys, etc.) once at the Lexicon level instead of per voice.
-7. After the probe-quality pass (item 2): expand ALL voices (every race voice and every personality, not
-   "factions") so their files are more comprehensive: add many more words/phrases (vocabulary swaps,
-   phrase rules, intents) to each voice file. Then PROMPT THE USER for an in-game test: they will
-   install the addon in World of Warcraft and run it to see how it functions live. Do not skip this
-   hand-off; wait for their feedback before finishing.
+7. After the probe-quality pass (item 2): expand EVERY voice that is on V2, whatever its kind (race,
+   class, personality, or form/creature) so each file is more comprehensive: add many more
+   words/phrases (vocabulary swaps, phrase rules, intents) to each voice file. Then PROMPT THE USER for
+   an in-game test: they will install the addon in World of Warcraft and run it to see how it
+   functions live. Do not skip this hand-off; wait for their feedback before finishing.
 8. Final: full regression (`tests/run.lua`, `tests/samples.lua`, shapecheck over everything), then finish
    PR #13 (check for a PR template first) and update docs/changelog.
