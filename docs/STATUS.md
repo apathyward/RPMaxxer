@@ -1,0 +1,53 @@
+# Migration Status, Handoff & Backlog
+
+Living checklist for the V1 -> V2 voice migration. Spec: `update.md`. Working rules: `docs/PROCESS.md`.
+Tools: `docs/TOOLS.md`. New voices still to build: `docs/PERSONALITIES.md`.
+Engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
+
+## Status (V1 dictionary/translate() -> V2 `ns.RegisterVoiceV2` Loom Pipeline)
+
+**Done** (migrated; races also thematically audited): Dwarf, Troll, Tauren, Human, Gnome, NightElf, Orc,
+Skyborne, Hunter, Paladin, Warrior, Rogue, Priest, Shaman, Mage, Warlock, DruidClass, Undead (5 levels),
+Cat, Walrus, Bear (form voices need only light grammar). All 7 races' full-vocabulary audits complete.
+
+**Not yet migrated** (V1 style): Chicken, GhostWolf (agents in flight, uncommitted), then personalities
+Flirty, Aggressive, Cutesy, Hype, Gloomy, Chaotic, Paranoid, Warm, Cold.
+
+**Order of remaining work:** Chicken/GhostWolf -> the 9 V1 personalities -> the 7 new personalities
+(`docs/PERSONALITIES.md`) -> probe-quality pass + full re-verification -> backlog below.
+
+## Handoff notes for a fresh session
+- Verify any uncommitted agent work with loadfile, shapecheck, selftest, probes, `tests/run.lua`,
+  `tests/samples.lua`, then commit path-scoped (message via temp file + `git commit -F`, with the
+  `Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>` trailer).
+- allLower form voices: `hooks.postTranslate` must lowercase stashed capitalised words
+  (`for i,v in ipairs(ctx.saved or {}) do if v:find("^%u[%a']*$") then ctx.saved[i]=v:lower() end end`);
+  see Bear/Walrus. Form voices need only light grammar strictness.
+- Never put an edit and a test run in the same parallel tool batch (the test can run first).
+- Spawn agents in pairs with the pre-authorized, plain-single-command, own-file-only rules in `docs/PROCESS.md`.
+- Lesson (Warlock/DruidClass): guards are subject to the per-sentence density budget and can be skipped on
+  short sentences, so for Lexicon pre-rename restores (steed->mount, gather->farm, astride->mounted) add
+  deterministic two-word `phrases` entries ("must steed"->"must mount", "the gather"->"the farm") as well.
+- Shared-Lexicon fixes already made: melee/ranged left as jargon; "mount my/the.." -> "ride ..",
+  "mount up" -> "saddle up", "mounted his.." -> "climbed upon ..", "park the.." -> "leave the..",
+  "a/the/my farm" kept, "carried the.." kept; "pull the X" voice rules now end in a preposition.
+
+## Post-migration backlog (do AFTER all voices are on V2, not before)
+1. Build the 7 new personalities and add their `.toc` lines.
+2. Probe-quality pass: improve `tests/probes.lua` (10+ strong probes per category, smarter flags for
+   mangled jargon, dropped objects, changed meaning), then re-verify ALL voices against it, then fix.
+   Do NOT re-verify finished voices before then.
+3. Update `Voices/context.md` / `Loom/context.md` (still lists some voices as unmigrated; document
+   `tests/probes.lua`, `tests/shapecheck.lua`, the allLower stash lowercase rule).
+4. Engine fixes noted by agents: `E.Speak` should lowercase allLower output AFTER restoring the stash
+   (removes the per-voice workaround); `RegisterVoiceV2` should pass `levelNotes` through (Undead sets it
+   manually); `tests/selftest.lua` should accept custom sentences at every level (it only does
+   light/heavy); confirm the pipeline applies nicknames (Cat dropped its V1 `E.Nicknames` call); lich
+   should skip nicknames as in V1.
+5. Known open voice issues: Undead "I will farm it" stays "gather it"; heavy "It's 3 o'clock" ->
+   "It 3 o'clock"; Walrus/Chicken "angry" -> "an wrathful" (Lexicon), "tank" -> "shield-bearer" is not
+   restorable (hyphen defeats matching), "hello/hi there" two-word rules not matching.
+6. Shared-Lexicon cleanup: audit remaining pre-renames that break grammar (heal -> "channel healing",
+   pull, guys, etc.) once at the Lexicon level instead of per voice.
+7. Final: full regression (`tests/run.lua`, `tests/samples.lua`, shapecheck over everything), then finish
+   PR #13 (check for a PR template first) and update docs/changelog.

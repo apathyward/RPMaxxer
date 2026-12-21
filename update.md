@@ -144,82 +144,21 @@ return {
 
 ---
 
-## Progress Tracker & Process Conventions (living section — update as work proceeds)
+## Progress Tracker, Process & Tools (moved to `docs/`)
 
-**Read this section first for current status.** Full engine/feature detail lives in `Loom/context.md`;
-full per-voice migration/thematic guidance lives in `Voices/context.md`. This section is just the
-up-to-date checklist + the working conventions discovered along the way, so a fresh agent or session
-can get oriented in one read instead of re-deriving process from scratch.
+Everything below this spec now lives in separate, labeled files — **read these first**:
 
-### Migration status (V1 dictionary/translate() -> V2 `ns.RegisterVoiceV2` Loom Pipeline)
-Done (migrated + thematic-fluency audit complete, full vocabulary calibrated to lore personality):
-Dwarf, Troll, Tauren, Human, Gnome, NightElf, Orc, Skyborne, Hunter, Paladin, Warrior, Rogue,
-Priest, Shaman, Mage, Warlock, DruidClass, Undead (5 levels), Cat, Walrus, Bear (form voices need only light grammar). (All 7 races' full-vocabulary audits complete.)
+| File | Contents |
+|---|---|
+| `docs/STATUS.md` | what is migrated, what's next, handoff notes, post-migration backlog |
+| `docs/PERSONALITIES.md` | the 7 new personality voices to build from scratch |
+| `docs/PROCESS.md` | batching/review workflow, agent prompt rules, voice-writing conventions |
+| `docs/TOOLS.md` | standard test tools (selftest, shapecheck, probes, run, samples) |
 
-Not yet migrated (still V1 dictionary style): the remaining 12 voices (animal Forms:
-Chicken/GhostWolf; Personalities: Flirty/Aggressive/Cutesy/Hype/Gloomy/Chaotic/
-Paranoid/Warm/Cold). Next batch: Chicken + GhostWolf.
+Full engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
 
-**Handoff / lessons for a fresh session:**
-- Chicken + GhostWolf agents were in flight (uncommitted edits to their own Voices files); verify with
-  loadfile, shapecheck, selftest, probes, `tests/run.lua`, `tests/samples.lua`, then commit path-scoped.
-- allLower form voices: `hooks.postTranslate` must lowercase stashed capitalised words
-  (`for i,v in ipairs(ctx.saved or {}) do if v:find("^%u[%a']*$") then ctx.saved[i]=v:lower() end end`);
-  see Bear/Walrus. Form voices (Bear etc.) need only light grammar strictness.
-- Never put an edit and a test run in the same parallel tool batch (test can run before the edit lands).
-- Remaining order: Chicken/GhostWolf, then the 9 V1 personalities, then the 7 new ones, then the
-  probe-quality pass + full re-verification (see the deferred item under the probe tool below).
-- Spawn agents in pairs with the pre-authorized, plain-single-command, own-file-only rules above.
-
-**Post-migration backlog (do AFTER all voices are on V2 — not before):**
-1. Build the 7 new personalities (see Queued section above) and add their `.toc` lines.
-2. Probe-quality pass: improve `tests/probes.lua` (10+ strong probes per category, smarter flags for
-   mangled jargon, dropped objects, changed meaning), then re-verify ALL voices against it, then fix.
-3. Update `Voices/context.md` / `Loom/context.md` (still lists some voices as unmigrated; document
-   `tests/probes.lua`, `tests/shapecheck.lua`, the allLower stash lowercase rule).
-4. Engine fixes noted by agents: `E.Speak` should lowercase allLower output AFTER restoring the stash
-   (removes the per-voice workaround); `RegisterVoiceV2` should pass `levelNotes` through (Undead sets
-   it manually); `tests/selftest.lua` should accept custom sentences at every level (it only does
-   light/heavy, so Undead's apothecary/scourge/lich rely on probes); confirm the pipeline applies
-   nicknames (Cat dropped its V1 `E.Nicknames` call); lich should skip nicknames as in V1.
-5. Known open voice issues: Undead "I will farm it" stays "gather it"; heavy "It's 3 o'clock" ->
-   "It 3 o'clock"; Walrus/Chicken "angry" -> "an wrathful" (Lexicon), "tank" -> "shield-bearer" is not
-   restorable (hyphen defeats matching), "hello/hi there" two-word rules not matching.
-6. Shared-Lexicon cleanup: audit remaining pre-renames that break grammar (heal -> "channel healing",
-   pull, guys, etc.) once at the Lexicon level instead of per voice.
-7. Final: full regression (`tests/run.lua`, `tests/samples.lua`, shapecheck over everything), then
-   finish PR #13 (check for a PR template first) and update docs/changelog.
-
-**Lesson (Warlock/DruidClass):** guards are subject to the per-sentence density budget and can be
-skipped on short sentences, so for Lexicon pre-rename restores (steed->mount, gather->farm,
-astride->mounted) add deterministic two-word `phrases` entries ("must steed"->"must mount",
-"the gather"->"the farm") in addition to guards.
-
-**Queued — new personality voices (no V1 file exists yet; must be created from scratch, not
-migrated)**, to be added to the migration batch queue after the existing unmigrated voices above
-are done, unless reprioritized:
-- **Gangster/rapper** — braggadocio, boastful, rhythmic slang register.
-- **Corporate** — board-meeting speak, buzzword-heavy, overly formal business jargon.
-- **Noble** — condescending, overly formal, aristocratic disdain.
-- **Prophet** — cryptic, mystic, speaks in omens/prophecies/metaphors.
-- **Veteran** — grizzled, short clipped sentences, world-weary, constantly compares the current
-  fight to past wars.
-- **Actor** — over-the-top theatrical, turns every minor trash pull into a five-act tragedy,
-  Shakespearean/archaic language, dramatic asides.
-- **Detached Scholar** — treats every situation as an experiment, makes clinical/academic
-  observations, analytical and emotionally detached register.
-
-Since these have no existing V1 file to mine for established personality/vocabulary, each one needs
-a full personality spec worked out (voice/tone, sample everyday replies, greetings, flavor
-flourishes) before it can be handed to a background agent to build as a new V2 voice directly —
-unlike the migration-from-V1 agents, there is no "read the old file" step, so the agent prompt must
-supply the full personality brief itself. Wiring a new personality voice in requires only: (1)
-create `Voices/<Name>.lua` with `ns.RegisterVoiceV2({ meta = { kind = "personality", ... } })`, (2)
-add one `Voices\<Name>.lua` line to `RPMaxxer.toc` — the personality dropdown in
-`Interface/Panel.lua` already iterates `ns.voices` dynamically by `kind == "personality"`, so no
-other code changes are needed.
-
-### Established process conventions
+<!-- legacy conventions follow; superseded by docs/PROCESS.md and docs/TOOLS.md -->
+### Established process conventions (legacy copy)
 - **Batches of 6, run as 3 pairs of 2 concurrent background agents.** Each agent is scoped to exactly
   one voice file and told explicitly not to touch any other file, including via `git checkout`/`stash`/
   `reset` run on anything broader than its own file (background agents share one git working
