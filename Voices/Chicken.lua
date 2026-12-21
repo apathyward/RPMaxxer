@@ -1,104 +1,178 @@
--- Travel form for skyborne elves: a chicken. Cluck-heavy, easily startled, obsessed with grain. Words are swapped for coop things.
--- Normal: chicken vocabulary and the odd stutter. Thick: panicky stutters and clucks in place of commas.
+-- Travel form for skyborne elves: a chicken. The voice is pun- and word-swap driven: egg and bird
+-- puns ("egg-cellent", "yolking", "hatch a plan"), coop vocabulary, flock/hen/rooster for people.
+-- Normal: puns and swaps and the odd stutter. Thick: more stutters, panicky clucks and rare flourishes.
 local _, ns = ...
 local E = ns.Loom
 
 -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
-  _tails = { ", buk", ", *ruffles feathers*" },
-  yes = { "bwak, yes", "*bobs head* yes", "cluck, yes" },
-  no = { "bwak, no", "*ruffles* no", "buk buk, no" },
-  ok = { "cluck, okay", "bwak, fine" },
-  nice = { "bwaaak, nice", "*flaps happily*", "cluck cluck, good" },
-  laugh = { "buk buk buk", "*clucks madly*", "bwak hah" },
-  careful = { "BWAK, careful", "*flaps* careful", "cluck, watch out" },
-  behind = { "BWAK, behind you" },
-  heal = { "bwak, heal me", "*squawks* heal", "cluck, hurt" },
-  mana = { "bwak, no mana", "mana low, cluck" },
-  back = { "*flutters back* here", "bwak, back" },
-  brb = { "*scurries off* back soon", "bwak, back soon" },
-  afk = { "*pecks at ground* away a moment", "roosting a moment" },
-  wp = { "bwak, well done", "*flaps* good job", "cluck, good work" },
-  yw = { "cluck, welcome", "*bobs* welcome" },
-  idk = { "bwak? don't know", "*tilts head* cluck?" },
-  agree = { "bwak, same", "*bobs head* agreed" },
-  maybe = { "cluck, maybe", "bwak, maybe" },
-  ofcourse = { "bwak, of course", "cluck, of course" },
-  noway = { "BWAK, no way", "*squawks* never" },
-  really = { "bwak? really?", "cluck? really?" },
-  wow = { "BWAAAK", "*flaps wildly* wow" },
-  damn = { "BWAK", "*squawks*", "buk buk, ugh" },
-  ohno = { "BWAK, oh no", "*flaps in panic* oh no" },
-  stop = { "BWAK, stop", "*squawks* stop" },
-  go = { "*scurries* let's go", "bwak, come on", "cluck, hurry" },
-  attack = { "*pecks furiously*", "BWAK, attack", "peck peck peck" },
-  run = { "BWAAAK run", "*scatters* run", "flee, cluck" },
-  whatever = { "cluck, whatever", "*pecks* whatever" },
-  friend = { "friend", "flockmate", "rooster", "hen" },
-  friends = { "friends", "the flock" },
-  please = { "bwak, please", "cluck, please" },
-  wait = { "*pecks* wait", "bwak, wait", "cluck, hold on" },
-  help = { "BWAK, help", "*squawks* help me" },
-  ready = { "bwak, ready", "*ruffles* ready", "cluck, ready" },
-  where = { "bwak? where are you?", "cluck? where is everyone?" },
-  follow = { "*waddles* follow", "bwak, follow me" },
-  omw = { "*flutters over*", "bwak, on my way" },
-  inc = { "BWAK, incoming", "*flaps* incoming" },
-  sorry = { "bwak... sorry", "*droops* sorry, cluck" },
-  wb = { "bwak, welcome back", "*flaps* back?" },
-  welcome = { "cluck, welcome", "bwak, welcome" },
-  goodluck = { "bwak, good luck", "cluck, good luck" },
-  gtg = { "bwak, must go", "*scurries off* gotta go" },
-  fight = { "BWAK, fight", "peck peck" },
-  why = { "buk, why?", "why?", "*cocks head* why?" },
-  what = { "what?", "buk? what?", "*cocks head* what?" },
-  howlong = { "how long?", "how long, buk?" },
-  who = { "who dat?", "*pecks* who?" },
-  anyone = { "anyone here?", "*peeps* anyone?" },
+  yes = { "egg-xactly", "yes, good egg", "yes, indeed" },
+  no = { "no, not a feather", "no, not a chance", "no, I'd rather not hatch that" },
+  ok = { "egg-kay", "sunny side up", "fine by me, hen" },
+  nice = { "egg-cellent", "nicely done, good egg", "sunny side up" },
+  laugh = { "I'm cracking up", "that's a real crack-up", "I'm egg-static" },
+  careful = { "careful, walk on eggshells", "careful, mind the eggs", "watch your tail feathers" },
+  behind = { "behind you, hen", "behind you, mind your tail feathers" },
+  heal = { "preen my feathers", "a little preening, please", "tend my feathers" },
+  mana = { "my nest is empty of mana", "mana's low, hen" },
+  back = { "back in the nest", "back at the coop" },
+  brb = { "back before the eggs hatch", "off to roost, back soon", "back soon, keep the nest warm" },
+  afk = { "off the nest a moment", "away from the coop a moment", "gone to roost a moment" },
+  wp = { "well hatched", "egg-cellent work", "well done, good egg" },
+  yw = { "anytime, hen", "you're welcome, good egg", "no flap at all" },
+  idk = { "no egg-dea", "I haven't an egg-dea", "no egg-dea, hen" },
+  agree = { "egg-xactly", "same here, flockmate", "couldn't agree more, good egg" },
+  maybe = { "maybe, maybe not", "we'll see what hatches", "perhaps, hen" },
+  ofcourse = { "egg-xactly", "of course, good egg", "naturally, hen" },
+  noway = { "no way, not a chance", "no way, not a feather of it" },
+  really = { "really, hen?", "truly? no yolk?" },
+  wow = { "holy hen", "egg-straordinary", "well, I'll be a plucked hen" },
+  damn = { "fowl", "what a fowl turn", "egg on my face" },
+  ohno = { "oh no, we're scrambled", "oh no, the sky is falling" },
+  stop = { "stop right there, hen", "hold your wings", "hold it right there" },
+  go = { "let's flock along", "off we flock", "let's waddle" },
+  attack = { "peck them", "let's peck them to bits", "scramble them" },
+  run = { "flap away", "scatter, flap away", "flap, flap away" },
+  whatever = { "whatever, hen", "whatever floats your egg" },
+  friend = { "friend", "flockmate", "hen", "good egg" },
+  friends = { "friends", "flockmates", "the flock" },
+  please = { "please, hen", "pretty please", "if you would, flockmate" },
+  wait = { "hold your hens", "perch a moment", "hold your feathers" },
+  help = { "help a hen out", "lend a wing here", "I'm in a flap, help" },
+  ready = { "ready to hatch", "ready to fly the coop", "fully fledged and ready" },
+  where = { "where are you, hen?", "where's the flock?" },
+  follow = { "follow me, flock", "follow the leader, hen" },
+  omw = { "winging it over", "on my way, flapping fast" },
+  inc = { "incoming, take cover", "incoming, scatter" },
+  sorry = { "I laid an egg there, sorry", "egg-scuse me", "my apologies, I laid an egg" },
+  wb = { "welcome back to the roost", "welcome back, hen" },
+  welcome = { "welcome to the coop", "welcome, flockmate" },
+  thanks = { "you're a good egg, thanks", "egg-stra thanks", "thanks a whole clutch", "much obliged, flockmate" },
+  goodluck = { "egg-cellent luck", "may your eggs hatch", "good luck, hen" },
+  gtg = { "got to fly the coop", "off to roost, got to go", "got to fly" },
+  fight = { "time for a scrap", "peck them", "let's rumble in the coop" },
+  why = { "why, though?", "why on earth, hen?" },
+  what = { "what's that, hen?", "what now, hen?" },
+  howlong = { "how long, hen?", "how long until it hatches?" },
+  who = { "who's that?", "who goes there, hen?" },
+  anyone = { "anyone in the coop?", "anybody here, flock?" },
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "bawk", "cluck-cluck", "bawk-bawk, hello", "*pecks* hello", "*pecks the ground* hi", "bwak-bwak, you" }
-local greetBye = { "off to roost", "bawk, bye", "*flaps off*", "cluck, off to the coop", "*scurries toward the barn*" }
-local greetMorning, greetEvening, greetNight = { "cock-a-doodle-morning", "bawk, sun's up", "bawk, grain time soon" }, { "cluck, roosting time soon", "cluck, the coop's calling" }, { "off to roost, good night", "bawk, night", "*tucks head under wing* night" }
-local greetWhatNews = { "what's the fuss", "bawk?", "what's the ruckus", "cluck, what is it", "bawk-bawk?", "what's got the flock clucking", "bawk? tell me" }
+local greetHello = { "hello", "hullo", "howdy", "hail", "cock-a-doodle-doo" }
+local greetBye = { "off to roost", "fly safe", "see you at dawn", "good roosting", "until we flock again" }
+local greetMorning, greetEvening, greetNight = { "rise and shine, early bird", "good morning, early bird", "the dawn is cracking" }, { "good roosting soon", "the coop's calling" }, { "good roosting", "sleep tight, hen", "good night, feathered friend" }
+local greetWhatNews = { "what's hatching", "what's the flap", "what's the latest in the coop" }
 local rules = E.Everyday(everyday, {
   { "you all", { "all of you", "the whole flock" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
   { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
-  { "hello", { "bawk", "cluck-cluck" } }, { "hi", "bawk" }, { "hey", "bawk" }, { "greetings", "bawk-bawk" },
-  { "how are you", { "bawk? and you", "how's the scratching", "cluck, well enough", "fine grain today", "bawk-bawk, all good" } },
-  { "how are you today", { "how's the scratching today", "bawk? and you", "cluck, fine grain today", "bawk-bawk, all good today", "fine day for scratching" } },
-  { "how are you doing", { "how's the scratching", "cluck, well enough", "fine grain today", "bawk-bawk, all good", "bawk? and you" } },
-  { "how's it going", { "how's the scratching", "cluck, well enough", "fine grain today", "bawk-bawk, all good", "bawk? and you" } },
-  { "what's up", { "what's the fuss", "bawk?", "what's the ruckus", "cluck, what is it", "bawk-bawk?" } },
-  { "nice to meet you", { "cluck, new to the flock", "bawk, welcome", "a new beak in the coop", "cluck-cluck, welcome", "bawk! fresh feathers" } },
-  { "pleased to meet you", { "cluck, new to the flock", "bawk, welcome", "a new beak in the coop", "cluck-cluck, welcome", "bawk! fresh feathers" } },
-  { "goodbye", "off to roost" }, { "farewell", "off to roost" }, { "bye", "off to roost" },
-  { "yes", "cluck" }, { "aye", "cluck" }, { "ok", "cluck" }, { "okay", "cluck" }, { "very well", "cluck" },
-  { "no", "bawk-bawk" }, { "no problem", "no flap" }, { "thank you", "cluck-cluck, thank you" }, { "thanks", "cluck-cluck, thanks" },
-  { "good luck", "good scratching" }, { "see you later", "until we roost again" },
-  { "sorry", "I flapped too soon" }, { "my apologies", "I flapped too soon" },
-  { "oops", "fowl-up" }, { "mistake", "fowl-up" }, { "my bad", "fowl-up" },
-  { "ha", "bwuk-bwuk" }, { "ha ha", "bwuk-bwuk" }, { "heh", "bwuk" }, { "wow", "bawk-bawk" },
-  { "good morning", "cock-a-doodle-morning" }, { "morning", "dawn" }, { "tomorrow", "at the next dawn" },
+  { "how are you", { "how's the roost treating you", "how are those feathers", "how's life in the coop" } },
+  { "how are you today", { "how's the roost treating you today", "how are those feathers today", "how's life in the coop today" } },
+  { "how are you doing", { "how's the roost treating you", "how are those feathers", "how's life in the coop" } },
+  { "how's it going", { "how's the roost treating you", "how's life in the coop", "how's the flock" } },
+  { "what's up", { "what's hatching", "what's the flap", "what's cracking" } },
+  { "what is up", { "what's hatching", "what's the flap", "what's cracking" } },
+  { "nice to meet you", { "a new beak in the coop, welcome", "pleased to meet you, new feathers", "welcome to the flock" } },
+  { "pleased to meet you", { "a new beak in the coop, welcome", "pleased to meet you, new feathers", "welcome to the flock" } },
+  -- the egg-prefix puns ("ex" words), thinned with the plain word so a long message stays readable
+  { "exactly", { "egg-xactly", "egg-xactly", "exactly" } }, { "expert", { "egg-spert", "egg-spert", "expert" } },
+  { "experts", { "egg-sperts", "experts" } }, { "extra", { "egg-stra", "egg-stra", "extra" } },
+  { "example", { "egg-xample", "example" } }, { "except", { "egg-xcept", "except" } },
+  { "exit", { "egg-xit", "exit" } }, { "explore", { "egg-xplore", "explore" } },
+  { "exploring", { "egg-xploring", "exploring" } }, { "expect", { "egg-xpect", "expect" } },
+  { "expected", { "egg-xpected", "expected" } }, { "explain", { "egg-xplain", "explain" } },
+  { "excited", { "egg-cited", "excited" } }, { "exciting", { "egg-citing", "exciting" } },
+  { "excuse me", { "egg-scuse me", "excuse me" } }, { "excuse", { "egg-scuse", "excuse" } },
+  { "examine", { "egg-xamine", "examine" } }, { "experience", { "egg-sperience", "experience" } },
+  { "exhausted", { "egg-hausted", "exhausted" } }, { "hilarious", { "egg-silarating", "hilarious" } },
+  { "idea", "egg-dea" }, { "good idea", "egg-cellent idea" }, { "great idea", "egg-cellent idea" },
+  { "a good idea", "an egg-cellent idea" }, { "a great idea", "an egg-cellent idea" }, { "a bad idea", "a fowl idea" }, { "bad idea", "fowl idea" },
+  { "an idea", "an egg-dea" },
+  -- jokes and idioms
+  { "what are you joking about", { "what are you yolking about", "what are you yolking about", "what's the yolk" } },
+  { "joking", "yolking" }, { "joke", "yolk" }, { "jokes", "yolks" }, { "kidding", "yolking" }, { "just kidding", "just yolking" },
+  { "make a plan", "hatch a plan" }, { "making a plan", "hatching a plan" }, { "come up with a plan", "hatch a plan" },
+  { "laughed", "cracked up" }, { "laughing", "cracking up" }, { "laugh", "crack up" }, { "laughs", "cracks up" },
+  { "be careful", { "walk on eggshells", "tread on eggshells" } },
+  { "do not assume", "do not count your chickens" }, { "do not count on it", "do not count your chickens" },
+  { "improvise", "wing it" }, { "improvising", "winging it" }, { "improvised", "winged it" },
+  { "foul", "fowl" }, { "foul play", "fowl play" },
+  { "trapped", "cooped up" }, { "locked up", "cooped up" }, { "imprisoned", "cooped up" }, { "prison", "coop" }, { "jail", "coop" },
+  { "hierarchy", "pecking order" }, { "chain of command", "pecking order" }, { "rank", "pecking order" },
+  { "freedom", "free-range living" }, { "free time", "free-range time" },
+  { "give up", "chicken out" }, { "gave up", "chickened out" }, { "giving up", "chickening out" }, { "back out", "chicken out" }, { "backed out", "chickened out" },
+  { "coward", "chicken" }, { "cowards", "chickens" }, { "cowardly", "chicken-hearted" },
+  { "run away", "flap away" }, { "ran away", "flapped away" }, { "running away", "flapping away" }, { "flee", "flap away" }, { "fled", "flapped away" }, { "fleeing", "flapping away" }, { "escape", "flap free" }, { "escaped", "flapped free" },
+  { "retreat", "flap back" },
+  { "confused", "scrambled" }, { "mixed up", "scrambled" }, { "messed up", "scrambled" }, { "chaos", "a scramble" },
+  { "easy", "over easy" }, { "easily", "over easy" }, { "an easy", "an over-easy" }, { "a easy", "an over-easy" },
+  { "happy", "sunny-side-up" }, { "glad", "sunny-side-up" }, { "cheerful", "sunny-side-up" },
+  { "tough", "hard-boiled" }, { "lazy", { "lay-zy", "lazy" } }, { "shocked", "shell-shocked" },
+  { "nutshell", "eggshell" }, { "savings", "nest egg" }, { "treasure", "nest egg" }, { "fortune", "nest egg" }, { "wealth", "nest egg" },
+  { "broken", "cracked" }, { "encourage", "egg on" }, { "encouraged", "egged on" },
+  { "hold on", "hold your hens" }, { "wait a moment", "hold your hens a moment" }, { "wait a minute", "hold your hens a minute" },
+  { "morning person", "early bird" }, { "woke up early", "woke up like an early bird" }, { "up early", "up with the early birds" },
+  { "shut up", "shut your beak" }, { "mouth", "beak" }, { "nose", "beak" }, { "mouths", "beaks" },
+  { "hands", "wings" }, { "give me a hand", "lend me a wing" }, { "lend a hand", "lend a wing" }, { "a hand", "a wing" },
+  { "hair", "feathers" }, { "feet", "talons" }, { "foot", "talon" },
+  { "the help", "the helping wing" }, { "your help", "your helping wing" }, { "my help", "my helping wing" }, { "need help", "need a helping wing" }, { "some help", "a helping wing" },
+  -- thanks, by word swap and phrasing
+  { "thank you so much", { "thanks a whole clutch", "egg-stra thanks", "thank you a whole clutch" } },
+  { "thanks so much", { "thanks a whole clutch", "egg-stra thanks" } }, { "thanks a lot", { "thanks a whole clutch", "egg-stra thanks" } },
+  { "thank you for", { "you're a good egg for", "egg-stra thanks for", "much obliged for", "thank you for" } },
+  { "thanks for", { "you're a good egg for", "egg-stra thanks for", "thanks a bunch for", "thanks for" } },
+  { "thank you", { "thank you, good egg", "egg-stra thanks", "much obliged" } },
+  { "thanks", { "egg-stra thanks", "thanks, good egg", "thanks a bunch" } },
+  { "many thanks", { "egg-stra thanks", "a clutch of thanks" } }, { "grateful", "egg-stra grateful" },
+  { "no problem", "no flap" }, { "good luck", "good scratching" },
+  -- mistakes
+  { "sorry", { "egg-scuse me", "I laid an egg there" } }, { "my apologies", { "my apologies, I laid an egg", "egg-scuse me", "my apologies, hen" } },
+  { "oops", { "I laid an egg", "egg on my face" } }, { "mistake", "fowl-up" }, { "my bad", "fowl-up" }, { "my fault", "my fowl-up" },
+  { "wow", { "holy hen", "wow" } },
+  { "good morning", greetMorning }, { "morning", "dawn" }, { "tomorrow", "at the next dawn" },
   { "night", "roosting time" }, { "wake up", "rise and crow" }, { "early", "at dawn" },
+  { "go home", "head back to the coop" }, { "went home", "headed back to the coop" }, { "going home", "heading back to the coop" }, { "come home", "come back to the coop" }, { "came home", "came back to the coop" }, { "get home", "get back to the coop" }, { "head home", "head back to the coop" }, { "back home", "back at the coop" }, { "at home", "at the coop" },
+  { "let us rest", "let us roost" }, { "let's rest", "let's roost" }, { "should rest", "should roost" }, { "to rest", "to roost" }, { "need to rest", "need to roost" }, { "camp", "roost" },
+  { "not ready", "not fully fledged" }, { "not prepared", "not fully fledged" }, { "am ready", "am fully fledged" }, { "are ready", "are fully fledged" },
+  { "going to", "going to" }, { "go", { "waddle", "go" } }, { "goes", { "waddles", "goes" } }, { "went", { "waddled", "went" } }, { "going", { "waddling", "going" } },
+  { "come here", "flock over here" }, { "come on", "flap along" },
+  { "talk", { "cluck", "talk" } }, { "talking", { "clucking", "talking" } }, { "talked", { "clucked", "talked" } }, { "chat", "cluck" }, { "chatting", "clucking" },
+  { "shout", "squawk" }, { "shouts", "squawks" }, { "shouted", "squawked" }, { "shouting", "squawking" },
+  { "yell", "squawk" }, { "yelled", "squawked" }, { "yelling", "squawking" }, { "scream", "squawk" }, { "screamed", "squawked" }, { "screaming", "squawking" },
+  { "brag", "crow" }, { "bragging", "crowing" }, { "boast", "crow" }, { "boasting", "crowing" },
+  { "hit", "peck" }, { "hits", "pecks" }, { "hitting", "pecking" }, { "strike", "peck" }, { "strikes", "pecks" },
+  { "attack", "peck" }, { "attacks", "pecks" }, { "attacked", "pecked" }, { "attacking", "pecking" }, { "an attack", "a peck" },
+  { "kill", "peck" }, { "kills", "pecks" }, { "killed", "pecked" }, { "killing", "pecking" },
+  { "slay", "scramble" }, { "slain", "scrambled" }, { "defeat", "scramble" }, { "defeated", "scrambled" }, { "destroy", "scramble" }, { "destroyed", "scrambled" },
+  { "almost dead", "almost cooked" }, { "nearly dead", "nearly cooked" }, { "am dead", "am cooked" }, { "is dead", "is cooked" }, { "are dead", "are cooked" },
+  { "will die", "will get plucked" }, { "would die", "would get plucked" }, { "to die", "to get plucked" }, { "not die", "not get plucked" },
+  { "wait", { "perch", "wait" } }, { "waiting", { "perching", "waiting" } }, { "waited", { "perched", "waited" } },
+  { "bring", "fetch" }, { "brings", "fetches" }, { "brought", "fetched" }, { "bringing", "fetching" },
+  { "ate", "pecked at" }, { "eating", "pecking at" }, { "eats", "pecks at" },
+  { "buddy", { "hen", "flockmate" } }, { "pal", { "hen", "flockmate" } }, { "mate", { "hen", "flockmate" } }, { "dude", "flockmate" }, { "bro", "flockmate" }, { "lady", "hen" }, { "ladies", "hens" }, { "madam", "hen" },
+  { "party", "flock" }, { "guild", "flock" }, { "team", "flock" }, { "crew", "flock" }, { "captain", "head rooster" }, { "chief", "head rooster" },
+  { "town", "barnyard" }, { "village", "farmyard" }, { "city", "big barnyard" },
+  { "weapon", "spur" }, { "weapons", "spurs" }, { "battle", "scrap" }, { "battles", "scraps" }, { "war", "pecking war" },
+  { "tavern", "henhouse" }, { "ale", "barley brew" }, { "an ale", "a barley brew" }, { "beer", "barley brew" },
+  { "foe", "fox" }, { "foes", "foxes" },
+  { "find", "spot" }, { "finds", "spots" }, { "finding", "spotting" },
   -- the world, as a chicken sees it
-  { "friend", "flockmate" }, { "friends", "flockmates" }, { "everyone", "the whole flock" }, { "people", "flock" },
+  { "friend", { "flockmate", "hen", "feathered friend" } }, { "friends", { "flockmates", "hens", "feathered friends" } }, { "everyone", "the whole flock" }, { "people", "flock" },
   { "guys", "flock" }, { "group", "flock" }, { "band", "flock" },
-  { "food", "grain" }, { "eat", "peck at" }, { "drink", "sip" }, { "hungry", "peckish" },
-  { "gold coin", "grain" }, { "gold coins", "grain" }, { "why not", "why not" },
-  { "grain coin", "grain" }, { "gold", "grain" }, { "coin", "grain" }, { "money", "grain" },
-  { "good", "egg-cellent" }, { "great", "egg-cellent" }, { "perfect", "egg-cellent" }, { "excellent", "egg-cellent" },
+  { "food", { "grain", "feed" } }, { "eat", "peck at" }, { "drink", "sip" }, { "hungry", "peckish" },
+  { "gold coin", "grain" }, { "gold coins", { "grain", "seeds" } }, { "why not", "why not" },
+  { "grain coin", "grain" }, { "gold", "grain" }, { "coin", "grain" }, { "coins", { "grain", "seeds" } }, { "money", { "birdseed", "grain" } },
+  { "good", { "egg-cellent", "good" } }, { "great", { "egg-cellent", "great" } }, { "perfect", "egg-cellent" }, { "excellent", "egg-cellent" },
   { "mighty", "egg-cellent" }, { "bad", "fowl" }, { "terrible", "fowl" }, { "awful", "fowl" }, { "worst", "fowlest" },
-  { "run", "scurry" }, { "jump", "hop" }, { "hurry", "flap along" }, { "fast", "quick" },
+  { "run", "scurry" }, { "jump", "hop" }, { "hurry", "flap along" },
   { "scared", "in a flap" }, { "afraid", "in a flap" }, { "nervous", "in a flap" }, { "angry", "ruffled" },
   { "mad", "ruffled" }, { "crazy", "scatterbrained" }, { "stupid", "bird-brained" }, { "foolish", "bird-brained" },
   { "idiot", "bird-brain" }, { "enemy", "fox" }, { "enemies", "foxes" }, { "danger", "hawk overhead" },
-  { "dangerous", "hawk-infested" }, { "kill", "peck apart" }, { "fight", "scrap" },
+  { "dangerous", "hawk-infested" }, { "fight", "scrap" }, { "fighting", "scrapping" }, { "fights", "scraps" }, { "fought", "scrapped" }, { "well fought", "well pecked" },
   { "snake", "slithering fox" }, { "wolf", "big fox" }, { "barn", "big coop" },
   { "farmer", "hand that feeds" }, { "worm", "treat" },
   { "home", "coop" }, { "house", "coop" }, { "hut", "coop" }, { "bed", "nest" }, { "sleep", "roost" },
@@ -111,17 +185,24 @@ local rules = E.Everyday(everyday, {
   { "i think", "if my feathers are right" }, { "i guess", "if I had to guess" },
   { "maybe", "perhaps" }, { "i'm not sure", "I can't say for certain" }, { "i am not sure", "I cannot say for certain" },
   -- "a"/"an" fixed together with the swapped word
-  { "a good", "an egg-cellent" }, { "a great", "an egg-cellent" }, { "a perfect", "an egg-cellent" }, { "a mighty", "an egg-cellent" },
+  { "a good", { "an egg-cellent", "a good" } }, { "a great", { "an egg-cellent", "a great" } }, { "a perfect", "an egg-cellent" }, { "a mighty", "an egg-cellent" },
   { "a excellent", "an egg-cellent" }, { "an excellent", "an egg-cellent" }, { "an idiot", "a bird-brain" }, { "an enemy", "a fox" },
   { "an angry", "a ruffled" }, { "an awful", "a fowl" }, { "an wrathful", "a ruffled" }, { "a wrathful", "a ruffled" },
-  { "a eat", "a peck" }, { "an ok", "a cluck" }, { "an okay", "a cluck" }, { "an aye", "a cluck" },
-  -- Lexicon pre-renames restored (loot/tank/bird/horse arrive as spoils/shield-bearer/fowl/steed; angry as wrathful)
-  { "spoils", "loot" }, { "shield-bearer the", "tank the" }, { "shield-bearer", "tank" }, { "an fool", "a bird-brain" },
-  { "greetings there", greetHello }, { "hail there", greetHello }, { "ho there", greetHello }, { "fowl", "bird" }, { "steed", "horse" }, { "wrathful", "ruffled" },
+  { "a eat", "a peck" }, { "an fool", "a bird-brain" },
+  -- Lexicon pre-renames restored or punned (loot/tank/boss/bird/horse arrive as spoils/shield-bearer/champion/fowl/steed; angry as wrathful)
+  { "the spoils", "the worms" }, { "my spoils", "my worms" }, { "your spoils", "your worms" }, { "all the spoils", "all the worms" }, { "spoils", "loot" },
+  { "shield-bearer the", "tank the" }, { "shield-bearer", "tank" }, { "shield-bearers", "tanks" },
+  { "champion", { "rooster", "head rooster" } }, { "champions", "roosters" },
+  { "greetings there", greetHello }, { "hail there", greetHello }, { "ho there", greetHello }, { "fowl", { "bird", "feathered friend" } }, { "steed", "horse" }, { "wrathful", "ruffled" },
 })
 
 -- Sound words and the compounds above are never stuttered.
-local sounds = { egg = true, cellent = true, cluck = true, bawk = true, bwuk = true, flap = true, fowl = true, buk = true }
+local sounds = {
+  egg = true, cellent = true, xactly = true, spert = true, sperts = true, stra = true, xample = true, xcept = true, xit = true,
+  xplore = true, xploring = true, xpect = true, xpected = true, xplain = true, cited = true, citing = true, scuse = true,
+  xamine = true, sperience = true, hausted = true, silarating = true, dea = true, kay = true, static = true, straordinary = true,
+  cluck = true, bawk = true, flap = true, fowl = true, yolk = true, yolking = true,
+}
 
 local function peck(chance)
   return function(w)
@@ -130,16 +211,24 @@ local function peck(chance)
   end
 end
 
-local lines = {
-  ["!"] = { "BAWK!", "BA-GAWK!", "*flaps wildly*" },
-  ["?"] = { "Bawk?", "Cluck?", "Bwak-bwak?" },
-  ["."] = { "Cluck.", "Bawk.", "*pecks the ground*", "*ruffles feathers*", "Buk-buk-bukaw." },
+-- Rare, context-triggered flourishes only: a startle when danger is mentioned, a puffed chest when
+-- something is celebrated. Each kind has a long cooldown so it never becomes a stock opener or closer.
+local flourishes = {
+  panic = { "*flaps nervously*", "*ruffles feathers*", "*glances at the sky*" },
+  proud = { "*puffs out chest*", "*struts*" },
 }
+local clock = GetTime or os.time
+local lastFlourish = -1000
 
--- Jumpy and grain-minded: questions get an anxious ask, suggestions a cluck of a plan.
+local function flourishFor(s)
+  if s:find("fox") or s:find("hawk") or s:find("scatter") or s:find("flap away") or s:find("flap back") then return flourishes.panic end
+  if s:find("egg%-cellent") or s:find("sunny") or s:find("well pecked") or s:find("good egg") then return flourishes.proud end
+end
+
+-- Jumpy and egg-minded: questions get an anxious ask, suggestions a hatched plan.
 local sentenceStyles = {
-  question = { lead = { "bawk, tell me," }, chance = 0.2 },
-  suggestive = { lead = { "cluck, I say we", "bawk, let's" }, chance = 0.2 },
+  question = { lead = { "tell me, hen," }, chance = 0.08 },
+  suggestive = { lead = { "let's hatch a plan:", "I say we" }, chance = 0.08 },
 }
 
 local genderSwaps = {
@@ -173,18 +262,18 @@ ns.RegisterVoiceV2({
       if v:find("^%u[%a']*$") then ctx.saved[i] = v:lower() end
     end
     s = E.MapWords(s, peck(isThick and 0.3 or 0.07))
-    s = s:gsub("g%-grain grain", "grain"):gsub("grain grain", "grain")
-    -- panicked clucks replace some commas
-    if isThick and ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.2 and ", cluck, " or ", " end) end
+    s = s:gsub("grain grain", "grain")
+    -- panicked clucks replace the odd comma when thick
+    if isThick and ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.08 and ", cluck, " or ", " end) end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
-    s = s:gsub("[Cc]luck%-cluck, cluck,", "Cluck-cluck,")
     if ctx.extras then
-      if math.random() < (isThick and 0.3 or 0.1) then s = E.Pick({ "Bawk!", "Cluck." }) .. " " .. s end
-      if math.random() < (isThick and 0.45 or 0.15) then
-        local mark = s:match("([%.!%?])[\"']?$") or "."
+      local now = clock()
+      local pool = flourishFor(s)
+      if pool and now - lastFlourish > (isThick and 45 or 120) and math.random() < (isThick and 0.25 or 0.08) then
+        lastFlourish = now
         if not E.EndsWithMark(s) then s = s .. "." end
-        s = s .. " " .. E.Pick(lines[mark])
+        s = s .. " " .. E.Pick(pool)
       end
     end
     return s
