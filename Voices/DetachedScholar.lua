@@ -4,6 +4,130 @@
 -- emotionally detached. Observes rather than feels; never cruel, merely uninvolved.
 -- Light: mild clinical phrasing and a few swaps. Heavy: dense academic asides and observations.
 local _, ns = ...
+
+-- Noun/verb collisions (fight, help, plan, ...) are swapped as nouns only after a determiner or
+-- adjective, because phrases run before the verb table; bare uses fall through to the verbs.
+local nounPhrases = {}
+local function addNoun(from, fromPlural, to, toPlural, article)
+	local dets = { "the", "this", "that", "my", "your", "our", "his", "her", "their", "some", "any", "no", "more", "another", "each", "every", "good", "great", "big", "hard", "tough", "long", "epic", "nice", "fine", "bad", "first", "last", "final", "next", "quick", "same", "whole" }
+	for _, d in ipairs(dets) do
+		nounPhrases[#nounPhrases + 1] = { d .. " " .. from, d .. " " .. to }
+		if fromPlural then nounPhrases[#nounPhrases + 1] = { d .. " " .. fromPlural, d .. " " .. toPlural } end
+	end
+	nounPhrases[#nounPhrases + 1] = { "a " .. from, (article or "a") .. " " .. to }
+	if fromPlural then
+		for _, d in ipairs({ "these", "those", "many", "all", "two", "three", "few", "several", "of", "for", "with" }) do
+			nounPhrases[#nounPhrases + 1] = { d .. " " .. fromPlural, d .. " " .. toPlural }
+		end
+	end
+end
+addNoun("fight", "fights", "engagement", "engagements", "an")
+addNoun("help", nil, "assistance", nil)
+addNoun("plan", "plans", "protocol", "protocols")
+addNoun("drink", "drinks", "beverage", "beverages")
+addNoun("attack", "attacks", "assault", "assaults", "an")
+nounPhrases[#nounPhrases + 1] = { "for help", "for assistance" }
+nounPhrases[#nounPhrases + 1] = { "need help", "need assistance" }
+nounPhrases[#nounPhrases + 1] = { "a bad", "an unfavorable" }
+nounPhrases[#nounPhrases + 1] = { "a problem", "an anomaly" }
+nounPhrases[#nounPhrases + 1] = { "a friend", "an associate" }
+nounPhrases[#nounPhrases + 1] = { "an enemy", "a hostile specimen" }
+nounPhrases[#nounPhrases + 1] = { "a idea", "a hypothesis" }
+nounPhrases[#nounPhrases + 1] = { "an idea", "a hypothesis" }
+nounPhrases[#nounPhrases + 1] = { "a ideas", "hypotheses" }
+nounPhrases[#nounPhrases + 1] = { "a weapon", "an armament" }
+nounPhrases[#nounPhrases + 1] = { "a battle", "an engagement" }
+nounPhrases[#nounPhrases + 1] = { "a monster", "a hostile specimen" }
+nounPhrases[#nounPhrases + 1] = { "a mob", "a hostile specimen" }
+nounPhrases[#nounPhrases + 1] = { "a quest", "an assignment" }
+nounPhrases[#nounPhrases + 1] = { "a raid", "a large-scale trial" }
+nounPhrases[#nounPhrases + 1] = { "a deep delve", "an experimental site" }
+nounPhrases[#nounPhrases + 1] = { "the deep delve", "the experimental site" }
+nounPhrases[#nounPhrases + 1] = { "a town", "a settlement" }
+nounPhrases[#nounPhrases + 1] = { "a meal", "a ration" }
+nounPhrases[#nounPhrases + 1] = { "a team", "a cohort" }
+nounPhrases[#nounPhrases + 1] = { "food and drink", "sustenance and beverages" }
+
+-- "tank" / the Lexicon's "shield-bearer" used as a verb ("I will tank the champion").
+local auxes = { "will", "shall", "can", "could", "should", "would", "must", "to", "i", "we", "you", "they", "let", "gonna", "not" }
+local objs = { "the", "it", "them", "this", "that", "these", "those", "him", "her", "my", "your", "our", "his", "their" }
+for _, form in ipairs({ "shield-bearer", "tank" }) do
+	for _, a in ipairs(auxes) do
+		for _, o in ipairs(objs) do
+			nounPhrases[#nounPhrases + 1] = { a .. " " .. form .. " " .. o, a .. " hold the aggression of " .. o }
+		end
+		nounPhrases[#nounPhrases + 1] = { a .. " " .. form, a .. " serve as the shield-bearer" }
+	end
+end
+
+local baseSwaps = {
+	{ "you all", { "all subjects present", "the full sample" } }, -- yall / y'all / you guys arrive here as "you all"
+	{ "my name is", { "for the record, I am designated", "the researcher is designated", "I am recorded as" } },
+
+	-- people
+	{ "friend", "associate" }, { "friends", "associates" },
+	{ "buddy", "associate" }, { "mate", "associate" }, { "dude", "associate" }, { "bro", "associate" },
+	{ "guys", "colleagues" }, { "guy", "individual" }, { "person", "individual" }, { "people", "individuals" },
+	{ "everyone", "all subjects" }, { "everybody", "all subjects" },
+	{ "group", "cohort" }, { "band", "cohort" }, { "party", "cohort" }, { "team", "cohort" }, { "crew", "cohort" },
+	{ "my guild", "my research institute" }, { "the guild", "the institute" }, { "guild", "institute" },
+
+	-- opponents (the Lexicon pre-renames boss -> champion)
+	{ "an enemy", "a hostile specimen" }, { "enemy", "hostile specimen" }, { "enemies", "hostile specimens" },
+	{ "foe", "hostile specimen" }, { "foes", "hostile specimens" },
+	{ "mob", "hostile specimen" }, { "mobs", "hostile specimens" },
+	{ "monster", "hostile specimen" }, { "monsters", "hostile specimens" },
+	{ "boss", "primary subject" }, { "bosses", "primary subjects" },
+	{ "champion", "primary subject" }, { "champions", "primary subjects" },
+	{ "death", "expiration" },
+
+	-- things
+	{ "gold", "currency" }, { "coin", "currency" }, { "coins", "units of currency" }, { "money", "currency" },
+	{ "loot", "yield" }, { "spoils", "yield" }, { "treasure", "specimens" },
+	{ "food", "sustenance" }, { "meal", "ration" }, { "meals", "rations" },
+	{ "weapon", "armament" }, { "weapons", "armaments" },
+	{ "armor", "protective equipment" },
+	{ "battle", "engagement" }, { "battles", "engagements" }, { "fights", "engagements" },
+	{ "town", "settlement" }, { "towns", "settlements" },
+	{ "go home", "proceed to the residence" }, { "going home", "proceeding to the residence" },
+	{ "went home", "proceeded to the residence" }, { "head home", "proceed to the residence" },
+	{ "my home", "my residence" }, { "your home", "your residence" }, { "our home", "our residence" },
+	{ "at home", "at the residence" },
+	{ "idea", "hypothesis" }, { "ideas", "hypotheses" },
+	{ "quest", "assignment" }, { "quests", "assignments" },
+	{ "raid", "large-scale trial" }, { "raids", "large-scale trials" },
+	{ "deep delve", "experimental site" },
+	{ "problem", "anomaly" }, { "problems", "anomalies" },
+	{ "plans", "protocols" },
+	{ "the best", "the optimal" },
+
+	-- states and attitudes
+	{ "angry", "agitated" }, { "wrathful", "agitated" },
+	{ "scared", "exhibiting fear response" }, { "afraid", "exhibiting fear response" },
+	{ "happy", "in a favorable state" },
+	{ "tired", "showing signs of fatigue" },
+	{ "stupid", "statistically unwise" },
+	{ "boring", "methodologically dull" },
+	{ "quickly", "with minimal delay" },
+	{ "dead", "expired" },
+
+	-- reasoning
+	{ "i think", "my hypothesis is" }, { "we think", "our hypothesis is" },
+	{ "because of", "as a consequence of" }, { "because", "as a consequence of the fact that" },
+	{ "run away", "withdraw" }, { "wait and see", "observe the outcome" },
+	{ "wait for", "hold position for" }, { "i cannot wait", "i am eager" }, { "we cannot wait", "we are eager" },
+	{ "look at", "observe" }, { "find out", "ascertain" }, { "figure out", "ascertain" },
+	{ "give up", "abandon the attempt" },
+	{ "maybe", "possibly" }, { "probably", "with moderate probability" }, { "always", "invariably" },
+}
+
+local function phrasesWith(base)
+	local all = {}
+	for _, p in ipairs(nounPhrases) do all[#all + 1] = p end
+	for _, p in ipairs(base) do all[#all + 1] = p end
+	return all
+end
+
 ns.RegisterVoiceV2({
 	meta = {
 		id = "detachedscholar",
@@ -12,8 +136,8 @@ ns.RegisterVoiceV2({
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
 		levels = {
-			light = { densityCap = 1000, randomFlavorChance = 0.2 },
-			heavy = { densityCap = 1000, randomFlavorChance = 0.35 },
+			light = { densityCap = 1000, randomFlavorChance = 0.05 },
+			heavy = { densityCap = 1000, randomFlavorChance = 0.1 },
 		},
 		disclaimer = "Detached Scholar rewrites your message in clinical, academic, emotionally detached language as your main voice - check the preview before sending anything that has to be taken seriously. Layered on top of a race/class voice, it only adds analytical leads/tails and clinical punctuation.",
 	},
@@ -21,45 +145,73 @@ ns.RegisterVoiceV2({
 	morphology = {},
 
 	semantics = {
-		phrases = {
-			{ "you all", { "all subjects present", "the full sample" } }, -- yall / y'all / you guys arrive here as "you all"
-			{ "my name is", { "for the record, I am designated", "the researcher is designated", "I am recorded as" } },
-			{ "friend", "colleague" }, { "friends", "colleagues" },
-			{ "an enemy", "a hostile subject" }, { "enemy", "hostile subject" }, { "enemies", "hostile subjects" },
-			{ "death", "termination of the subject" },
-			{ "fight", "engagement" }, { "fights", "engagements" },
-			{ "plan", "protocol" }, { "plans", "protocols" },
-			{ "problem", "anomaly" }, { "problems", "anomalies" },
-			{ "angry", "agitated" }, { "wrathful", "agitated" },
-			{ "scared", "exhibiting fear response" }, { "afraid", "exhibiting fear response" },
-			{ "party", "research party" }, { "group", "research party" },
-			{ "everyone", "all subjects" }, { "people", "subjects" },
-			{ "gold", "currency" }, { "money", "funding" },
-			{ "kill", "terminate" },
-			{ "happy", "in a favorable state" },
-			{ "tired", "showing signs of fatigue" },
-			{ "the best", "the optimal" },
-			{ "my guild", "my research institute" }, { "the guild", "the institute" },
-			{ "treasure", "specimens" },
-			{ "spoils", "specimens" },
-			{ "food", "sustenance" },
-			{ "stupid", "statistically unwise" },
-			{ "boring", "methodologically dull" },
-			{ "quickly", "with minimal delay" },
-			{ "i think", "my hypothesis is" },
+		phrases = phrasesWith(baseSwaps),
+
+		modifiers = {
+			good = "favorable", bad = "unfavorable", better = "more favorable", worse = "less favorable",
+			worst = "least favorable", many = "numerous", big = "substantial", huge = "substantial",
+			strong = "robust", weak = "deficient", easy = "trivial", important = "significant",
+			dangerous = "hazardous", weird = "anomalous", crazy = "statistically irregular",
+		},
+
+		verbs = {
+			{ root = "go", to = "proceed", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "proceeds", ing = "proceeding", ed = "proceeded" } },
+			{ root = "kill", to = { light = "eliminate", heavy = "terminate" }, forms = { s = { light = "eliminates", heavy = "terminates" }, ing = { light = "eliminating", heavy = "terminating" }, ed = { light = "eliminated", heavy = "terminated" } } },
+			{ root = "die", to = "expire", forms = { s = "expires", ing = "expiring", ed = "expired" } },
+			{ root = "fight", to = "engage", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "engages", ing = "engaging", ed = "engaged" } },
+			{ root = "attack", to = "assault", forms = { s = "assaults", ing = "assaulting", ed = "assaulted" } },
+			{ root = "help", to = "assist", forms = { s = "assists", ing = "assisting", ed = "assisted" } },
+			{ root = "heal", to = "restore", forms = { s = "restores", ing = "restoring", ed = "restored" } },
+			{ root = "give", to = "provide", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "provides", ing = "providing", ed = "provided" } },
+			{ root = "bring", to = "convey", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "conveys", ing = "conveying", ed = "conveyed" } },
+			{ root = "want", to = "desire", forms = { s = "desires", ing = "desiring", ed = "desired" } },
+			{ root = "think", to = "hypothesize", sourceForms = { s = "thinks", ing = "thinking", ed = "thought" }, forms = { s = "hypothesizes", ing = "hypothesizing", ed = "hypothesized" } },
+			{ root = "try", to = "attempt", sourceForms = { s = "tries", ing = "trying", ed = "tried" }, forms = { s = "attempts", ing = "attempting", ed = "attempted" } },
+			{ root = "start", to = "commence", forms = { s = "commences", ing = "commencing", ed = "commenced" } },
+			{ root = "begin", to = "commence", sourceForms = { s = "begins", ing = "beginning", ed = "began" }, forms = { s = "commences", ing = "commencing", ed = "commenced" } },
+			{ root = "finish", to = "conclude", forms = { s = "concludes", ing = "concluding", ed = "concluded" } },
+			{ root = "stop", to = "cease", forms = { s = "ceases", ing = "ceasing", ed = "ceased" } },
+			{ root = "buy", to = "purchase", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "purchases", ing = "purchasing", ed = "purchased" } },
+			{ root = "sell", to = "divest", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "divests", ing = "divesting", ed = "divested" } },
+			{ root = "eat", to = "consume", sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "consumes", ing = "consuming", ed = "consumed" } },
+			{ root = "drink", to = "consume", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, forms = { s = "consumes", ing = "consuming", ed = "consumed" } },
+			{ root = "tell", to = "inform", sourceForms = { s = "tells", ing = "telling", ed = "told" }, forms = { s = "informs", ing = "informing", ed = "informed" } },
+			{ root = "wait", to = "remain stationary", forms = { s = "remains stationary", ing = "remaining stationary", ed = "remained stationary" } },
+			{ root = "defeat", to = "overcome", forms = { s = "overcomes", ing = "overcoming", ed = "overcame" } },
+			{ root = "protect", to = "safeguard", forms = { s = "safeguards", ing = "safeguarding", ed = "safeguarded" } },
+		},
+
+		-- Neighbor-checked: ambiguous words only change in the context that shows their reading.
+		guards = {
+			{ word = "need", to = "require", before = { "it", "that", "this", "the", "a", "an", "your", "my", "our", "some", "more", "you", "me", "us", "him", "her", "them", "assistance", "healing", "mending" } },
+			{ word = "needs", to = "requires", before = { "it", "that", "this", "the", "a", "an", "your", "my", "our", "some", "more", "him", "her", "them", "assistance" } },
+			{ word = "needed", to = "required", before = { "it", "that", "this", "the", "a", "an", "your", "my", "our", "some", "more", "him", "her", "them" } },
+			{ word = "find", to = "locate", before = { "the", "a", "an", "my", "your", "his", "her", "their", "our", "it", "them", "him", "me", "us", "some", "any", "that", "this", "these", "those" } },
+			{ word = "finds", to = "locates", before = { "the", "a", "an", "my", "your", "his", "her", "their", "it", "them", "some", "any" } },
+			{ word = "found", to = "located", before = { "the", "a", "an", "my", "your", "his", "her", "their", "it", "them", "some", "any", "that", "this" } },
+			{ word = "finding", to = "locating", before = { "the", "a", "an", "my", "your", "his", "her", "their", "it", "them", "some", "any" } },
+			{ word = "take", to = "obtain", before = { "the", "it", "them", "that", "this", "these", "those", "my", "your", "his", "her", "their", "all" } },
+			{ word = "took", to = "obtained", before = { "the", "it", "them", "that", "this", "my", "your", "his", "her", "their", "all" } },
+			{ word = "run", to = "oversee", before = { "the", "this", "that" } },
+			{ word = "yield", to = "harvest", after = { "i", "you", "we", "they", "will", "shall", "to", "can", "must", "should", "could", "would" } },
+			{ word = "yields", to = "harvests", after = { "he", "she", "it" } },
 		},
 	},
 
 	-- Heavy-only effects; each rule's output cannot re-match its own pattern.
 	syntax = {
+		{ pattern = "(%?)!+$", replace = "%1" },
+		{ pattern = "([^%?!])!+$", replace = "%1." },
+		{ pattern = "(%d%a?)%s+coins?%f[%A]", replace = "%1 units of currency" },
+		{ pattern = "(%d%a?)%s+gold%f[%A]", replace = "%1 units of currency" },
 		{ pattern = "%f[%a]very%f[%A]", replace = "markedly", minLevel = "heavy" },
 		{ pattern = "%f[%a]Very%f[%A]", replace = "Markedly", minLevel = "heavy" },
-		{ pattern = "%.$", replace = "; noted.", minLevel = "heavy" },
+		{ pattern = "%.$", replace = "; noted.", minLevel = "heavy", chance = 0.12 },
 	},
 
 	pragmatics = {
-		cooldownMessages = 5,
-		cooldownSeconds = 45,
+		cooldownMessages = 14,
+		cooldownSeconds = 150,
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "Greetings, colleague; observation begins", "Subject acknowledged; greetings", "Noted: you have arrived. Greetings", "Greetings; the session is now in progress" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "Observation concluded; farewell", "Session ended; we shall compare notes later", "Departure recorded; farewell, colleague", "Until the next trial" } },
@@ -115,7 +267,7 @@ ns.RegisterVoiceV2({
 			-- raw "please" is always pre-rewritten by the shared lexicon to "if you would".
 			please = { mode = "replace", triggers = { "please", "i beg you", "if you would" }, phrases = { "If you would, colleague", "A request, for the record", "Cooperation is requested" } },
 			help = { mode = "replace", triggers = { "help", "help me" }, phrases = { "Assistance required", "Requesting assistance; the variables exceed my capacity", "Support is required, colleagues" } },
-			ready = { mode = "replace", triggers = { "ready", "i'm ready", "i am ready", "are we ready" }, phrases = { "Prepared; the apparatus is calibrated", "Ready; are the subjects", "Calibration complete; ready" } },
+			ready = { mode = "replace", triggers = { "ready", "i'm ready", "i am ready", "are we ready" }, phrases = { "Prepared; the apparatus is calibrated", "Calibration complete; all variables are set" } },
 			where = { mode = "replace", triggers = { "where are you", "where is everyone", "where are you all" }, phrases = { "Your position is unrecorded; where are you?", "Where are the subjects?", "Location unknown; where is everyone?" } },
 			follow = { mode = "replace", triggers = { "follow me" }, phrases = { "Follow me; the route is mapped", "Follow, and observe the path", "Proceed behind me, per the protocol" } },
 			omw = { mode = "replace", triggers = { "on my way", "on the way" }, phrases = { "En route; arrival is imminent", "In transit, per the schedule", "On my way; the arrival time is brief" } },
@@ -133,12 +285,12 @@ ns.RegisterVoiceV2({
 			who = { mode = "replace", triggers = { "who", "who is that", "who was that", "who are you" }, phrases = { "Who is the subject?", "Identify the subject", "Who is that, for the record?" } },
 			anyone = { mode = "replace", triggers = { "anyone", "anybody", "anyone there", "anybody there" }, phrases = { "Are there any subjects present?", "Is anyone recording?", "Any colleague in range?" } },
 
-			questionLead = { mode = "prefix", sentenceTypes = { question = true }, phrases = { "For the record:", "A query:", "Hypothetically:" } },
-			questionTail = { mode = "suffix", sentenceTypes = { question = true }, phrases = { "for the record?", "per the observation?", "colleague?" } },
-			suggestiveLead = { mode = "prefix", sentenceTypes = { suggestive = true }, phrases = { "A proposed protocol:", "Hypothesis:", "I suggest a trial:" } },
-			imperativeTail = { mode = "suffix", sentenceTypes = { imperative = true }, phrases = { "per the protocol!", "without delay!", "and record the result!" } },
-			exclamationTail = { mode = "suffix", sentenceTypes = { exclamation = true }, phrases = { "a curious result!", "noted!", "remarkable, empirically!" } },
-			opener = { mode = "prefix", sentenceTypes = { statement = true }, phrases = { "Note that", "Observe:", "The data suggest", "For the record," } },
+			questionLead = { mode = "prefix", sentenceTypes = { question = true }, phrases = { "For the record:", "A query:" } },
+			suggestiveLead = { mode = "prefix", sentenceTypes = { suggestive = true }, phrases = { "A proposed protocol:", "Hypothesis:" } },
+			imperativeTail = { mode = "suffix", sentenceTypes = { imperative = true }, phrases = { "and record the result.", "per the protocol." } },
+			-- Context-triggered: only when the line already talks about an engagement.
+			engageNote = { mode = "suffix", sentenceTypes = { statement = true, exclamation = true, imperative = true }, requiresCombatVerb = true, combatPattern = "engage", phrases = { "the sample size is small.", "results are preliminary." } },
+			hypothesisNote = { mode = "prefix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "hypothes", phrases = { "Noted:", "For the record," } },
 		},
 	},
 })
