@@ -680,6 +680,8 @@ ns.RegisterVoiceV2({
 		{ pattern = "%f[%a]gather (it)%f[%A]", replace = "grind %1" },
 		{ pattern = "%f[%a]gather (coin)%f[%A]", replace = "grind %1" },
 		{ pattern = "%f[%a]gather (gold)%f[%A]", replace = "grind %1" },
+		{ pattern = "^[Ww]ere is (.+)", replace = "where is %1" },
+		{ pattern = "^(.-%f[%a]me) [Ii] am (.+)", replace = "%1, I be %2", minLevel = "heavy" },
 		{ pattern = "^[Ii]'m going to (.+)", replace = "me be goin' to %1", minLevel = "heavy" },
 		{ pattern = "^[Ii] am going to (.+)", replace = "me be goin' to %1", minLevel = "heavy" },
 		{ pattern = "^[Ii]'m not (.+)", replace = "me ain't %1", minLevel = "heavy" },
