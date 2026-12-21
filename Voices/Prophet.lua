@@ -14,55 +14,168 @@ ns.RegisterVoiceV2({
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
 		levels = {
-			light = { densityCap = 1000, randomFlavorChance = 0.2 },
-			heavy = { densityCap = 1000, randomFlavorChance = 0.35 },
+			light = { densityCap = 0.40, randomFlavorChance = 0.02 },
+			heavy = { densityCap = 0.70, randomFlavorChance = 0.05 },
 		},
 		disclaimer = "Prophet rewrites your message in cryptic omens and metaphor as your main voice - check the preview before sending anything that has to be taken seriously. Layered on top of a race/class voice, it only adds omen leads/tails and portentous punctuation.",
 	},
 
-	morphology = {},
+	-- The voice comes from swapped words (omens, fate, the veil), not stock wrappers.
+	morphology = {
+		-- keep the future auxiliary "going to" from being read as the verb "go"
+		determiners = {
+			["going to"] = { light = "going to", heavy = "going to" },
+		},
+	},
 
 	semantics = {
+		verbs = {
+			-- movement
+			{ root = "go", to = { light = "walk", heavy = "walk the path" }, sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = { light = "walks", heavy = "walks the path" }, ing = { light = "walking", heavy = "walking the path" }, ed = { light = "walked", heavy = "walked the path" } } },
+			{ root = "come", to = "draw near", sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = "draws near", ing = "drawing near", ed = "drew near" } },
+			{ root = "run", to = "race", sourceForms = { s = "runs", ing = "running", ed = "ran" }, forms = { s = "races", ing = "racing", ed = "raced" } },
+			{ root = "wait", to = "tarry", regular = true, forms = { s = "tarries", ing = "tarrying", ed = "tarried" } },
+
+			-- combat
+			{ root = "kill", to = { light = "slay", heavy = "end the thread of" }, obj = true, regular = true, forms = { s = { light = "slays", heavy = "ends the thread of" }, ing = { light = "slaying", heavy = "ending the thread of" }, ed = { light = "slew", heavy = "ended the thread of" } } },
+			{ root = "fight", to = "clash with", obj = true, sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "clashes with", ing = "clashing with", ed = "clashed with" } },
+			{ root = "attack", to = "strike", regular = true, forms = { s = "strikes", ing = "striking", ed = "struck" } },
+			{ root = "die", to = { light = "perish", heavy = "pass beyond the veil" }, sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = { light = "perishes", heavy = "passes beyond the veil" }, ing = { light = "perishing", heavy = "passing beyond the veil" }, ed = { light = "perished", heavy = "passed beyond the veil" } } },
+
+			-- support
+			{ root = "help", to = "guide", regular = true, forms = { s = "guides", ing = "guiding", ed = "guided" } },
+			{ root = "heal", to = "mend", regular = true, forms = { s = "mends", ing = "mending", ed = "mended" } },
+
+			-- giving, taking, seeking
+			{ root = "give", to = "grant", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "grants", ing = "granting", ed = "granted" } },
+			{ root = "take", to = "bear", sourceForms = { s = "takes", ing = "taking", ed = "took" }, forms = { s = "bears", ing = "bearing", ed = "bore" } },
+			{ root = "bring", to = "carry", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "carries", ing = "carrying", ed = "carried" } },
+			{ root = "find", to = "divine", sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "divines", ing = "divining", ed = "divined" } },
+			{ root = "need", to = "require", sourceForms = { s = "needs", ing = "needing", ed = "needed" }, forms = { s = "requires", ing = "requiring", ed = "required" } },
+			{ root = "want", to = "desire", regular = true, forms = { s = "desires", ing = "desiring", ed = "desired" } },
+		},
+
+		modifiers = {
+			happy = "blessed", angry = "wrathful", wrathful = "wrathful", sad = "sorrowful", tired = "weary",
+			afraid = "dread-struck", scared = "dread-struck", rich = "fortune-blessed",
+			dangerous = "fraught with omens", strange = "uncanny", lucky = "fate-favored",
+			quickly = "ere the hour passes", very = { light = "very", heavy = "deeply" },
+		},
+
 		phrases = {
 			{ "you all", { "all you wanderers", "all of you" } },
 			{ "my name is", { "I am called", "the name I bear is", "I am known as" } },
-			{ "friend", "fellow wanderer" }, { "friends", "fellow wanderers" },
-			{ "enemy", "harbinger of ruin" }, { "enemies", "harbingers of ruin" },
-			{ "gold", "tarnished glimmer" }, { "money", "tarnished glimmer" },
-			{ "death", "the long dark" },
-			{ "danger", "coming storm" }, { "dangers", "coming storms" },
-			{ "dungeon", "the deep places" }, { "dungeons", "the deep places" },
-			{ "party", "fellowship" }, { "group", "fellowship" },
-			{ "my guild", "my fellowship" }, { "the guild", "the fellowship" },
-			{ "everyone", "all who walk this road" },
-			{ "people", "souls" },
-			{ "quickly", "ere the hour passes" },
-			{ "kill", { "unmake", "send to the long dark" } },
-			{ "happy", "blessed by fortune" },
-			{ "angry", "stirred to wrath" },
-			{ "tired", "weary beneath the stars" },
-			{ "afraid", "touched by dread" }, { "scared", "touched by dread" },
+
+			-- people
+			{ "friend", "kindred soul" }, { "friends", "kindred souls" }, { "a friend", "a kindred soul" },
+			{ "dear friend", "dear kindred soul" }, { "buddy", "kindred soul" }, { "pal", "kindred soul" },
+			{ "enemy", "adversary" }, { "enemies", "adversaries" }, { "an enemy", "an adversary" },
+			{ "monster", "dark creature" }, { "monsters", "creatures of the dark" }, { "a monster", "a dark creature" },
+			-- the shared Lexicon renders a boss as "champion" and a tank as "shield-bearer"
+			{ "boss", "harbinger" }, { "bosses", "harbingers" }, { "a boss", "a harbinger" },
+			{ "champion", "harbinger" }, { "champions", "harbingers" }, { "a champion", "a harbinger" },
+			{ "shield-bearer", "bulwark" }, { "shield-bearers", "bulwarks" }, { "a shield-bearer", "a bulwark" },
+			{ "healer", "mender of threads" }, { "healers", "menders of threads" },
+			{ "mender", "mender of threads" }, { "menders", "menders of threads" },
+			{ "leader", "guide of the gathered" }, { "traitor", "oathbreaker" }, { "coward", "shadow-fearer" },
+			{ "everyone", "all who walk this road" }, { "everybody", "all who walk this road" },
+			{ "people", "souls" }, { "youngling", "young soul" }, { "younglings", "young souls" },
+			{ "guards", "wardens" }, { "the guards", "the wardens" },
+			{ "my guild", "my fellowship" }, { "the guild", "the fellowship" }, { "guild", "fellowship" },
+			{ "party", "fellowship" }, { "team", "fellowship" },
+			-- the shared Lexicon renders group as "band"
+			{ "band", "gathering" }, { "bands", "gatherings" }, { "the band", "the gathered" }, { "a band", "a gathering" },
+			{ "the group", "the gathered" }, { "group", "gathering" }, { "groups", "gatherings" },
+
+			-- offerings and spoils (the Lexicon renders gold as "coin")
+			{ "gold", { "offerings", "tribute" } }, { "coin", { "offerings", "tribute" } }, { "coins", "offerings" },
+			{ "gold coins", "offerings" }, { "money", { "tribute", "offerings" } },
+			{ "spoils", "bounty" }, { "reward", "boon" }, { "rewards", "boons" }, { "loot", "bounty" },
+			{ "treasure", "fate's gift" }, { "price", "toll" }, { "prices", "tolls" },
+
+			-- places and things
 			{ "go home", "return to the hearth" }, { "going home", "returning to the hearth" },
-			{ "at home", "at the hearth" },
-			{ "the best", "the foretold finest" },
-			{ "treasure", "fate's gift" }, { "rich", "touched by fortune" },
-			{ "boss", "the guardian of the deep" },
-			{ "monsters", "creatures of the dark" },
-			{ "tomorrow", "when the next dawn breaks" },
-			{ "tonight", "beneath tonight's stars" },
+			{ "went home", "returned to the hearth" }, { "get home", "reach the hearth" },
+			{ "come home", "return to the hearth" }, { "coming home", "returning to the hearth" },
+			{ "at home", "at the hearth" }, { "my home", "my hearth" }, { "your home", "your hearth" },
+			{ "our home", "our hearth" }, { "the home", "the hearth" }, { "a home", "a hearth" },
+			{ "hut", "dwelling" }, { "a hut", "a dwelling" }, { "my hut", "my dwelling" },
+			{ "tavern", "wayhouse" }, { "a tavern", "a wayhouse" }, { "the tavern", "the wayhouse" },
+			{ "inn", "wayhouse" }, { "the inn", "the wayhouse" }, { "an inn", "a wayhouse" },
+			{ "the town", "the settlement" }, { "a town", "a settlement" }, { "in town", "in the settlement" },
+			{ "town", "settlement" }, { "city", "great city" },
+			{ "weapon", "instrument of war" }, { "weapons", "instruments of war" }, { "a weapon", "an instrument of war" },
+			{ "sword", "blade of fate" },
+			{ "battle", "reckoning" }, { "battles", "reckonings" }, { "a battle", "a reckoning" },
+			{ "the battle", "the reckoning" }, { "this battle", "this reckoning" }, { "war", "the long reckoning" },
+			{ "a fight", "a reckoning" }, { "the fight", "the clash foretold" }, { "this fight", "this reckoning" },
+			{ "that fight", "that reckoning" }, { "fights", "reckonings" }, { "fine fight", "fine reckoning" },
+			{ "good fight", "good reckoning" }, { "great fight", "great reckoning" }, { "hard fight", "hard reckoning" },
+			{ "well fought", "a reckoning well met" }, { "fought well", "met the reckoning well" },
+			{ "epic fight", "epic reckoning" }, { "big fight", "great reckoning" },
+			{ "food", "sustenance" }, { "ale", "mead" }, { "an ale", "a horn of mead" },
+			{ "a drink", "a draught" }, { "the drink", "the draught" }, { "drinks", "draughts" },
+			{ "dungeon", "the deep places" }, { "dungeons", "the deep places" },
+			{ "deep delve", "the deep places" }, { "the deep delve", "the deep places" },
+			{ "a deep delve", "a descent into the deep" }, { "deep delves", "the deep places" },
+			{ "death", "the long dark" }, { "danger", "coming storm" }, { "dangers", "coming storms" },
+			{ "the kill", "the felling" }, { "the best", "the foretold finest" },
+			{ "almost dead", "almost beyond the veil" }, { "am dead", "am beyond the veil" },
+			{ "is dead", "is beyond the veil" }, { "are dead", "are beyond the veil" },
+
+			-- time
+			{ "now", "in this hour" }, { "right now", "in this very hour" }, { "just now", "but a moment past" },
+			{ "from now on", "from this hour on" }, { "for now", "for this hour" },
+			{ "soon", "ere the moon turns" }, { "how soon", "how soon" }, { "as soon as", "as soon as" },
+			{ "tomorrow", "when the next dawn breaks" }, { "tonight", "beneath tonight's stars" },
+
+			-- frames: keep the swapped verbs grammatical
+			{ "need help", "need guidance" }, { "needs help", "needs guidance" }, { "some help", "some guidance" },
+			{ "your help", "your guidance" }, { "my help", "my guidance" }, { "the help", "the guidance" },
+			{ "for help", "for guidance" }, { "any help", "any guidance" }, { "more help", "more guidance" },
+			{ "thanks for the help", "gratitude for the guidance" }, { "thank you for the help", "gratitude for the guidance" },
+			{ "need to", "must" }, { "needs to", "must" }, { "needed to", "was bound to" },
+			{ "do not need to", "have no need to" }, { "don't need to", "have no need to" },
+			{ "does not need to", "has no need to" }, { "doesn't need to", "has no need to" },
+			{ "meet me", "seek me" }, { "meet us", "seek us" }, { "meet you", "seek you" },
+			{ "meet up", "gather" }, { "meet at", "gather at" }, { "meet in", "gather in" },
+			{ "meet here", "gather here" }, { "meet there", "gather there" },
+			{ "find out", "discern" }, { "found out", "discerned" }, { "finds out", "discerns" }, { "finding out", "discerning" },
+			{ "find me", "seek me" }, { "find us", "seek us" },
+			{ "come back", "return" }, { "came back", "returned" }, { "coming back", "returning" }, { "comes back", "returns" },
+			{ "give up", "yield" }, { "gave up", "yielded" }, { "giving up", "yielding" }, { "gives up", "yields" },
+			{ "take care", "take heed" }, { "take it easy", "take it easy" }, { "take a break", "take a break" },
+			{ "take a look", "take a look" }, { "take over", "take over" }, { "take off", "take off" },
+			{ "take place", "take place" }, { "took place", "took place" }, { "takes place", "takes place" },
+			{ "taking place", "taking place" }, { "take turns", "take turns" }, { "take part", "take part" },
+			{ "take down", "take down" }, { "take out", "take out" }, { "take up", "take up" },
+			{ "take on", "take on" }, { "take a seat", "take a seat" }, { "take a moment", "take a moment" },
+			{ "good luck", "good luck" },
+		},
+
+		guards = {
+			-- "tank" the verb (the noun is pre-renamed by the Lexicon)
+			{ word = "tank", to = "stand as the shield against", before = { "it", "this", "them", "the", "that", "these", "champion", "harbinger", "boss" } },
+			{ word = "tank", to = "stand as the shield", notBefore = { "it", "this", "them", "the", "that", "these", "champion", "harbinger", "boss" } },
+			-- the Lexicon turns the verb "loot" into "spoils" too
+			{ word = "spoils", to = "claim", after = { "will", "to", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "let's", "please" } },
+			{ word = "fight", to = "reckoning", after = { "a", "the", "that", "this", "good", "great", "big", "hard", "epic", "fine" } },
+			{ word = "drink", to = "draught", after = { "a", "the", "that", "this", "one", "another" } },
 		},
 	},
 
 	-- Heavy-only effects; each output is guarded so it cannot re-match itself.
 	syntax = {
 		{ pattern = "%f[%a][Kk]indly%s*", replace = "", minLevel = "heavy" },
-		{ pattern = "%f[%a]very%f[%A]", replace = "deeply", minLevel = "heavy" },
-		{ pattern = "%.$", replace = ", so it is written.", minLevel = "heavy" },
+	},
+
+	cadence = {
+		stripSofteners = { "kindly" },
 	},
 
 	pragmatics = {
-		cooldownMessages = 5,
-		cooldownSeconds = 45,
+		cooldownMessages = 15,
+		cooldownSeconds = 300,
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "I foresaw your coming, traveler", "the threads of fate lead you here", "the stars bid you welcome, wanderer", "so it was written that we would meet" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "may the stars light your road", "our threads will cross again", "farewell, the omens favor your path", "until fate weaves us together once more" } },
@@ -123,12 +236,12 @@ ns.RegisterVoiceV2({
 			who = { mode = "replace", triggers = { "who", "who is that", "who was that", "who are you" }, phrases = { "who walks there, wanderer?", "who is that, a friend or an omen?", "who comes from the shadows?" } },
 			anyone = { mode = "replace", triggers = { "anyone", "anybody", "anyone there", "anybody there" }, phrases = { "is any soul listening?", "does any wanderer answer?", "is anyone there, or only shadows?" } },
 
-			questionLead = { mode = "prefix", sentenceTypes = { question = true }, phrases = { "Tell me, wanderer:", "The stars ask:", "Speak, for the omens wait:" } },
-			questionTail = { mode = "suffix", sentenceTypes = { question = true }, phrases = { "wanderer?", "as the stars foretell?", "or so the omens ask?" } },
-			suggestiveLead = { mode = "prefix", sentenceTypes = { suggestive = true }, phrases = { "Heed the signs:", "Fellowship, mark my words:", "The omens counsel:" } },
-			imperativeTail = { mode = "suffix", sentenceTypes = { imperative = true }, phrases = { "lest the prophecy fail!", "ere the stars turn!", "the omens demand it!" } },
-			exclamationTail = { mode = "suffix", sentenceTypes = { exclamation = true }, phrases = { "so it was written!", "mark my words!", "the omens are clear!" } },
-			opener = { mode = "prefix", sentenceTypes = { statement = true }, phrases = { "I have foreseen it:", "The signs foretell:", "Mark my words,", "A shadow gathers;" } },
+			-- Rare, context-triggered tags only: fate on plans, omens on danger and battle.
+			fateTail = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "%f[%a]will%f[%A]", phrases = { "so the threads decree", "as the stars decree" } },
+			omenTail = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "storm", phrases = { "mark the omen", "the signs foretell it" } },
+			omenTail2 = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "danger", phrases = { "mark the omen", "the signs foretell it" } },
+			reckoningTail = { mode = "suffix", sentenceTypes = { exclamation = true }, requiresCombatVerb = true, combatPattern = "reckoning", phrases = { "as the stars foretold!", "so it was written!" } },
+			reckoningTail2 = { mode = "suffix", sentenceTypes = { exclamation = true }, requiresCombatVerb = true, combatPattern = "fight", phrases = { "as the stars foretold!", "so it was written!" } },
 		},
 	},
 })
