@@ -72,7 +72,7 @@ ns.RegisterVoiceV2({
 			{ root = "lead", to = "lead the way for", obj = true, sourceForms = { s = "leads", ing = "leading", ed = "led" }, forms = { s = "leads the way for", ing = "leading the way for", ed = "led the way for" } },
 
 			-- combat
-			{ root = "fight", to = "do battle", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "does battle", ing = "doing battle", ed = "did battle" } },
+			{ root = "fight", to = "fight", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "does battle", ing = "doing battle", ed = "did battle" } },
 			{ root = "attack", to = "strike", regular = true },
 			{ root = "kill", to = "slay", regular = true, forms = { s = "slays", ing = "slaying", ed = "slew" } },
 			{ root = "die", to = "fall", regular = true, forms = { s = "falls", ing = "falling", ed = "fell" } },
@@ -129,7 +129,7 @@ ns.RegisterVoiceV2({
 			{ root = "disagree", to = "beg to differ", regular = true, forms = { s = "begs to differ", ing = "begging to differ", ed = "begged to differ" } },
 			{ root = "argue", to = "dispute the matter with", obj = true, regular = true, forms = { s = "disputes the matter with", ing = "disputing the matter with", ed = "disputed the matter with" } },
 			{ root = "joke", to = "jest", regular = true },
-			{ root = "trust", to = "place my trust in", regular = true, forms = { s = "places my trust in", ing = "placing my trust in", ed = "placed my trust in" } },
+			{ root = "trust", to = "trust", regular = true },
 			{ root = "promise", to = "vow", regular = true },
 			{ root = "lie", to = "speak falsely", sourceForms = { s = "lies", ing = "lying", ed = "lied" }, forms = { s = "speaks falsely", ing = "speaking falsely", ed = "spoke falsely" } },
 			{ root = "boast", to = "sing my own praises", regular = true, forms = { s = "sings my own praises", ing = "singing my own praises", ed = "sang my own praises" } },
@@ -451,6 +451,8 @@ ns.RegisterVoiceV2({
 			{ "to be honest", "in truth" }, { "honestly", "in truth" },
 			{ "oh no", "ah, no" }, { "oh well", "ah, well" },
 			{ "let's go", "let us be off" }, { "well done", "well done indeed" },
+			{ "the fight", "the battle" }, { "a fight", "a battle" }, { "this fight", "this battle" },
+			{ "you trust", "you trust" }, { "i trust", "I trust" }, { "we trust", "we trust" },
 			{ "good fight", "a fine match" }, { "well fought", "bravely fought indeed" },
 			{ "my bad", "my mistake, that" }, { "it's my fault", "that falls to me" }, { "not my fault", "no fault of mine" },
 			{ "makes sense", "that follows well" }, { "doesn't make sense", "that follows no sense" },
