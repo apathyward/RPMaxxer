@@ -37,7 +37,7 @@ ns.AddLexicon({
   { "please", "if you would" },
   { "sorry", "my apologies" }, { "my bad", "my fault" }, { "congrats", "well earned" },
   { "congratulations", "well earned" }, { "cheers", "to your health" }, { "gg", "good fight" },
-  { "stan", "admire" }, { "ghost", "vanish on" }, { "ghosted", "vanished on" }, { "simp", "doting fool" },
+  { "stan", "admire" }, { "ghost", "vanish on", obj = true }, { "ghosted", "vanished on", obj = true }, { "simp", "doting fool" },
   { "karen", "shrew" }, { "noob", "greenhorn" }, { "newbie", "greenhorn" }, { "nub", "greenhorn" },
   { "troll", "heckler", chance = 0 }, { "spam", "babble" }, { "spammer", "babbler" },
   { "hater", "scorner" }, { "haters", "scorners" }, { "drama", "squabbling" }, { "meme", "jest" },
@@ -48,6 +48,6 @@ ns.AddLexicon({
   { "influencer", "silver-tongued peddler" }, { "subscribe", "pledge to follow" },
   { "binge", "devour" }, { "binging", "devouring" }, { "scroll", "peruse" }, { "scrolling", "perusing" },
   { "googled", "sought out" }, { "google", "seek out" }, { "googling", "seeking out" },
-  { "texted", "sent word to" }, { "texting", "sending word" }, { "text", "send word to", chance = 0 },
-  { "emailed", "sent a letter to" }, { "email", "letter" }, { "emails", "letters" },
+  { "texted", "sent word to", obj = true }, { "texting", "sending word" }, { "text", "send word to", chance = 0 },
+  { "emailed", "sent a letter to", obj = true }, { "email", "letter" }, { "emails", "letters" },
 })

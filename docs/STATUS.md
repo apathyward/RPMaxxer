@@ -1,0 +1,87 @@
+# Migration Status, Handoff & Backlog
+
+Living checklist for the V1 -> V2 voice migration. Spec: `update.md`. Working rules: `docs/PROCESS.md`.
+Tools: `docs/TOOLS.md`. New voices still to build: `docs/PERSONALITIES.md`.
+Engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
+
+## Status (V1 dictionary/translate() -> V2 `ns.RegisterVoiceV2` Loom Pipeline)
+
+**Done** (migrated; races also thematically audited): Dwarf, Troll, Tauren, Human, Gnome, NightElf, Orc,
+Skyborne, Hunter, Paladin, Warrior, Rogue, Priest, Shaman, Mage, Warlock, DruidClass, Undead (5 levels),
+Cat, Walrus, Bear, Chicken, GhostWolf (all 5 animal forms; form voices need only light grammar). All 7
+races' full-vocabulary audits complete.
+
+**Done**: Flirty, Aggressive, Cutesy, Gloomy, Hype, Paranoid, Warm, Chaotic, Cold (migrated to V2 - see below for the engine piece this needed).
+
+**Not yet migrated** (V1 style): none. All 9 legacy personalities are on V2.
+
+**New personalities built** (V2, wired in `.toc`): Gangster, Corporate, Noble, Prophet, Veteran, Actor,
+Detached Scholar (all 7 done).
+
+**Design decision (user):** personalities are NOT layered over a race/class voice. The player picks exactly
+one voice TYPE via radio buttons (Race / Class / Personality) and then a voice of that type from a
+dropdown (`d.voiceType`, `d.race`, `d.class`, `d.personality`; `ns.BaseVoice()`). Druid forms / Ghost Wolf
+stay a toggle and apply on top of race or class, never on a personality.
+`ns.ActivePersonality()` is now a stub returning nil, the Personality settings page is gone, and old
+overlay saves migrate into the voice pick (`Data/Settings.lua`). The `.overlay`/`.everyday` pieces the
+Pipeline derives for personalities are now unused by the UI; leave them unless the cleanup is requested.
+
+**Order of remaining work:** the remaining 8 V1 personalities -> the 7 new personalities
+(`docs/PERSONALITIES.md`) -> probe-quality pass + full re-verification -> backlog below.
+
+**Personality migration note (read before migrating the next one):** personality voices (unlike
+races/classes/forms) can also be *layered* as a tone-only overlay on top of whatever base voice is
+picked (`.everyday`/`.overlay` on the registered voice, consumed by `Loom.lua`'s `E.Speak`). This
+didn't exist on the Pipeline before Flirty; `Loom/Pipeline.lua`'s `ns.RegisterVoiceV2` now derives
+both automatically from `pragmatics.intents` whenever `meta.kind == "personality"` - see
+`Loom/context.md`'s "Personality voices on the Pipeline" section and `Voices/Flirty.lua` for the
+worked example (whole-clause `pragmatics.intents` entries replace the old `everyday` table +
+`E.Everyday`; sentence-type-gated `mode = "prefix"`/`"suffix"` intents replace the old hand-written
+`sentenceStyles`/opener arrays). No further engine changes should be needed for the rest.
+
+## Handoff notes for a fresh session
+- Verify any uncommitted agent work with loadfile, shapecheck, selftest, probes, `tests/run.lua`,
+  `tests/samples.lua`, then commit path-scoped (message via temp file + `git commit -F`, with the
+  `Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>` trailer).
+- allLower form voices: `hooks.postTranslate` must lowercase stashed capitalised words
+  (`for i,v in ipairs(ctx.saved or {}) do if v:find("^%u[%a']*$") then ctx.saved[i]=v:lower() end end`);
+  see Bear/Walrus. Form voices need only light grammar strictness.
+- Never put an edit and a test run in the same parallel tool batch (the test can run first).
+- Spawn agents in pairs with the pre-authorized, plain-single-command, own-file-only rules in `docs/PROCESS.md`.
+- Lesson (Warlock/DruidClass): guards are subject to the per-sentence density budget and can be skipped on
+  short sentences, so for Lexicon pre-rename restores (steed->mount, gather->farm, astride->mounted) add
+  deterministic two-word `phrases` entries ("must steed"->"must mount", "the gather"->"the farm") as well.
+- Shared-Lexicon fixes already made: melee/ranged left as jargon; "mount my/the.." -> "ride ..",
+  "mount up" -> "saddle up", "mounted his.." -> "climbed upon ..", "park the.." -> "leave the..",
+  "a/the/my farm" kept, "carried the.." kept; "pull the X" voice rules now end in a preposition.
+
+## Post-migration backlog (do AFTER all voices are on V2, not before)
+1. Build the 7 new personalities and add their `.toc` lines. DONE.
+2. Probe-quality pass: probes DONE (`tests/probes.lua`: 10 categories incl. `sloppy` bad grammar, ~900 runs
+   per voice; flags: protected tokens, dialect-aware negation lost, "?" lost, mixed terminal punctuation,
+   far-shorter output, leaked tokens, space before punctuation). Fix pass DONE for Dwarf, Troll, Undead and
+   the shared engine/Lexicon (verb "tank", OOC `(..)`/`//`/`<..>` text, times like 5pm, "?" kept on
+   whole-remark replies, ".!" bug). Remaining flags per voice (`lua5.1 tests/probes.lua <key> --flag-only`):
+   Mage 28, Ghostwolf 27, Walrus 19, Chicken 16, Bear 15, Hunter 10, Orc 9, Warrior 9, Priest 8, Cold 7,
+   Gnome 7, Nightelf 7, Undead 7, Human 6, rest 0-4. Many are false positives (form-voice noise, "ok ok ok"
+   collapsing); real ones: Troll "nooooo dont do it" drops "dont", "were is the bank at" -> "Be be". Next:
+   one agent per voice with the worst counts (own file only), then expansion (item 7).
+3. Update `Voices/context.md` / `Loom/context.md` (still lists some voices as unmigrated; document
+   `tests/probes.lua`, `tests/shapecheck.lua`, the allLower stash lowercase rule).
+4. Engine fixes noted by agents: `E.Speak` should lowercase allLower output AFTER restoring the stash
+   (removes the per-voice workaround); `RegisterVoiceV2` should pass `levelNotes` through (Undead sets it
+   manually); `tests/selftest.lua` should accept custom sentences at every level (it only does
+   light/heavy); confirm the pipeline applies nicknames (Cat dropped its V1 `E.Nicknames` call); lich
+   should skip nicknames as in V1.
+5. Known open voice issues: Undead "I will farm it" stays "gather it"; heavy "It's 3 o'clock" ->
+   "It 3 o'clock"; Walrus/Chicken "angry" -> "an wrathful" (Lexicon), "tank" -> "shield-bearer" is not
+   restorable (hyphen defeats matching), "hello/hi there" two-word rules not matching.
+6. Shared-Lexicon cleanup: audit remaining pre-renames that break grammar (heal -> "channel healing",
+   pull, guys, etc.) once at the Lexicon level instead of per voice.
+7. After the probe-quality pass (item 2): expand EVERY voice that is on V2, whatever its kind (race,
+   class, personality, or form/creature) so each file is more comprehensive: add many more
+   words/phrases (vocabulary swaps, phrase rules, intents) to each voice file. Then PROMPT THE USER for
+   an in-game test: they will install the addon in World of Warcraft and run it to see how it
+   functions live. Do not skip this hand-off; wait for their feedback before finishing.
+8. Final: full regression (`tests/run.lua`, `tests/samples.lua`, shapecheck over everything), then finish
+   PR #13/#14 (check for a PR template first) and update docs/changelog.

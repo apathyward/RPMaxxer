@@ -63,7 +63,7 @@ local greetHello = { "hoooorf", "orrk", "orrk, hello", "*flops over* hello", "or
 local greetBye = { "fair tides", "orrk, fair tides", "back to the ice", "back under the waves", "*slides off the ice*" }
 local greetMorning, greetEvening, greetNight = { "hoooorf, good morning", "orrk, the ice is bright today", "orrk, slow start to a good day" }, { "orrk, good evening, the tide turns", "the tide's turning, hrrm" }, { "fair tides, good night", "*flops onto the ice* night", "*settles onto the ice* goodnight" }
 local greetWhatNews = { "what stirs the ice", "orrk?", "what's beneath the waves", "what brings the tide", "hoooorf?", "what's drifted in", "hrrm, speak up" }
-local words = E.Compile(E.Everyday(everyday, {
+local rules = E.Everyday(everyday, {
   { "you all", { "all of you", "the whole pod" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
@@ -88,7 +88,7 @@ local words = E.Compile(E.Everyday(everyday, {
   { "friend", "pod-mate" }, { "friends", "pod-mates" }, { "everyone", "the whole pod" }, { "people", "pod" },
   { "guys", "pod" }, { "group", "pod" }, { "band", "pod" }, { "guild", "herd" },
   { "water", "sea" }, { "swim", "glide" }, { "ocean", "sea" }, { "ice", "ice" }, { "cold", "pleasantly chilly" },
-  { "hot", "too warm" }, { "warm", "too warm" }, { "home", "ice floe" }, { "house", "ice floe" },
+  { "hot", "too warm" }, { "warm", "too warm" }, { "home", "ice floe" }, { "house", "ice floe" }, { "hut", "ice floe" },
   { "fish", "tasty fish" }, { "food", "clams" }, { "eat", "munch" }, { "drink", "slurp" }, { "hungry", "hungry for clams" },
   { "gold", "clams" }, { "coin", "clams" }, { "money", "clams" },
   { "seal", "neighbor" }, { "boat", "floating log" }, { "island", "haul-out rock" },
@@ -105,10 +105,13 @@ local words = E.Compile(E.Everyday(everyday, {
   -- unhurried hedging
   { "i guess", "so it seems" }, { "i suppose", "so it seems" }, { "whatever", "no matter" },
   { "i don't care", "makes no difference" }, { "i do not care", "makes no difference" },
-  { "should", "might as well" }, { "must", "ought to, eventually" },
-}))
+  { "should", "might as well" }, { "must", "ought to" },
+  -- Lexicon pre-renames restored (loot/tank arrive as spoils/shield-bearer; angry as wrathful)
+  { "spoils", "loot" }, { "shield-bearer the", "tank the" }, { "shield-bearer", "tank" }, { "wrathful", "grumpy" }, { "an wrathful", "a grumpy" },
+  { "greetings there", greetHello }, { "hail there", greetHello }, { "ho there", greetHello },
+})
 
--- Thick walrus drawls the first vowel of longer words.
+-- Heavy walrus drawls the first vowel of longer words.
 local function drawl(w)
   if #w < 5 or math.random() > 0.35 then return nil end
   return (w:gsub("([aeiouAEIOU])", "%1%1", 1))
@@ -131,25 +134,42 @@ local genderSwaps = {
   male = { cow = "bull" },
 }
 
-ns.RegisterVoice({
-  key = "walrus", label = "Walrus (aquatic form)", kind = "form", raceTokens = {}, levels = { "light", "heavy" }, allLower = true,
-  translate = function(text, level, ctx)
-    local kind = E.SentenceType(text)
-    -- Nicknames run first so a multi-word race name (e.g. "night elf") is locked in before any
-    -- of Walrus's own single-word swaps below (e.g. "night" -> "the long dark") can break it up.
-    local s = E.Apply(text, E.Nicknames("walrus"))
-    s = E.Apply(s, words)
-    if level == "heavy" then s = E.MapWords(s, drawl) end
-    -- walruses are in no hurry: a comma becomes a slow pause
-    if ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.25 and "... " or ", " end) end
-    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-    s = E.Tidy(s)
-    if ctx.extras and math.random() < (level == "heavy" and 0.35 or 0.15) then
-      local mark = s:match("([%.!%?])[\"']?$") or "."
-      if not E.EndsWithMark(s) then s = s .. "." end
-      s = s .. " " .. E.Pick(lines[mark])
-    end
-    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
-    return s
-  end,
+ns.RegisterVoiceV2({
+  meta = {
+    id = "walrus",
+    label = "Walrus (aquatic form)",
+    kind = "form",
+    raceTokens = {},
+    allLower = true,
+    levelOrder = { "light", "heavy" },
+    -- Vocabulary swaps are the whole voice, so the density budget never trips.
+    levels = { light = { densityCap = 1000 }, heavy = { densityCap = 1000 } },
+  },
+
+  morphology = {},
+
+  semantics = { phrases = rules },
+
+  hooks = {
+    postTranslate = function(text, level, ctx)
+      local kind = E.SentenceType(text)
+      local s = text
+      -- allLower output is lowercased before the shield stash is restored; keep stashed words lowercase
+      for i, v in ipairs(ctx.saved or {}) do
+        if v:find("^%u[%a']*$") then ctx.saved[i] = v:lower() end
+      end
+      if level == "heavy" then s = E.MapWords(s, drawl) end
+      -- walruses are in no hurry: a comma becomes a slow pause
+      if ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.25 and "... " or ", " end) end
+      if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
+      s = E.Tidy(s)
+      if ctx.extras and math.random() < (level == "heavy" and 0.35 or 0.15) then
+        local mark = s:match("([%.!%?])[\"']?$") or "."
+        if not E.EndsWithMark(s) then s = s .. "." end
+        s = s .. " " .. E.Pick(lines[mark])
+      end
+      return s
+    end,
+    addressForTarget = genderSwaps,
+  },
 })

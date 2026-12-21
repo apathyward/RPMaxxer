@@ -9,6 +9,7 @@
 ## SavedVariablesPerCharacter: RPMaxxerCharDB
 
 Loom\Loom.lua
+Loom\Pipeline.lua
 Lexicon\Fixes.lua
 Lexicon\Azeroth.lua
 Lexicon\Slang.lua
@@ -49,6 +50,13 @@ Voices\Chaotic.lua
 Voices\Paranoid.lua
 Voices\Warm.lua
 Voices\Cold.lua
+Voices\Gangster.lua
+Voices\Corporate.lua
+Voices\Noble.lua
+Voices\Prophet.lua
+Voices\Veteran.lua
+Voices\Actor.lua
+Voices\DetachedScholar.lua
 Data\Settings.lua
 Data\Feedback.lua
 Data\CustomWords.lua

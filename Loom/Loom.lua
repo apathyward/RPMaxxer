@@ -61,6 +61,11 @@ function E.Protect(text)
   text = text:gsub("|r", stash)
   text = text:gsub("{%a+}", stash)
   text = text:gsub("%%t", stash)
+  text = text:gsub("%f[%w]%d[%d:]*%s?[AaPp][Mm]%f[%W]", stash)
+  text = text:gsub("%b()", stash)
+  text = text:gsub("<[^<>\n]+>", stash)
+  text = text:gsub("^//.*$", stash)
+  text = text:gsub("(%s)(//.*)$", function(sp, rest) return sp .. stash(rest) end)
   return text, saved
 end
 
@@ -85,6 +90,24 @@ local function tokenize(text)
   end
   return toks
 end
+
+-- Personal-pronoun objects recognized by the `{obj}` splice (see E.Apply below). Deliberately
+-- a small fixed set, not "any following word": the object-attachment bug this fixes only shows
+-- up with a pronoun directly after the verb ("heal you"), never with a full noun phrase
+-- ("heal the wounded", "carry the flag" read fine either word order), so a narrower match is
+-- safer than guessing at arbitrary following words.
+local OBJECT_PRONOUNS = { you = true, him = true, her = true, them = true, us = true, me = true, it = true, thee = true }
+
+-- Bare single-word prepositions that cannot stand on their own without a following object
+-- ("I will cry out a warning to." is ungrammatical). Recognized only when immediately before
+-- a trailing "{obj}" placeholder at the very end of a `to` string (see E.Apply below) - if the
+-- sentence truly has no object at all (not even a pronoun or noun phrase), the preposition is
+-- dropped along with the placeholder so the phrase still reads as a complete sentence
+-- ("cry out a warning to {obj}" -> "cry out a warning" rather than the dangling "...warning to.").
+local TRAILING_PREPOSITIONS = {
+  to = true, ["for"] = true, on = true, upon = true, unto = true, into = true,
+  at = true, with = true, toward = true, towards = true, against = true, of = true,
+}
 
 local function matchCase(src, to)
   if to == "" then return "" end
@@ -124,7 +147,7 @@ function E.Compile(list)
   for idx, r in ipairs(list) do
     local words = {}
     for w in r[1]:lower():gmatch("[%a']+") do words[#words + 1] = w end
-    local rule = { words = words, n = #words, to = r[2], chance = r.chance or 1, idx = idx, whole = r.whole }
+    local rule = { words = words, n = #words, to = r[2], chance = r.chance or 1, idx = idx, whole = r.whole, obj = r.obj }
     local bucket = c.by[words[1]]
     if not bucket then bucket = {}; c.by[words[1]] = bucket end
     bucket[#bucket + 1] = rule
@@ -234,11 +257,18 @@ end
 -- matched replacement is stashed and swapped for a "\1N\2" placeholder instead of being
 -- spliced in directly, so no later pass (lexicon, voice grammar, another E.Apply call) can
 -- re-match words inside it. Used for custom player substitutions, which must win outright.
-function E.Apply(text, compiled, saved)
+-- `budget` is optional: `{ cap = 0..1, total = wordCount, used = 0 }`. Once `used/total` would
+-- reach `cap`, further (non-`whole`) matches are left untouched instead of applied, and every
+-- applied match adds its word count to `used` - see Loom/Pipeline.lua's density-budget stages
+-- (phrases, morphology/semantics, phonology), which are the "optional flavor" layers meant to
+-- back off on long/already-busy sentences. Legacy voices never pass a budget, so they are
+-- unaffected.
+function E.Apply(text, compiled, saved, budget)
   local toks, out, i = tokenize(text), {}, 1
+  local overBudget = budget and budget.total and budget.total > 0 and (budget.used / budget.total) >= budget.cap
   while i <= #toks do
     local tk, done = toks[i], false
-    local bucket = tk.w and compiled.by[tk.t:lower()]
+    local bucket = (not overBudget) and tk.w and compiled.by[tk.t:lower()]
     if bucket then
       for _, r in ipairs(bucket) do
         local j, ok = i, true
@@ -261,10 +291,61 @@ function E.Apply(text, compiled, saved)
           local parts = {}
           for k = i, j do parts[#parts + 1] = toks[k].t end
           local src = concat(parts)
+          local consumedThrough = j
           if random() <= r.chance then
             local to = r.to
             if type(to) == "table" then to = to[random(#to)] end
             if type(to) == "function" then to = to(src) end
+            local sep, nxt = toks[j + 1], toks[j + 2]
+            local objFollows = sep and not sep.w and sep.t == " " and nxt and nxt.w
+            -- `obj = true` verb targets carry a "{obj}" placeholder for a phrasal verb whose
+            -- particle must come AFTER the object pronoun ("patch {obj} up" -> "patch you up",
+            -- not the ungrammatical "patch up you" a plain trailing-append would produce). If a
+            -- recognized object pronoun immediately follows, splice its own (already-voiced)
+            -- form into the placeholder and consume it so the main loop doesn't see it twice;
+            -- otherwise collapse the placeholder away so the phrase still reads fine on its own
+            -- ("I will patch up." for a bare "I will heal.").
+            if r.obj and type(to) == "string" and to:find("{obj}", 1, true) then
+              local objWord = nxt and nxt.w and nxt.t:lower()
+              if sep and not sep.w and sep.t == " " and objWord and OBJECT_PRONOUNS[objWord] then
+                local objOut, objBucket = nxt.t, compiled.by[objWord]
+                if objBucket then
+                  for _, orule in ipairs(objBucket) do
+                    if orule.n == 1 then
+                      local oto = orule.to
+                      if type(oto) == "table" then oto = oto[random(#oto)] end
+                      if type(oto) == "function" then oto = oto(nxt.t) end
+                      if random() <= orule.chance then objOut = matchCase(nxt.t, oto) end
+                      break
+                    end
+                  end
+                end
+                to = to:gsub("{obj}", (objOut:gsub("%%", "%%%%")))
+                consumedThrough = j + 2
+              else
+                -- No pronoun follows. If a full noun-phrase object follows instead (a real word,
+                -- just not a recognized pronoun - "heal the wounded soldier"), only the
+                -- placeholder is stripped: the trailing preposition before it must stay, since
+                -- the noun phrase needs it ("...warning to the wounded soldier"). The universal
+                -- dangling-preposition strip below handles the fully-bare case.
+                to = (to:gsub("%s*{obj}%s*", " "):gsub("^%s+", ""):gsub("%s+$", ""))
+              end
+            end
+            -- Fix for `obj = true` entries only (verbs explicitly marked as taking an object) -
+            -- NOT universal, since whole-phrase idioms can legitimately end in a word that looks
+            -- like a preposition ("what cub up to" must stay intact). A `to` phrase that ends in
+            -- a bare preposition ("cry out a warning to", "hold the line for") is ungrammatical
+            -- with nothing following it at all - no pronoun, no noun phrase, just end-of-clause
+            -- punctuation ("I will cry out a warning to."). Drop that single trailing preposition
+            -- in that case only; if a pronoun or noun phrase follows, it needs the preposition.
+            -- This also means an existing "ends in a bare preposition" verb entry only benefits
+            -- once its author adds `obj = true` (the literal "{obj}" placeholder is not required).
+            if r.obj and not objFollows and type(to) == "string" then
+              local prefix, prep = to:match("^(.-)%s+(%a+)%s*$")
+              if prefix and TRAILING_PREPOSITIONS[prep:lower()] then
+                to = prefix
+              end
+            end
             local cased = matchCase(src, to)
             -- a whole-remark reply dropped mid-message ("ok, on my way" -> "dabu, i march")
             -- should not keep its sentence-initial capital, except for "I"
@@ -278,10 +359,11 @@ function E.Apply(text, compiled, saved)
             else
               out[#out + 1] = cased
             end
+            if budget then budget.used = budget.used + r.n end
           else
             out[#out + 1] = src
           end
-          i, done = j + 1, true
+          i, done = consumedThrough + 1, true
           break
         end
       end
@@ -638,7 +720,10 @@ function E.Speak(raceKey, level, text, max, opts)
   end
 
   for _, extras in ipairs({ true, false }) do
-    local out = E.Tidy(race.translate(base, level, { extras = extras, targetGender = opts.targetGender }))
+    -- `saved` is also handed to the voice itself (ctx.saved) so a pipeline-built voice
+    -- (see Loom/Pipeline.lua) can stash its own spans (mid-sentence proper nouns) into the
+    -- same stash array E.Protect/E.Restore use, restored together below in one pass.
+    local out = E.Tidy(race.translate(base, level, { extras = extras, targetGender = opts.targetGender, saved = saved }))
     -- The personality overlay (if picked, and not already the base voice itself) then adds its
     -- tone - openers, sentence leads/tails, punctuation shifts - without touching vocabulary
     -- already settled by the race/class/form voice above.

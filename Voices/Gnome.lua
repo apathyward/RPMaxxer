@@ -1,145 +1,864 @@
--- Gnomeregan Gnome: fast, bright, technical. Everything is an experiment, a calculation or a prototype, exclamation
--- marks come easily and nothing is ever simply "good" when it could be "optimal". Normal: the vocabulary.
--- Thick: adds the engineer's jargon and the odd malfunction.
 local _, ns = ...
-local E = ns.Loom
 
--- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
--- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
-local everyday = {
-  _tails = { ", obviously", ", for science" },
-  yes = { "Affirmative", "Yes, yes", "Correct", "Absolutely" },
-  no = { "Negative", "Nope, no", "That does not compute" },
-  ok = { "Acceptable", "Okay, okay", "Proceeding", "Right then" },
-  nice = { "Fascinating", "Oh, excellent", "Optimal", "Now that is clever" },
-  laugh = { "Hee hee", "Ha, delightful", "*snorts with laughter*", "Heh heh" },
-  careful = { "Caution, caution", "Careful, that is delicate", "Mind the blast radius" },
-  behind = { "Behind you, look sharp" },
-  heal = { "Structural integrity failing, heal me", "I require repairs, heal please", "Ow, ow, healing needed" },
-  mana = { "Power cells depleted", "I am out of mana, recharging" },
-  back = { "Systems back online", "I am back, did I miss anything" },
-  brb = { "Back in a jiffy, recalibrating", "One moment, something is sparking", "Brief pause, back shortly" },
-  afk = { "Stepping away, do not touch anything", "Away a moment, tinkering" },
-  wp = { "Excellent work", "Optimal performance", "Splendidly executed", "That went exactly to plan" },
-  yw = { "Happy to help", "No trouble at all", "Any time, any time" },
-  idk = { "Insufficient data", "I have not calculated that yet", "Hm, unknown" },
-  agree = { "Agreed", "My calculations concur", "Precisely" },
-  maybe = { "Possibly", "Theoretically", "Pending further testing" },
-  ofcourse = { "Of course", "Naturally", "Obviously" },
-  noway = { "Impossible", "Not a chance", "Negative, negative" },
-  really = { "Really?", "Fascinating, truly?", "Is that so?" },
-  wow = { "Great gears", "Oh my", "Sprockets", "Remarkable" },
-  damn = { "Blast it", "Rusty cogs", "Gears and gaskets" },
-  ohno = { "Oh no, no, no", "Uh oh", "That was not supposed to happen" },
-  stop = { "Stop, stop", "Halt", "Wait, do not touch that" },
-  go = { "Let us go, go, go", "Onward", "Full speed", "Come along" },
-  attack = { "For Gnomeregan", "Engage", "Fire everything", "Get them" },
-  run = { "Run, run", "Evacuate", "Abort, abort" },
-  whatever = { "Whatever you say", "Irrelevant", "Fine, fine" },
-  friend = { "friend", "colleague", "sir", "madam" },
-  friends = { "friends", "everyone", "colleagues" },
-  please = { "Please", "Pretty please", "If you would" },
-  wait = { "Wait, wait", "One moment", "Hold on a tick" },
-  help = { "Help", "Assistance required", "A little help here" },
-  ready = { "Ready", "All systems go", "Ready and calibrated" },
-  where = { "Where did everyone go?", "Where are you? My tracker is broken" },
-  follow = { "Follow me", "This way, this way", "Keep up" },
-  omw = { "On my way", "En route", "Coming, coming" },
-  inc = { "Incoming", "Hostiles detected", "Here they come" },
-  sorry = { "Sorry, sorry", "My mistake", "Oops, apologies" },
-  wb = { "Welcome back", "Oh good, you are back" },
-  welcome = { "Welcome", "Welcome, welcome" },
-  thanks = { "Thank you", "Thanks ever so", "Much appreciated" },
-  goodluck = { "Good luck", "May your gears turn true", "Best of luck" },
-  gtg = { "I have to go", "Must dash", "Duty calls, off I go" },
-  fight = { "Let us fight", "Engage", "Weapons hot" },
-  why = { "Why?", "But why?", "What is the reasoning?" },
-  what = { "What?", "What happened?", "What is it now?" },
-  howlong = { "How long?", "Estimated time?", "How much longer?" },
-  who = { "Who is that?", "Who goes there?" },
-  anyone = { "Anyone there?", "Hello? Anyone?" },
-}
--- Greetings and partings in this voice's own idiom.
-local greetHello = { "Hello, hello", "Greetings, friend", "Oh, hello there", "Well met", "Salutations", "Systems online! Hello!", "Hello! Right on schedule" }
-local greetBye = { "Goodbye, goodbye", "Off I go", "Farewell, friend", "See you soon", "Keep your gears oiled", "Catch you on the next cycle", "Shutting down. Farewell!" }
-local greetMorning, greetEvening, greetNight = { "Good morning", "A bright morning to you", "Morning diagnostics complete. Good morning" }, { "Good evening", "A fine evening to you" }, { "Good night", "Sleep well, power down", "Powering down for the night" }
-local greetWhatNews = { "what is new", "any news", "what have you been up to", "what is the latest", "what news", "status report, please" }
-local greetHowAreYou = { "how are you", "all systems nominal, and you", "doing splendidly, you", "fine, fine, and you", "running smoothly, you" }
-local greetMeet = { "a pleasure to meet you", "oh, delighted to meet you", "well met, friend", "good to meet you", "welcome, welcome" }
-local normal = E.Compile(E.Everyday(everyday, {
-  { "you all", { "all of you", "everyone", "colleagues" } }, -- yall / y'all / you guys arrive here as "you all"
-  { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
-  { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
-  { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
-  { "what news", greetWhatNews }, { "how fare you", greetWhatNews }, { "what's up", greetWhatNews },
-  { "how are you", greetHowAreYou }, { "how are you today", greetHowAreYou }, { "how are you doing", greetHowAreYou }, { "how's it going", greetHowAreYou },
-  { "nice to meet you", greetMeet }, { "pleased to meet you", greetMeet },
-  { "my name is", { "I am", "designation", "the name is", "you can call me", "I go by" } },
-  -- address
-  { "man", "friend" }, { "dude", "friend" }, { "bro", "friend" }, { "guys", "everyone" }, { "guy", "fellow" }, { "kid", "little one" }, { "kids", "little ones" }, { "friend", "friend" },
-  -- gnome life
-  { "god", "the Great Tinker" }, { "gods", "the makers" }, { "luck", "a favorable variable" }, { "lucky", "statistically fortunate" }, { "unlucky", "statistically unfortunate" }, { "luckily", "by a favorable variable" },
-  { "home", "the workshop" }, { "house", "workshop" }, { "city", "Gnomeregan" }, { "town", "the settlement" }, { "work", "research" }, { "job", "project" }, { "boss", "the head engineer" },
-  { "money", "funding" }, { "rich", "well funded" }, { "poor", "underfunded" }, { "buy", "acquire" }, { "sell", "liquidate" }, { "shop", "the parts dealer" }, { "shopping", "acquiring parts" },
-  { "car", "mechanostrider" }, { "horse", "mechanostrider" }, { "mount", "mechanostrider" }, { "bike", "mechanostrider" }, { "gun", "blunderbuss" }, { "bomb", "explosive device" }, { "bombs", "explosive devices" },
-  { "computer", "difference engine" }, { "machine", "contraption" }, { "machines", "contraptions" }, { "tool", "instrument" }, { "tools", "instruments" }, { "thing", "gizmo" }, { "things", "gizmos" }, { "stuff", "components" },
-  { "food", "fuel" }, { "eat", "refuel" }, { "hungry", "low on fuel" }, { "sleep", "power down" }, { "tired", "running low" }, { "coffee", "high-octane fuel" }, { "beer", "sparkling brew" }, { "drink", "a tonic" },
-  -- manner
-  { "cool", "fascinating" }, { "awesome", "remarkable" }, { "amazing", "extraordinary" }, { "nice", "optimal" }, { "great", "excellent" }, { "good", "satisfactory", chance = 0.4 }, { "perfect", "precisely calibrated" },
-  { "bad", "suboptimal" }, { "terrible", "catastrophic" }, { "broken", "malfunctioning" }, { "wrong", "miscalculated" }, { "weird", "anomalous" }, { "crazy", "unhinged" }, { "stupid", "inefficient" }, { "idiot", "defective unit" },
-  { "angry", "overheating" }, { "happy", "delighted" }, { "sad", "deflated" }, { "sick", "malfunctioning" }, { "hurt", "damaged" }, { "dead", "decommissioned" }, { "die", "get decommissioned" }, { "kill", "neutralize" }, { "killed", "neutralized" },
-  { "fast", "high-velocity" }, { "slow", "underclocked" }, { "big", "oversized" }, { "small", "compact" }, { "tiny", "micro" }, { "strong", "reinforced" }, { "weak", "flimsy" }, { "enemy", "hostile" }, { "enemies", "hostiles" },
-  { "very", "extremely" }, { "really", "genuinely" }, { "probably", "in all probability" }, { "maybe", "theoretically" }, { "yes", "affirmative" }, { "yeah", "yes" }, { "yep", "yes" }, { "nope", "negative" },
-  { "ha", "hee" }, { "ha ha", "hee hee" }, { "i think", "my hypothesis is" }, { "i don't know", "insufficient data" }, { "i do not know", "insufficient data" }, { "i know", "I have confirmed" },
-  { "come on", "come along" }, { "calm down", "lower your voltage" }, { "relax", "power down a moment" }, { "be careful", "mind the blast radius" }, { "take care", "keep your gears oiled" },
-  { "right now", "immediately" }, { "soon", "shortly" }, { "later", "at a later interval" }, { "look", "observe" }, { "watch", "observe" }, { "try", "test" }, { "tried", "tested" }, { "plan", "schematic" }, { "idea", "hypothesis" }, { "ideas", "hypotheses" },
-  { "problem", "malfunction" }, { "problems", "malfunctions" }, { "fix", "repair" }, { "fixed", "repaired" }, { "build", "fabricate" }, { "make", "fabricate" }, { "made", "fabricated" },
-  { "humans", "the tall folk" }, { "human", "tall one" },
-  { "secret", "classified variable" }, { "rumor", "unverified data point" }, { "stranger", "unknown entity" },
-  { "journey", "expedition" }, { "brave", "risk-tolerant" }, { "excuse me", "pardon the interruption" },
-}))
+-- Gnomeregan Gnome voice, rewritten on the declarative Pipeline engine (see Loom/Pipeline.lua).
+-- Mined from the old hand-written Gnome.lua: fast, bright, technical tinkerer idiom -- everything
+-- is an experiment, a calculation, or a prototype; "good" is never good enough when it could be
+-- "optimal". Gnomeregan/mechanostrider/difference engine/power cells/gears-and-sprockets flavor,
+-- "tall folk" for humans, Great Tinker lore -- restructured, not reinvented.
 
-local thick = E.Compile({
-  { "hello", "greetings and salutations" }, { "goodbye", "powering down, goodbye" }, { "okay", "confirmed" }, { "ok", "confirmed" }, { "alright", "confirmed" },
-  { "friend", "esteemed colleague" }, { "friends", "esteemed colleagues" }, { "everyone", "all units" }, { "everybody", "all units" }, { "team", "the research team" }, { "group", "the research team" },
-  { "go", "proceed" }, { "come", "approach" }, { "run", "execute evasive maneuvers" }, { "stop", "cease" }, { "wait", "stand by" }, { "help", "render assistance" },
-  { "talk", "confer" }, { "say", "state" }, { "said", "stated" }, { "tell", "inform" }, { "ask", "query" }, { "question", "query" }, { "answer", "output" },
-  { "see", "detect", chance = 0.4 }, { "find", "locate" }, { "found", "located" }, { "lost", "misplaced" }, { "start", "initiate" }, { "begin", "initiate" }, { "finish", "finalize" }, { "done", "complete" },
-  { "orc", "oversized green specimen" }, { "orcs", "oversized green specimens" }, { "troll", "lanky specimen" }, { "trolls", "lanky specimens" }, { "monster", "unidentified specimen" }, { "monsters", "unidentified specimens" },
-  { "magic", "arcane engineering" }, { "spell", "arcane procedure" }, { "spells", "arcane procedures" }, { "sword", "blade apparatus" }, { "weapon", "apparatus" }, { "armor", "plating" },
-  { "wow", "great gears of Gnomeregan" }, { "oh", "oh my" }, { "ouch", "structural damage" }, { "ow", "structural damage" }, { "afraid", "experiencing elevated caution" }, { "scared", "experiencing elevated caution" },
-  { "love", "am highly compatible with" }, { "hate", "am highly incompatible with" }, { "like", "approve of", chance = 0.5 }, { "want", "require" }, { "need", "require" },
-  { "mistake", "calculation error" }, { "secret", "classified data" },
-})
+ns.RegisterVoiceV2({
+	meta = {
+		id = "gnome",
+		label = "Gnome",
+		kind = "race",
+		raceTokens = { "Gnome", "Mechagnome" },
+		faction = "Alliance",
+		allLower = false,
+		-- Gnome's accent is lexical/jargon-driven, not a phonetic or contraction-targeted shift
+		-- (unlike Dwarf/Troll), so there is no reason to keep contractions intact -- let the
+		-- automatic stage-15 uncontract run so syntax patterns only ever match the plain,
+		-- uncontracted English ("I am", "I do not know") the old voice's own rules already did.
+		levelOrder = { "light", "heavy" },
+		levels = {
+			light = { densityCap = 0.30, randomFlavorChance = 0 },
+			heavy = { densityCap = 0.55, randomFlavorChance = 0.05 },
+		},
+	},
 
-local openers = { "Eureka!", "Fascinating.", "Right!" }
+	-- ===================================================================
+	-- MORPHOLOGY -- function words. Gnome speech keeps ordinary pronouns/articles; the accent
+	-- lives almost entirely in vocabulary and syntax, so morphology only touches a couple of
+	-- auxiliary/negative spots where the engineer's idiom naturally replaces a function word.
+	-- ===================================================================
+	morphology = {
+		pronouns = {},
+		auxiliaries = {
+			going = { light = "going", heavy = "proceeding" },
+		},
+		modals = {},
+		negatives = {},
+		articles = {},
+		prepositions = {},
+		determiners = {},
+	},
 
--- Engineer's cadence: questions get an inquisitive lead, exclamations a sparking tail.
-local sentenceStyles = {
-  question = { lead = { "Query:", "Tell me, tell me," }, chance = 0.25 },
-  exclamation = { tail = { "For Gnomeregan!", "Science!", "It works, it works!" }, chance = 0.2 },
-  suggestive = { lead = { "Hypothesis: we should", "I propose we" }, chance = 0.25 },
-  imperative = { tail = { "Quickly now." }, chance = 0.15 },
-}
+	-- ===================================================================
+	-- SEMANTICS: VERBS -- movement, combat, healing, social, trade, crafting, cognition.
+	-- Regular verbs are auto-conjugated (-s/-ing/-ed); irregular English roots supply
+	-- sourceForms so the engine recognizes "went"/"saw"/"knew" etc.; a handful of multi-word
+	-- targets ("am highly compatible with", "powers down") supply explicit target forms too.
+	-- ===================================================================
+	semantics = {
+		verbs = {
+			-- movement
+			{ root = "go", to = "proceed", sourceForms = { s = "goes", ing = "going", ed = "went" } },
+			{ root = "come", to = "approach", sourceForms = { s = "comes", ing = "coming", ed = "came" } },
+			{ root = "walk", to = "trundle", regular = true },
+			{ root = "jump", to = "hop", regular = true },
+			{ root = "climb", to = "scale", regular = true },
+			{ root = "crawl", to = "skitter", regular = true },
+			{ root = "swim", to = "paddle", sourceForms = { s = "swims", ing = "swimming", ed = "swam" } },
+			{ root = "fly", to = "soar", sourceForms = { s = "flies", ing = "flying", ed = "flew" } },
+			{ root = "move", to = "relocate", regular = true },
+			{ root = "follow", to = "tail", regular = true },
+			{ root = "lead", to = "guide", sourceForms = { s = "leads", ing = "leading", ed = "led" } },
+			{ root = "wait", to = "pause", regular = true },
+			{ root = "stop", to = "cease", regular = true },
+			{ root = "leave", to = "depart", sourceForms = { s = "leaves", ing = "leaving", ed = "left" } },
+			{ root = "arrive", to = "materialize", regular = true },
+			{ root = "return", to = "re-engage", regular = true },
+			{ root = "enter", to = "access", regular = true },
+			{ root = "exit", to = "disengage", regular = true },
+			{ root = "hide", to = "conceal", sourceForms = { s = "hides", ing = "hiding", ed = "hid" } },
+			{ root = "sneak", to = "creep", regular = true },
+			{ root = "chase", to = "pursue", regular = true },
+			{ root = "escape", to = "evacuate", regular = true },
+			{ root = "dismount", to = "disembark", regular = true },
+			{ root = "teleport", to = "warp", regular = true },
+			{ root = "travel", to = "journey", regular = true },
+			{ root = "explore", to = "survey", regular = true },
+			{ root = "search", to = "scan", regular = true },
+			{ root = "wander", to = "roam", regular = true },
 
-local genderSwaps = {
-  female = { sir = "madam" },
-  male = { madam = "sir" },
-}
+			-- combat
+			{ root = "attack", to = "engage", regular = true },
+			{ root = "fight", to = "clash", sourceForms = { s = "fights", ing = "fighting", ed = "fought" } },
+			{ root = "defend", to = "shield", regular = true },
+			{ root = "block", to = "deflect", regular = true },
+			{ root = "dodge", to = "evade", regular = true },
+			{ root = "strike", to = "zap", sourceForms = { s = "strikes", ing = "striking", ed = "struck" } },
+			{ root = "hit", to = "impact", sourceForms = { s = "hits", ing = "hitting", ed = "hit" } },
+			{ root = "shoot", to = "fire", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" } },
+			{ root = "stab", to = "puncture", regular = true },
+			{ root = "slash", to = "slice", regular = true },
+			{ root = "cast", to = "activate", sourceForms = { s = "casts", ing = "casting", ed = "cast" } },
+			{ root = "heal", to = "repair", regular = true },
+			{ root = "kill", to = "neutralize", regular = true },
+			{ root = "die", to = "deactivate", regular = true },
+			{ root = "revive", to = "reboot", regular = true },
+			{ root = "retreat", to = "regroup", regular = true },
+			{ root = "charge", to = "rush", regular = true },
+			{ root = "aim", to = "calibrate", regular = true },
+			{ root = "reload", to = "recharge", regular = true },
+			{ root = "explode", to = "detonate", regular = true },
+			{ root = "ambush", to = "surprise", regular = true },
+			{ root = "flee", to = "evacuate", regular = true },
+			{ root = "guard", to = "monitor", regular = true },
+			{ root = "protect", to = "shield", regular = true },
+			{ root = "wound", to = "damage", regular = true },
+			{ root = "injure", to = "damage", regular = true },
+			{ root = "parry", to = "counter", regular = true },
+			{ root = "threaten", to = "intimidate", regular = true },
+			{ root = "surrender", to = "yield", regular = true },
+			{ root = "duel", to = "spar", regular = true },
 
-ns.RegisterVoice({
-  key = "gnome", label = "Gnome", kind = "race", raceTokens = { "Gnome", "Mechagnome" }, faction = "Alliance", levels = { "light", "heavy" },
-  translate = function(text, level, ctx)
-    local kind = E.SentenceType(text)
-    local s = text
-    -- Nicknames run first so race-name words aren't shadowed by Gnome's own single-word swaps.
-    s = E.Apply(s, E.Nicknames("gnome"))
-    if level == "heavy" then s = E.Apply(s, thick) end
-    s = E.Apply(s, normal)
-    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-    s = E.Tidy(s)
-    if ctx.extras and level == "heavy" and math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end
-    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
-    return s
-  end,
+			-- healing & social
+			{ root = "talk", to = "confer", regular = true },
+			{ root = "say", to = "state", sourceForms = { s = "says", ing = "saying", ed = "said" } },
+			{ root = "tell", to = "inform", sourceForms = { s = "tells", ing = "telling", ed = "told" } },
+			{ root = "ask", to = "query", regular = true },
+			{ root = "answer", to = "respond", regular = true },
+			{ root = "listen", to = "monitor", regular = true },
+			{ root = "explain", to = "clarify", regular = true },
+			{ root = "understand", to = "compute", sourceForms = { s = "understands", ing = "understanding", ed = "understood" } },
+			{ root = "agree", to = "concur", regular = true },
+			{ root = "disagree", to = "dispute", regular = true },
+			{ root = "laugh", to = "chortle", regular = true },
+			{ root = "cry", to = "malfunction", regular = true },
+			{ root = "joke", to = "jest", regular = true },
+			{ root = "complain", to = "report", regular = true },
+			{ root = "warn", to = "alert", regular = true },
+			{ root = "promise", to = "guarantee", regular = true },
+			{ root = "remember", to = "recall", regular = true },
+			{ root = "forget", to = "glitch", sourceForms = { s = "forgets", ing = "forgetting", ed = "forgot" } },
+			{ root = "decide", to = "calculate", regular = true },
+			{ root = "think", to = "hypothesize", sourceForms = { s = "thinks", ing = "thinking", ed = "thought" } },
+			{ root = "know", to = "confirm", sourceForms = { s = "knows", ing = "knowing", ed = "knew" } },
+			{ root = "believe", to = "theorize", regular = true },
+			{ root = "guess", to = "estimate", regular = true },
+			{ root = "wonder", to = "ponder", regular = true },
+			{ root = "love", to = "be highly compatible with", obj = true, regular = true,
+				forms = { s = "is highly compatible with", ing = "being highly compatible with", ed = "was highly compatible with" } },
+			{ root = "hate", to = "be highly incompatible with", obj = true, regular = true,
+				forms = { s = "is highly incompatible with", ing = "being highly incompatible with", ed = "was highly incompatible with" } },
+			{ root = "want", to = "require", regular = true },
+			{ root = "worry", to = "overclock", regular = true },
+			{ root = "trust", to = "rely upon", obj = true, regular = true,
+				forms = { s = "relies upon", ing = "relying upon", ed = "relied upon" } },
+			{ root = "doubt", to = "question", regular = true },
+			{ root = "remind", to = "notify", regular = true },
+			{ root = "argue", to = "debate", regular = true },
+			-- bare "calm" stays an identity no-op here so the guard pass below can still see
+			-- the literal word and pick "stabilize" (verb) vs "stable" (adjective) by neighbor;
+			-- the conjugated forms are never ambiguous with the adjective, so they translate
+			-- directly.
+			{ root = "calm", to = "calm", forms = { s = "stabilizes", ing = "stabilizing", ed = "stabilized" } },
+
+			-- trade & crafting
+			{ root = "buy", to = "acquire", sourceForms = { s = "buys", ing = "buying", ed = "bought" } },
+			{ root = "sell", to = "liquidate", sourceForms = { s = "sells", ing = "selling", ed = "sold" } },
+			{ root = "trade", to = "barter", regular = true },
+			{ root = "craft", to = "fabricate", regular = true },
+			{ root = "build", to = "fabricate", sourceForms = { s = "builds", ing = "building", ed = "built" } },
+			{ root = "make", to = "fabricate", sourceForms = { s = "makes", ing = "making", ed = "made" } },
+			{ root = "fix", to = "repair", regular = true },
+			{ root = "break", to = "malfunction", sourceForms = { s = "breaks", ing = "breaking", ed = "broke" } },
+			{ root = "upgrade", to = "enhance", regular = true },
+			{ root = "invent", to = "devise", regular = true },
+			{ root = "design", to = "engineer", regular = true },
+			{ root = "assemble", to = "construct", regular = true },
+			{ root = "dismantle", to = "disassemble", regular = true },
+			{ root = "install", to = "integrate", regular = true },
+			{ root = "replace", to = "swap", regular = true },
+			{ root = "power", to = "energize", regular = true },
+
+			-- perception & cognition
+			{ root = "see", to = "detect", regular = true, chance = 0.4 },
+			{ root = "look", to = "observe", regular = true },
+			{ root = "watch", to = "observe", regular = true },
+			{ root = "find", to = "locate", sourceForms = { s = "finds", ing = "finding", ed = "found" } },
+			{ root = "lose", to = "misplace", sourceForms = { s = "loses", ing = "losing", ed = "lost" } },
+			{ root = "start", to = "initiate", regular = true },
+			{ root = "begin", to = "initiate", sourceForms = { s = "begins", ing = "beginning", ed = "began" } },
+			{ root = "finish", to = "finalize", regular = true },
+			{ root = "continue", to = "proceed", regular = true },
+			{ root = "examine", to = "inspect", regular = true },
+
+			-- everyday / dungeon & raid callouts
+			{ root = "give", to = "provide", sourceForms = { s = "gives", ing = "giving", ed = "gave" } },
+			{ root = "take", to = "procure", sourceForms = { s = "takes", ing = "taking", ed = "took" } },
+			{ root = "bring", to = "deliver", sourceForms = { s = "brings", ing = "bringing", ed = "brought" } },
+			{ root = "send", to = "transmit", sourceForms = { s = "sends", ing = "sending", ed = "sent" } },
+			{ root = "receive", to = "intake", regular = true },
+			{ root = "open", to = "unseal", regular = true },
+			{ root = "close", to = "seal", regular = true },
+			{ root = "read", to = "scan", sourceForms = { s = "reads", ing = "reading", ed = "read" } },
+			{ root = "write", to = "inscribe", sourceForms = { s = "writes", ing = "writing", ed = "wrote" } },
+			{ root = "draw", to = "sketch", sourceForms = { s = "draws", ing = "drawing", ed = "drew" } },
+			{ root = "sing", to = "hum", sourceForms = { s = "sings", ing = "singing", ed = "sang" } },
+			{ root = "dance", to = "jitter", regular = true },
+			{ root = "sit", to = "settle", sourceForms = { s = "sits", ing = "sitting", ed = "sat" } },
+			{ root = "stand", to = "rise", sourceForms = { s = "stands", ing = "standing", ed = "stood" } },
+			{ root = "carry", to = "transport", regular = true },
+			{ root = "hold", to = "grip", sourceForms = { s = "holds", ing = "holding", ed = "held" } },
+			{ root = "throw", to = "hurl", sourceForms = { s = "throws", ing = "throwing", ed = "threw" } },
+			{ root = "catch", to = "capture", sourceForms = { s = "catches", ing = "catching", ed = "caught" } },
+			{ root = "cut", to = "slice", sourceForms = { s = "cuts", ing = "cutting", ed = "cut" } },
+			{ root = "tie", to = "fasten", regular = true },
+			{ root = "wash", to = "cleanse", regular = true },
+			{ root = "clean", to = "sanitize", regular = true },
+			{ root = "cook", to = "synthesize", regular = true },
+			{ root = "drive", to = "operate", sourceForms = { s = "drives", ing = "driving", ed = "drove" } },
+			{ root = "ride", to = "operate", sourceForms = { s = "rides", ing = "riding", ed = "rode" } },
+			{ root = "park", to = "dock", regular = true },
+			{ root = "load", to = "stock", regular = true },
+			{ root = "pack", to = "stow", regular = true },
+			{ root = "wrap", to = "encase", regular = true },
+			{ root = "count", to = "tally", regular = true },
+			{ root = "measure", to = "calibrate", regular = true },
+			{ root = "weigh", to = "assess", regular = true },
+			{ root = "melt", to = "liquefy", regular = true },
+			{ root = "freeze", to = "cryo-lock", regular = true },
+			{ root = "boil", to = "superheat", regular = true },
+			{ root = "heat", to = "energize", regular = true },
+			{ root = "burn", to = "scorch", regular = true },
+			{ root = "spark", to = "ignite", regular = true },
+			{ root = "plug", to = "connect", regular = true },
+			{ root = "unplug", to = "disconnect", regular = true },
+			{ root = "attach", to = "affix", regular = true },
+			{ root = "detach", to = "remove", regular = true },
+			{ root = "insert", to = "install", regular = true },
+			{ root = "remove", to = "extract", regular = true },
+			{ root = "extract", to = "harvest", regular = true },
+			{ root = "analyze", to = "process", regular = true },
+			{ root = "trigger", to = "initiate", regular = true },
+			{ root = "push", to = "shove", regular = true },
+			{ root = "squeeze", to = "compress", regular = true },
+			{ root = "twist", to = "rotate", regular = true },
+			{ root = "turn", to = "rotate", regular = true },
+			{ root = "spin", to = "rotate", sourceForms = { s = "spins", ing = "spinning", ed = "spun" } },
+			{ root = "fall", to = "collapse", sourceForms = { s = "falls", ing = "falling", ed = "fell" } },
+			{ root = "grow", to = "expand", sourceForms = { s = "grows", ing = "growing", ed = "grew" } },
+			{ root = "wake", to = "reboot", sourceForms = { s = "wakes", ing = "waking", ed = "woke" } },
+			{ root = "sleep", to = "power down", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" },
+				forms = { s = "powers down", ing = "powering down", ed = "powered down" } },
+			{ root = "speak", to = "transmit", sourceForms = { s = "speaks", ing = "speaking", ed = "spoke" } },
+			{ root = "choose", to = "select", sourceForms = { s = "chooses", ing = "choosing", ed = "chose" } },
+			{ root = "win", to = "succeed", sourceForms = { s = "wins", ing = "winning", ed = "won" } },
+			{ root = "deal", to = "process", sourceForms = { s = "deals", ing = "dealing", ed = "dealt" } },
+			{ root = "teach", to = "instruct", sourceForms = { s = "teaches", ing = "teaching", ed = "taught" } },
+			{ root = "feed", to = "supply", sourceForms = { s = "feeds", ing = "feeding", ed = "fed" } },
+			{ root = "meet", to = "rendezvous", sourceForms = { s = "meets", ing = "meeting", ed = "met" } },
+			{ root = "shut", to = "seal", sourceForms = { s = "shuts", ing = "shutting", ed = "shut" } },
+			{ root = "eat", to = "refuel", sourceForms = { s = "eats", ing = "eating", ed = "ate" } },
+		},
+
+		-- ===================================================================
+		-- MODIFIERS -- adjectives & adverbs, the engineer's precise vocabulary for quality,
+		-- size, speed, temperament and probability.
+		-- ===================================================================
+		modifiers = {
+			cool = { light = "fascinating", heavy = "fascinating" },
+			awesome = "remarkable",
+			amazing = "extraordinary",
+			nice = "optimal",
+			great = "excellent",
+			good = { light = "satisfactory", heavy = "satisfactory", chance = 0.4 },
+			perfect = "precisely calibrated",
+			fine = "within tolerances",
+			bad = "suboptimal",
+			terrible = "catastrophic",
+			awful = "catastrophic",
+			horrible = "catastrophic",
+			broken = "malfunctioning",
+			wrong = "miscalculated",
+			weird = "anomalous",
+			strange = "anomalous",
+			crazy = "unhinged",
+			insane = "unhinged",
+			stupid = "inefficient",
+			dumb = "ill-calculated",
+			clever = "ingenious",
+			smart = "well-calibrated",
+			curious = "inquisitive",
+			nervous = "jittery",
+			-- "calm" is ambiguous with the verb below ("calm you" vs "I am calm"); resolved by
+			-- the neighbor-aware guard entry instead of a flat modifier mapping.
+			excited = "charged",
+			bored = "idle",
+			confused = "errant",
+			confident = "assured",
+			worried = "flagged as a risk",
+			angry = "overheating",
+			furious = "overheating",
+			happy = "delighted",
+			sad = "deflated",
+			sick = "malfunctioning",
+			alive = "operational",
+			dead = "decommissioned",
+			fast = "high-velocity",
+			slow = "underclocked",
+			big = "oversized",
+			huge = "oversized",
+			small = "compact",
+			tiny = "micro",
+			strong = "reinforced",
+			weak = "flimsy",
+			heavy = "overbuilt",
+			loud = "high-volume",
+			quiet = "low-volume",
+			bright = "high-luminosity",
+			dark = "low-luminosity",
+			sharp = "precision-edged",
+			dull = "blunted",
+			dirty = "corroded",
+			safe = "within safety parameters",
+			dangerous = "hazardous",
+			cheap = "low-cost",
+			expensive = "costly",
+			easy = "straightforward",
+			hard = "complex",
+			difficult = "complex",
+			simple = "straightforward",
+			same = "identical",
+			different = "variant",
+			early = "ahead of schedule",
+			late = "behind schedule",
+			young = "newly assembled",
+			old = "legacy model",
+			polite = "courteous",
+			rude = "discourteous",
+			honest = "accurate",
+			dishonest = "inaccurate",
+			fake = "counterfeit",
+			real = "genuine",
+			ready = "primed",
+			eager = "rarin' to calibrate",
+			reluctant = "hesitant to proceed",
+			annoying = "a design flaw",
+			pleasant = "agreeable",
+			comfortable = "ergonomic",
+			uncomfortable = "poorly ergonomic",
+			peaceful = "low-disturbance",
+			stubborn = "locked to one setting",
+			patient = "steady-state",
+			impatient = "running hot",
+			afraid = "running elevated-caution protocols",
+			scared = "running elevated-caution protocols",
+			brave = "risk-tolerant",
+			risky = "high-variance",
+			hungry = "low on fuel",
+			tired = "running on low power",
+			lucky = "statistically fortunate",
+			unlucky = "statistically unfortunate",
+			rich = "well funded",
+			poor = "underfunded",
+			really = "genuinely",
+			probably = "in all probability",
+			obviously = "demonstrably",
+			certainly = "conclusively",
+			quickly = "rapidly",
+			slowly = "gradually",
+			carefully = "meticulously",
+			loudly = "at high volume",
+			quietly = "at low volume",
+			immediately = "instantaneously",
+			soon = "shortly",
+			later = "at a later interval",
+		},
+
+		-- ===================================================================
+		-- PHRASES -- idioms, standout nouns, and gnome-flavored world nouns.
+		-- ===================================================================
+		phrases = {
+			{ "gnomeregan", "Gnomeregan" },
+			{ "my friend", "my colleague" },
+			{ "friends", "colleagues" },
+			{ "buddy", "colleague" },
+			{ "mate", "colleague" },
+			{ "stranger", "unknown entity" },
+			{ "enemy", "hostile" },
+			{ "enemies", "hostiles" },
+			{ "monster", "unidentified specimen" },
+			{ "monsters", "unidentified specimens" },
+			{ "magic", "arcane engineering" },
+			{ "spell", "arcane procedure" },
+			{ "spells", "arcane procedures" },
+			{ "sword", "blade apparatus" },
+			{ "weapon", "apparatus" },
+			{ "armor", "plating" },
+			{ "home", "the workshop" },
+			{ "house", "workshop" },
+			{ "city", "Gnomeregan" },
+			{ "town", "the settlement" },
+			-- "work" (the noun, "my work"/"good work") is ambiguous with the extremely common
+			-- intransitive verb sense ("will this work?", "it works!"); resolved by the
+			-- neighbor-aware guard entry below instead of a blanket swap (see Voices/context.md
+			-- on keeping vocabulary swaps narrow/safe).
+			{ "job", "project" },
+			{ "boss", "the head engineer" },
+			{ "money", "funding" },
+			{ "gold coins", "funding" },
+			{ "treasure", "hoard of components" },
+			{ "shop", "the parts dealer" },
+			{ "shopping", "acquiring parts" },
+			{ "car", "mechanostrider" },
+			{ "horse", "mechanostrider" },
+			{ "bike", "mechanostrider" },
+			{ "gun", "blunderbuss" },
+			{ "bomb", "explosive device" },
+			{ "bombs", "explosive devices" },
+			{ "computer", "difference engine" },
+			{ "machine", "contraption" },
+			{ "machines", "contraptions" },
+			{ "tool", "instrument" },
+			{ "tools", "instruments" },
+			{ "thing", "gizmo" },
+			{ "things", "gizmos" },
+			{ "stuff", "components" },
+			{ "food", "fuel" },
+			{ "coffee", "high-octane fuel" },
+			{ "beer", "sparkling brew" },
+			{ "drink", "a tonic" },
+			{ "idiot", "defective unit" },
+			{ "problem", "malfunction" },
+			{ "problems", "malfunctions" },
+			{ "plan", "schematic" },
+			{ "idea", "hypothesis" },
+			{ "ideas", "hypotheses" },
+			{ "secret", "classified variable" },
+			{ "rumor", "unverified data point" },
+			{ "journey", "expedition" },
+			{ "excuse me", "pardon the interruption" },
+			{ "mistake", "calculation error" },
+			{ "my mistake", "my calculation error" },
+			{ "done", "complete" },
+			{ "question", "query" },
+			{ "god", "the Great Tinker" },
+			{ "gods", "the makers" },
+			{ "luck", "a favorable variable" },
+			{ "luckily", "by a favorable variable" },
+			{ "come on", "come along" },
+			{ "calm down", "lower your voltage" },
+			{ "relax", "power down a moment" },
+			{ "be careful", "mind the blast radius" },
+			{ "take care", "keep your gears oiled" },
+			{ "right now", "immediately" },
+			{ "no problem", "no malfunction detected" },
+			{ "it is fine", "it is within tolerances" },
+			{ "do not worry", "do not overclock yourself" },
+			{ "no worries", "no cause to overclock" },
+			{ "of course", "but of course" },
+			{ "for sure", "with statistical certainty" },
+			{ "a lot of", "a considerable quantity of" },
+			{ "a little bit", "a small quantity" },
+			{ "a little", "a small quantity" },
+			{ "very good", "highly optimal" },
+			{ "very bad", "highly suboptimal" },
+			{ "by the way", "incidentally" },
+			{ "in my opinion", "by my calculations" },
+			{ "to be honest", "to be precise" },
+			{ "honestly", "to be precise" },
+			{ "oh well", "well, data is data" },
+			{ "good job", "excellent work" },
+			{ "well done", "splendidly executed" },
+			{ "nice work", "fine engineering" },
+			{ "good game", "a well-calculated match" },
+			{ "it is my fault", "that is my calculation error" },
+			{ "not my fault", "not my calculation error" },
+			{ "makes sense", "that computes" },
+			{ "does not make sense", "that does not compute" },
+			{ "i am hungry", "my fuel reserves are low" },
+			{ "i am starving", "I am critically low on fuel" },
+			{ "i am tired", "I am running on low power" },
+			{ "i am exhausted", "my systems are fully drained" },
+			{ "i am cold", "my core temperature is dropping" },
+			{ "i am bored", "I am running idle cycles" },
+			{ "long story short", "the short version is" },
+			{ "to make a long story short", "the short version is" },
+			{ "at the end of the day", "when all variables are accounted for" },
+			{ "from now on", "from this cycle on" },
+			{ "once in a while", "on occasion" },
+			{ "every now and then", "on occasion" },
+			{ "all the time", "continuously" },
+			{ "most of the time", "in most trials" },
+			{ "the whole time", "for the entire duration" },
+			{ "as soon as possible", "at maximum speed" },
+			{ "once and for all", "conclusively" },
+			{ "little by little", "increment by increment" },
+			{ "step by step", "increment by increment" },
+			{ "piece of cake", "a trivial calculation" },
+			{ "easy as pie", "a trivial calculation" },
+			{ "hard as a rock", "harder than tempered steel" },
+			{ "once upon a time", "according to the archives" },
+			{ "the whole thing", "the entire apparatus" },
+			{ "the whole place", "the entire facility" },
+			{ "the whole world", "all of Azeroth" },
+			{ "the best", "the most optimal" },
+			{ "the worst", "the least optimal" },
+			{ "thank goodness", "thank the Great Tinker" },
+			{ "thank god", "thank the Great Tinker" },
+			{ "oh my god", "by the Great Tinker" },
+			{ "oh my goodness", "by the Great Tinker" },
+			{ "for goodness sake", "for the sake of efficiency" },
+			{ "good grief", "great gears of Gnomeregan" },
+			{ "gut feeling", "a low-confidence hypothesis" },
+			{ "sixth sense", "an unverified sensor reading" },
+			{ "rule of thumb", "a general heuristic" },
+			{ "hit the nail on the head", "calculated it precisely" },
+			{ "break a leg", "calibrate well" },
+			{ "cross your fingers", "cross your wires for luck" },
+			{ "knock on wood", "tap the casing for luck" },
+			{ "better safe than sorry", "redundancy prevents failure" },
+			{ "actions speak louder than words", "results outweigh theory" },
+			{ "where there's a will there's a way", "there is always a workaround" },
+			{ "time will tell", "the data will tell" },
+			{ "only time will tell", "only the data will tell" },
+			{ "out of nowhere", "with no prior data" },
+			{ "out of the blue", "with no prior data" },
+			{ "once more", "one more iteration" },
+			{ "one more time", "one more iteration" },
+		},
+
+		-- ===================================================================
+		-- GUARDS -- single ambiguous MMO words, resolved by immediate neighbor. Allow-lists
+		-- (after/before) are preferred; a catch-all notAfter/notBefore is only kept where the
+		-- "else" sense is a safe, dominant default (well/run), mirroring Dwarf/Troll.
+		-- ===================================================================
+		guards = {
+			{ word = "right", to = "affirmative", after = { "is", "are", "that's", "thats", "you're", "youre" } },
+			{ word = "well", to = "indeed,", atStart = true },
+			{ word = "well", to = "optimally", after = { "doing", "feeling", "looking" } },
+			{ word = "well", to = "satisfactorily", notAfter = { "doing", "feeling", "looking" } },
+			{ word = "like", to = "approve of", before = { "that", "this", "it" } },
+			{ word = "back", to = "offer support", after = { "i", "we", "you'll" } },
+			{ word = "back", to = "to base", after = { "get", "go", "come", "head", "turn", "step", "fall", "pull", "sit", "stand", "move" } },
+			{ word = "run", to = "manage", before = { "the", "this", "that" } },
+			{ word = "run", to = "evacuate", notBefore = { "the", "this", "that" } },
+			{ word = "pull", to = "requisition", before = { "the", "it", "them" } },
+			{ word = "pull", to = "yank", notBefore = { "the", "it", "them" } },
+			{ word = "tank", to = "absorb the damage", before = { "it", "this", "them" } },
+			{ word = "roll", to = "need roll", after = { "i'll", "we'll", "just" } },
+			{ word = "drop", to = "loot drop", after = { "boss", "the" } },
+			{ word = "farm", to = "grind for resources", before = { "it", "this", "gold" } },
+			{ word = "pop", to = "trigger", before = { "it", "cooldown", "trinket" } },
+			{ word = "stack", to = "converge", before = { "up", "on" } },
+			{ word = "split", to = "distribute loot", before = { "loot", "it" } },
+			{ word = "wipe", to = "full system reset", after = { "we", "that's", "thats" } },
+			{ word = "kite", to = "lead on a tether", before = { "it", "them" } },
+			{ word = "mark", to = "flag as a target", before = { "it", "them", "the" } },
+			{ word = "sap", to = "disable", before = { "it", "them" } },
+			{ word = "check", to = "verify", before = { "it", "this", "that" } },
+			{ word = "need", to = "need roll", before = { "it", "that", "this" } },
+			{ word = "pass", to = "pass loot", before = { "it", "that", "on" } },
+			{ word = "focus", to = "target-lock", before = { "it", "them", "target" } },
+			{ word = "spot", to = "detect", before = { "the", "a" } },
+			{ word = "spot", to = "notice", after = { "i", "you", "we" } },
+			{ word = "calm", to = "stabilize", before = { "you", "him", "her", "them", "it", "me", "us" } },
+			{ word = "calm", to = "stable", notBefore = { "you", "him", "her", "them", "it", "me", "us" } },
+			-- "work" (the noun) is ambiguous with the extremely common intransitive verb sense
+			-- ("will this work?", "it works", "that will not work"); only swap after an
+			-- unambiguous possessive, where the noun reading is the only one possible.
+			{ word = "work", to = "research", after = { "my", "your", "his", "her", "their", "our", "its" } },
+
+			-- The shared Lexicon's own world-noun normalization pass (ns.Azerothize) runs
+			-- before this voice's own semantics.verbs ever sees the text, and it already
+			-- renames bare "park" -> "glade" as a world-noun flavor swap (Lexicon/Life.lua),
+			-- so this voice's own "park -> dock" verb entry above never gets a chance to fire
+			-- on it ("I will park the car." comes out "I will glade the wagon." before it even
+			-- reaches our rules -- "glade" isn't a verb at all, so this reads as nonsense). This
+			-- guard restores the plain "park" reading by right-context shape instead of a fixed
+			-- modal lookback (the heavy accent's "I shall proceed to <verb>" framing puts a
+			-- filler word between the modal and the verb, so a left-context `after`/`notAfter`
+			-- check is unreliable both ways - "a nice glade" also fooled a notAfter-determiner
+			-- check since the adjective sits between "a" and "glade"): the verb-slot occurrence
+			-- is always immediately followed by a determiner or pronoun opening its object noun
+			-- phrase ("glade the wagon", "glade my cart", "glade it"), while a genuine noun use
+			-- is never followed by one (it's the end of its own noun phrase). Fire only then.
+			{ word = "glade", to = "park", before = { "the", "a", "an", "my", "your", "his", "her", "its", "their", "our", "this", "that", "you", "him", "them", "us", "me", "it" } },
+
+			-- Same upstream-collision shape, but for "carried": the shared Lexicon's own
+			-- "carry" -> "bear the burden for" (obj = true) handles present tense fine, but its
+			-- separate "carried" -> "bore the burden" entry has no connecting preposition and
+			-- no obj = true, so a trailing object runs straight into the bare noun ("I carried
+			-- the wounded soldier." -> "I bore the burden the wounded soldier."). A noun phrase
+			-- or pronoun object immediately after "burden" with nothing in between is otherwise
+			-- vanishingly rare in ordinary English, so this is a safe signal to splice "for"
+			-- back in.
+			{ word = "burden", to = "burden for", before = {
+				"the", "a", "an", "my", "your", "his", "her", "their", "our", "its",
+				"this", "that", "these", "those", "him", "them", "me", "us", "you", "it",
+			} },
+		},
+	},
+
+	-- ===================================================================
+	-- SYNTAX -- clause / sentence-structure reshaping into the precise, clinical engineer idiom.
+	-- ===================================================================
+	syntax = {
+		{ pattern = "^I am going to (.+)", replace = "I am preparing to %1", minLevel = "heavy" },
+		{ pattern = "^I am not (.+)", replace = "I am, by calculation, not %1", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^I will not (.+)", replace = "I will, with certainty, not %1", minLevel = "heavy", chance = 0.4 },
+		{ pattern = "^I will (.+)", replace = "I shall proceed to %1", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^I would (.+)", replace = "my calculations suggest I would %1", minLevel = "heavy", chance = 0.4 },
+		{ pattern = "^I have (.+)", replace = "my records confirm I have %1", minLevel = "heavy", chance = 0.3 },
+		{ pattern = "^I think (.+)", replace = "my hypothesis is %1", chance = 0.7 },
+		{ pattern = "^I guess (.+)", replace = "my working theory is %1", chance = 0.6 },
+		{ pattern = "^I suppose (.+)", replace = "my working theory is %1", chance = 0.5 },
+		{ pattern = "^I do not know (.+)", replace = "insufficient data on %1", chance = 0.6 },
+		{ pattern = "^I know (.+)", replace = "I have confirmed %1", chance = 0.5 },
+		{ pattern = "^do you know (.+)%?$", replace = "do you have data on %1?", sentenceType = "question" },
+		{ pattern = "^do you want (.+)%?$", replace = "would you prefer %1?", sentenceType = "question", chance = 0.5 },
+		{ pattern = "^would you like (.+)%?$", replace = "would you prefer %1?", sentenceType = "question", chance = 0.5 },
+		{ pattern = "^can you (.+)%?$", replace = "are you able to %1?", sentenceType = "question", chance = 0.5 },
+		{ pattern = "^could you (.+)%?$", replace = "would you be able to %1?", sentenceType = "question", chance = 0.5 },
+		{ pattern = "^will you (.+)%?$", replace = "do you intend to %1?", sentenceType = "question", chance = 0.4 },
+		{ pattern = "^why do not we (.+)%?$", replace = "why do we not %1?", minLevel = "heavy", sentenceType = "question" },
+		{ pattern = "^why do not you (.+)%?$", replace = "why do you not %1?", minLevel = "heavy", sentenceType = "question" },
+		{ pattern = "^what do you think about (.+)%?$", replace = "what is your hypothesis on %1?", sentenceType = "question" },
+		{ pattern = "^how about we (.+)%?$", replace = "my proposal: we %1?", sentenceType = "suggestive", chance = 0.5 },
+		{ pattern = "^how about (.+)%?$", replace = "a proposal: %1?", sentenceType = "suggestive", chance = 0.5 },
+		{ pattern = "^maybe we should (.+)", replace = "hypothesis: we should %1", sentenceType = "suggestive", chance = 0.6 },
+		{ pattern = "^we should (.+)", replace = "I propose we %1", sentenceType = "suggestive", chance = 0.5 },
+		{ pattern = "^you should (.+)", replace = "my recommendation is that you %1", sentenceType = "suggestive", chance = 0.4 },
+		{ pattern = "^let us (.+)", replace = "let us %1, by my calculations", sentenceType = "suggestive", chance = 0.3 },
+		{ pattern = "^please (.+)", replace = "%1, if the data permits", sentenceType = "imperative", chance = 0.3 },
+		{ pattern = "^can you please (.+)%?$", replace = "would you be able to %1?", sentenceType = "question" },
+		{ pattern = "^go (.+)!$", replace = "proceed to %1, quickly now!", sentenceType = "imperative", minLevel = "heavy", chance = 0.4 },
+		{ pattern = "^stop (.+)!$", replace = "cease %1, immediately!", sentenceType = "imperative", minLevel = "heavy", chance = 0.4 },
+		{ pattern = "^look out!?$", replace = "mind the blast radius!", sentenceType = "exclamation" },
+		{ pattern = "^watch out!?$", replace = "mind the blast radius!", sentenceType = "exclamation" },
+		{ pattern = "^if I (.+), then (.+)", replace = "if I %1, then, by calculation, %2", sentenceType = "statement", chance = 0.3 },
+		{ pattern = "^if you (.+), I will (.+)", replace = "if you %1, I shall %2", minLevel = "heavy", chance = 0.3 },
+		{ pattern = "^even if (.+)", replace = "even accounting for %1", chance = 0.3 },
+		{ pattern = "^unless (.+)", replace = "barring the variable that %1", chance = 0.3 },
+		{ pattern = "^kind of (.+)", replace = "marginally %1", minLevel = "heavy" },
+		{ pattern = "^sort of (.+)", replace = "marginally %1", minLevel = "heavy" },
+		{ pattern = "^this is so (.+)", replace = "this is remarkably %1", minLevel = "heavy" },
+		{ pattern = "^that is so (.+)", replace = "that is remarkably %1", minLevel = "heavy" },
+		{ pattern = "^why is this happening", replace = "why is this malfunction occurring", minLevel = "heavy" },
+		{ pattern = "^this is ridiculous", replace = "this defies all calculation", minLevel = "heavy" },
+		{ pattern = "^this is unfair", replace = "this violates the expected parameters", minLevel = "heavy" },
+		{ pattern = "^in the morning", replace = "at first diagnostics", chance = 0.4 },
+		{ pattern = "^at night", replace = "come power-down hours", chance = 0.4 },
+		{ pattern = "^over here!?$", replace = "reading here, over here!", sentenceType = "exclamation", minLevel = "heavy" },
+		{ pattern = "^over there!?$", replace = "reading over there!", sentenceType = "exclamation", minLevel = "heavy" },
+		{ pattern = "^heal me!?$", replace = "structural integrity failing, heal me!", sentenceType = "exclamation" },
+		{ pattern = "^focus the healer!?$", replace = "target-lock the healer!", sentenceType = "imperative" },
+		{ pattern = "^save your cooldowns", replace = "hold your cooldowns in reserve", minLevel = "heavy" },
+		{ pattern = "^we need a tank", replace = "we require a tank unit", minLevel = "heavy" },
+		{ pattern = "^we need a healer", replace = "we require a repair specialist", minLevel = "heavy" },
+		{ pattern = "^does anyone need (.+)%?$", replace = "does any unit require %1?", sentenceType = "question" },
+		{ pattern = "^how long%??$", replace = "estimated time to completion?", sentenceType = "question", chance = 0.4 },
+	},
+
+	-- ===================================================================
+	-- PHONOLOGY -- light, sparing sound shifts; Gnome speech is crisp and over-enunciated, not
+	-- dialectal, so this stays minimal (mostly handled by vocabulary/syntax instead).
+	-- ===================================================================
+	phonology = {
+		rules = {},
+		exclude = {},
+	},
+
+	-- ===================================================================
+	-- CADENCE -- clipped, precise punctuation; gnomes rarely soften a request.
+	-- ===================================================================
+	cadence = {
+		stripSofteners = { "kindly", "just" },
+		punctuation = {
+			fewerCommas = true,
+			exclamationChance = 0.25,
+		},
+	},
+
+	-- ===================================================================
+	-- PRAGMATICS -- whole-remark replies (migrated from the old `everyday`/greeting tables) and
+	-- cooldown-gated flavor lines (replacing the old random openers / sentence-style leads).
+	-- ===================================================================
+	pragmatics = {
+		cooldownMessages = 6,
+		cooldownSeconds = 60,
+		intents = {
+			greeting = {
+				mode = "replace",
+				triggers = { "hi", "hello", "hiya", "hi there", "hello there", "hey", "hey there", "yo", "howdy", "greetings", "hail", "ho", "sup", "what news", "how fare you", "wassup", "well met" },
+				phrases = { "Hello, hello!", "Greetings, friend!", "Oh, hello there!", "Well met!", "Systems online! Hello!", "Hello! Right on schedule." },
+			},
+			parting = {
+				mode = "replace",
+				triggers = { "bye", "goodbye", "farewell", "cya", "see you", "see you later", "until next time" },
+				phrases = { "Goodbye, goodbye.", "Off I go.", "Farewell, friend.", "Keep your gears oiled.", "Catch you on the next cycle.", "Shutting down. Farewell!" },
+			},
+			agreement = {
+				mode = "replace",
+				triggers = { "yes", "aye", "yeah", "yep", "yup", "sure", "indeed", "ok", "okay", "very well", "alright", "agreed" },
+				phrases = { "Affirmative.", "Yes, yes.", "Correct.", "Absolutely.", "Acceptable. Proceeding." },
+			},
+			disagreement = {
+				mode = "replace",
+				triggers = { "no", "nope", "nah", "no way", "never" },
+				phrases = { "Negative.", "Nope, no.", "That does not compute.", "Negative, negative." },
+			},
+			thanks = {
+				mode = "replace",
+				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm", "tyvm" },
+				phrases = { "Happy to help.", "No trouble at all.", "Any time, any time." },
+			},
+			apology = {
+				mode = "replace",
+				triggers = { "sorry", "my bad", "my fault", "my apologies", "apologies" },
+				phrases = { "Sorry, sorry.", "My mistake.", "Oops, apologies." },
+			},
+			warning = {
+				mode = "replace",
+				triggers = { "careful", "watch out", "look out", "danger", "incoming", "they approach", "inc" },
+				phrases = { "Caution, caution!", "Careful, that is delicate!", "Mind the blast radius!" },
+			},
+			battlecry = {
+				mode = "replace",
+				triggers = { "attack", "charge", "lets go", "let us go", "engage" },
+				phrases = { "For Gnomeregan!", "Engage!", "Fire everything!", "Onward, full speed!" },
+			},
+			victory = {
+				mode = "replace",
+				triggers = { "we won", "victory", "gg", "well fought", "a fine fight", "good fight", "well played", "wp", "well done" },
+				phrases = { "Excellent work!", "Optimal performance!", "Splendidly executed!", "That went exactly to plan." },
+			},
+			waiting = {
+				mode = "replace",
+				-- the global lexicon normalizes brb/bbl/bbs/afk to these neutral phrases before
+				-- this voice ever sees the remark, so all of them must be listed as triggers too.
+				triggers = {
+					"wait", "hold on", "one sec", "give me a sec", "brb",
+					"back shortly", "back in a moment", "back later", "back soon",
+					"i will return shortly", "i will return later", "i will return soon",
+					"afk", "away for a moment", "stepping away a moment", "away from my post",
+				},
+				phrases = { "Back in a jiffy, recalibrating.", "One moment, something is sparking.", "Brief pause, back shortly.", "Stepping away, do not touch anything." },
+			},
+			resources = {
+				mode = "replace",
+				triggers = { "oom", "out of mana", "no mana", "low on mana" },
+				phrases = { "Power cells depleted.", "I am out of mana, recharging.", "Running low on power cells." },
+			},
+			heal = {
+				mode = "replace",
+				triggers = { "heal me" },
+				phrases = { "Structural integrity failing, heal me.", "I require repairs, heal please.", "Ow, ow, healing needed." },
+			},
+			readyCheck = {
+				mode = "replace",
+				triggers = { "ready", "im ready", "i am ready", "ready check", "are we ready", "are you ready" },
+				phrases = { "Ready.", "All systems go.", "Ready and calibrated." },
+			},
+			notReady = {
+				mode = "replace",
+				triggers = { "not ready", "one moment", "not yet" },
+				phrases = { "Not quite yet.", "Give me a moment." },
+			},
+			idk = {
+				mode = "replace",
+				triggers = { "idk", "i do not know", "i dont know", "dunno", "not sure", "not certain" },
+				phrases = { "Insufficient data.", "I have not calculated that yet.", "Hm, unknown." },
+			},
+			lol = {
+				mode = "replace",
+				triggers = { "lol", "lmao", "haha", "hahaha", "rofl", "ha", "heh", "xd", "i laugh till i weep" },
+				phrases = { "Hee hee.", "Ha, delightful.", "Heh heh." },
+			},
+			wow = {
+				mode = "replace",
+				triggers = { "wow", "whoa", "woah", "omg", "by the ancestors", "great spirits" },
+				phrases = { "Great gears!", "Oh my!", "Sprockets!", "Remarkable!" },
+			},
+			congrats = {
+				mode = "replace",
+				triggers = { "congrats", "congratulations", "nice job", "well earned", "good work", "gj" },
+				phrases = { "Fine work, that!", "Excellent achievement!", "Precisely executed!" },
+			},
+			cheers = {
+				mode = "replace",
+				triggers = { "cheers", "to your health", "bottoms up" },
+				phrases = { "Cheers, and happy sparking!", "To optimal health!", "Raise a glass of coolant!" },
+			},
+			smalltalk = {
+				mode = "replace",
+				triggers = { "how are you", "hows it going", "how is it going", "whats up", "what's up", "sup" },
+				phrases = { "All systems nominal, and you?", "Doing splendidly, and you?", "Fine, fine, and you?", "Running smoothly, you?", "Calibrated and ready, and you?" },
+			},
+			annoyed = {
+				mode = "replace",
+				triggers = { "damn", "curse it", "ugh", "argh", "grr" },
+				phrases = { "Blast it.", "Rusty cogs.", "Gears and gaskets." },
+			},
+			ohno = {
+				mode = "replace",
+				triggers = { "oh no", "alas" },
+				phrases = { "Oh no, no, no.", "Uh oh.", "That was not supposed to happen." },
+			},
+			confusion = {
+				mode = "replace",
+				triggers = { "why", "what", "what happened" },
+				phrases = { "But why?", "What is the reasoning?", "What happened?", "What is it now?" },
+			},
+			howlong = {
+				mode = "replace",
+				triggers = { "how long", "how much longer", "estimated time" },
+				phrases = { "How long?", "Estimated time?", "How much longer?" },
+			},
+			whereis = {
+				mode = "replace",
+				triggers = { "where is everyone", "where are you", "anyone there", "who is that", "who goes there" },
+				phrases = { "Where did everyone go?", "Where are you? My tracker is broken.", "Anyone there?", "Who goes there?" },
+			},
+			gtg = {
+				mode = "replace",
+				triggers = { "i must be off", "gtg", "got to go", "gotta go" },
+				phrases = { "I have to go.", "Must dash.", "Duty calls, off I go." },
+			},
+			goodluck = {
+				mode = "replace",
+				triggers = { "good luck", "best of luck" },
+				phrases = { "Good luck!", "May your gears turn true.", "Best of luck!" },
+			},
+			omw = {
+				mode = "replace",
+				triggers = { "omw", "on my way", "otw", "on the way" },
+				phrases = { "On my way.", "En route.", "Coming, coming." },
+			},
+			questionFlavor = {
+				mode = "prefix",
+				sentenceTypes = { question = true },
+				phrases = { "Query: ", "Tell me, tell me, " },
+			},
+			exclamationFlavor = {
+				mode = "suffix",
+				sentenceTypes = { exclamation = true },
+				phrases = { "For Gnomeregan!", "Science!", "It works, it works!" },
+			},
+			suggestiveFlavor = {
+				mode = "prefix",
+				sentenceTypes = { suggestive = true },
+				phrases = { "Hypothesis: we should ", "I propose we " },
+			},
+			imperativeFlavor = {
+				mode = "suffix",
+				sentenceTypes = { imperative = true },
+				phrases = { "Quickly now.", "Carry on." },
+			},
+			statementFlavor = {
+				mode = "prefix",
+				sentenceTypes = { statement = true },
+				phrases = { "Eureka, ", "Fascinating, ", "Right, " },
+			},
+		},
+	},
+
+	hooks = {
+		addressForTarget = {
+			female = { sir = "madam" },
+			male = { madam = "sir" },
+		},
+	},
 })

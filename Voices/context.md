@@ -79,7 +79,96 @@ arrays, wired into the voice's `translate` function via an `elseif level == "...
   override ahead of the generated rule in the table passed to `E.Everyday`.
 
 
-1. Copy the shape of a similar existing voice file.
+## Voice types and testing (current)
+A user picks exactly ONE voice type (race, class or personality), plus an optional druid-form/Ghost Wolf
+toggle that applies on race or class only. Personalities replace the race/class voice and never layer
+(`ns.BaseVoice`, `ns.ClassVoice`, `ns.ActiveVoice` in `Data/Settings.lua`). Every voice is on V2.
+Run `tests/probes.lua <key> --flag-only` (10 categories incl. `sloppy` bad grammar) and `tests/shapecheck.lua`
+before committing. The engine protects links, colour codes, `{marks}`, times like `5pm`, `(..)`, `//..` and
+`<..>` text; a whole-remark `replace` intent keeps a typed trailing "?".
+
+## V2 migration: `ns.RegisterVoiceV2` (Loom/Pipeline.lua)
+Most voices have been rewritten from the legacy `translate(s, level, ctx)` function style above
+onto `ns.RegisterVoiceV2({...})`, a declarative schema (syntax/phrases/semantics.verbs/
+semantics.modifiers/semantics.guards/phonology/pragmatics/cadence) compiled by `Loom/Pipeline.lua`
+into the same kind of `translate` function. When migrating a remaining legacy voice:
+
+- **Mine the voice's own established personality, don't default to generic safe words.** Every
+  voice has an existing `everyday` table and flavor text (e.g. Paladin's devout "By the Light"/
+  "Praise the Light" replies, Shaman's elemental/ancestral "the spirits say", Orc's blunt
+  "zug zug"/"Lok'tar"/dropped articles). Common action verbs (heal, bandage, defend, carry,
+  attack...) should reflect that SAME personality, not converge on whichever bland word happens to
+  be grammatically safe ("mend"/"patch up" show up identically in half the voices from the first
+  migration pass - a missed opportunity for flavor). E.g. Paladin's heal is `"lay hands upon
+  {obj}"` (an actual Paladin ability), Priest's is `"channel the Light into {obj}"`, Shaman's is
+  `"call on the spirits to mend {obj}"`, Orc's is blunt `"fix {obj} up"`/`"patch {obj} up"`
+  (distinct from the civilized "mend" other voices use), Warrior's heal is simply `"bandage"`
+  (warriors don't elaborate). A class/race's overall register (how much grammar to break at
+  "heavy") should also match its established fluency - compare Orc's heavily broken "me" grammar
+  and dropped articles against Priest/Paladin's consistently proper grammar - rather than letting
+  every voice converge toward the same middle-of-the-road fluency.
+- **This flavor pass covers the ENTIRE vocabulary of a voice, not just one or two signature
+  verbs.** It is not enough to flavor `heal`/`bandage` and leave `semantics.modifiers` (adjectives/
+  adverbs like good/strong/quick/careful), `pragmatics` (agreement/disagreement/greeting intents),
+  `everyday` replies, nicknames, and every other `semantics.verbs` entry (attack/defend/retreat/
+  help/carry/shoot/lead/...) at generic, interchangeable wording. When migrating OR revisiting a
+  voice, walk every one of these sections and ask "would this specific word/phrase choice make
+  sense coming from any other voice, or only from this one?" - if the answer is "any voice", find
+  a more specific choice. Two concrete fluency-extreme examples to calibrate against:
+  - **Orc**: should read as noticeably LESS fluent than a civilized voice at every register,
+    not just "heavy" - short, blunt, declarative words (strong/smash/crush rather than
+    good/attack/retreat), terser sentences, contempt for weakness, pride in strength and the
+    Horde, broken/dropped-article grammar escalating further at "heavy". Never read as merely a
+    slightly-rough version of standard English; it should feel distinctly cruder throughout.
+  - **Paladin**: should read as MORE fluent/elevated than a civilized voice, not just devout -
+    formal, oratorical, almost grandiose vocabulary, paired with a self-righteous/arrogant
+    undertone (confident, morally certain, a little smug) running through agreement/disagreement
+    replies and greetings as well as action verbs - while staying clearly distinct from Priest,
+    whose holy flavor should stay gentle/humble/compassionate rather than commanding or prideful.
+  Every voice has its own calibration point along these axes (how fluent/grammatical vs. how
+  flavorful/thematic its word choices are) rooted in its established lore and existing
+  `everyday`/flavor text - look for it explicitly rather than defaulting every voice to the same
+  middle ground, and apply it to the full vocabulary breadth, including future voices not yet
+  migrated (Undead, Warlock, DruidClass, the animal forms, and the personality voices).
+- **Transitive-verb object-attachment bug** (the single most common bug found across every batch
+  of migrations so far): a `semantics.verbs` entry whose `to` is a multi-word phrase embedding its
+  own bare noun or particle (e.g. `heal`->"bind the wound", `defend`->"hold the ground",
+  `carry`->"bear the burden", `shoot`->"loose an arrow") breaks when the sentence's own trailing
+  object pronoun is appended right after it with no connector ("I will bind the wound you."). Two
+  fixes, in order of preference:
+  1. **Use the `obj = true` + `{obj}` placeholder feature** (see `Loom/context.md`) for any
+     separable phrasal verb where the object naturally goes *before* the particle in real English
+     ("patch {obj} up" -> "patch you up", not "patch up you"). Put `{obj}` at the very end of the
+     `to` text, or immediately before a single trailing particle - never in the middle followed by
+     more words, since the no-object fallback has to read correctly when a full noun-phrase object
+     ("heal the wounded soldier") trails naturally after it instead of a pronoun.
+  2. For phrases that don't need the object to move (the object can just as well go at the very
+     end), end the phrase in a trailing preposition and **set `obj = true` on the rule** (no
+     literal `{obj}` placeholder needed for this case): `"hold the ground for"`, `"loose an arrow
+     at"`, `"channel the Light into"`. `E.Apply` now automatically strips that trailing preposition
+     whenever nothing at all follows the verb (a bare "I will defend." has no object to attach the
+     preposition to), while still leaving it in place when a pronoun or full noun-phrase object
+     follows (see `Loom/context.md`'s "dangling trailing preposition" entry for the mechanism).
+     **`obj = true` must only be set on verbs that are genuinely transitive** - don't set it on an
+     intransitive idiom that already reads fine bare and just happens to end in a word that looks
+     like a preposition (`wait`->"haud on", `continue`->"press on" are complete sentences as-is and
+     must NOT get `obj = true`). Test every multi-word verb target with a trailing pronoun ("I will
+     <target> you."), a full noun-phrase object ("I will <target> the wounded soldier."), AND no
+     object at all ("I will <target>.") - all three must read as complete, grammatical sentences.
+     Prefer `tests/selftest.lua <voicekey>` (see its header comment) instead of writing a one-off
+     throwaway script for this - it already sweeps ~35 common transitive verbs and a word-sense
+     ambiguity check; pass extra sentences as CLI args to probe the bare/full-NP shapes directly.
+- **Word-sense ambiguity**: a bare root word that's plausibly both a verb and a common noun (the
+  historical example: "camp" meaning "lie in wait" vs. "a campsite") will mis-swap whenever the
+  noun sense appears, since `semantics.verbs`/`semantics.modifiers` have no neighbor-guard support
+  (unlike `semantics.guards`, which supports `after`/`before`/`notAfter`/`notBefore`). Either move
+  such a word to `semantics.guards` if a safe neighbor pattern exists, or don't add the mapping.
+- **Preposition/adverb dual-function words** (near/close/by...): a modifier mapping to an idiom
+  that only works adverbially ("close at hand") breaks when the word is used prepositionally
+  before a noun phrase ("close at hand the camp"). Use an idiom that works both ways ("close by"),
+  or a safe identity/near-identity mapping, instead.
+
+
 2. Register it in `RPMaxxer.toc`'s file list (after `Loom/Loom.lua` and the `Lexicon/*.lua` files).
 3. Add it to whatever selection list surfaces it in `Interface/Panel.lua` and `Data/Settings.lua`
    (race/class/form/personality grouping) so players can actually pick it.

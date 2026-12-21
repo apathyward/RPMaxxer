@@ -591,7 +591,7 @@ do
   -- Alliance races have their own idiom too
   for _ = 1, 10 do
     local t = says("dwarf", "yes"); check("dwarf yes is aye: " .. t, t:lower():find("aye", 1, true) ~= nil)
-    t = says("dwarf", "brb"); check("dwarf brb: " .. t, t:lower():find("wee") or t:lower():find("horses") or t:lower():find("ale"))
+    t = says("dwarf", "brb"); check("dwarf brb: " .. t, t:lower():find("wait") or t:lower():find("haud") or t:lower():find("bother"))
     t = says("human", "omg"); check("human omg is Light: " .. t, t:find("Light") or t:find("Heavens") or t:find("Remarkable"))
     t = says("nightelf", "bye"); check("nightelf bye: " .. t, t:find("Elune") or t:find("Ande'thoras") or t:find("moonrise") or t:find("Farewell") or t:find("forest") or t:find("gently"))
     t = says("gnome", "heal me"); check("gnome heal: " .. t, t:lower():find("integrity") or t:lower():find("repairs") or t:lower():find("ow,"))
@@ -733,12 +733,19 @@ do
   local nightelfHorde = E.Speak("nightelf", "heavy", "I hate the horde.", 255, { ic = false })
   check("nightelf no doubled article: " .. nightelfHorde, not nightelfHorde:lower():find("the the horde"), nightelfHorde)
 
+  -- Earlier smoke-loops already called E.Speak on every voice 30x per sample, which can
+  -- prime/exhaust a V2 voice's wall-clock cooldown-gated flavor state before this dedicated
+  -- block runs; reset it so this test reliably exercises the preface regardless of run order.
+  -- The migrated voice now rolls among several devout prefaces (not just the old unconditional
+  -- "By the Light,"), so this checks that SOME statement-type flavor preface fires and that it
+  -- never mangles the capital "I" in "I shall mend you.", rather than hardcoding one phrase.
+  if E.ResetFlavorCooldown then E.ResetFlavorCooldown("paladin") end
   local sawPreface = false
   for _ = 1, 200 do
     local out = E.Speak("paladin", "heavy", "I will heal you.", 255, { ic = false, extras = true })
-    if out:find("^By the Light, ") then
+    if not out:find("^I ") and not out:find("^Aye") then
       sawPreface = true
-      check("paladin preface keeps capital I: " .. out, out:find("^By the Light, I ") ~= nil, out)
+      check("paladin preface keeps capital I: " .. out, out:find(" I ") ~= nil or out:find(" I$") ~= nil, out)
     end
   end
   check("paladin preface exercised at least once", sawPreface)

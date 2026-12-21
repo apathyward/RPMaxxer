@@ -1,53 +1,3 @@
-Drop openers and closers functionality. Keep for later
-Look for more fake feeling stuff
-
-Focus on
-Morphology
-Syntax
-High frequency semantics
-Phonology/orthography
-Pragmatics
-
-Repurpose openers and closers as intent. Greeting parting agreement warning battlecry thanks apology. More suggestions? As many as possible. 
-Then replace phrases and statements sith the language specific response
-Add a hard cooldoen or probability. Or 1 in 8 messages. 
-
-Start with
-Top 100 function words
-Top 300 core verbs
-20 clause patterns per voice
-Route old openers and closers through intent triggers instead. 
-
-Pipeline order
-Shield symbols and slash commands,  overrides, mid sentence proper nouns
-Normalise typo slang and dropped -g
-Whole remark match BRB, swap it and stop
-Clause and syntax patterns, reshape sentence structure 
-Multi word phrases, longest first.  Night elf beats night
-Morphology Nd single word semantics. Pronouns aux and core verbs
-Phonology sound shifts run last
-Check forms for exceptions to tidy pass and their specific approved types of exceptions
-Tidy pass fix capitalization, articles, doubled spaces. Doubled punctuation
-
-Density budget
-Light target 20-30% of words touched
-Heavy target 45-60%
-Long sentences skip optional flavor Phonology tweaks
-
-Punctuation and cadence
-Languages have different needs. Slow talkers in lore need more commas between phrases or ...
-Fast need less commas periods and more exclamation
-Cold/undead - replace other punctuation with . Trim trailing filler
-Some races can't use soft language and it needs to be stripped for lore accuracy. An orc won't say please
-
-Ambiguous words
-Back well right like run pull and more
-Don't swap blindly. Do a 1 word look behind and ahead. 
-
-Auto regular vervlb inflections
-Fight fight fighting fought
-Store root mapping for them and auto conjugate. Irregular verbs need manual entries. You can write these. 
-
 # RPMaxxer — Loom Engine & Voice Architecture Upgrade Spec (Comprehensive)
 
 ## Context & Constraints
@@ -190,3 +140,114 @@ return {
   -- Optional extension hook for bespoke voice behavior (e.g., Bear, Cold, Undead)
   hooks = {},
 }
+```
+
+---
+
+## Progress Tracker, Process & Tools (moved to `docs/`)
+
+Everything below this spec now lives in separate, labeled files — **read these first**:
+
+| File | Contents |
+|---|---|
+| `docs/STATUS.md` | what is migrated, what's next, handoff notes, post-migration backlog |
+| `docs/PERSONALITIES.md` | the 7 new personality voices (all built) |
+| `docs/PROCESS.md` | batching/review workflow, agent prompt rules, voice-writing conventions |
+| `docs/TOOLS.md` | standard test tools (selftest, shapecheck, probes, run, samples) |
+
+Full engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
+
+**Current state (supersedes the older notes below):** every voice (race, class, form, personality) is on V2 and the
+7 new personalities exist. The user picks exactly one of race/class/personality (radio buttons; personalities never
+layer). Probes (`tests/probes.lua`, 10 categories incl. `sloppy`) are done; the per-voice fix pass is partly done.
+Next: finish the fix pass, then expand every voice with more words, then ask the user for an in-game test. See
+`docs/STATUS.md`. Background agents: 2 (max 3) concurrent, rules in `docs/PROCESS.md`.
+
+<!-- legacy conventions follow; superseded by docs/PROCESS.md and docs/TOOLS.md -->
+### Established process conventions (legacy copy)
+- **Batches of 6, run as 3 pairs of 2 concurrent background agents.** Each agent is scoped to exactly
+  one voice file and told explicitly not to touch any other file, including via `git checkout`/`stash`/
+  `reset` run on anything broader than its own file (background agents share one git working
+  directory, so a careless broad revert in one agent can destroy a sibling agent's uncommitted work —
+  this has happened once; scope every git operation to the single file).
+- **Mandatory exit review before committing**: after each pair finishes, the orchestrator independently
+  re-verifies (loadfile, `tests/selftest.lua <voice>` plus manual bare/pronoun/full-noun-phrase probe
+  sentences, full `tests/run.lua` + `tests/samples.lua` regression) rather than trusting the agent's
+  own report alone — this has repeatedly caught bugs the agent's own testing missed.
+- **Resolve flagged issues immediately**, before moving on to the next batch, rather than batching
+  fixes for later.
+- Use `tests/selftest.lua <voicekey> [extra sentences...]` as the standard reusable verification tool
+  (not a one-off throwaway script per agent) — extra CLI-arg sentences are the way to probe the
+  bare/pronoun/full-NP shapes of a specific verb.
+- Every voice's **entire vocabulary** (verbs, modifiers, guards, pragmatics/everyday replies,
+  nicknames) must reflect its established lore personality at its own calibrated fluency/flavor
+  point — not just the heal/bandage verbs. See `Voices/context.md` for the per-voice calibration
+  examples (Orc rough/blunt, Paladin elevated/arrogant, Priest devotional, Warrior blunt, Shaman
+  elemental/ancestral, Mage arcane/scholarly) and apply the same rigor to every future voice.
+- A `semantics.verbs` entry whose `to` text ends in a bare trailing preposition and is genuinely
+  transitive needs `obj = true` (no literal `{obj}` placeholder required) so `E.Apply` can strip the
+  dangling preposition when nothing follows the verb at all — see `Loom/context.md`'s "dangling
+  trailing preposition" entry. Never set `obj = true` on an intransitive idiom that already reads
+  fine bare (e.g. "wait"->"haud on").
+- **Standard probe tool: `tests/probes.lua <voicekey> [rp|social|slang|verbshape|traps|combat|group|world|edge|sloppy] [--flag-only]`**
+  — a categorized corpus of realistic roleplay/MMO chat (in-character speech, everyday replies,
+  internet/gaming slang, one verb in bare/pronoun/NP/passive/past/-ing shapes, known word-sense and
+  Lexicon-rename traps, punctuation/link/length edge cases) run through EVERY level the voice
+  declares, auto-flagging doubled words, dangling prepositions, "a <vowel>", double punctuation and
+  known-bad fragments ("steed my", "the gather", "astride his", "glade the", "bore the burden the").
+  Agents must run it (full, not just --flag-only, so they can eyeball flavor) in addition to
+  shapecheck/selftest. When a new bug class is found, add a line to its category instead of
+  inventing a one-off probe. Unchanged output is counted, not flagged (light is intentionally
+  sparse), but a voice with a very high unchanged count deserves a flavor review.
+- **Probe/test quality pass (probes DONE, per-voice fix pass in progress):** every voice is on V2; the probes were
+  improved (dialect-aware negation, protected tokens, a `sloppy` bad-grammar category). Original plan: (1) improve `tests/probes.lua` itself — grow each category toward high-quality coverage and add
+  smarter flags (jargon mangled, objects dropped, meaning changed) — then (2) re-verify ALL voices
+  against it. Do NOT re-verify finished voices before then. Shared-Lexicon fixes already made:
+  melee/ranged left as jargon; "mount my/the.." -> "ride ..", "mount up" -> "saddle up",
+  "mounted his.." -> "climbed upon ..", "park the.." -> "leave the..", "a/the/my farm" kept,
+  "carried the.." kept; "pull the X" voice rules now end in a preposition ("draw their attention to").
+- Use `tests/shapecheck.lua <voicekey> [--flag-only] [--level light|heavy]` as the standard
+  full-vocabulary checker — introspects a V2 voice's own blueprint for its real, current verb-root
+  list and runs every root through bare/pronoun/full-noun-phrase shapes at every declared level,
+  auto-flagging dangling prepositions, missing object connectors, and doubled words. Agents must
+  use this and `tests/selftest.lua` instead of writing their own one-off throwaway test/check
+  scripts, and must never create scratch/temp files anywhere (not in the repo, not in `/tmp`) to do
+  this kind of verification — everything needed is printed straight to stdout by the two standard
+  tools. **This ban covers inline/heredoc scripts too, not just separate files** — an agent piping
+  a multi-line Lua snippet into `lua5.1` via `lua5.1 - <<EOF ... EOF` (e.g. to stub the WoW API
+  and walk a voice's compiled blueprint looking for collisions) is the same anti-pattern as writing
+  a `.lua` file to disk and must not happen either; it trips the platform's own "one-off checker
+  script conflicts with the standard-checks instruction" permission dialog and blocks the user for
+  no reason (caught live during the DruidClass migration). If `shapecheck.lua`+`selftest.lua`
+  genuinely can't answer a verification question an agent needs, the agent should say so in its
+  report rather than writing throwaway code to work around it. **This ban is only about
+  agent-written ad-hoc scripts** — it never applies to the repo's own existing standard test
+  runners, `tests/run.lua` and `tests/samples.lua` (the full-regression pair), which every agent
+  must still run as part of full verification alongside `shapecheck.lua`/`selftest.lua`; a
+  corrective message narrowing an agent to "only shapecheck+selftest" wording previously caused an
+  agent to needlessly ask permission to run `tests/run.lua` too — be explicit that the standard
+  runners are always allowed when writing or correcting a prompt. Some shapecheck flags are
+  expected false positives for genuinely intransitive idioms (e.g. "wait"->"haud on", "dismount"/"smith" not
+  taking a person object) — use judgment, don't blindly rewrite every flag.
+- **Every background-agent prompt must pre-authorize its expected actions up front** (running any
+  `lua5.1` test command, editing its one assigned voice file, running git scoped to that file) so
+  the agent never has to pause mid-task to ask the user for routine permission — that pausing is
+  exactly the babysitting this whole batching workflow exists to avoid. Only a genuine judgment
+  call outside what was pre-authorized should ever surface to the user, and the orchestrator should
+  make that call itself wherever possible rather than leaving an agent blocked.
+- **Every git command in an agent prompt must carry an explicit path argument scoped to its own
+  voice file** (`git diff -- Voices/X.lua`, `git diff --stat -- Voices/X.lua`, `git checkout --
+  Voices/X.lua`) — never a bare/unscoped form (`git diff`, `git status`, `git diff --stat` with no
+  path, `git checkout .`, `git stash`, `git reset`, `git add -A`). A bare git command exceeds a
+  single-file-scoped agent's declared authorization and triggers a permission prompt even when run
+  alongside a properly-scoped one in the same shell invocation — so scope *every* git invocation,
+  with no exceptions, not just the "main" one.
+- **A single-token lookahead/lookbehind guard condition (`before`/`after`/`notBefore`/`notAfter`) is
+  not always enough to disambiguate a word's part of speech** — an intervening filler word (a
+  heavy-accent framing phrase between the modal and the verb; an adjective between a determiner and
+  its noun) can slip past a one-word check. When the left-context side is unreliable, check the
+  right-context side instead (e.g. a verb-slot word is reliably followed immediately by a
+  determiner/pronoun opening its object noun phrase, whereas the same word used as a bare noun
+  isn't followed by anything of the kind) — found and fixed in Gnome's "glade"/"park" collision
+  guard this session.
+

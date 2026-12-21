@@ -13,7 +13,7 @@ ns.AddLexicon({
   { "dps is", "damage dealing is" }, { "dps are", "damage-dealers are" },
   { "congrats", "congratulations" }, { "my internet", "my connection to the ether" },
   { "the internet", "the ether" }, { "internet", "the ether" },
-  { "texting", "sending word to" }, { "dungeon", "deep delve" }, { "dungeons", "deep delves" },
+  { "texting", "sending word to", obj = true }, { "dungeon", "deep delve" }, { "dungeons", "deep delves" },
   -- the world itself ("game" is never "world": a game is a contest, a good game is a good fight)
   { "world of warcraft", "Azeroth" }, { "wow", { "by the spirits", "by the ancestors" } },
   { "in game", "in Azeroth" }, { "in-game", "in Azeroth" }, { "ingame", "in Azeroth" },
@@ -33,9 +33,13 @@ ns.AddLexicon({
   { "alts", "other heroes" }, { "alt", "other hero" }, { "noob", "greenhorn" }, { "noobs", "greenhorns" },
   { "newbie", "greenhorn" }, { "newbies", "greenhorns" }, { "scrub", "greenhorn" },
   { "tank", "shield-bearer" }, { "tanks", "shield-bearers" }, { "tanking", "shield-bearing" },
+  -- "tank" as a verb ("I will tank it", "can tank") stays as is; only the role noun is renamed.
+  { "will tank", "will tank" }, { "shall tank", "shall tank" }, { "can tank", "can tank" }, { "could tank", "could tank" },
+  { "would tank", "would tank" }, { "to tank", "to tank" }, { "i tank", "I tank" }, { "we tank", "we tank" },
+  { "you tank", "you tank" }, { "let me tank", "let me tank" }, { "ill tank", "I will tank" }, { "i'll tank", "I will tank" },
   { "healer", "mender" }, { "healers", "menders" }, { "healing", "mending" },
   { "dps", "damage dealers" }, { "dd", "damage dealer" }, { "caster", "spell-slinger" },
-  { "ranged", "from afar" }, { "melee", "up close" }, { "pet", "companion" }, { "pets", "companions" },
+  { "pet", "companion" }, { "pets", "companions" },
   { "guild", "warband" }, { "guildies", "warband" }, { "guildmates", "warband-mates" },
   { "raid", "war party" }, { "raiding", "marching to war" }, { "dungeon", "depths" }, { "dungeons", "depths" },
   { "group", "band" }, { "lfg", "seeking a band" },

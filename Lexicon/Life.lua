@@ -66,7 +66,7 @@ ns.AddLexicon({
   { "store", "shop" }, { "stores", "shops" }, { "supermarket", "grand market" }, { "grocery", "provisions" },
   { "groceries", "provisions" }, { "restaurant", "inn" }, { "restaurants", "inns" }, { "cafe", "tea-house" },
   { "coffee", "dark brew" }, { "starbucks", "tea-house" }, { "bar", "tavern" }, { "pub", "tavern" },
-  { "club", "revel-hall" }, { "gym", "training yard" }, { "church", "chapel" }, { "park", "glade" },
+  { "club", "revel-hall" }, { "gym", "training yard" }, { "church", "chapel" }, { "park", "glade" }, { "park the", "leave the" }, { "park my", "leave my" }, { "park your", "leave your" }, { "park our", "leave our" }, { "park his", "leave his" }, { "park her", "leave her" }, { "park it", "leave it" },
   { "beach", "shore" }, { "city", "town" }, { "downtown", "market square" }, { "suburbs", "outskirts" },
   { "vacation", "pilgrimage" }, { "holiday", "feast day" }, { "holidays", "feast days" },
   { "weekend", "rest days" }, { "weekends", "rest days" }, { "monday", "first day" }, { "friday", "last work day" },

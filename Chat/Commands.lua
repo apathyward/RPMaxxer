@@ -5,8 +5,8 @@ local E = ns.Loom
 local function status()
   local d = ns.GetDB()
   local voice = ns.ActiveVoice()
-  ns.Say(("%s | voice: %s | race: %s | level: %s | Azeroth terms: %s | druid forms: %s | guild: %s"):format(
-    d.enabled and "ON" or "OFF", voice or "none", d.race, ns.ActiveLevel(voice), d.ic and "on" or "off",
+  ns.Say(("%s | voice: %s | type: %s | level: %s | Azeroth terms: %s | druid forms: %s | guild: %s"):format(
+    d.enabled and "ON" or "OFF", voice or "none", d.voiceType, ns.ActiveLevel(voice), d.ic and "on" or "off",
     d.forms and "on" or "off", d.channels.GUILD and "on" or "off"))
   if ns.RefreshPanel then ns.RefreshPanel() end
 end
@@ -43,8 +43,12 @@ local function handle(msg)
     d.ic = toggle(arg:lower(), d.ic); status()
   elseif cmd == "race" then
     arg = arg:lower()
-    if arg == "auto" or ns.voices[arg] then d.race = arg; status()
-    else ns.Say("Races: auto, " .. table.concat(ns.ListedVoices(), ", ")) end
+    local kind = ns.voices[arg] and ns.voices[arg].kind
+    if arg == "auto" then d.voiceType, d.race = "race", "auto"; status()
+    elseif kind == "race" or kind == "class" or kind == "personality" then
+      d.voiceType, d[kind] = kind, arg; status()
+    else ns.Say("Voices: auto, " .. table.concat(ns.ListedVoices(), ", ")) end
+    if ns.RefreshPanel then ns.RefreshPanel() end
   elseif cmd == "level" then
     arg = arg:lower()
     local voice = ns.ActiveVoice()
