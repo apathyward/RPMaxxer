@@ -19,7 +19,7 @@ ns.AddLexicon({
   { "glhf", { "good fortune and good fighting", "good fortune, and may your blades stay sharp" } },
   { "gl hf", { "good fortune and good fighting", "good fortune, and may your blades stay sharp" } },
   { "good luck have fun", "good fortune and good fighting" },
-  { "gl", "good fortune" }, { "hf", "fight well" }, { "gg", { "well fought", "a fine fight" } },
+  { "gl", "good fortune" }, { "hf", "fight well" }, { "gg", "well fought" },
   { "wp", "well done" }, { "nt", "a fine try" }, { "ez", "easily done" }, { "gz", "well earned" },
   { "grats", "well earned" }, { "gratz", "well earned" }, { "congrats", "well earned" },
   { "gj", "good work" }, { "nice job", "fine work" }, { "nice one", "well struck" },

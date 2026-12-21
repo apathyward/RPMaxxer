@@ -60,7 +60,7 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "hello", "hullo", "howdy", "hail", "cock-a-doodle-doo" }
+local greetHello = { "hello", "hullo", "howdy", "cock-a-doodle-doo" }
 local greetBye = { "off to roost", "fly safe", "see you at dawn", "good roosting", "until we flock again" }
 local greetMorning, greetEvening, greetNight = { "rise and shine, early bird", "good morning, early bird", "the dawn is cracking" }, { "good roosting soon", "the coop's calling" }, { "good roosting", "sleep tight, hen", "good night, feathered friend" }
 local greetWhatNews = { "what's hatching", "what's the flap", "what's the latest in the coop" }
