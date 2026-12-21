@@ -60,7 +60,7 @@ ns.RegisterVoiceV2({
 			["i'm"] = { light = { to = "I be", chance = 0.6 }, heavy = "me be" },
 			["i am"] = { light = { to = "I be", chance = 0.6 }, heavy = "me be" },
 			["i'll"] = { light = "i'll", heavy = "me gonna" },
-			["i've"] = { light = "i've", heavy = "me" },
+			["i've"] = { light = "I've", heavy = "me" },
 		},
 		modals = {
 			should = { light = "should", heavy = "oughta" },
@@ -313,7 +313,7 @@ ns.RegisterVoiceV2({
 			{ root = "wake", to = "wake", sourceForms = { s = "wakes", ing = "waking", ed = "woke" } },
 			{ root = "see", to = "see", sourceForms = { s = "sees", ing = "seeing", ed = "saw" } },
 			{ root = "look", to = "look", regular = true },
-			{ root = "find", to = "find", sourceForms = { s = "finds", ing = "finding", ed = "found" } },
+			{ root = "find", to = "find", forms = { s = "finds", ing = "finding", ed = "found" } },
 			{ root = "start", to = "start", regular = true },
 			{ root = "finish", to = "finish", regular = true },
 			{ root = "worry", to = "worry", regular = true },
@@ -534,7 +534,6 @@ ns.RegisterVoiceV2({
 			{ "ok", "irie" },
 			{ "ha ha", "hah hah" },
 			{ "ha", "hah" },
-			{ "i am", { to = "I be", chance = 0.6 } },
 			{ "mom", "mama" },
 			{ "mother", "mama" },
 			{ "dad", "papa" },
@@ -597,7 +596,11 @@ ns.RegisterVoiceV2({
 			{ "pleased to meet you", { "good to know ya, mon", "irie, new friend", "glad to meet ya", "good ta see ya, mon", "welcome, mon" } },
 			{ "my name is", { "dey call me", "name's", "mon, dey call me", "ya can call me", "I go by" } },
 			{ "amazing", "powerful" },
-			{ "hurt", "wounded" },
+			{ "farm it", "grind it" },
+			{ "farm gold", "grind gold" },
+			{ "will shield-bearer", "will tank" },
+			{ "gonna shield-bearer", "gonna tank" },
+			{ "all in", "all in" },
 			{ "ghost", "spirit" },
 			{ "god", "loa" },
 			{ "gods", "loa" },
@@ -672,6 +675,11 @@ ns.RegisterVoiceV2({
 	-- SYNTAX -- clause / sentence-structure reshaping.
 	-- ===================================================================
 	syntax = {
+		{ pattern = "shield%-bearer (it)%f[%A]", replace = "tank %1" },
+		{ pattern = "shield%-bearer (them)%f[%A]", replace = "tank dem" },
+		{ pattern = "%f[%a]gather (it)%f[%A]", replace = "grind %1" },
+		{ pattern = "%f[%a]gather (coin)%f[%A]", replace = "grind %1" },
+		{ pattern = "%f[%a]gather (gold)%f[%A]", replace = "grind %1" },
 		{ pattern = "^[Ii]'m going to (.+)", replace = "me be goin' to %1", minLevel = "heavy" },
 		{ pattern = "^[Ii] am going to (.+)", replace = "me be goin' to %1", minLevel = "heavy" },
 		{ pattern = "^[Ii]'m not (.+)", replace = "me ain't %1", minLevel = "heavy" },
@@ -757,10 +765,7 @@ ns.RegisterVoiceV2({
 	cadence = {
 		stripSofteners = { "please", "kindly", "just" },
 		punctuation = {
-			collapseTo = "...",
-			fewerCommas = true,
 			stripTrailingFiller = { "you know%??$", "right%??$", "okay%??$" },
-			exclamationChance = 0.2,
 		},
 	},
 
@@ -844,8 +849,8 @@ ns.RegisterVoiceV2({
 			readyCheck = {
 				mode = "replace",
 				-- "rdy" normalizes to "ready"; "im ready"/"i am ready" keep their contracted form.
-				triggers = { "ready", "im ready", "i'm ready", "i am ready", "ready check", "are we ready", "rdy" },
-				phrases = { "Ready mon.", "Me ready, mon.", "Let's do dis, mon." },
+				triggers = { "im ready", "i'm ready", "i am ready" },
+				phrases = { "Ready mon", "Me ready, mon", "Let's do dis, mon" },
 			},
 			notReady = {
 				mode = "replace",
