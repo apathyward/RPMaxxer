@@ -18,51 +18,213 @@ ns.RegisterVoiceV2({
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
 		levels = {
-			light = { densityCap = 1000, randomFlavorChance = 0.22 },
-			heavy = { densityCap = 1000, randomFlavorChance = 0.35 },
+			light = { densityCap = 0.40, randomFlavorChance = 0.02 },
+			heavy = { densityCap = 0.70, randomFlavorChance = 0.05 },
 		},
 		disclaimer = "Gangster rewrites your message in boastful street slang as your main voice - check the preview before sending anything that has to be taken seriously. Layered on top of a race/class voice, it only adds swagger leads/tails and punchier punctuation.",
 	},
 
-	morphology = {},
-
-	semantics = {
-		phrases = {
-			{ "you all", { "the whole crew", "all y'all" } }, -- yall / y'all / you guys arrive here as "you all"
-			{ "my name is", { "they call me", "the name's", "you can call me" } },
-			{ "friend", { "homie", "fam" } }, { "friends", { "homies", "fam" } },
-			{ "enemy", "opp" }, { "enemies", "opps" },
-			{ "gold", "stacks" }, { "money", "bread" },
-			{ "everyone", "the whole crew" }, { "people", "folks" },
-			{ "quickly", "quick, no cap" }, { "fast", "quick" },
-			{ "the kill", "the W" },
-			{ "kill", { "take out", "drop" } },
-			{ "happy", "hyped" },
-			{ "go home", "head to the spot" }, { "going home", "heading to the spot" },
-			{ "at home", "at the spot" },
-			{ "angry", "heated" },
-			{ "tired", "worn out, but still standing" },
-			{ "hurry", "step on it" },
-			{ "afraid", "shook" }, { "scared", "shook" },
-			{ "the best", "the top dog" },
-			{ "my guild", "my crew" }, { "the guild", "the crew" },
-			{ "party", "squad" }, { "group", "squad" },
-			{ "treasure", "the bag" }, { "rich", "stacked" },
+	-- The voice comes from swapped words, not wrappers: heavier = more slang words, "ya",
+	-- "ain't", "gonna" and dropped g's.
+	morphology = {
+		pronouns = {
+			you = { light = "you", heavy = { to = "ya", chance = 0.3 } },
+		},
+		negatives = {},
+		determiners = {
+			["going to"] = { light = "going to", heavy = "gonna" },
+			["want to"] = { light = "want to", heavy = "wanna" },
+			["have to"] = { light = "have to", heavy = "gotta" },
+			["got to"] = { light = "got to", heavy = "gotta" },
+			["kind of"] = { light = "kind of", heavy = "kinda" },
+			["sort of"] = { light = "sort of", heavy = "kinda" },
 		},
 	},
 
-	-- Heavy-only boasting; each rule's output is guarded so it cannot re-match itself.
+	semantics = {
+		verbs = {
+			-- movement
+			{ root = "go", to = "roll", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "rolls", ing = "rolling", ed = "rolled" } },
+			{ root = "walk", to = "cruise", regular = true },
+			{ root = "travel", to = "cruise", regular = true },
+			{ root = "flee", to = "bounce", sourceForms = { s = "flees", ing = "fleeing", ed = "fled" }, forms = { s = "bounces", ing = "bouncing", ed = "bounced" } },
+			{ root = "come", to = "pull up", sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = "pulls up", ing = "pulling up", ed = "pulled up" } },
+			{ root = "hide", to = "lay low", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "lays low", ing = "laying low", ed = "laid low" } },
+			{ root = "sneak", to = "creep", regular = true },
+			{ root = "wait", to = "hold up", sourceForms = { s = "waits", ing = "waiting", ed = "waited" }, forms = { s = "holds up", ing = "holding up", ed = "held up" } },
+			{ root = "hurry", to = "step on it", sourceForms = { s = "hurries", ing = "hurrying", ed = "hurried" }, forms = { s = "steps on it", ing = "stepping on it", ed = "stepped on it" } },
+
+			-- combat
+			{ root = "kill", to = { light = "smoke", heavy = "clap" }, regular = true, forms = { s = { light = "smokes", heavy = "claps" }, ing = { light = "smoking", heavy = "clapping" }, ed = { light = "smoked", heavy = "clapped" } } },
+			{ root = "slay", to = "smoke", sourceForms = { s = "slays", ing = "slaying", ed = "slew" }, forms = { s = "smokes", ing = "smoking", ed = "smoked" } },
+			{ root = "defeat", to = "take {obj} down", obj = true, regular = true, forms = { s = "takes {obj} down", ing = "taking {obj} down", ed = "took {obj} down" } },
+			{ root = "destroy", to = "wreck", regular = true },
+			{ root = "fight", to = "throw down with", obj = true, sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "throws down with", ing = "throwing down with", ed = "threw down with" } },
+			{ root = "attack", to = "hit", regular = true },
+			{ root = "hit", to = "clap", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, forms = { s = "claps", ing = "clapping", ed = "clapped" } },
+			{ root = "ambush", to = "jump", regular = true },
+			{ root = "die", to = "get smoked", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "gets smoked", ing = "getting smoked", ed = "got smoked" } },
+			{ root = "shoot", to = "pop", obj = true, sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "pops", ing = "popping", ed = "popped" } },
+			{ root = "surrender", to = "fold", regular = true },
+			{ root = "protect", to = "cover", regular = true },
+			{ root = "defend", to = "hold down", regular = true, forms = { s = "holds down", ing = "holding down", ed = "held down" } },
+
+			-- healing / support
+			{ root = "heal", to = "patch {obj} up", obj = true, regular = true, forms = { s = "patches {obj} up", ing = "patching {obj} up", ed = "patched {obj} up" } },
+			{ root = "bandage", to = "patch {obj} up", obj = true, regular = true, forms = { s = "patches {obj} up", ing = "patching {obj} up", ed = "patched {obj} up" } },
+			{ root = "revive", to = "bring {obj} back", obj = true, regular = true, forms = { s = "brings {obj} back", ing = "bringing {obj} back", ed = "brought {obj} back" } },
+			{ root = "rescue", to = "pull {obj} out", obj = true, regular = true, forms = { s = "pulls {obj} out", ing = "pulling {obj} out", ed = "pulled {obj} out" } },
+
+			-- trade / loot
+			{ root = "steal", to = "jack", regular = true, sourceForms = { s = "steals", ing = "stealing", ed = "stole" } },
+			{ root = "buy", to = "cop", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "cops", ing = "copping", ed = "copped" } },
+			{ root = "sell", to = "flip", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "flips", ing = "flipping", ed = "flipped" } },
+			{ root = "take", to = "grab", sourceForms = { s = "takes", ing = "taking", ed = "took" }, forms = { s = "grabs", ing = "grabbing", ed = "grabbed" } },
+			{ root = "cheat", to = "hustle", regular = true },
+			{ root = "scam", to = "hustle", regular = true },
+			{ root = "pay", to = "pay", sourceForms = { s = "pays", ing = "paying", ed = "paid" }, forms = { ed = "paid" } },
+			{ root = "loot", to = "score", regular = true },
+			{ root = "raid", to = "hit", regular = true },
+
+			-- social / misc
+			{ root = "talk", to = { light = "talk", heavy = "rap" }, regular = true, forms = { s = { light = "talks", heavy = "raps" }, ing = { light = "talking", heavy = "rappin'" }, ed = { light = "talked", heavy = "rapped" } } },
+			{ root = "see", to = { light = "see", heavy = "peep" }, sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, forms = { s = { light = "sees", heavy = "peeps" }, ing = { light = "seeing", heavy = "peepin'" }, ed = { light = "saw", heavy = "peeped" } } },
+			{ root = "find", to = { light = "find", heavy = "scope" }, sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = { light = "finds", heavy = "scopes" }, ing = { light = "finding", heavy = "scopin'" }, ed = { light = "found", heavy = "scoped" } } },
+			{ root = "gather", to = "round up", sourceForms = { s = "gathers", ing = "gathering", ed = "gathered" }, forms = { s = "rounds up", ing = "rounding up", ed = "rounded up" } },
+			{ root = "tell", to = "tell", sourceForms = { s = "tells", ing = "telling", ed = "told" }, forms = { ed = "told" } },
+		},
+
+		modifiers = {
+			good = { light = "solid", heavy = "dope" },
+			great = "dope", awesome = "fire", amazing = "fire", excellent = "dope", wonderful = "fire", fantastic = "fire",
+			nice = "smooth", perfect = "clean", best = "top-tier", worst = "weakest", bad = { light = "bad", heavy = "whack" },
+			very = { light = "hella", heavy = "mad" }, really = "straight-up", quite = "pretty", extremely = "hella",
+			cool = "cool", happy = "hyped", sad = "down bad", angry = "heated", wrathful = "heated", mad = "mad",
+			tired = "beat", afraid = "shook", scared = "shook", rich = "stacked", poor = "broke",
+			easy = "smooth", hard = "rough", dangerous = "sketchy", crazy = "wild", strange = "sketchy",
+			strong = "tough", weak = "soft", fast = "quick", quick = "quick", slow = "slow",
+			boring = "weak", fun = "lit", lucky = "blessed", ready = "set", prepared = "set",
+			dead = "dead", stupid = "dumb", brave = "bold", old = "old-school",
+			quickly = "quick", honestly = "for real", seriously = "no cap",
+		},
+
+		phrases = {
+			{ "you all", { "the whole crew", "all y'all" } }, -- yall / y'all / you guys arrive here as "you all"
+			{ "my name is", { "they call me", "the name's", "you can call me" } },
+
+			-- people
+			{ "friend", { "homie", "dawg" } }, { "friends", { "homies", "dawgs" } },
+			{ "dear friend", "homie" }, { "buddy", "homie" }, { "pal", "dawg" }, { "mate", "dawg" },
+			{ "teammate", "road dog" }, { "teammates", "road dogs" }, { "ally", "ride-or-die" },
+			{ "an ally", "a ride-or-die" }, { "allies", "ride-or-dies" },
+			{ "enemy", "opp" }, { "enemies", "opps" }, { "an enemy", "an opp" },
+			{ "monster", "goon" }, { "monsters", "goons" }, { "mobs", "goons" }, { "mob", "goon" },
+			-- the shared Lexicon renders a raid/dungeon boss as "champion" and a tank as "shield-bearer"
+			{ "champion", { "kingpin", "big boss", "don" } }, { "champions", { "kingpins", "big bosses", "dons" } },
+			{ "a champion", { "a kingpin", "a big boss" } },
+			{ "shield-bearer", { "muscle", "bruiser" } }, { "shield-bearers", { "muscle", "bruisers" } },
+			{ "a shield-bearer", { "some muscle", "a bruiser" } },
+			{ "healer", { "medic", "doc" } }, { "healers", { "medics", "docs" } },
+			{ "mender", { "medic", "doc" } }, { "menders", { "medics", "docs" } },
+			{ "leader", "shot-caller" }, { "leaders", "shot-callers" }, { "traitor", "rat" }, { "coward", "punk" },
+			{ "cowards", "punks" }, { "thief", "crook" }, { "liar", "snake" }, { "noob", "rookie" }, { "noobs", "rookies" },
+			{ "youngling", "youngin'" }, { "younglings", "youngins" }, { "kids", "youngins" }, { "kid", "youngin'" },
+			{ "everyone", "the whole crew" }, { "everybody", "the whole crew" }, { "people", "folks" },
+			{ "guards", "five-oh" }, { "the guards", "the five-oh" }, { "police", "five-oh" }, { "cops", "five-oh" },
+			{ "the guild", "the crew" }, { "my guild", "my crew" }, { "guild", "crew" },
+			{ "party", "crew" }, { "team", "crew" }, { "teams", "crews" },
+			-- the shared Lexicon renders group as "band"
+			{ "band", "crew" }, { "bands", "crews" }, { "a band", "a crew" }, { "group", "crew" }, { "groups", "crews" },
+
+			-- money and loot (the Lexicon renders gold as "coin")
+			{ "gold", { "stacks", "paper" } }, { "coin", { "stacks", "paper", "bread" } }, { "coins", "stacks" },
+			{ "gold coins", "stacks" }, { "money", { "bread", "paper", "cheddar" } },
+			{ "spoils", "score" }, { "reward", "payout" }, { "rewards", "payouts" }, { "treasure", "the bag" },
+			{ "loot", "score" }, { "a gift", "a lil something" }, { "price", "tab" }, { "prices", "tabs" },
+			{ "bank", "vault" },
+
+			-- places and things
+			{ "home", "turf" }, { "go home", "head back to the turf" }, { "going home", "heading back to the turf" },
+			{ "at home", "on the turf" }, { "hut", "crib" }, { "a hut", "a crib" },
+			{ "the town", "the hood" }, { "in town", "on the streets" }, { "a town", "a neighborhood" },
+			{ "town", "the hood" }, { "city", "the city streets" }, { "village", "the block" },
+			{ "tavern", "lounge" }, { "a tavern", "a lounge" }, { "the tavern", "the lounge" }, { "inn", "lounge" },
+			{ "the inn", "the lounge" }, { "an inn", "a lounge" },
+			{ "weapon", "piece" }, { "weapons", { "pieces", "heat" } }, { "sword", "blade" },
+			{ "battle", { "throwdown", "beef" } }, { "battles", { "throwdowns", "beefs" } },
+			{ "a fight", "a throwdown" }, { "the fight", "the throwdown" }, { "this fight", "this throwdown" },
+			{ "that fight", "that throwdown" }, { "good fight", "clean throwdown" }, { "fights", "throwdowns" },
+			{ "war", "beef" }, { "the war", "the beef" },
+			{ "food", "grub" }, { "ale", "brew" }, { "an ale", "a brew" }, { "a drink", "a cold one" },
+			{ "dungeon", "the lockup" }, { "the dungeon", "the lockup" }, { "a dungeon", "a lockup" },
+			{ "the best", "the top dog" }, { "the kill", "the W" },
+
+			-- gaming words
+			{ "a fine fight", "a clean job" }, { "well fought", "a clean job" },
+			{ "good game", "a clean job" }, { "well played", "a clean job" },
+			{ "a victory", "a W" }, { "victory", "the W" }, { "the loss", "the L" },
+
+			-- frames
+			{ "need help", "need backup" }, { "needs help", "needs backup" }, { "some help", "some backup" },
+			{ "your help", "your backup" }, { "my help", "my backup" }, { "the help", "the backup" },
+			{ "for help", "for backup" }, { "any help", "any backup" }, { "more help", "more backup" },
+			{ "thanks for the help", "respect for the backup" }, { "thank you for the help", "respect for the backup" },
+			{ "thanks for", "respect for" }, { "thank you for", "respect for" },
+			{ "meet me", "link up with me" }, { "meet us", "link up with us" }, { "meet you", "link up with you" },
+			{ "meet up", "link up" }, { "meet at", "link up at" }, { "meet in", "link up in" }, { "meet here", "link up here" },
+			{ "meet there", "link up there" },
+			{ "give up", "fold" }, { "gave up", "folded" }, { "giving up", "folding" }, { "gives up", "folds" },
+			{ "take care", "stay safe" }, { "take it easy", "chill" }, { "take a break", "take five" },
+			{ "how are you", "how ya holdin' up" }, { "how are you doing", "how ya holdin' up" },
+			{ "i understand", "I feel you" }, { "got it", "I got you" }, { "i see", "I peep it" },
+			{ "of course", "no doubt" }, { "for sure", "no doubt" },
+			{ "to be honest", "no cap" }, { "honestly", "for real" }, { "i swear", "word" },
+			{ "a lot of", "a ton of" }, { "right now", "right now" },
+			{ "yes", { "yeah", "aight" } }, { "ok", "aight" }, { "okay", "aight" }, { "alright", "aight" },
+			{ "very well", "aight" },
+			{ "almost dead", "almost done for" }, { "a lot", "a ton" },
+			{ "no way", "no way" },
+			{ "good luck", "go get that bag" }, { "congratulations", "respect" }, { "congrats", "respect" },
+		},
+
+		guards = {
+			-- "tank" the verb (the noun is pre-renamed by the Lexicon)
+			{ word = "tank", to = "take the heat from", before = { "it", "this", "them", "the", "that", "these", "champion", "kingpin", "boss" } },
+			{ word = "tank", to = "play muscle", notBefore = { "it", "this", "them", "the", "that", "these", "champion", "kingpin", "boss" } },
+			-- the Lexicon turns the verb "loot" into "spoils" too
+			{ word = "spoils", to = "grab", after = { "will", "to", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "let's", "please" } },
+			{ word = "run", to = "dip", after = { "to", "will", "should", "must", "can", "we", "i", "they", "you", "would", "could", "let", "and", "gotta", "wanna" }, notBefore = { "the", "this", "that", "a", "it", "them" } },
+			{ word = "leave", to = "dip", after = { "to", "will", "should", "must", "can", "we", "i", "they", "would", "could" }, notBefore = { "the", "a", "it", "this", "that", "me", "them", "him", "her", "us", "my", "your", "you", "his", "their", "our" } },
+			{ word = "fight", to = "beef", after = { "a", "the", "that", "this", "good", "great", "big", "hard", "epic", "fine" } },
+			{ word = "fight", to = "throw down", after = { "to", "will", "should", "must", "can", "we", "i", "they", "would", "could", "let", "and" }, notBefore = { "the", "a", "it", "this", "that", "me", "them", "him", "her", "us", "my", "your", "you", "his", "their", "our" } },
+			{ word = "drink", to = "cold one", after = { "a", "the", "that", "this", "one", "another" } },
+		},
+	},
+
+	-- Heavy-only: contractions and dropped g's.
 	syntax = {
+		{ pattern = "%f[%a][Ii] am not%f[%A]", replace = "I ain't", minLevel = "heavy" },
+		{ pattern = "%f[%a]are not%f[%A]", replace = "ain't", minLevel = "heavy" },
+		{ pattern = "%f[%a]is not%f[%A]", replace = "ain't", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ii] am%f[%A]", replace = "I'm", minLevel = "heavy" },
 		{ pattern = "%f[%a][Yy]ou are%f[%A]", replace = "you're", minLevel = "heavy" },
 		{ pattern = "%f[%a][Kk]indly%s*", replace = "", minLevel = "heavy" },
-		{ pattern = "%f[%a]very%f[%A]", replace = "straight up", minLevel = "heavy" },
-		{ pattern = "%.$", replace = ", you know it.", minLevel = "heavy" },
+	},
+
+	phonology = {
+		rules = {
+			{ match = "^(%a*[aeiouyAEIOUY]%a-)ing$", replace = "%1in'", minLevel = "heavy", minWordLen = 5, chance = 0.7 },
+		},
+		exclude = { "thing", "something", "anything", "nothing", "everything", "king", "bring", "ring", "sing", "wing", "spring", "string", "morning", "evening", "during", "sling", "swing" },
+	},
+
+	cadence = {
+		stripSofteners = { "kindly" },
 	},
 
 	pragmatics = {
-		cooldownMessages = 5,
-		cooldownSeconds = 45,
+		cooldownMessages = 15,
+		cooldownSeconds = 300,
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "yo, what's good", "what's good, fam", "look who's here, my guy", "yo yo, the squad's here" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "peace out, fam", "catch you on the flip", "stay stacked, homie", "I'm out, respect" } },
@@ -102,7 +264,7 @@ ns.RegisterVoiceV2({
 			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly" }, phrases = { "be right back, fam, hold it down", "brb, keep the spot warm", "back in a sec, squad" } },
 			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "hold up, fam", "chill a sec, homie", "hang tight, squad" } },
 			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post" }, phrases = { "stepping out a sec, fam", "gotta step away, hold it down", "away a minute, don't spend my stacks" } },
-			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "that's how we run it", "clean work, squad", "that's how we roll, fam", "respect, flawless" } },
+			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight", "gg", "good game", "well played", "gg wp" }, phrases = { "that was a clean job", "that was a clean job, crew", "that's how we run it", "clean work, squad", "that's how we roll, fam", "respect, flawless" } },
 			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "anytime, fam", "no sweat, homie", "we got you, that's what the crew's for" } },
 			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure" }, phrases = { "no clue, fam", "ain't got the intel, homie", "dunno, ask the crew" } },
 			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "facts, fam", "word, same here", "you said it, homie" } },
@@ -136,12 +298,12 @@ ns.RegisterVoiceV2({
 			who = { mode = "replace", triggers = { "who", "who is that", "who was that", "who are you" }, phrases = { "who's that, fam?", "who dat?", "who's the new face?" } },
 			anyone = { mode = "replace", triggers = { "anyone", "anybody", "anyone there", "anybody there" }, phrases = { "anyone in the crew?", "who's rolling with me?", "any squad out there?" } },
 
-			questionLead = { mode = "prefix", sentenceTypes = { question = true }, phrases = { "Yo, real talk:", "Aight, fam:", "Check it:" } },
-			questionTail = { mode = "suffix", sentenceTypes = { question = true }, phrases = { "fam?", "homie?", "no cap?" } },
-			suggestiveLead = { mode = "prefix", sentenceTypes = { suggestive = true }, phrases = { "Squad, listen up:", "Here's the play:", "Aight, crew:" } },
-			imperativeTail = { mode = "suffix", sentenceTypes = { imperative = true }, phrases = { "fam!", "squad!", "respect!" } },
-			exclamationTail = { mode = "suffix", sentenceTypes = { exclamation = true }, phrases = { "that's how we roll!", "no cap!", "stay winning!" } },
-			opener = { mode = "prefix", sentenceTypes = { statement = true }, phrases = { "Yo,", "Aight,", "Real talk,", "Check it," } },
+			-- Rare, context-triggered tags only (no stock openers/closers); the pattern may be tested
+			-- against the source or the translated text, so each trigger lists both wordings.
+			fightTail = { mode = "suffix", sentenceTypes = { exclamation = true }, requiresCombatVerb = true, combatPattern = "fight", phrases = { "that's how we roll!", "that's a clean job!" } },
+			fightTail2 = { mode = "suffix", sentenceTypes = { exclamation = true }, requiresCombatVerb = true, combatPattern = "throw", phrases = { "that's how we roll!", "that's a clean job!" } },
+			moneyTail = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "gold", phrases = { "ya feel me", "know what I'm sayin" } },
+			moneyTail2 = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "stacks", phrases = { "ya feel me", "know what I'm sayin" } },
 		},
 	},
 })
