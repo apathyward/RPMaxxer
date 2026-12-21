@@ -81,7 +81,7 @@ local rules = E.Everyday(everyday, {
   { "nice to meet you", { "welcome to the pod", "orrk, good to meet", "fresh tusks, welcome", "glad tides, newcomer", "welcome to the ice" } },
   { "pleased to meet you", { "welcome to the pod", "orrk, good to meet", "fresh tusks, welcome", "glad tides, newcomer", "welcome to the ice" } },
   { "good luck", "fair seas" }, { "see you later", "until the tide returns" }, { "later", "when the tide turns" },
-  { "no problem", "smooth ice" }, { "sorry", "my flippers slipped" }, { "my apologies", "my flippers slipped" },
+  { "why not", "why not" }, { "no problem", "smooth ice" }, { "sorry", "my flippers slipped" }, { "my apologies", "my flippers slipped" },
   { "oops", "my flippers slipped" }, { "ha", "orrk" }, { "ha ha", "orrk" }, { "heh", "orrk" },
   { "wow", "hoooorf" }, { "tomorrow", "when the tide turns" }, { "night", "the long dark" },
   -- the world, as a walrus sees it
@@ -114,12 +114,14 @@ local rules = E.Everyday(everyday, {
 -- Heavy walrus drawls the first vowel of longer words.
 local function drawl(w)
   if #w < 5 or math.random() > 0.35 then return nil end
+  local lw = w:lower()
+  if lw == "never" or lw == "cannot" or lw == "nothing" or lw == "nobody" or lw == "without" then return nil end
   return (w:gsub("([aeiouAEIOU])", "%1%1", 1))
 end
 
 local lines = {
   ["!"] = { "ORRK!", "*bellows*", "*slaps flippers*" },
-  ["?"] = { "Orrk?", "*tilts tusks*" },
+  ["?"] = { "Orrk?", "Hrrm?", "Hoooorf?" },
   ["."] = { "Orrk.", "*blubbers contentedly*", "*splash*", "Hoooorf.", "*rolls onto ice*" },
 }
 
