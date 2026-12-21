@@ -11,9 +11,9 @@ Skyborne, Hunter, Paladin, Warrior, Rogue, Priest, Shaman, Mage, Warlock, DruidC
 Cat, Walrus, Bear, Chicken, GhostWolf (all 5 animal forms; form voices need only light grammar). All 7
 races' full-vocabulary audits complete.
 
-**Done**: Flirty, Aggressive, Cutesy, Gloomy, Hype, Paranoid, Warm, Chaotic (migrated to V2 - see below for the engine piece this needed).
+**Done**: Flirty, Aggressive, Cutesy, Gloomy, Hype, Paranoid, Warm, Chaotic, Cold (migrated to V2 - see below for the engine piece this needed).
 
-**Not yet migrated** (V1 style): Cold (in progress).
+**Not yet migrated** (V1 style): none. All 9 legacy personalities are on V2.
 
 **New personalities built** (V2, wired in `.toc`): Gangster, Corporate. Still to build: Noble, Prophet,
 Veteran, Actor, Detached Scholar.
@@ -64,5 +64,8 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
    restorable (hyphen defeats matching), "hello/hi there" two-word rules not matching.
 6. Shared-Lexicon cleanup: audit remaining pre-renames that break grammar (heal -> "channel healing",
    pull, guys, etc.) once at the Lexicon level instead of per voice.
-7. Final: full regression (`tests/run.lua`, `tests/samples.lua`, shapecheck over everything), then finish
+7. After the probe-quality pass (item 2): expand every faction (races/voices) to fuller coverage. Then
+   PROMPT THE USER for an in-game test: they will install the addon in World of Warcraft and run it
+   to see how it functions live. Do not skip this hand-off; wait for their feedback before finishing.
+8. Final: full regression (`tests/run.lua`, `tests/samples.lua`, shapecheck over everything), then finish
    PR #13 (check for a PR template first) and update docs/changelog.
