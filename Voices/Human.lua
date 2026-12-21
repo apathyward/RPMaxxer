@@ -765,7 +765,7 @@ ns.RegisterVoiceV2({
 			},
 			smalltalk = {
 				mode = "replace",
-				triggers = { "what news", "how fare you", "what's up", "whats up", "how are you", "how are you today", "how are you doing", "how's it going", "hows it going", "sup" },
+				triggers = { "what news", "how fare you", "what's up", "what is up", "whats up", "how are you", "how are you today", "how are you doing", "how's it going", "hows it going", "sup" },
 				phrases = { "What news", "What word from the city", "How goes it", "What tidings do you carry", "I am well, and you", "Quite well, thank you", "The Light keeps me, and you", "I fare well, friend" },
 			},
 			pleasedToMeet = {
