@@ -8,12 +8,13 @@ Engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
 
 **Done** (migrated; races also thematically audited): Dwarf, Troll, Tauren, Human, Gnome, NightElf, Orc,
 Skyborne, Hunter, Paladin, Warrior, Rogue, Priest, Shaman, Mage, Warlock, DruidClass, Undead (5 levels),
-Cat, Walrus, Bear (form voices need only light grammar). All 7 races' full-vocabulary audits complete.
+Cat, Walrus, Bear, Chicken, GhostWolf (all 5 animal forms; form voices need only light grammar). All 7
+races' full-vocabulary audits complete.
 
-**Not yet migrated** (V1 style): Chicken, GhostWolf (agents in flight, uncommitted), then personalities
-Flirty, Aggressive, Cutesy, Hype, Gloomy, Chaotic, Paranoid, Warm, Cold.
+**Not yet migrated** (V1 style): personalities Flirty, Aggressive, Cutesy, Hype, Gloomy, Chaotic,
+Paranoid, Warm, Cold.
 
-**Order of remaining work:** Chicken/GhostWolf -> the 9 V1 personalities -> the 7 new personalities
+**Order of remaining work:** the 9 V1 personalities -> the 7 new personalities
 (`docs/PERSONALITIES.md`) -> probe-quality pass + full re-verification -> backlog below.
 
 ## Handoff notes for a fresh session

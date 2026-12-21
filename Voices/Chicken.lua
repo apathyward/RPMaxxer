@@ -63,7 +63,7 @@ local greetHello = { "bawk", "cluck-cluck", "bawk-bawk, hello", "*pecks* hello",
 local greetBye = { "off to roost", "bawk, bye", "*flaps off*", "cluck, off to the coop", "*scurries toward the barn*" }
 local greetMorning, greetEvening, greetNight = { "cock-a-doodle-morning", "bawk, sun's up", "bawk, grain time soon" }, { "cluck, roosting time soon", "cluck, the coop's calling" }, { "off to roost, good night", "bawk, night", "*tucks head under wing* night" }
 local greetWhatNews = { "what's the fuss", "bawk?", "what's the ruckus", "cluck, what is it", "bawk-bawk?", "what's got the flock clucking", "bawk? tell me" }
-local words = E.Compile(E.Everyday(everyday, {
+local rules = E.Everyday(everyday, {
   { "you all", { "all of you", "the whole flock" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
@@ -96,7 +96,7 @@ local words = E.Compile(E.Everyday(everyday, {
   { "run", "scurry" }, { "jump", "hop" }, { "hurry", "flap along" }, { "fast", "quick" },
   { "scared", "in a flap" }, { "afraid", "in a flap" }, { "nervous", "in a flap" }, { "angry", "ruffled" },
   { "mad", "ruffled" }, { "crazy", "scatterbrained" }, { "stupid", "bird-brained" }, { "foolish", "bird-brained" },
-  { "idiot", "bird-brain" }, { "fox", "fox!" }, { "enemy", "fox" }, { "enemies", "foxes" }, { "danger", "hawk overhead" },
+  { "idiot", "bird-brain" }, { "enemy", "fox" }, { "enemies", "foxes" }, { "danger", "hawk overhead" },
   { "dangerous", "hawk-infested" }, { "kill", "peck apart" }, { "fight", "scrap" },
   { "snake", "slithering fox" }, { "wolf", "big fox" }, { "barn", "big coop" },
   { "farmer", "hand that feeds" }, { "worm", "treat" },
@@ -109,7 +109,15 @@ local words = E.Compile(E.Everyday(everyday, {
   -- jumpy hedging
   { "i think", "if my feathers are right" }, { "i guess", "if I had to guess" },
   { "maybe", "perhaps" }, { "i'm not sure", "I can't say for certain" }, { "i am not sure", "I cannot say for certain" },
-}))
+  -- "a"/"an" fixed together with the swapped word
+  { "a good", "an egg-cellent" }, { "a great", "an egg-cellent" }, { "a perfect", "an egg-cellent" }, { "a mighty", "an egg-cellent" },
+  { "a excellent", "an egg-cellent" }, { "an excellent", "an egg-cellent" }, { "an idiot", "a bird-brain" }, { "an enemy", "a fox" },
+  { "an angry", "a ruffled" }, { "an awful", "a fowl" }, { "an wrathful", "a ruffled" }, { "a wrathful", "a ruffled" },
+  { "a eat", "a peck" }, { "an ok", "a cluck" }, { "an okay", "a cluck" }, { "an aye", "a cluck" },
+  -- Lexicon pre-renames restored (loot/tank/bird/horse arrive as spoils/shield-bearer/fowl/steed; angry as wrathful)
+  { "spoils", "loot" }, { "shield-bearer the", "tank the" }, { "shield-bearer", "tank" }, { "an fool", "a bird-brain" },
+  { "greetings there", greetHello }, { "hail there", greetHello }, { "ho there", greetHello }, { "fowl", "bird" }, { "steed", "horse" }, { "wrathful", "ruffled" },
+})
 
 -- Sound words and the compounds above are never stuttered.
 local sounds = { egg = true, cellent = true, cluck = true, bawk = true, bwuk = true, flap = true, fowl = true, buk = true }
@@ -138,15 +146,31 @@ local genderSwaps = {
   male = { hen = "rooster" },
 }
 
-ns.RegisterVoice({
-  key = "chicken", label = "Chicken (travel form)", kind = "form", raceTokens = {}, levels = { "light", "heavy" }, allLower = true,
-  translate = function(text, level, ctx)
+ns.RegisterVoiceV2({
+  meta = {
+    id = "chicken",
+    label = "Chicken (travel form)",
+    kind = "form",
+    raceTokens = {},
+    allLower = true,
+    levelOrder = { "light", "heavy" },
+    -- Vocabulary swaps are the whole voice, so the density budget never trips.
+    levels = { light = { densityCap = 1000 }, heavy = { densityCap = 1000 } },
+  },
+
+  morphology = {},
+
+  semantics = { phrases = rules },
+
+  hooks = {
+    postTranslate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local isThick = level == "heavy"
-    -- Nicknames run first so a multi-word race name (e.g. "night elf") is locked in before any
-    -- of Chicken's own single-word swaps below (e.g. "night" -> "roosting time") can break it up.
-    local s = E.Apply(text, E.Nicknames("chicken"))
-    s = E.Apply(s, words)
+    local s = text
+    -- allLower output is lowercased before the shield stash is restored; keep stashed words lowercase
+    for i, v in ipairs(ctx.saved or {}) do
+      if v:find("^%u[%a']*$") then ctx.saved[i] = v:lower() end
+    end
     s = E.MapWords(s, peck(isThick and 0.3 or 0.07))
     -- panicked clucks replace some commas
     if isThick and ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.2 and ", cluck, " or ", " end) end
@@ -161,7 +185,8 @@ ns.RegisterVoice({
         s = s .. " " .. E.Pick(lines[mark])
       end
     end
-    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
-  end,
+    end,
+    addressForTarget = genderSwaps,
+  },
 })

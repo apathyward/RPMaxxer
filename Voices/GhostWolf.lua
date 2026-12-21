@@ -64,7 +64,7 @@ local greetHello = { "the spirits greet you", "well met, spirit-kin", "hoy", "th
 local greetBye = { "run with the ancestors", "until the spirits call again", "the winds carry you", "go swift. the pack remembers" }
 local greetMorning, greetEvening, greetNight = { "the sun spirit rises, good morning", "the sun spirit wakes with you" }, { "the spirits gather at dusk, good evening", "the pack gathers as the light fades" }, { "rest, the ancestors keep watch", "good night, spirit-kin", "the stars watch over the pack tonight" }
 local greetWhatNews = { "what calls the spirit", "what stirs the wind", "what do the ancestors say", "speak, packmate", "what troubles the pack", "what does the pack need", "speak, the spirits are listening" }
-local words = E.Compile(E.Everyday(everyday, {
+local rules = E.Everyday(everyday, {
   { "you all", { "all of you", "the pack" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
@@ -101,7 +101,10 @@ local words = E.Compile(E.Everyday(everyday, {
   { "gold", "trinkets" }, { "coin", "trinkets" }, { "money", "trinkets" },
   { "hurry", "run with the wind" }, { "afraid", "spirit-shaken" }, { "scared", "spirit-shaken" },
   { "danger", "peril" }, { "totem", "spirit anchor" },
-}))
+  -- Lexicon pre-renames restored (farm/loot/tank/horse/house arrive renamed; angry as wrathful)
+  { "wrathful", "snarling" }, { "an wrathful", "snarling" }, { "my hut", "my spirit plains" }, { "my home", "my spirit plains" }, { "my house", "my spirit plains" },
+  { "hut", "the spirit plains" }, { "steed", "horse" }, { "spoils", "loot" }, { "shield-bearer the", "tank the" }, { "shield-bearer", "tank" },
+})
 
 local closers = {
   ["!"] = { "*howls*", "Aooooo!", "*bares teeth to the wind*" },
@@ -122,12 +125,25 @@ local genderSwaps = {
   male = { sister = "brother" },
 }
 
-ns.RegisterVoice({
-  key = "ghostwolf", label = "Ghost Wolf form", kind = "form", raceTokens = {}, levels = { "light", "heavy" },
-  translate = function(text, level, ctx)
+ns.RegisterVoiceV2({
+  meta = {
+    id = "ghostwolf",
+    label = "Ghost Wolf form",
+    kind = "form",
+    raceTokens = {},
+    levelOrder = { "light", "heavy" },
+    -- Vocabulary swaps are the whole voice, so the density budget never trips.
+    levels = { light = { densityCap = 1000 }, heavy = { densityCap = 1000 } },
+  },
+
+  morphology = {},
+
+  semantics = { phrases = rules },
+
+  hooks = {
+  postTranslate = function(text, level, ctx)
     local kind = E.SentenceType(text)
-    local s = E.Apply(text, words)
-    s = E.Apply(s, E.Nicknames("ghostwolf"))
+    local s = text
     local isThick = level == "heavy"
     -- the spirit trance drags: commas become a trailing pause on deeper trance (thick)
     if isThick and ctx.extras then
@@ -141,7 +157,8 @@ ns.RegisterVoice({
       if not E.EndsWithMark(s) then s = s .. "." end
       s = s .. " " .. E.Pick(closers[mark])
     end
-    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
+  addressForTarget = genderSwaps,
+  },
 })
