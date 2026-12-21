@@ -58,6 +58,13 @@ function ns.GetDB()
     fill(RPMaxxerCharDB, charDefaults)
     -- Sarcastic was replaced by Chaotic (1.12.0): carry over anyone's existing pick.
     renameVoiceKey(RPMaxxerCharDB, "sarcastic", "chaotic")
+    -- Personalities are no longer layered over a race/class voice: you pick exactly one voice.
+    -- Anyone with an old overlay pick (and no explicit voice) gets it as their voice instead.
+    local oldPick = RPMaxxerCharDB.personality
+    if oldPick and oldPick ~= "none" then
+      if RPMaxxerCharDB.race == "auto" and ns.voices[oldPick] then RPMaxxerCharDB.race = oldPick end
+      RPMaxxerCharDB.personality = "none"
+    end
     ns.db = RPMaxxerCharDB
   end
   return ns.db
@@ -226,14 +233,8 @@ function ns.ActiveLevel(voice)
   return "light"
 end
 
--- Global personality overlay for a channel, or nil if none should apply. Returns nil when no
--- personality is picked, and also when the channel's own resolved voice is already a
--- personality (picked directly as the base voice) so a personality is never layered on itself.
-function ns.ActivePersonality(chatType)
-  local d = ns.GetDB()
-  local key = d.personality
-  if not key or key == "none" or not ns.voices[key] then return nil end
-  local base = ns.ActiveVoice(chatType)
-  if base and ns.voices[base] and ns.voices[base].kind == "personality" then return nil end
-  return key
+-- Personalities are never layered over another voice any more (one voice at a time), so there
+-- is no overlay to apply. Kept as a stub so the Speak call sites and its options stay valid.
+function ns.ActivePersonality()
+  return nil
 end

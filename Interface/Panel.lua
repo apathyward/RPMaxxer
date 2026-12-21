@@ -1,12 +1,12 @@
 -- Settings window: /rpmaxxer or the minimap bear.
--- Laid out as a left-hand navigation list with one page per section (General, Personality,
+-- Laid out as a left-hand navigation list with one page per section (General,
 -- Channels, Preview, Custom Words, Feedback) rather than two tall columns, so the window is
 -- narrower, shorter, and each section has room to breathe.
 local _, ns = ...
 local E = ns.Loom
 
 local panel
-local checks, raceDD, genderDD, levelDD, personalityDD, previewOut, numChecks
+local checks, raceDD, genderDD, levelDD, previewOut, numChecks
 local customFrom, customTo, customCategoryDD, customStatus, customRows, customCategory = nil, nil, nil, nil, {}, "other"
 local pages, navButtons = {}, {}
 
@@ -24,7 +24,6 @@ local CONTENT_X = NAV_W + 36 -- left edge of page content, inside the frame
 
 local navList = {
   { key = "general", label = "General" },
-  { key = "personality", label = "Personality" },
   { key = "channels", label = "Channels" },
   { key = "preview", label = "Preview" },
   { key = "custom", label = "Custom Words" },
@@ -47,19 +46,6 @@ local function voiceLabel(key)
   local v = ns.voices[key]
   local label = type(v.label) == "function" and v.label() or v.label
   return label .. (v.disclaimer and " (dramatic rewrite)" or "")
-end
-
-local function personalityChoices()
-  local list = { "none" }
-  for _, k in ipairs(ns.voiceOrder) do
-    if ns.voices[k].kind == "personality" then list[#list + 1] = k end
-  end
-  return list
-end
-
-local function personalityLabel(key)
-  if key == "none" then return "None" end
-  return voiceLabel(key)
 end
 
 local function voiceText(mode)
@@ -160,9 +146,6 @@ function ns.RefreshPanel()
   else
     UIDropDownMenu_DisableDropDown(levelDD)
   end
-  if personalityDD then
-    UIDropDownMenu_SetText(personalityDD, personalityLabel(d.personality))
-  end
   updatePreview(panel.input:GetText())
   refreshCustomList()
 end
@@ -199,13 +182,6 @@ local function dropdown(parent, x, y, width, items, labelFn, onSelect)
     end
   end)
   return dd
-end
-
--- Grows a FontString's point size by `delta` without changing its font face or flags; used to
--- make the Personality page's text a couple of points larger than the rest of the window.
-local function growFont(fs, delta)
-  local path, size, flags = fs:GetFont()
-  if path and size then fs:SetFont(path, size + delta, flags) end
 end
 
 -- One blank page frame, sized to the content area to the right of the nav list.
@@ -302,7 +278,6 @@ local function build()
   buildNav(f)
 
   pages.general = newPage(f)
-  pages.personality = newPage(f)
   pages.channels = newPage(f)
   pages.preview = newPage(f)
   pages.custom = newPage(f)
@@ -332,7 +307,7 @@ local function build()
 
   local raceLabel = gp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
   raceLabel:SetPoint("TOPLEFT", 6, afterToggles)
-  raceLabel:SetText("Race / accent")
+  raceLabel:SetText("Voice (race, class or personality)")
   raceDD = dropdown(gp, 4, afterToggles - 18, 330, raceChoices, function(k)
     return k == "auto" and "Auto (druid form, else race)" or voiceLabel(k)
   end, function(k) d.race = k; ns.RefreshPanel() end)
@@ -350,24 +325,6 @@ local function build()
     local voice = ns.ActiveVoice()
     return voice and ns.voices[voice].levels or {}
   end, function(lvl) return lvl end, function(lvl) d.level = lvl; ns.RefreshPanel() end)
-
-  ---------------------------------------------------------------------------
-  -- Personality page: its own page now, with larger text (label, explainer and dropdown are
-  -- all +2pt over the rest of the window) since it has the whole page to itself.
-  ---------------------------------------------------------------------------
-  local pp = pages.personality
-  local personalityLabel2 = pp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  personalityLabel2:SetPoint("TOPLEFT", 4, -8)
-  personalityLabel2:SetText("Personality overlay")
-  growFont(personalityLabel2, 2)
-  local personalitySub = pp:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-  personalitySub:SetPoint("TOPLEFT", 4, -32)
-  personalitySub:SetText("Layers on top of the race/accent on the General page (openers, tone) without changing its words. Pick one directly there instead for a full personality voice.")
-  personalitySub:SetWidth(460)
-  personalitySub:SetJustifyH("LEFT")
-  growFont(personalitySub, 2)
-  personalityDD = dropdown(pp, 4, -92, 330, personalityChoices, personalityLabel,
-    function(k) d.personality = k; ns.RefreshPanel() end)
 
   ---------------------------------------------------------------------------
   -- Channels page: per-channel toggle + voice, and the numbered channels.

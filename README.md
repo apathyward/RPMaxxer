@@ -44,7 +44,7 @@ Warrior, Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock, and Druid (out o
 
 The Thalassian (Skyborne) phrases are from memory and unchecked.
 
-**Personality voices** (pick one per chat channel, same as a race or class — these replace your race/class/form voice for that channel instead of combining with it — or set a single global one in settings to *layer* its tone on top of whatever race/class/form you already picked, without touching its words):
+**Personality voices** (you pick exactly one voice — a race, a class or a personality — and a personality replaces your race/class voice rather than combining with it; set it globally in settings or per chat channel):
 - **Flirty** ⚠️ — full of pet names and euphemisms; rewrites heavily
 - **Aggressive** ⚠️ — blunt and confrontational; rewrites heavily
 - **Cutesy** ⚠️ — giggly, lowercase, diminutive; rewrites heavily
@@ -55,7 +55,7 @@ The Thalassian (Skyborne) phrases are from memory and unchecked.
 - **Warm** ⚠️ — kind and patient: orders become requests, insults soften to teasing, and there's always a word of reassurance; rewrites heavily
 - **Cold** ⚠️ — clipped and unbothered: filler, flattery and exclamation marks are cut, short remarks shrink to a word or to "...", and heavy cuts long lines short; rewrites heavily
 
-⚠️ Every personality dramatically changes what you typed, not just the flavor text — the settings UI marks them "(dramatic rewrite)" wherever you pick a voice, as a reminder to check the preview before you send. Picked as the global **Personality overlay** instead (layered on a race/class/form), the effect is much lighter: it only adds openers, leads/tails and punctuation shifts, never its own vocabulary, so the race/class/form voice's words stay intact.
+⚠️ Every personality dramatically changes what you typed, not just the flavor text — the settings UI marks them "(dramatic rewrite)" wherever you pick a voice, as a reminder to check the preview before you send.
 
 ## Settings
 
@@ -63,10 +63,9 @@ Click the bear on the minimap, or type `/rpmaxxer`. Right-click the bear to turn
 
 - **Faction-aware menus:** an Alliance character sees Human, Dwarf, Gnome, Night Elf and Skyborne Elf in the race pickers; a Horde character sees Orc, Troll, Tauren, Undead and Skyborne Elf. Hidden voices can still be typed into `/rpmaxxer race` or `/rpmaxxer voice`.
 - **Per channel:** turn the accent on/off and pick a voice — **Auto** (your form if shapeshifted, else your race), **Always my race**, or any fixed voice (including classes). Guild chat is off by default. `/1`–`/3` are on, `/4`–`/10` (e.g. an OOC channel on `/6`) are off — toggle any of them here.
-- **Personality overlay:** a single global dropdown (not per channel) that layers a personality's tone on top of whatever race/class/form voice is active — openers, leads/tails and punctuation only, never its words. Pick "None" to turn it off, or pick a personality directly in the per-channel voice dropdown above instead for the full, heavier rewrite.
 - **Out of character:** start a message with `(` or `//` to send it untouched.
 - **Custom words:** add your own word/phrase replacements — see below.
-- **Saved per character:** on/off, race, accent level, personality, gender, and all per-channel settings are stored separately for each character. Custom words, the minimap button position and feedback data are shared across your account.
+- **Saved per character:** on/off, voice, accent level, gender, and all per-channel settings are stored separately for each character. Custom words, the minimap button position and feedback data are shared across your account.
 
 ### Custom words
 

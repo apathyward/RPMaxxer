@@ -18,6 +18,12 @@ races' full-vocabulary audits complete.
 **New personalities built** (V2, wired in `.toc`): Gangster, Corporate. Still to build: Noble, Prophet,
 Veteran, Actor, Detached Scholar.
 
+**Design decision (user):** personalities are NOT layered over a race/class voice. The player picks exactly
+one voice: a race, a class, or a personality (a druid form still takes priority when forms are on).
+`ns.ActivePersonality()` is now a stub returning nil, the Personality settings page is gone, and old
+overlay saves migrate into the voice pick (`Data/Settings.lua`). The `.overlay`/`.everyday` pieces the
+Pipeline derives for personalities are now unused by the UI; leave them unless the cleanup is requested.
+
 **Order of remaining work:** the remaining 8 V1 personalities -> the 7 new personalities
 (`docs/PERSONALITIES.md`) -> probe-quality pass + full re-verification -> backlog below.
 
