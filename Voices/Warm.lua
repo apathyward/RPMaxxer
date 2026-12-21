@@ -50,6 +50,7 @@ ns.RegisterVoiceV2({
 			{ "bad", "not great, but we'll manage" }, { "sucks", "is hard, I know" }, { "fail", "stumble" }, { "failed", "stumbled" }, { "wipe", "setback" }, { "wiped", "had a setback" },
 			{ "angry", "upset" }, { "mad", "upset" }, { "furious", "quite upset" }, { "annoying", "a little trying" }, { "annoyed", "a little worn" },
 			{ "crazy", "quite something" }, { "insane", "quite something" },
+			{ "the kill", "the kill" }, { "a kill", "a kill" }, { "this kill", "this kill" }, { "that kill", "that kill" }, { "my kill", "my kill" }, { "your kill", "your kill" }, { "his kill", "his kill" }, { "her kill", "her kill" }, { "our kill", "our kill" }, { "their kill", "their kill" }, { "first kill", "first kill" }, { "kill steal", "kill steal" },
 			{ "die", "fall" }, { "died", "fell" }, { "dead", "down" }, { "kill", "take care of" }, { "killed", "took care of" }, { "destroy", "see off" },
 			{ "scared", "nervous" }, { "afraid", "nervous" }, { "lonely", "in need of company" }, { "tired", "a little weary" }, { "sad", "a little low" },
 			-- address

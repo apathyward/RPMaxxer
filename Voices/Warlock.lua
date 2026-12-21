@@ -834,7 +834,7 @@ ns.RegisterVoiceV2({
 			},
 			readyCheck = {
 				mode = "replace",
-				triggers = { "ready", "im ready", "i'm ready", "i am ready", "ready check", "are we ready" },
+				triggers = { "im ready", "i'm ready", "i am ready", "ready check" },
 				phrases = { "Ready.", "The demons are ready.", "Prepared." },
 			},
 			notReady = {

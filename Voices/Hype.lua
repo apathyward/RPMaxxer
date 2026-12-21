@@ -60,7 +60,7 @@ ns.RegisterVoiceV2({
 	-- the old heavy-only "thick" table (a couple of asides, plus "good"/"nice" dialed up).
 	-- ===================================================================
 	syntax = {
-		{ pattern = "%.$", replace = "!", minLevel = "heavy" },
+		{ pattern = "^(.-[^.])%.$", replace = "%1!", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ii] am%f[%A]", replace = "I am, totally,", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ii] will%f[%A]", replace = "I'll, no doubt,", minLevel = "heavy" },
 		{ pattern = "%f[%a][Tt]hat is%f[%A]", replace = "that's, seriously,", minLevel = "heavy" },
