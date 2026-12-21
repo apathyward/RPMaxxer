@@ -52,11 +52,11 @@ ns.RegisterVoiceV2({
 			{ root = "jump", to = "leap", regular = true },
 			{ root = "move", to = "stir", regular = true },
 			{ root = "follow", to = "accompany", regular = true },
-			{ root = "wait", to = "abide", regular = true },
+			{ root = "wait", to = "tarry", regular = true },
 			{ root = "stop", to = "cease", regular = true },
 			{ root = "leave", to = "depart", regular = true },
 			{ root = "arrive", to = "appear", regular = true },
-			{ root = "return", to = "come back", sourceForms = { s = "returns", ing = "returning", ed = "returned" }, forms = { s = "comes back", ing = "coming back", ed = "came back" } },
+			{ root = "return", to = "come again", sourceForms = { s = "returns", ing = "returning", ed = "returned" }, forms = { s = "comes again", ing = "coming again", ed = "came again" } },
 			-- "venture into" (not "pass into"): the WoW loot-jargon "pass" guard below
 			-- (notBefore "it"/"that"/"on") would otherwise hijack this bare "pass" into "let
 			-- pass into", reading like declining loot rather than entering a place.
@@ -72,7 +72,7 @@ ns.RegisterVoiceV2({
 			{ root = "march", to = "advance", regular = true },
 			{ root = "chase", to = "pursue", regular = true },
 			{ root = "approach", to = "draw near", sourceForms = { s = "approaches", ing = "approaching", ed = "approached" }, forms = { s = "draws near", ing = "drawing near", ed = "drew near" } },
-			{ root = "retreat", to = "fall back", sourceForms = { s = "retreats", ing = "retreating", ed = "retreated" }, forms = { s = "falls back", ing = "falling back", ed = "fell back" } },
+			{ root = "retreat", to = "withdraw", sourceForms = { s = "retreats", ing = "retreating", ed = "retreated" }, forms = { s = "withdraws", ing = "withdrawing", ed = "withdrew" } },
 			{ root = "patrol", to = "keep watch over", regular = true, forms = { s = "keeps watch over", ing = "keeping watch over", ed = "kept watch over" } },
 			{ root = "track", to = "follow the trail of", obj = true, regular = true, forms = { s = "follows the trail of", ing = "following the trail of", ed = "followed the trail of" } },
 			{ root = "hunt", to = "hunt", regular = true },
@@ -122,7 +122,6 @@ ns.RegisterVoiceV2({
 			{ root = "befriend", to = "befriend", regular = true },
 			{ root = "greet", to = "greet", regular = true },
 			{ root = "welcome", to = "welcome", regular = true },
-			{ root = "thank", to = "give thanks to", obj = true, regular = true, forms = { s = "gives thanks to", ing = "giving thanks to", ed = "gave thanks to" } },
 			{ root = "apologize", to = "ask forgiveness", regular = true, forms = { s = "asks forgiveness", ing = "asking forgiveness", ed = "asked forgiveness" } },
 			{ root = "forgive", to = "forgive", sourceForms = { s = "forgives", ing = "forgiving", ed = "forgave" }, forms = { ed = "forgave" } },
 			{ root = "praise", to = "praise", regular = true },
@@ -400,7 +399,6 @@ ns.RegisterVoiceV2({
 			unfair = "unjust",
 			ridiculous = "folly",
 			wrong = "amiss",
-			fine = "well",
 			afraid = "fearful",
 			scared = "fearful",
 		},
@@ -443,7 +441,8 @@ ns.RegisterVoiceV2({
 			{ "blessing", { light = "blessing", heavy = "Elune's blessing" } },
 			{ "stars", "Elune's tears" }, { "star", "Elune's tear" },
 			-- home and places
-			{ "home", "the forest" }, { "city", "the city" }, { "town", "the village" }, { "house", "dwelling" },
+			{ "my home", "my grove" }, { "your home", "your grove" }, { "our home", "our grove" }, { "the town", "the village" },
+			{ "town", "village" }, { "house", "dwelling" },
 			{ "the forest", { light = "the ancient forest", heavy = "Ashenvale" } },
 			{ "forest", { light = "the ancient forest", heavy = "Ashenvale" } },
 			{ "tree", "ancient" }, { "trees", "ancients" }, { "woods", "the forest" },
@@ -534,6 +533,14 @@ ns.RegisterVoiceV2({
 			{ "the horde", { light = "the horde", heavy = "the Horde" } },
 			{ "horde", { light = "horde", heavy = "the Horde" } },
 			{ "watch out", "have a care" }, { "look out", "have a care" },
+			-- the shared Lexicon renders a raid/dungeon boss as "champion" and a tank as
+			-- "shield-bearer" before voice rules run
+			{ "champion", { light = "great foe", heavy = "fell warlord" } }, { "champions", { light = "great foes", heavy = "fell warlords" } },
+			{ "shield-bearer", { light = "shield-bearer", heavy = "bulwark" } }, { "shield-bearers", { light = "shield-bearers", heavy = "bulwarks" } },
+			{ "band", "company" }, { "enemy", { light = "enemy", heavy = "foe" } }, { "enemies", { light = "enemies", heavy = "foes" } },
+			{ "gold", { light = "gold", heavy = "coin" } }, { "money", "coin" },
+			{ "need help", "need aid" }, { "your help", "your aid" }, { "my help", "my aid" }, { "some help", "some aid" },
+			{ "sorry", "my apologies" }, { "dinner", "the evening meal" }, { "snack", "morsel" },
 		},
 
 		-- ===================================================================
@@ -549,8 +556,8 @@ ns.RegisterVoiceV2({
 			{ word = "run", to = "guide", before = { "the", "this", "that" } },
 			{ word = "pull", to = "draw forth", before = { "the", "it", "them" } },
 			{ word = "pull", to = "haul", notBefore = { "the", "it", "them" } },
-			{ word = "tank", to = "bear the brunt", before = { "it", "this", "them" } },
-			{ word = "tank", to = "hold steady", notBefore = { "it", "this", "them" } },
+			{ word = "tank", to = "hold the line against", before = { "it", "this", "them", "the", "that", "these", "champion", "boss" } },
+			{ word = "tank", to = "hold the line", notBefore = { "it", "this", "them", "the", "that", "these", "champion", "boss" } },
 			{ word = "roll", to = "cast the bones", after = { "i'll", "we'll", "just" } },
 			{ word = "roll", to = "tumble", notAfter = { "i'll", "we'll", "just" } },
 			{ word = "drop", to = "yield", after = { "boss", "the" } },
@@ -573,8 +580,6 @@ ns.RegisterVoiceV2({
 			{ word = "sap", to = "drain", notBefore = { "it", "them" } },
 			{ word = "check", to = "take heed of", before = { "it", "this", "that" } },
 			{ word = "check", to = "see to", notBefore = { "it", "this", "that" } },
-			{ word = "need", to = "call need on", before = { "it", "that", "this" } },
-			{ word = "need", to = "have need of", notBefore = { "it", "that", "this" } },
 			{ word = "pass", to = "pass the spoils", before = { "it", "that", "on" } },
 			{ word = "pass", to = "let pass", notBefore = { "it", "that", "on" } },
 			{ word = "focus", to = "turn our sight upon", before = { "it", "them", "target" } },
@@ -608,7 +613,7 @@ ns.RegisterVoiceV2({
 			{ word = "steeds", to = "mounts", after = { "he", "she", "it" } },
 			{ word = "astride", to = "mounted the nightsaber", after = { "i", "you", "he", "she", "it", "we", "they" }, atEnd = true },
 			{ word = "astride", to = "mounted", after = { "i", "you", "he", "she", "it", "we", "they" } },
-			{ word = "spoils", to = "loot", after = { "i", "you", "we", "they", "will", "shall", "to" } },
+			{ word = "spoils", to = "loot", after = { "i", "you", "we", "they", "will", "shall", "to", "and", "then", "can", "must", "should", "let" } },
 			-- Same upstream collision, but for the noun: "horse"/"horses" are *also* renamed to
 			-- "steed"/"steeds" by the shared Lexicon, so this voice's own "horse" -> "nightsaber"
 			-- phrase entry is equally dead. Anything that isn't the verb-context match above
@@ -626,7 +631,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^I guess (.+)", replace = "I believe %1", chance = 0.5 },
 		{ pattern = "^I suppose (.+)", replace = "I believe %1", chance = 0.5 },
 		{ pattern = "^I am going to (.+)", replace = "I go now to %1", minLevel = "light", sentenceType = "statement" },
-		{ pattern = "^I do not know (.+)", replace = "it is hidden from me %1", minLevel = "heavy" },
+		{ pattern = "^I do not know (.+)", replace = "I know not %1", minLevel = "heavy" },
 		{ pattern = "^do you know (.+)%?$", replace = "do you know %1, friend?", sentenceType = "question" },
 		{ pattern = "^do you want (.+)%?$", replace = "do you wish %1?", sentenceType = "question", chance = 0.6 },
 		{ pattern = "^would you like (.+)%?$", replace = "would you wish %1?", sentenceType = "question", chance = 0.6 },
@@ -693,8 +698,8 @@ ns.RegisterVoiceV2({
 	-- PRAGMATICS -- whole-remark replies and cooldown-gated flavor lines.
 	-- ===================================================================
 	pragmatics = {
-		cooldownMessages = 6,
-		cooldownSeconds = 60,
+		cooldownMessages = 15,
+		cooldownSeconds = 300,
 		intents = {
 			greeting = {
 				mode = "replace",
@@ -927,30 +932,14 @@ ns.RegisterVoiceV2({
 				triggers = { "good night" },
 				phrases = { "Elune watch over your rest", "Good night, friend" },
 			},
-			flavorOpener = {
-				mode = "prefix",
-				sentenceTypes = { statement = true },
-				phrases = { "Hm.", "Elune guide us.", "Listen." },
-			},
-			flavorLead = {
-				mode = "prefix",
-				sentenceTypes = { question = true },
-				phrases = { "Tell me,", "I would know," },
-			},
-			flavorTail = {
+			-- Only on exclamations that speak of a fight: no stock openers or leads (the voice
+			-- comes from word choice, see docs/VOICE_THEMES.md rule 1).
+			exclaimTail = {
 				mode = "suffix",
 				sentenceTypes = { exclamation = true },
-				phrases = { "Elune be praised!", "For Kalimdor!", "The ancients stir!" },
-			},
-			suggestiveLead = {
-				mode = "prefix",
-				sentenceTypes = { suggestive = true },
-				phrases = { "I would counsel that we", "Let us" },
-			},
-			imperativeTail = {
-				mode = "suffix",
-				sentenceTypes = { imperative = true },
-				phrases = { "Go, and be swift." },
+				requiresCombatVerb = true,
+				combatPattern = "fight",
+				phrases = { "Elune guide our blades!", "For Kalimdor!", "The ancients stir!", "Let none pass the vigil!" },
 			},
 		},
 	},

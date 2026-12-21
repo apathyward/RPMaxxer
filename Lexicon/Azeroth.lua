@@ -1,6 +1,43 @@
 -- The world and its mechanics, as a person standing in Azeroth would put it.
 local _, ns = ...
 
+-- Verb + object pairings that only make sense together in Azeroth: you "delve into" a dungeon,
+-- you "lead" a raid, and "loot" is a verb ("plunder") after a determiner/aux but a noun ("spoils") elsewhere.
+do
+  local rules = {}
+  local dets = { "", "a ", "an ", "the ", "my ", "our ", "your ", "this ", "that ", "another ", "some ",
+    "every ", "each ", "any ", "these ", "those ", "one ", "two ", "three ", "all the " }
+  local function add(verbForms, targets, outs)
+    for i, vf in ipairs(verbForms) do
+      for _, t in ipairs(targets) do
+        for _, d in ipairs(dets) do
+          rules[#rules + 1] = { vf .. " " .. d .. t, outs[i] .. " " .. d .. t }
+        end
+      end
+    end
+  end
+  local runForms = { "run", "runs", "ran", "running", "do", "does", "did", "doing" }
+  add(runForms, { "dungeon", "dungeons", "heroic", "heroics", "mythic", "mythics" },
+    { "delve into", "delves into", "delved into", "delving into", "delve into", "delves into", "delved into", "delving into" })
+  add(runForms, { "raid", "raids" },
+    { "lead", "leads", "led", "leading", "lead", "leads", "led", "leading" })
+  add({ "farm", "farms", "farmed", "farming" }, { "dungeon", "dungeons", "raid", "raids" },
+    { "plunder", "plunders", "plundered", "plundering" })
+  -- "loot" as a verb: after a determiner-taking object or a pronoun/aux that needs a verb
+  local objs = { "the", "a", "that", "this", "these", "those", "all", "my", "your", "his", "her", "their", "it", "them",
+    "him", "everything", "anything", "any", "some", "each", "every", "both", "chests", "corpses", "bodies" }
+  local pre = { "to", "will", "can", "could", "should", "would", "must", "may", "might", "shall", "let", "lets",
+    "let's", "don't", "didn't", "not", "i", "we", "you", "they", "gonna", "wanna", "please", "then", "never", "just" }
+  for _, o in ipairs(objs) do
+    rules[#rules + 1] = { "loot " .. o, "plunder " .. o }
+    rules[#rules + 1] = { "looting " .. o, "plundering " .. o }
+    for _, p in ipairs(pre) do rules[#rules + 1] = { p .. " loot " .. o, p .. " plunder " .. o } end
+  end
+  for _, p in ipairs(pre) do rules[#rules + 1] = { p .. " loot", p .. " plunder" } end
+  rules[#rules + 1] = { "looting", "plundering" }
+  ns.AddLexicon(rules)
+end
+
 ns.AddLexicon({
   -- context fixes that must beat the single-word rules below
   { "my boss", "my taskmaster" }, { "your boss", "your taskmaster" }, { "our boss", "our taskmaster" },
@@ -13,7 +50,7 @@ ns.AddLexicon({
   { "dps is", "damage dealing is" }, { "dps are", "damage-dealers are" },
   { "congrats", "congratulations" }, { "my internet", "my connection to the ether" },
   { "the internet", "the ether" }, { "internet", "the ether" },
-  { "texting", "sending word to", obj = true }, { "dungeon", "deep delve" }, { "dungeons", "deep delves" },
+  { "texting", "sending word to", obj = true },
   -- the world itself ("game" is never "world": a game is a contest, a good game is a good fight)
   { "world of warcraft", "Azeroth" }, { "wow", { "by the spirits", "by the ancestors" } },
   { "in game", "in Azeroth" }, { "in-game", "in Azeroth" }, { "ingame", "in Azeroth" },
@@ -41,7 +78,7 @@ ns.AddLexicon({
   { "dps", "damage dealers" }, { "dd", "damage dealer" }, { "caster", "spell-slinger" },
   { "pet", "companion" }, { "pets", "companions" },
   { "guild", "warband" }, { "guildies", "warband" }, { "guildmates", "warband-mates" },
-  { "raid", "war party" }, { "raiding", "marching to war" }, { "dungeon", "depths" }, { "dungeons", "depths" },
+  { "raid", "war party" }, { "raiding", "marching to war" },
   { "group", "band" }, { "lfg", "seeking a band" },
   { "lfm", "seeking more hands" }, { "pug", "stranger band" }, { "pugs", "stranger bands" },
   { "pvp", "honor combat" }, { "pve", "hunting beasts" }, { "bg", "battleground" }, { "bgs", "battlegrounds" },
@@ -67,7 +104,7 @@ ns.AddLexicon({
   { "crowd control", "binding" }, { "aggro", "attention" },
   { "wipe", "fall as one" }, { "wiped", "fell as one" }, { "wiping", "falling as one" },
   { "rez", "resurrection" }, { "ress", "resurrection" },
-  { "loot", "spoils" }, { "looted", "claimed" },
+  { "loot", "spoils" }, { "looted", "plundered" },
   { "gear", "arms and armor" }, { "gearing", "arming" }, { "epic", "legendary" }, { "epics", "legendaries" },
   { "bis", "finest" }, { "rng", "fortune" }, { "ninja", "thief" }, { "ninjaed", "stole" }, { "ninja'd", "stole" },
   { "auction house", "auction hall" },

@@ -8,13 +8,84 @@
 -- DISCLAIMER (shown in the settings UI): this voice rewrites orders into requests and softens
 -- sharp words, so check the preview if you need to be blunt.
 local _, ns = ...
+
+-- Neighbor guards are checked across punctuation, so verb readings are anchored on the
+-- word BEFORE (a modal/pronoun) as well as the object after, keeping noun uses ("the help,
+-- my friend") untouched.
+local VERB_BEFORE = { "will", "would", "can", "could", "should", "must", "shall", "might", "may", "to", "not", "i", "we", "they", "you", "us", "please", "let", "gladly" }
+local OBJECTS = { "me", "us", "you", "him", "her", "them", "it", "everyone", "the", "my", "our", "your", "his", "their", "this", "that", "these", "those" }
+local PRONOUN_OBJECTS = { "me", "us", "you", "him", "her", "them", "everyone" }
+local TANK_OBJ = { "it", "this", "them", "the", "that", "these", "champion", "boss", "big" }
+local GUARDS = {
+	-- help -> lend a hand (the "help me <verb>" shapes are rewritten as phrases further down)
+	{ word = "help", to = "lend a hand to", after = VERB_BEFORE, before = OBJECTS },
+	{ word = "helps", to = "lends a hand to", before = OBJECTS, notAfter = { "the", "a", "an", "some", "no", "my", "your", "of" } },
+	{ word = "helped", to = "lent a hand to", before = OBJECTS },
+	{ word = "helping", to = "lending a hand to", before = PRONOUN_OBJECTS, notAfter = { "the", "a", "an" } },
+	-- fight -> work together
+	{ word = "fight", to = "work together against", after = VERB_BEFORE, before = OBJECTS },
+	{ word = "fight", to = "fight together", after = VERB_BEFORE, atEnd = true },
+	-- attack -> take on
+	{ word = "attack", to = "take on", after = VERB_BEFORE, before = OBJECTS },
+	{ word = "attacked", to = "took on", before = OBJECTS },
+	{ word = "attacking", to = "taking on", before = OBJECTS, notAfter = { "the", "a", "an", "this", "that" } },
+	-- heal -> look after
+	{ word = "heal", to = "look after", after = VERB_BEFORE, before = OBJECTS },
+	{ word = "healed", to = "looked after", before = OBJECTS },
+	-- kill -> deal with
+	{ word = "kill", to = "deal with", after = VERB_BEFORE, before = OBJECTS },
+	{ word = "kill", to = "deal with", atStart = true, before = OBJECTS },
+	{ word = "kills", to = "deals with", after = { "he", "she", "it", "who", "that" }, before = OBJECTS },
+	-- wait -> wait patiently
+	{ word = "wait", to = "wait patiently", before = { "for", "until" } },
+	{ word = "wait", to = "wait patiently", after = VERB_BEFORE, before = { "here", "there", "outside", "inside" } },
+	{ word = "waited", to = "waited patiently", before = { "for", "until", "here", "there" } },
+	{ word = "bring", to = "bring along", after = VERB_BEFORE, before = { "the", "a", "an", "some", "your", "my", "extra", "enough", "plenty" } },
+	-- the Lexicon pre-renames tank -> shield-bearer and boss -> champion (selftest sometimes shows them raw), so both forms are guarded
+	{ word = "tank", to = "step up to face", before = TANK_OBJ },
+	{ word = "tank", to = "step up", notBefore = TANK_OBJ },
+	-- the Lexicon pre-renames loot -> spoils: restore the verb reading, otherwise the noun
+	{ word = "spoils", to = "gather", after = VERB_BEFORE },
+	{ word = "spoils", to = "treasures", notAfter = VERB_BEFORE },
+	-- boss -> champion (Lexicon) -> "the big one"; "one-shot" would double the word
+	{ word = "champion", to = "big fellow", before = { "one" } },
+	{ word = "champion", to = "big one", notBefore = { "one" } },
+	{ word = "champions", to = "big ones" },
+}
+
+local HELP_VERBS = { "fight", "find", "kill", "heal", "carry", "get", "win", "defend", "clear", "move", "escape", "survive", "protect", "pull", "reach", "finish", "gather", "stay", "save", "do", "make", "build", "look", "farm", "run", "go", "take", "bring" }
+local PRONOUNS = { "me", "us", "you", "him", "her", "them" }
+
+local function extraPhrases()
+	local out = {}
+	-- "help me find" -> "lend me a hand to find" (the pronoun precedes the infinitive)
+	for _, p in ipairs(PRONOUNS) do
+		out[#out + 1] = { "help " .. p .. " with", "lend " .. p .. " a hand with" }
+		for _, v in ipairs(HELP_VERBS) do out[#out + 1] = { "help " .. p .. " " .. v, "lend " .. p .. " a hand to " .. v } end
+	end
+	return out
+end
+
+-- The Lexicon renames tank -> shield-bearer in some verb contexts, and phrases cannot match a
+-- hyphenated word, so the verb reading is restored with syntax patterns instead.
+local function tankSyntax()
+	local out = {}
+	for _, m in ipairs({ "will", "would", "can", "could", "should", "must", "shall", "to", "not" }) do
+		out[#out + 1] = { pattern = "(%f[%a]" .. m .. ") shield%-bearer( %f[%a]the%f[%A])", replace = "%1 step up to face%2" }
+		for _, o in ipairs({ "it", "them", "this", "that", "these", "champion", "big" }) do
+			out[#out + 1] = { pattern = "(%f[%a]" .. m .. ") shield%-bearer( " .. o .. "%f[%A])", replace = "%1 step up to face%2" }
+		end
+		out[#out + 1] = { pattern = "(%f[%a]" .. m .. ") shield%-bearer%f[%A]", replace = "%1 step up" }
+	end
+	return out
+end
 --
 -- `meta.kind == "personality"` makes Loom/Pipeline.lua also derive `.everyday` (a standalone
 -- whole-remark reply table, used when this voice is layered as an overlay before the base
 -- race/class voice's own translate) and `.overlay` (a tone-only pass - cadence/pragmatics only,
 -- no vocabulary swap - run over the base voice's already-translated output) straight from the
 -- `pragmatics.intents` table below, so nothing extra needs to be declared for that to work.
-ns.RegisterVoiceV2({
+local VOICE = {
 	meta = {
 		id = "warm",
 		label = "Warm",
@@ -22,8 +93,8 @@ ns.RegisterVoiceV2({
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
 		levels = {
-			light = { densityCap = 1000, randomFlavorChance = 0.25 },
-			heavy = { densityCap = 1000, randomFlavorChance = 0.35 },
+			light = { densityCap = 1000, randomFlavorChance = 0.1 },
+			heavy = { densityCap = 1000, randomFlavorChance = 0.18 },
 		},
 		disclaimer = "Warm rewrites your message to be gentle and encouraging as your main voice - orders become requests and sharp words soften, so check the preview if you need to be blunt. Layered on top of a race/class voice, it only adds kind leads/tails and the occasional reassurance.",
 	},
@@ -38,27 +109,58 @@ ns.RegisterVoiceV2({
 		phrases = {
 			{ "my name is", { "I'm", "please, call me", "my name is", "you can call me", "I go by" } },
 			-- orders become requests
-			{ "give me", "could I have" }, { "you need to", "you might want to" }, { "you have to", "it might help to" }, { "you should", "you might" }, { "you must", "please" },
-			{ "shut up", "hush now, dear" }, { "be quiet", "hush now, dear" }, { "go away", "could you give me a moment" }, { "leave me alone", "I need a little space, sorry" },
-			{ "hurry up", "whenever you're ready, no rush" }, { "come on", "come along" }, { "do it", "if you could" },
-			-- these "now" phrases are about time, not a command, so they're spared the softening below
-			{ "right now", "right now" }, { "for now", "for now" }, { "just now", "just now" }, { "by now", "by now" },
-			{ "now", "when you can", chance = 0.4 },
+			{ "give me", "could I have" }, { "gave me", "so kindly gave me" }, { "you need to", "you might want to" }, { "you have to", "it might help to" },
+			{ "you should not", "please do not" }, { "you must not", "please do not" }, { "you should", "you might" }, { "you must", "please" },
+			{ "shut up", "hush now, dear" }, { "be quiet", "hush now, dear" }, { "go away", "please give me a moment" }, { "leave me alone", "I need a little space, sorry" },
+			{ "hurry up", "whenever you're ready, no rush" }, { "come on", "come along" },
+			-- wants
+			{ "i want", "I would love" }, { "we want", "we would love" },
+			-- movement: "go" only swaps in clear phrases (bare "go" is a noun/verb/"let's go" soup)
+			{ "we should go", "we should head over together" }, { "we need to go", "we need to head over together" }, { "we have to go", "we have to head over together" },
+			{ "we must go", "we must head over together" }, { "we will go", "we will head over together" }, { "we can go", "we can head over together" },
+			{ "go ahead", "please, go right ahead" }, { "go home", "head on home" }, { "go back", "head back" }, { "go there", "head over there" }, { "go here", "come on over here" },
+			{ "go to the", "head over to the" }, { "go to my", "head over to my" }, { "go to your", "head over to your" }, { "go to our", "head over to our" },
+			{ "went to the", "headed over to the" }, { "goes to the", "heads over to the" },
+			{ "go find", "go and find" }, { "come find", "come and find" }, { "go get", "go and get" },
+			{ "run away", "get to safety" }, { "ran away", "got to safety" }, { "running away", "getting to safety" }, { "runs away", "gets to safety" },
+			-- thanks / sorry (thanks -> a few "that means a lot" varieties)
+			{ "thanks for", { "thank you so much for", "that means a lot, thank you for", "I'm so grateful for" } },
+			{ "thanks to", "thanks to" }, { "thanks a lot", "thank you so much" }, { "thanks so much", "thank you so much" }, { "thank you for", { "thank you so much for", "that means so much, thank you for" } },
+			{ "my apologies", { "I'm so sorry", "I'm truly sorry" } },
+			{ "well fought", "beautifully fought" }, { "a fine fight", "a lovely fight" }, { "good job", "beautifully done" }, { "well done", "beautifully done" }, { "nice work", "lovely work" },
 			-- sharp words soften
-			{ "stupid", "a bit silly" }, { "idiot", "silly goose" }, { "moron", "silly goose" }, { "noob", "newcomer" }, { "fool", "dear" }, { "loser", "friend" },
-			{ "hate", "don't love" }, { "hated", "didn't love" }, { "ugly", "unusual" }, { "terrible", "rough" }, { "horrible", "rough" }, { "awful", "rough" }, { "worst", "hardest" },
-			{ "bad", "not great, but we'll manage" }, { "sucks", "is hard, I know" }, { "fail", "stumble" }, { "failed", "stumbled" }, { "wipe", "setback" }, { "wiped", "had a setback" },
-			{ "angry", "upset" }, { "mad", "upset" }, { "furious", "quite upset" }, { "annoying", "a little trying" }, { "annoyed", "a little worn" },
-			{ "crazy", "quite something" }, { "insane", "quite something" },
+			{ "an idiot", "a silly goose" }, { "idiot", "silly goose" }, { "an moron", "a silly goose" }, { "moron", "silly goose" }, { "stupid", "silly" }, { "noob", "newcomer" }, { "an fool", "a silly goose" }, { "a fool", "a silly goose" }, { "fool", "silly goose" }, { "fools", "silly geese" }, { "an vexing", "a trying" }, { "vexing", "trying" }, { "loser", "friend" },
+			{ "ugly", "unusual" }, { "terrible", "rough" }, { "horrible", "rough" }, { "an awful", "a hard" }, { "awful", "hard" }, { "worst", "hardest" },
+			{ "bad", "rough" }, { "sucks", "is hard, I know" }, { "fail", "stumble" }, { "failed", "stumbled" }, { "wiped", "had a setback" },
+			{ "wrathful", "upset" }, { "angry", "upset" }, { "mad", "upset" }, { "furious", "quite upset" }, { "an annoying", "a trying" }, { "annoying", "trying" }, { "annoyed", "a bit frustrated" },
+			{ "an insane", "a wild" }, { "crazy", "wild" }, { "insane", "wild" },
+			-- "kill" the noun keeps its meaning; "kill" the verb becomes "deal with"
 			{ "the kill", "the kill" }, { "a kill", "a kill" }, { "this kill", "this kill" }, { "that kill", "that kill" }, { "my kill", "my kill" }, { "your kill", "your kill" }, { "his kill", "his kill" }, { "her kill", "her kill" }, { "our kill", "our kill" }, { "their kill", "their kill" }, { "first kill", "first kill" }, { "kill steal", "kill steal" },
-			{ "die", "fall" }, { "died", "fell" }, { "dead", "down" }, { "kill", "take care of" }, { "killed", "took care of" }, { "destroy", "see off" },
-			{ "scared", "nervous" }, { "afraid", "nervous" }, { "lonely", "in need of company" }, { "tired", "a little weary" }, { "sad", "a little low" },
-			-- address
-			{ "man", "friend" }, { "dude", "friend" }, { "bro", "friend" }, { "guys", "everyone" }, { "guy", "fellow" }, { "kid", "little one" }, { "kids", "little ones" },
-			{ "everyone", "everyone" }, { "everybody", "everyone" }, { "stranger", "new friend" }, { "strangers", "new friends" },
-			-- warmth grows (plain interjections - thanks/sorry/ok - live in the intents below)
-			{ "good", "lovely", chance = 0.4 }, { "nice", "lovely" }, { "cool", "wonderful" }, { "great", "wonderful" },
+			{ "die", "fall" }, { "died", "fell" }, { "killed", "dealt with" }, { "destroy", "see off" },
+			{ "afraid so", "afraid so" }, { "afraid not", "afraid not" }, { "afraid that", "afraid that" }, { "scared", "nervous" }, { "afraid", "nervous" }, { "tired", "weary" }, { "sad", "heavy-hearted" },
+			-- address (an "everyone" stays "everyone"; "man" is left alone since "the man" is not an address)
+			{ "dude", "friend" }, { "bro", "friend" }, { "you guys", "all of you" }, { "guys", "friends" }, { "guy", "fellow" }, { "kid", "little one" }, { "kids", "little ones" },
+			{ "everybody", "everyone" }, { "stranger", "new friend" }, { "strangers", "new friends" },
+			-- friend
+			{ "friend", { light = "dear friend", heavy = "dear heart" } }, { "friends", { light = "dear friends", heavy = "dear hearts" } },
+			{ "new friend", "new friend" }, { "new friends", "new friends" }, { "dear friend", "dear friend" }, { "dear friends", "dear friends" }, { "dear", "dear" },
+			-- the Lexicon pre-renames boss -> champion, tank -> shield-bearer, loot -> spoils, gold -> coin, group -> band, house -> hut
+			{ "band of", "band of" }, { "band", "little band of friends" },
+			{ "hut", "cozy home" }, { "huts", "cozy homes" },
+			{ "enemies", "opponents" }, { "enemy", "opponent" },
+			{ "weapons", "trusty weapons" }, { "weapon", "trusty weapon" },
+			{ "the battle", "the good fight" }, { "this battle", "this good fight" }, { "that battle", "that good fight" },
+			{ "food", "warm food" }, { "a drink", "a nice warm drink" }, { "some drinks", "some nice warm drinks" }, { "money", "coin" },
+			{ "the town", "the little town" }, { "a town", "a little town" },
+			-- warmth grows (plain interjections - thanks/sorry/ok - live in the intents below); common set phrases keep "good"
+			{ "good luck", "good luck" }, { "good night", "good night" }, { "good morning", "good morning" }, { "good evening", "good evening" }, { "good afternoon", "good afternoon" },
+			{ "good day", "good day" }, { "good enough", "good enough" }, { "good riddance", "good riddance" }, { "for good", "for good" }, { "no good", "no good" }, { "good grief", "good grief" },
+			{ "good", { "lovely", "wonderful", "good" } }, { "nice", "lovely" }, { "cool", "wonderful" }, { "great", "wonderful" },
 		},
+		verbs = {
+			{ root = "hate", to = "dislike", regular = true },
+		},
+		guards = GUARDS,
 	},
 
 	-- ===================================================================
@@ -71,24 +173,18 @@ ns.RegisterVoiceV2({
 		{ pattern = "%f[%a][Ww]ould you%f[%A]", replace = "would you, please,", minLevel = "heavy" },
 		{ pattern = "%f[%a][Cc]an you%f[%A]", replace = "could you, please,", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ww]ill you%f[%A]", replace = "would you, please,", minLevel = "heavy" },
-		{ pattern = "%f[%a][Dd]ear%f[%A]", replace = "dear heart", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ff]riends%f[%A]", replace = "dear hearts", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ff]riend%f[%A]", replace = "dear heart", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ee]veryone%f[%A]", replace = "everyone, dears", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ii] need to%f[%A]", replace = "I would love to", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ee]veryone%f[%A]", replace = "dear everyone", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ii] need you to%f[%A]", replace = "I would be so grateful if you would", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ww]e need you to%f[%A]", replace = "we would be so grateful if you would", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ii] need to%f[%A]", replace = "I really ought to", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ww]e need to%f[%A]", replace = "we would do well to", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ii] want%f[%A]", replace = "I would love", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ii] need%f[%A]", replace = "I would be grateful for", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ww]e need%f[%A]", replace = "we could really use", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ww]ell done%f[%A]", replace = "beautifully done, I'm so proud", minLevel = "heavy" },
-		{ pattern = "%f[%a][Gg]ood job%f[%A]", replace = "beautifully done, I'm so proud", minLevel = "heavy" },
-		{ pattern = "%f[%a][Nn]ice work%f[%A]", replace = "beautifully done, I'm so proud", minLevel = "heavy" },
-		{ pattern = "%f[%a][Dd]on't worry%f[%A]", replace = "don't you worry, I'm here", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ii]t's fine%f[%A]", replace = "it's quite all right", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ii]t is fine%f[%A]", replace = "it's quite all right", minLevel = "heavy" },
+		{ pattern = "%f[%a][Dd]o not worry%f[%A]", replace = "please do not worry", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ii]t is fine%f[%A]", replace = "it is quite all right", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ii] think%f[%A]", replace = "I rather feel", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ii] believe%f[%A]", replace = "I do believe", minLevel = "heavy" },
-		{ pattern = "%f[%a][Mm]aybe%f[%A]", replace = "perhaps, if you'd like", minLevel = "heavy" },
+		{ pattern = "%f[%a][Mm]aybe%f[%A]", replace = "perhaps", minLevel = "heavy" },
 	},
 
 	-- ===================================================================
@@ -96,8 +192,8 @@ ns.RegisterVoiceV2({
 	-- cooldown-gated tone flavor (stand in for the old sentenceStyles/openers/reassurance).
 	-- ===================================================================
 	pragmatics = {
-		cooldownMessages = 6,
-		cooldownSeconds = 60,
+		cooldownMessages = 12,
+		cooldownSeconds = 180,
 		intents = {
 			-- raw "hello"/"hi"/"hey"/"yo" are pre-rewritten by the shared lexicon to "greetings"/"ho",
 			-- so both forms are listed.
@@ -185,9 +281,17 @@ ns.RegisterVoiceV2({
 			imperativeLead = { mode = "prefix", sentenceTypes = { imperative = true }, phrases = { "Would you mind," } },
 			imperativeTail = { mode = "suffix", sentenceTypes = { imperative = true }, phrases = { "whenever you're ready.", "if it's no trouble.", "take your time." } },
 			exclamationTail = { mode = "suffix", sentenceTypes = { exclamation = true }, phrases = { "I'm so glad!", "Isn't that wonderful!", "Oh, bless you!" } },
-			opener = { mode = "prefix", phrases = { "Oh,", "Ah,", "Well now,", "There now.", "Dear one." } },
-			reassurance = { mode = "suffix", sentenceTypes = { statement = true, exclamation = true, suggestive = true, imperative = true }, phrases = { "You've got this.", "I'm right here.", "Take your time.", "We'll manage together.", "No rush at all.", "I believe in you." } },
+			opener = { mode = "prefix", phrases = { "Oh,", "Well now," } },
+			reassurance = { mode = "suffix", sentenceTypes = { statement = true, exclamation = true, suggestive = true, imperative = true }, phrases = { "You've got this.", "I'm right here.", "We'll manage together.", "I believe in you." } },
 		},
 	},
-})
+}
+
+for _, p in ipairs(extraPhrases()) do
+	VOICE.semantics.phrases[#VOICE.semantics.phrases + 1] = p
+end
+for _, r in ipairs(tankSyntax()) do
+	VOICE.syntax[#VOICE.syntax + 1] = r
+end
+ns.RegisterVoiceV2(VOICE)
 

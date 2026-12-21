@@ -1,10 +1,113 @@
 -- Chaotic: a personality voice, selectable instead of a race/class/form on any channel.
--- Gleeful, unhinged, treats everything like a joke it's dying to tell you the punchline of.
--- Normal: a giggle here and there. Thick: cackles everywhere, nothing is taken seriously.
+-- Unpredictable, absurd, whimsical: the voice lives in random-feeling word swaps (several
+-- alternatives per word, picked at random), not in stock openers/closers. Light: some swaps.
+-- Heavy: many more swaps and the occasional rare non-sequitur.
 local _, ns = ...
 --
 -- Rewritten on the declarative Pipeline engine (see Loom/Pipeline.lua). `meta.kind ==
 -- "personality"` makes it derive `.everyday` and `.overlay` from `pragmatics.intents`.
+
+-- Phrase table built with helpers so every verb form / plural gets its own random alternatives.
+local P = {}
+local function add(from, to) P[#P + 1] = { from, to } end
+-- src = { base, s, ing, ed [, participle] }; the rest are alternative lists per form.
+local function verb(src, base, s, ing, ed)
+	add(src[1], base); add(src[2], s); add(src[3], ing); add(src[4], ed)
+	if src[5] then add(src[5], ed) end
+end
+local function same(list) for _, w in ipairs(list) do add(w, w) end end
+local OBJ = { "me", "you", "us", "him", "her", "them", "it" }
+
+-- movement / action verbs
+verb({ "go", "goes", "going", "went" }, { "skedaddle", "zoom" }, { "skedaddles", "zooms" }, { "skedaddling", "zooming" }, { "skedaddled", "zoomed" })
+same({ "going to", "go on", "go ahead", "go for it", "go wrong", "go without", "goes wrong", "went wrong", "going on" })
+verb({ "run", "runs", "running", "ran" }, { "galumph", "scamper" }, { "galumphs", "scampers" }, { "galumphing", "scampering" }, { "galumphed", "scampered" })
+same({ "run out of", "runs out of", "running out of", "ran out of", "run out", "runs out", "ran out" })
+verb({ "wait", "waits", "waiting", "waited" }, { "marinate", "dawdle" }, { "marinates", "dawdles" }, { "marinating", "dawdling" }, { "marinated", "dawdled" })
+add("wait up", "marinate a second")
+add("hurry", { "scoot", "skedaddle" }); add("hurry up", { "scoot along", "skedaddle faster" })
+verb({ "kill", "kills", "killing", "killed" }, { "gently defeat", "politely squish" }, { "gently defeats", "politely squishes" }, { "gently defeating", "politely squishing" }, { "gently defeated", "politely squished" })
+verb({ "fight", "fights", "fighting", "fought" }, { "dance-battle", "snack-fight" }, { "dance-battles", "snack-fights" }, { "dance-battling", "snack-fighting" }, { "dance-battled", "snack-fought" })
+verb({ "attack", "attacks", "attacking", "attacked" }, { "pounce-attack", "boop" }, { "pounce-attacks", "boops" }, { "pounce-attacking", "booping" }, { "pounce-attacked", "booped" })
+add("an attack", "a pounce-attack"); add("the attack", "the pounce-attack")
+verb({ "find", "finds", "finding", "found" }, { "unearth", "sniff-find" }, { "unearths", "sniff-finds" }, { "unearthing", "sniff-finding" }, { "unearthed", "sniff-found" })
+same({ "find out", "finds out", "finding out", "found out" })
+verb({ "bring", "brings", "bringing", "brought" }, { "schlep", "tote" }, { "schleps", "totes" }, { "schlepping", "toting" }, { "schlepped", "toted" })
+verb({ "give", "gives", "giving", "gave", "given" }, { "bestow", "gift" }, { "bestows", "gifts" }, { "bestowing", "gifting" }, { "bestowed", "gifted" })
+add("give up", "flop over dramatically"); add("gives up", "flops over dramatically"); add("giving up", "flopping over dramatically"); add("gave up", "flopped over dramatically")
+verb({ "take", "takes", "taking", "took", "taken" }, { "snatch", "yoink" }, { "snatches", "yoinks" }, { "snatching", "yoinking" }, { "snatched", "yoinked" })
+for _, part in ipairs({ "care", "it easy", "a break", "a look", "a seat", "cover", "damage", "over", "on", "out", "off", "part", "turns", "time", "a moment" }) do
+	same({ "take " .. part, "takes " .. part, "taking " .. part, "took " .. part })
+end
+add("need", { "need", "truly need" }); add("needs", { "needs", "truly needs" }); add("needed", { "needed", "truly needed" })
+same({ "the need", "no need", "in need" })
+add("want", { "want", "crave" }); add("wants", { "wants", "craves" }); add("wanted", { "wanted", "craved" })
+add("want to", "want to"); add("wants to", "wants to"); add("wanted to", "wanted to")
+verb({ "drink", "drinks", "drinking", "drank" }, "slurp", "slurps", "slurping", "slurped")
+add("a drink", { "a fizzy potion", "a bubbly beverage" }); add("the drink", "the fizzy potion")
+
+-- helping and healing
+for _, o in ipairs(OBJ) do
+	add("help " .. o, "flap helpfully at " .. o); add("helps " .. o, "flaps helpfully at " .. o)
+	add("helped " .. o, "flapped helpfully at " .. o); add("helping " .. o, "flapping helpfully at " .. o)
+	add("heal " .. o, "glue " .. o .. " back together"); add("heals " .. o, "glues " .. o .. " back together")
+	add("healed " .. o, "glued " .. o .. " back together"); add("healing " .. o, "gluing " .. o .. " back together")
+end
+add("help", { "flap helpfully", "pitch in wiggly-style" }); add("helps", "flaps helpfully")
+add("helped", "flapped helpfully"); add("helping", "flapping helpfully")
+for _, w in ipairs({ "need", "needs", "some", "your", "my", "the", "for", "any", "more", "no", "with", "without", "a little", "a bit of", "needed" }) do
+	add(w .. " help", w .. " flappy help")
+end
+add("heal", { "glue-heal", "sticker-patch" }); add("heals", { "glue-heals", "sticker-patches" })
+add("healed", { "glue-healed", "sticker-patched" }); add("healing", { "glue-healing", "sticker-patching" })
+add("healer", { "glue wizard", "sticker nurse" }); add("healers", { "glue wizards", "sticker nurses" })
+add("mender", { "glue wizard", "sticker nurse" }); add("menders", { "glue wizards", "sticker nurses" })
+
+-- people (a/an are handled by always choosing consonant-initial alternatives)
+add("friend", { "favorite goblin", "sock puppet", "gremlin" }); add("friends", { "favorite goblins", "sock puppets", "gremlins" })
+add("dear friend", { "dearest sock puppet", "dearest gremlin" })
+add("enemy", { "rival noodle", "grumpy goblin" }); add("an enemy", { "a rival noodle", "a grumpy goblin" })
+add("enemies", { "rival noodles", "grumpy goblins" }); add("foe", { "rival noodle", "grumpy goblin" }); add("foes", { "rival noodles", "grumpy goblins" })
+add("monster", { "critter", "big squishy menace" }); add("monsters", { "critters", "big squishy menaces" })
+add("everyone", { "all the gremlins", "every last sock puppet" }); add("everybody", { "all the gremlins", "every last sock puppet" })
+add("people", { "folks", "gremlins" })
+add("you all", { "all of you", "you beautiful disasters", "the whole circus" })
+add("my name is", { "they call me", "the name's", "you can call me", "folks know me as", "it's" })
+-- the Lexicon turns "boss" into "champion" and "tank" into "shield-bearer"; map both forms
+add("champion", { "big cheese", "Large Gentleman" }); add("champions", { "big cheeses", "Large Gentlemen" })
+add("boss", { "big cheese", "Large Gentleman" }); add("bosses", { "big cheeses", "Large Gentlemen" })
+add("shield-bearer", { "wobbly shield", "bonk magnet" }); add("shield-bearers", { "wobbly shields", "bonk magnets" })
+add("band", { "conga line", "flock of gremlins" }); add("bands", { "conga lines", "flocks of gremlins" })
+add("group", { "conga line", "flock of gremlins" }); add("groups", { "conga lines", "flocks of gremlins" })
+add("party", { "conga line", "flock of gremlins" })
+
+-- things and places
+add("gold", { "shiny beans", "pocket moons" }); add("coin", { "shiny beans", "pocket moons" }); add("coins", { "shiny beans", "pocket moons" })
+add("gold coins", { "shiny beans", "pocket moons" }); add("a coin", { "a shiny bean", "a pocket moon" })
+add("money", { "jingle-beans", "squirrel bucks" })
+add("spoils", { "shiny haul", "pile of trinkets" }); add("loot", { "shiny haul", "pile of trinkets" })
+add("home", { "cozy burrow", "snuggle nest" }); add("hut", { "mushroom cottage", "pickle barrel" })
+add("tavern", { "snack den", "jug palace" }); add("inn", { "snooze-barn", "soup palace" }); add("an inn", { "a snooze-barn", "a soup palace" })
+add("town", { "pickle town", "muffin town" })
+add("weapon", { "pointy thing", "wiggle-stick" }); add("weapons", { "pointy things", "wiggle-sticks" })
+add("sword", { "pointy stick", "big pickle" }); add("swords", { "pointy sticks", "big pickles" })
+add("battle", { "interpretive dance battle", "snack-fight" }); add("battles", { "interpretive dance battles", "snack-fights" })
+add("a battle", { "an interpretive dance battle", "a snack-fight" })
+add("a fight", { "an interpretive dance battle", "a snack-fight", "a pillow brawl" })
+add("food", { "snacks", "nibbles" })
+add("ale", { "bubble juice", "fizzy grog" }); add("an ale", { "a bubble juice", "a fizzy grog" })
+add("deep delve", { "big spooky basement", "gremlin cellar" })
+add("plan", { "scheme", "wobbly scheme" }); add("plans", { "schemes", "wobbly schemes" })
+
+-- feelings and descriptions
+add("good", { "spectacular", "fluffy" })
+same({ "a fine fight", "fine fight", "good fight", "good game", "well played" })
+add("happy", { "giddy", "bouncy" }); add("angry", { "cranky", "grumpy as a pickle" }); add("wrathful", { "cranky", "grumpy as a pickle" })
+add("mad", { "cranky", "grumpy as a pickle" })
+add("tired", { "floppy", "sleepy as a turnip" }); add("weary", { "floppy", "sleepy as a turnip" })
+add("afraid", { "spooked", "jittery" }); add("scared", { "spooked", "jittery" })
+add("fast", { "zippy", "zoomy" }); add("quickly", { "zoomily", "like a startled turnip" })
+
 ns.RegisterVoiceV2({
 	meta = {
 		id = "chaotic",
@@ -13,44 +116,40 @@ ns.RegisterVoiceV2({
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
 		levels = {
-			light = { densityCap = 1000, randomFlavorChance = 0.25 },
-			heavy = { densityCap = 1000, randomFlavorChance = 0.4 },
+			light = { densityCap = 0.75, randomFlavorChance = 0.02 },
+			heavy = { densityCap = 1000, randomFlavorChance = 0.05 },
 		},
-		disclaimer = "Chaotic rewrites your message with manic glee and bursts of laughter as your main voice - check the preview, since it can come across as unhinged or threatening out of context, and group chat is not the place to find out the hard way. Layered on top of a race/class voice, it only adds the occasional laugh, lead/tail and giddy opener.",
+		disclaimer = "Chaotic rewrites your message with absurd, whimsical word swaps (goblins, shiny beans, snack-fights) as your main voice - check the preview, since it can come across as unhinged or confusing out of context, and group chat is not the place to find out the hard way. Layered on top of a race/class voice, it only adds the occasional random non-sequitur.",
 	},
 
 	morphology = {},
 
 	semantics = {
-		phrases = {
-			{ "you all", { "all of you", "you beautiful disasters", "the whole circus" } }, -- yall / y'all / you guys arrive here as "you all"
-			{ "my name is", { "they call me", "the name's", "you can call me", "folks know me as", "it's" } },
-			{ "friend", "partner in crime" }, { "friends", "partners in crime" },
-			{ "enemy", "the best part of the joke" }, { "enemies", "the best parts of the joke" },
-			{ "everyone", "the whole audience" }, { "people", "the audience" },
-			{ "home", "my little hideout" }, { "house", "my little hideout" },
-			{ "fast", "faster than the punchline" }, { "quickly", "faster than the punchline" },
-			{ "run", "scramble" }, { "fight", "the fun part" }, { "kill", "finish the bit" },
-			{ "angry", "delightfully cross" }, { "mad", "delightfully cross" }, { "happy", "giddy" },
-			{ "tired", "worn out from all the fun" }, { "weary", "worn out from all the fun" },
-			{ "gold", "chips for the game" }, { "money", "chips for the game" }, { "hurry", "chop chop, show's starting" },
-			{ "afraid", "deliciously on edge" }, { "scared", "deliciously on edge" },
-			{ "plan", "little scheme" }, { "plans", "little schemes" }, { "boss", "punchline" }, { "champion", "punchline" },
+		modifiers = {
+			very = { light = "very", heavy = { "turnip-level", "kazoo-grade" } },
+		},
+		phrases = P,
+		guards = {
+			-- the noun is "shield-bearer" after the Lexicon, but the verb "tank" may survive
+			{ word = "tank", to = "wobbly shield", after = { "the", "a", "our", "your", "my", "this", "that", "his", "her", "their", "good", "great", "bad", "new", "main", "off" } },
+			{ word = "shield-bearer", to = "wobbly shield", after = { "the", "a", "our", "your", "my", "this", "that", "his", "her", "their", "good", "great", "bad", "new", "main", "off" } },
+			{ word = "kill", to = "tidy defeat", after = { "the", "a", "that", "this", "my", "your", "his", "her", "their", "our", "first", "last", "final" } },
+			{ word = "tank", to = "stand in front of", before = { "it", "this", "them", "the", "that", "these", "champion", "boss", "a", "an", "all", "his", "her", "their", "its", "our", "your", "my" } },
+			{ word = "tank", to = "be the wobbly shield", notBefore = { "it", "this", "them", "the", "that", "these", "champion", "boss", "a", "an", "all", "his", "her", "their", "its", "our", "your", "my" } },
+			{ word = "shield-bearer", to = "stand in front of", after = { "will", "to", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "let's", "please" }, before = { "it", "this", "them", "the", "that", "these", "champion", "boss", "a", "an", "all", "his", "her", "their", "its", "our", "your", "my" } },
+			{ word = "shield-bearer", to = "be the wobbly shield", after = { "will", "to", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "let's", "please" }, notBefore = { "it", "this", "them", "the", "that", "these", "champion", "boss", "a", "an", "all", "his", "her", "their", "its", "our", "your", "my" } },
+			-- the Lexicon turns the verb "loot" into "spoils" too
+			{ word = "spoils", to = "snaffle", after = { "will", "to", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "let's", "please" } },
+			-- noun uses of "fight"
+			{ word = "fight", to = "snack-fight", after = { "the", "that", "this", "good", "great", "big", "hard", "epic", "fine", "another", "one", "our", "your", "my", "their", "his", "her" } },
+			-- "home" stays put as an adverb after movement verbs
+			{ word = "home", to = "home", after = { "go", "going", "went", "goes", "come", "coming", "came", "comes", "head", "heading", "get", "getting", "got", "hurry", "run", "walk", "ride", "fly", "bring", "take", "send", "back" } },
 		},
 	},
 
-	-- Heavy only: the old "thick" table.
-	syntax = {
-		{ pattern = "%f[%a][Ii] am%f[%A]", replace = "oh, I am,", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ii] will%f[%A]", replace = "oh, I will,", minLevel = "heavy" },
-		{ pattern = "%f[%a][Tt]hat is%f[%A]", replace = "that is, truly,", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ss]erious%f[%A]", replace = "hilarious", minLevel = "heavy" },
-		{ pattern = "%f[%a][Ii]mportant%f[%A]", replace = "hilarious, frankly", minLevel = "heavy" },
-	},
-
 	pragmatics = {
-		cooldownMessages = 6,
-		cooldownSeconds = 60,
+		cooldownMessages = 15,
+		cooldownSeconds = 300,
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "well helloooo", "heyyy", "oh look who it is", "HELLO hello hello" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "ta-ta", "toodle-oo", "byyyee", "poof, gone" } },
@@ -134,12 +233,9 @@ ns.RegisterVoiceV2({
 			who = { mode = "replace", triggers = { "who", "who is that", "who was that", "who are you" }, phrases = { "Who's that? Ooh, new friend", "Who? WHO? Hehe" } },
 			anyone = { mode = "replace", triggers = { "anyone", "anybody", "anyone there", "anybody there" }, phrases = { "Anyone there? Hehe, hello", "Anybody? Hellooo? Hehe" } },
 
-			questionTail = { mode = "suffix", sentenceTypes = { question = true }, phrases = { "hehehe?", "isn't that funny?" } },
-			suggestiveLead = { mode = "prefix", sentenceTypes = { suggestive = true }, phrases = { "Ooh, here's an idea, let's", "Why not, let's" } },
-			imperativeTail = { mode = "suffix", sentenceTypes = { imperative = true }, phrases = { "or else it's not funny anymore.", "HAHA, go on!" } },
-			exclamationTail = { mode = "suffix", sentenceTypes = { exclamation = true }, phrases = { "HAHAHA!", "best joke all day!" } },
-			laughTail = { mode = "suffix", sentenceTypes = { statement = true }, phrases = { "HAHAHA!", "hehehe!", "ahahaha!", "*cackles*" } },
-			opener = { mode = "prefix", sentenceTypes = { statement = true }, phrases = { "Oh, this is good.", "Ladies and gentlemen.", "*giggles*", "Plot twist.", "Surprise!" } },
+			-- Rare, context-free non-sequiturs (gated by randomFlavorChance and the long cooldown).
+			laughTail = { mode = "suffix", sentenceTypes = { statement = true, exclamation = true }, phrases = { "Anyway, turnips.", "Somewhere, a kazoo weeps.", "Unrelated: pickle.", "*distant goose noises*", "The moon agrees." } },
+			opener = { mode = "prefix", sentenceTypes = { statement = true }, phrases = { "Plot twist.", "*giggles*", "Hypothetically, soup.", "Behold, a kazoo." } },
 		},
 	},
 })

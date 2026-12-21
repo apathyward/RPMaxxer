@@ -1,8 +1,10 @@
 -- Veteran: a personality voice, selectable instead of a race/class/form on any channel, or
 -- layered as a tone-only overlay on top of one. Written on the declarative Pipeline engine
 -- (see Loom/Pipeline.lua). Grizzled, terse, world-weary: has seen worse, measures every fight
--- against the old wars. Dry and understated, never theatrical.
--- Light: mild gruffness and a few swaps. Heavy: dense clipped asides and a trailing tail.
+-- against the old wars. Dry and understated, never theatrical. The voice lives in word swaps
+-- (verbs, nouns, military vocabulary); "seen worse at..." asides are rare, context-gated and
+-- on a long cooldown rather than wrapped around every line.
+-- Light: clipped swaps. Heavy: adds "damn" and blunter casualty slang ("buy it").
 local _, ns = ...
 ns.RegisterVoiceV2({
 	meta = {
@@ -21,41 +23,120 @@ ns.RegisterVoiceV2({
 	morphology = {},
 
 	semantics = {
+		verbs = {
+			-- movement ("going" stays so "going to <verb>" keeps reading right)
+			{ root = "go", to = "move out", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "moves out", ing = "going", ed = "moved out" } },
+			{ root = "wait", to = "hold the line", regular = true, forms = { s = "holds the line", ing = "holding the line", ed = "held the line" } },
+			{ root = "walk", to = "march", regular = true },
+			{ root = "travel", to = "march", regular = true },
+			{ root = "stop", to = "halt", regular = true },
+			{ root = "retreat", to = "fall back", regular = true, forms = { s = "falls back", ing = "falling back", ed = "fell back" } },
+			{ root = "hide", to = "dig in", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "digs in", ing = "digging in", ed = "dug in" } },
+			-- combat
+			{ root = "fight", to = "scrap", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "scraps", ing = "scrapping", ed = "scrapped" } },
+			{ root = "attack", to = "engage", regular = true },
+			{ root = "kill", to = "put {obj} down", obj = true, regular = true, forms = { s = "puts {obj} down", ing = "putting {obj} down", ed = "put {obj} down" } },
+			{ root = "die", to = { light = "fall", heavy = "buy it" }, regular = true, forms = { s = { light = "falls", heavy = "buys it" }, ing = { light = "falling", heavy = "buying it" }, ed = { light = "fell", heavy = "bought it" } } },
+			{ root = "defend", to = "hold", regular = true },
+			{ root = "protect", to = "cover", regular = true },
+			{ root = "help", to = "back {obj} up", obj = true, regular = true, forms = { s = "backs {obj} up", ing = "backing {obj} up", ed = "backed {obj} up" } },
+			{ root = "heal", to = "patch {obj} up", obj = true, regular = true, forms = { s = "patches {obj} up", ing = "patching {obj} up", ed = "patched {obj} up" } },
+			{ root = "kite", to = "kite", regular = true },
+			-- trade and supply
+			{ root = "give", to = "hand", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "hands", ing = "handing", ed = "handed" } },
+			{ root = "buy", to = "requisition", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "requisitions", ing = "requisitioning", ed = "requisitioned" } },
+			{ root = "sell", to = "unload", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "unloads", ing = "unloading", ed = "unloaded" } },
+			{ root = "find", to = "locate", sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "locates", ing = "locating", ed = "located" } },
+			{ root = "eat", to = "chow down on", obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "chows down on", ing = "chowing down on", ed = "chowed down on" } },
+			{ root = "complain", to = "gripe", regular = true },
+		},
+
+		modifiers = {
+			good = "solid", great = "solid", excellent = "first-rate", wonderful = "fine",
+			awesome = "damn fine", amazing = "damn good", fantastic = "damn fine",
+			bad = "rough", terrible = "rotten", horrible = "rotten", awful = "rotten",
+			hard = "rough", difficult = "rough", dangerous = "hot",
+			weak = "soft", strong = "tough", brave = "steady",
+			stupid = "green", dumb = "green", hungry = "famished", safe = "secure",
+			quickly = "double-time",
+		},
+
 		phrases = {
 			{ "you all", { "the lot of you", "all of you", "the squad" } }, -- yall / y'all / you guys arrive here as "you all"
 			{ "my name is", { "name's", "they call me", "the name's" } },
+			-- people
 			{ "friend", "comrade" }, { "friends", "comrades" },
-			{ "enemy", "hostile" }, { "enemies", "hostiles" },
-			{ "newbie", "greenhorn" }, { "newbies", "greenhorns" },
-			{ "noob", "greenhorn" }, { "noobs", "greenhorns" },
-			{ "scared", "rattled" }, { "afraid", "rattled" },
-			{ "tired", "worn down" }, { "weary", "worn down" },
-			-- the lexicon turns "dungeon" into "deep delve" first
-			{ "dungeon", "field" }, { "dungeons", "the field" }, { "deep delve", "field" },
-			{ "party", "squad" }, { "group", "squad" }, { "band", "squad" },
-			{ "the plan", "the orders" }, { "our plan", "our orders" }, { "my plan", "my orders" }, { "your plan", "your orders" },
-			{ "everyone", "all of you" }, { "people", "soldiers" },
-			{ "quickly", "double-time" }, { "fast", "double-time" },
-			{ "kill", "put down" },
-			{ "coin", "pay" }, { "money", "pay" },
-			{ "the spoils", "the spoils of war" }, { "our spoils", "our spoils of war" }, { "my spoils", "my spoils of war" }, { "your spoils", "your spoils of war" },
-			{ "the guild", "the company" }, { "my guild", "my company" },
-			{ "pulls", "skirmishes" },
-			{ "food", "rations" },
+			{ "buddy", "soldier" }, { "buddies", "comrades" }, { "pal", "soldier" }, { "mate", "soldier" }, { "bro", "soldier" }, { "dude", "soldier" },
+			{ "newbie", { "rookie", "greenhorn" } }, { "newbies", { "rookies", "greenhorns" } },
+			{ "noob", { "rookie", "greenhorn" } }, { "noobs", { "rookies", "greenhorns" } },
 			{ "rookie", "greenhorn" },
+			{ "youngling", "kid" }, { "younglings", "kids" },
+			{ "everyone", "every soldier" }, { "everybody", "every soldier" }, { "people", "soldiers" },
+			{ "party", "squad" }, { "parties", "squads" }, { "group", "squad" }, { "groups", "squads" }, { "band", "squad" }, { "bands", "squads" },
+			{ "group up", "form up" }, { "grouping up", "forming up" }, { "grouped up", "formed up" },
+			{ "band up", "form up" }, { "banding up", "forming up" }, { "banded up", "formed up" },
+			{ "team", "unit" }, { "teams", "units" }, { "teammate", "squadmate" }, { "teammates", "squadmates" },
+			{ "the guild", "the company" }, { "my guild", "my company" }, { "our guild", "our company" },
+			{ "the leader", "the brass" }, { "our leader", "our brass" }, { "my leader", "my brass" }, { "your leader", "your brass" },
+			{ "healer", "medic" }, { "healers", "medics" }, { "mender", "medic" }, { "menders", "medics" },
+			-- the lexicon renames tank -> shield-bearer and boss -> champion before voice rules run
+			{ "shield-bearer", "point man" }, { "shield-bearers", "point men" },
+			{ "champion", "big one" }, { "champions", "big ones" },
+			{ "enemy", "hostile" }, { "enemies", "hostiles" }, { "monster", "hostile" }, { "monsters", "hostiles" }, { "mob", "hostile" }, { "mobs", "hostiles" },
+			-- feelings
+			{ "scared of", "rattled by" }, { "afraid of", "rattled by" }, { "scared", "rattled" },
+			{ "tired", "worn down" }, { "weary", "worn down" },
+			-- places (the lexicon turns dungeon into "deep delve", house into "hut" and bar/pub into "tavern")
+			{ "dungeon", "trench run" }, { "dungeons", "trench runs" }, { "deep delve", "trench run" }, { "deep delves", "trench runs" },
+			{ "raid", "campaign" }, { "raids", "campaigns" }, { "quest", "mission" }, { "quests", "missions" },
+			{ "go home", "head for the barracks" }, { "goes home", "heads for the barracks" }, { "going home", "heading for the barracks" }, { "went home", "headed for the barracks" },
+			{ "get home", "reach the barracks" }, { "got home", "reached the barracks" }, { "come home", "report to the barracks" }, { "back home", "back at the barracks" },
+			{ "i am home", "I'm back at the barracks" },
+			{ "my home", "my barracks" }, { "your home", "your barracks" }, { "our home", "our barracks" }, { "the home", "the barracks" }, { "at home", "at the barracks" },
+			{ "hut", "barracks" }, { "huts", "barracks" },
+			{ "tavern", "mess tent" }, { "taverns", "mess tents" }, { "inn", "mess tent" }, { "inns", "mess tents" },
+			{ "town", "outpost" }, { "towns", "outposts" }, { "village", "outpost" }, { "villages", "outposts" },
+			{ "go away", "clear out" }, { "go out", "move out" }, { "go in", "move in" }, { "go up", "move up" }, { "go down", "move down" },
+			{ "go back", "fall back" }, { "go around", "move around" }, { "go ahead", "go ahead" }, { "go on", "go on" },
+			{ "run away", "fall back" }, { "ran away", "fell back" },
+			-- supplies
+			{ "food", "rations" }, { "coin", "pay" }, { "coins", "pay" }, { "gold", "pay" }, { "money", "pay" },
+			{ "ale", "rotgut" }, { "gear", "kit" }, { "equipment", "kit" }, { "armor", "kit" }, { "weapon", "sidearm" }, { "weapons", "arms" },
+			{ "dirt", "mud" }, { "steed", "mount" }, { "steeds", "mounts" }, { "fowl", "bird" },
+			{ "the spoils", "the spoils of war" }, { "our spoils", "our spoils of war" }, { "my spoils", "my spoils of war" }, { "your spoils", "your spoils of war" },
+			-- combat nouns, so the verb swaps do not catch them
+			{ "battle", "engagement" }, { "battles", "engagements" }, { "the attack", "the assault" }, { "an attack", "an assault" }, { "attacks", "assaults" },
+			{ "the kill", "the kill" }, { "a kill", "a kill" }, { "the wait", "the wait" }, { "a wait", "a wait" },
+			{ "a heal", "a patch-up" }, { "the heal", "the patch-up" }, { "heals", "patch-ups" },
+			{ "we wiped", "we took heavy casualties" }, { "we wipe", "we take heavy casualties" }, { "a wipe", "a rout" }, { "the wipe", "the rout" },
+			{ "well fought", "well fought" }, { "give up", "quit" }, { "giving up", "quitting" }, { "gave up", "quit" },
+			-- help as a noun
+			{ "need help", "need backup" }, { "needs help", "needs backup" }, { "needed help", "needed backup" },
+			{ "some help", "some backup" }, { "your help", "your backup" }, { "my help", "my backup" },
+			{ "for help", "for backup" }, { "any help", "any backup" }, { "more help", "more backup" }, { "the help", "the backup" },
+			{ "the plan", "the orders" }, { "our plan", "our orders" }, { "my plan", "my orders" }, { "your plan", "your orders" },
+			-- clipped idiom
+			{ "i think", "I reckon" }, { "i believe", "I reckon" }, { "i guess", "I reckon" },
+			{ "very much", "much" }, { "very", { light = "", heavy = "damn" } },
+			{ "thank goodness", "thank the stars" }, { "oh my god", "good grief" },
+		},
+
+		guards = {
+			{ word = "tank", to = "hold the line against", before = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her" } },
+			{ word = "tank", to = "point man", after = { "a", "the", "our", "my", "your", "main", "off" } },
+			{ word = "tank", to = "hold the line", notBefore = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her" }, notAfter = { "a", "the", "our", "my", "your", "main", "off" } },
+			{ word = "shield-bearer", to = "hold the line against", before = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her" } },
+			{ word = "shield-bearer", to = "point man", notBefore = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her" } },
 		},
 	},
 
-	-- Heavy-only effects; each rule's output cannot re-match its own pattern.
-	syntax = {
-		{ pattern = "%.$", replace = ". Seen worse.", minLevel = "heavy" },
-		{ pattern = "%f[%a]very%f[%A]", replace = "damn", minLevel = "heavy" },
-		{ pattern = "%f[%a]Very%f[%A]", replace = "Damn", minLevel = "heavy" },
+	cadence = {
+		stripSofteners = { "kindly", "just", "really", "quite", "simply", "basically", "actually", "literally" },
 	},
 
 	pragmatics = {
-		cooldownMessages = 5,
-		cooldownSeconds = 45,
+		cooldownMessages = 20,
+		cooldownSeconds = 600,
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "Soldier", "Kid. Stay sharp", "Well met. Keep your head down", "Greenhorn" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "Watch your back", "Keep your head down, kid", "Stay sharp out there", "If we both live" } },
@@ -101,8 +182,9 @@ ns.RegisterVoiceV2({
 			whatever = { mode = "replace", triggers = { "whatever", "i don't care", "i do not care" }, phrases = { "Fine. Whatever", "Don't care. Seen worse", "Your call, kid" } },
 			please = { mode = "replace", triggers = { "please", "i beg you", "if you would" }, phrases = { "If you would, soldier", "Do it. I'm asking", "Humor an old soldier" } },
 			help = { mode = "replace", triggers = { "help", "help me" }, phrases = { "Need backup here", "Man down. Need a hand", "Backup. Now" } },
-			ready = { mode = "replace", triggers = { "ready", "i'm ready", "i am ready", "are we ready" }, phrases = { "Ready", "Locked and loaded", "Ready as I'll ever be" } },
-			where = { mode = "replace", triggers = { "where are you", "where is everyone", "where are you all" }, phrases = { "Where are you? Report", "Where's the squad?", "Position? Report in" } },
+			ready = { mode = "replace", triggers = { "ready", "i'm ready", "i am ready" }, phrases = { "Ready", "Squared away", "Good to go" } },
+			readyCheck = { mode = "replace", triggers = { "are we ready", "are you ready" }, phrases = { "Squad ready", "Everyone squared away", "Good to go" } },
+			where = { mode = "replace", triggers = { "where are you", "where is everyone", "where are you all" }, phrases = { "Where are you", "Where's the squad", "Position" } },
 			follow = { mode = "replace", triggers = { "follow me" }, phrases = { "On me. Stay close", "Follow me. Keep low", "Stay behind me, kid" } },
 			omw = { mode = "replace", triggers = { "on my way", "on the way" }, phrases = { "On my way", "Moving up", "En route. Hold position" } },
 			inc = { mode = "replace", triggers = { "incoming", "they approach" }, phrases = { "Contact", "Hostiles inbound. Stay sharp", "Incoming. Brace" } },
@@ -110,18 +192,18 @@ ns.RegisterVoiceV2({
 			welcome = { mode = "replace", triggers = { "welcome" }, phrases = { "Welcome to the squad", "Welcome. Don't get comfortable", "Welcome, rookie" } },
 			gtg = { mode = "replace", triggers = { "i must be off", "i have to go", "gotta go", "got to go", "i must go" }, phrases = { "Got to move out", "Called away. Hold the line", "Got to go. Stay sharp" } },
 			fight = { mode = "replace", triggers = { "let's fight", "let us fight", "to battle" }, phrases = { "Let's move in", "Time to earn our pay", "This ain't my first siege. Move in" } },
-			why = { mode = "replace", triggers = { "why", "why not", "but why" }, phrases = { "Why?", "Why not? Reason", "Give me a reason" } },
-			what = { mode = "replace", triggers = { "what", "what now", "what happened", "what is it" }, phrases = { "What?", "What now?", "What happened? Report" } },
-			howlong = { mode = "replace", triggers = { "how long", "how much longer", "how long will this take" }, phrases = { "How long?", "How much longer? Seen worse", "How long we holding here?" } },
-			who = { mode = "replace", triggers = { "who", "who is that", "who was that", "who are you" }, phrases = { "Who goes there?", "Who's that?", "Identify yourself" } },
-			anyone = { mode = "replace", triggers = { "anyone", "anybody", "anyone there", "anybody there" }, phrases = { "Anyone there?", "Anybody? Report", "Anyone alive out there?" } },
+			why = { mode = "replace", triggers = { "why", "why not", "but why" }, phrases = { "Why", "Reason", "What's the reason" } },
+			what = { mode = "replace", triggers = { "what", "what now", "what happened", "what is it" }, phrases = { "What", "What now", "Report" } },
+			howlong = { mode = "replace", triggers = { "how long", "how much longer", "how long will this take" }, phrases = { "How long", "How much longer", "How long we holding" } },
+			who = { mode = "replace", triggers = { "who", "who is that", "who was that", "who are you" }, phrases = { "Who goes there", "Who's that", "Identify yourself" } },
+			anyone = { mode = "replace", triggers = { "anyone", "anybody", "anyone there", "anybody there" }, phrases = { "Anyone there", "Anybody", "Anyone alive out there" } },
 
-			questionLead = { mode = "prefix", sentenceTypes = { question = true }, phrases = { "Tell me, kid:", "Straight answer:", "Report:" } },
-			questionTail = { mode = "suffix", sentenceTypes = { question = true }, phrases = { "soldier?", "kid?", "or have I seen this before?" } },
-			suggestiveLead = { mode = "prefix", sentenceTypes = { suggestive = true }, phrases = { "Orders:", "Here's how it goes:", "Back in the Second War we'd say:" } },
-			imperativeTail = { mode = "suffix", sentenceTypes = { imperative = true }, phrases = { "now.", "and stay sharp.", "double-time." } },
-			exclamationTail = { mode = "suffix", sentenceTypes = { exclamation = true }, phrases = { "seen worse.", "keep your head down.", "been here before." } },
-			opener = { mode = "prefix", sentenceTypes = { statement = true }, phrases = { "Seen worse.", "Been here before.", "Listen, kid.", "Back in the Second War," } },
+			-- Rare, context-gated comparisons to the old wars (long cooldown, see above).
+			seenWorseScrap = { mode = "suffix", sentenceTypes = { statement = true, exclamation = true }, requiresCombatVerb = true, combatPattern = "scrap", phrases = { "Seen worse at the Dark Portal.", "Seen worse in the Second War.", "Seen worse at Hillsbrad." } },
+			seenWorseBig = { mode = "suffix", sentenceTypes = { statement = true, exclamation = true }, requiresCombatVerb = true, combatPattern = "big one", phrases = { "Seen worse at Blackrock.", "Faced bigger in Northrend." } },
+			seenWorseHostile = { mode = "suffix", sentenceTypes = { statement = true, exclamation = true }, requiresCombatVerb = true, combatPattern = "hostile", phrases = { "Seen worse at Hellfire.", "Seen worse. Much worse." } },
+			seenWorseTrench = { mode = "suffix", sentenceTypes = { statement = true, exclamation = true }, requiresCombatVerb = true, combatPattern = "trench", phrases = { "Seen worse trenches at Arathi.", "Mud's just mud, kid." } },
+			seenWorseCasualties = { mode = "suffix", sentenceTypes = { statement = true, exclamation = true }, requiresCombatVerb = true, combatPattern = "casualt", phrases = { "Seen worse tours.", "Count the casualties later." } },
 		},
 	},
 })

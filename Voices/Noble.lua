@@ -2,9 +2,35 @@
 -- layered as a tone-only overlay on top of one. Written on the declarative Pipeline engine
 -- (see Loom/Pipeline.lua). Condescending, overly formal aristocratic disdain: one born to rank
 -- addressing the lower orders. Haughty and witty, never cruel.
--- Light: mild formality and a few swaps. Heavy: dense disdain and asides.
+-- The voice is carried by word swaps (assistance, acquaintance, coin, affray, dispatch, depart),
+-- not by stock openers/closers. Light: mild formality and a few swaps. Heavy: denser disdain.
 local _, ns = ...
-ns.RegisterVoiceV2({
+
+-- The shared Lexicon renders a tank as "shield-bearer" (verb too) and a boss as "champion", so
+-- "I will tank the boss" arrives as "I will shield-bearer the champion"; the verb needs a
+-- grammatical form after every modal or pronoun. Both the renamed and raw wordings are covered.
+local tankPhrases = {}
+for _, lead in ipairs({ "will", "shall", "can", "could", "would", "should", "must", "to", "let us", "i", "we", "you", "they", "please", "if you would" }) do
+	tankPhrases[#tankPhrases + 1] = { lead .. " shield-bearer", lead .. " face" }
+	tankPhrases[#tankPhrases + 1] = { lead .. " tank", lead .. " face" }
+end
+local tankProgressive = {}
+for _, lead in ipairs({ "am", "are", "is", "was", "were", "be", "been", "not" }) do
+	tankProgressive[#tankProgressive + 1] = { lead .. " shield-bearing", lead .. " facing" }
+	tankProgressive[#tankProgressive + 1] = { lead .. " tanking", lead .. " facing" }
+end
+local function extend(dst, src) for _, v in ipairs(src) do dst[#dst + 1] = v end end
+
+-- "need" becomes "require" only before an object; "need to" (a modal use) is left alone, since
+-- "require to" and "do not require to" are ungrammatical.
+local needPhrases = {}
+for _, det in ipairs({ "a", "an", "the", "some", "more", "your", "my", "our", "this", "that", "these", "those", "it", "you", "me", "us", "him", "her", "them", "no", "any", "another", "all", "much", "many", "healing", "mending", "help", "mana", "food", "water", "gold", "coin" }) do
+	needPhrases[#needPhrases + 1] = { "need " .. det, "require " .. det }
+	needPhrases[#needPhrases + 1] = { "needs " .. det, "requires " .. det }
+	needPhrases[#needPhrases + 1] = { "needed " .. det, "required " .. det }
+	needPhrases[#needPhrases + 1] = { "needing " .. det, "requiring " .. det }
+end
+local voice = {
 	meta = {
 		id = "noble",
 		label = "Noble",
@@ -12,8 +38,8 @@ ns.RegisterVoiceV2({
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
 		levels = {
-			light = { densityCap = 1000, randomFlavorChance = 0.2 },
-			heavy = { densityCap = 1000, randomFlavorChance = 0.35 },
+			light = { densityCap = 0.55, randomFlavorChance = 0.03 },
+			heavy = { densityCap = 0.85, randomFlavorChance = 0.08 },
 		},
 		disclaimer = "Noble rewrites your message in haughty, condescending aristocratic speech as your main voice - check the preview before sending anything that has to be taken seriously. Layered on top of a race/class voice, it only adds disdainful leads/tails and formal punctuation.",
 	},
@@ -21,31 +47,147 @@ ns.RegisterVoiceV2({
 	morphology = {},
 
 	semantics = {
+		verbs = {
+			-- movement
+			{ root = "go", to = "depart", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "departs", ing = "departing", ed = "departed" } },
+			{ root = "come", to = "arrive", sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = "arrives", ing = "arriving", ed = "arrived" } },
+			{ root = "wait", to = "tarry", regular = true, forms = { s = "tarries", ing = "tarrying", ed = "tarried" } },
+			{ root = "hurry", to = "make haste", sourceForms = { s = "hurries", ing = "hurrying", ed = "hurried" }, forms = { s = "makes haste", ing = "making haste", ed = "made haste" } },
+			{ root = "flee", to = "withdraw", sourceForms = { s = "flees", ing = "fleeing", ed = "fled" }, forms = { s = "withdraws", ing = "withdrawing", ed = "withdrew" } },
+			{ root = "walk", to = "stroll", regular = true },
+			{ root = "travel", to = "journey", regular = true },
+			{ root = "hide", to = "conceal oneself", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "conceals oneself", ing = "concealing oneself", ed = "concealed oneself" } },
+
+			-- combat
+			{ root = "kill", to = "dispatch", regular = true, forms = { s = "dispatches", ing = "dispatching", ed = "dispatched" } },
+			{ root = "slay", to = "dispatch", sourceForms = { s = "slays", ing = "slaying", ed = "slew" }, forms = { s = "dispatches", ing = "dispatching", ed = "dispatched" } },
+			{ root = "defeat", to = "vanquish", regular = true, forms = { s = "vanquishes", ing = "vanquishing", ed = "vanquished" } },
+			{ root = "destroy", to = "demolish", regular = true, forms = { s = "demolishes", ing = "demolishing", ed = "demolished" } },
+			{ root = "fight", to = "engage", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "engages", ing = "engaging", ed = "engaged" } },
+			{ root = "attack", to = "assail", regular = true },
+			{ root = "ambush", to = "waylay", regular = true },
+			{ root = "die", to = "perish", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "perishes", ing = "perishing", ed = "perished" } },
+			{ root = "protect", to = "shield", regular = true },
+			{ root = "defend", to = "uphold", regular = true },
+			{ root = "use", to = "employ", regular = true },
+
+			-- healing / support
+			{ root = "heal", to = "tend to", obj = true, regular = true, forms = { s = "tends to", ing = "tending to", ed = "tended to" } },
+			{ root = "bandage", to = "tend to", obj = true, regular = true, forms = { s = "tends to", ing = "tending to", ed = "tended to" } },
+			{ root = "help", to = "assist", regular = true },
+			{ root = "rescue", to = "extricate", regular = true },
+
+			-- trade / loot / needs
+			{ root = "give", to = "grant", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "grants", ing = "granting", ed = "granted" } },
+			{ root = "bring", to = "fetch", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "fetches", ing = "fetching", ed = "fetched" } },
+			{ root = "find", to = "locate", sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "locates", ing = "locating", ed = "located" } },
+			{ root = "buy", to = "purchase", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "purchases", ing = "purchasing", ed = "purchased" } },
+			{ root = "sell", to = "dispose of", obj = true, sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "disposes of", ing = "disposing of", ed = "disposed of" } },
+			{ root = "steal", to = "pilfer", regular = true, sourceForms = { s = "steals", ing = "stealing", ed = "stole" } },
+			{ root = "eat", to = "dine upon", obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "dines upon", ing = "dining upon", ed = "dined upon" } },
+			{ root = "drink", to = "imbibe", regular = true },
+			{ root = "want", to = "desire", regular = true },
+			{ root = "gather", to = "assemble", regular = true },
+		},
+
+		modifiers = {
+			good = "tolerable", great = "splendid", awesome = "admirable", amazing = "astonishing", excellent = "exemplary",
+			wonderful = "delightful", fantastic = "splendid", nice = "pleasant", perfect = "impeccable",
+			bad = "dreadful", terrible = "dreadful", awful = "ghastly", worst = "most dreadful",
+			happy = "pleased", sad = "melancholy", angry = "vexed", wrathful = "vexed", tired = "weary",
+			afraid = "unnerved", scared = "unnerved", ugly = "unsightly", stupid = "tiresome", boring = "tedious",
+			easy = "elementary", hard = "arduous", dangerous = "perilous", strange = "peculiar", crazy = "unhinged",
+			strong = "formidable", weak = "feeble", fast = "swift", slow = "sluggish", big = "considerable",
+			small = "modest", cheap = "paltry", expensive = "exorbitant", ready = "prepared", rich = "well-heeled",
+			quickly = "with some haste",
+		},
+
 		phrases = {
-			{ "you all", { "the lot of you", "you rabble" } }, -- yall / y'all / you guys arrive here as "you all"
+			{ "you all", { "the lot of you", "all of you" } }, -- yall / y'all / you guys arrive here as "you all"
 			{ "my name is", { "I am styled", "I am known as", "one is called" } },
-			{ "friend", "associate" }, { "friends", "associates" },
+
+			-- people (the Lexicon renders a boss as "champion", a tank as "shield-bearer", a child as "youngling")
+			{ "friend", { "acquaintance", "associate" } }, { "friends", { "acquaintances", "associates" } },
+			{ "a friend", "an acquaintance" }, { "my friend", "my good acquaintance" }, { "best friend", "dearest acquaintance" },
+			{ "buddy", "acquaintance" }, { "a buddy", "an acquaintance" }, { "pal", "acquaintance" }, { "a pal", "an acquaintance" },
+			{ "mate", "acquaintance" }, { "a mate", "an acquaintance" }, { "teammate", "companion" }, { "teammates", "companions" },
 			{ "enemy", { "ruffian", "brigand" } }, { "enemies", { "ruffians", "brigands" } },
-			{ "gold", "coin" }, { "money", "vulgar coin" },
-			{ "everyone", "the lot of you" }, { "people", "commoners" },
-			{ "quickly", "with some haste" },
-			{ "kill", { "dispatch", "see off" } },
-			{ "happy", "pleased" },
+			{ "an enemy", { "a ruffian", "a brigand" } },
+			{ "monster", "beast" }, { "monsters", "beasts" }, { "mob", "rabble" }, { "mobs", "rabble" },
+			{ "champion", "brute" }, { "champions", "brutes" }, { "a champion", "a brute" },
+			{ "boss", "brute" }, { "bosses", "brutes" }, { "a boss", "a brute" },
+			{ "shield-bearer", { "bulwark", "man-at-arms" } }, { "shield-bearers", { "bulwarks", "men-at-arms" } },
+			{ "a shield-bearer", { "a bulwark", "a man-at-arms" } },
+			{ "tank", "bulwark" }, { "tanks", "bulwarks" }, { "a tank", "a bulwark" },
+			{ "healer", "physician" }, { "healers", "physicians" }, { "a healer", "a physician" },
+			{ "mender", "physician" }, { "menders", "physicians" }, { "a mender", "a physician" },
+			{ "thief", "cutpurse" }, { "a thief", "a cutpurse" }, { "noob", "novice" }, { "noobs", "novices" }, { "a noob", "a novice" },
+			{ "newbie", "novice" }, { "newbies", "novices" }, { "a newbie", "a novice" },
+			{ "youngling", "youth" }, { "younglings", "youths" }, { "kid", "youth" }, { "kids", "youths" },
+			{ "people", { "persons", "folk", "commoners" } },
+			{ "guys", "fellows" }, { "guard", "sentry" }, { "guards", "sentries" }, { "a guard", "a sentry" },
+			{ "my guild", "my house" }, { "the guild", "the house" }, { "guild", "house" },
+			{ "party", "company" }, { "my party", "my retinue" }, { "group", "retinue" }, { "groups", "retinues" },
+			{ "band", "company" }, { "a band", "a company" }, { "bands", "companies" }, { "team", "company" },
+
+			-- money (the Lexicon renders gold as "coin")
+			{ "gold", "coin" }, { "money", { "coin", "filthy lucre" } },
+			{ "a lot of coin", "a fortune" }, { "a lot of gold", "a fortune" }, { "a lot of money", "a fortune" }, { "lots of coin", "a fortune" },
+			{ "a bit of coin", "a pittance" }, { "a little coin", "a pittance" }, { "a little money", "a pittance" }, { "a bit of money", "a pittance" },
+			{ "gold coins", "coin" }, { "coins", "coin" },
+			{ "treasure", "riches" }, { "a treasure", "a prize" }, { "reward", "recompense" }, { "rewards", "recompense" },
+			{ "spoils", "rightful due" }, { "price", "cost" }, { "prices", "costs" },
+
+			-- places
 			{ "go home", "return to the manor" }, { "going home", "returning to the manor" },
-			{ "at home", "at the manor" },
-			{ "angry", "vexed" },
-			{ "tired", "frightfully weary" },
-			{ "afraid", "unnerved" }, { "scared", "unnerved" },
-			{ "the best", "the finest" },
-			{ "my guild", "my house" }, { "the guild", "the house" },
-			{ "party", "retinue" }, { "group", "retinue" },
-			{ "treasure", "the family silver" }, { "rich", "well-born" },
-			{ "ugly", "unfortunate" },
-			{ "food", "fare" },
-			{ "help", "assist" },
-			{ "spoils", "rightful due" },
-			{ "stupid", "tiresome" },
-			{ "boring", "tedious" },
+			{ "went home", "returned to the manor" }, { "goes home", "returns to the manor" },
+			{ "head home", "return to the manor" }, { "heading home", "returning to the manor" },
+			{ "at home", "at the manor" }, { "my home", "my estate" }, { "your home", "your estate" },
+			{ "our home", "our estate" }, { "the home", "the estate" }, { "a home", "an estate" },
+			{ "hut", "manor" }, { "a hut", "a manor" }, { "my hut", "my manor" }, { "the hut", "the manor" },
+			{ "the town", "the township" }, { "a town", "a township" }, { "in town", "in the township" },
+			{ "to town", "to the township" }, { "town", "township" },
+			{ "tavern", "alehouse" }, { "a tavern", "an alehouse" }, { "the tavern", "the alehouse" },
+			{ "a village", "a hamlet" },
+
+			-- weapons, battle, victuals
+			{ "weapon", "armament" }, { "a weapon", "an armament" }, { "weapons", "arms" }, { "sword", "blade" },
+			{ "battle", "engagement" }, { "a battle", "an engagement" }, { "battles", "engagements" },
+			{ "war", "conflict" }, { "a war", "a conflict" },
+			{ "a fight", "an affray" }, { "the fight", "the affray" }, { "this fight", "this affray" }, { "that fight", "that affray" },
+			{ "a good fight", "a tolerable affray" }, { "a great fight", "a splendid affray" }, { "a fine fight", "a tolerable affray" },
+			{ "good fight", "tolerable affray" }, { "fine fight", "tolerable affray" }, { "fights", "affrays" },
+			{ "an attack", "an assault" }, { "the attack", "the assault" }, { "this attack", "this assault" },
+			{ "a heal", "a tending" }, { "a drink", "a libation" }, { "the drink", "the libation" },
+			{ "food", "fare" }, { "a meal", "a repast" }, { "the best", "the finest" },
+
+			-- verb frames that a plain verb swap would break
+			{ "well fought", "well contested" }, { "want to", "wish to" }, { "wants to", "wishes to" }, { "wanted to", "wished to" }, { "wanting to", "wishing to" },
+			{ "wait for", "await" }, { "waiting for", "awaiting" }, { "waited for", "awaited" }, { "waits for", "awaits" },
+			{ "find out", "discover" }, { "found out", "discovered" }, { "finding out", "discovering" }, { "finds out", "discovers" },
+			{ "give up", "yield" }, { "gave up", "yielded" }, { "giving up", "yielding" }, { "gives up", "yields" },
+			{ "come back", "return" }, { "came back", "returned" }, { "coming back", "returning" }, { "comes back", "returns" },
+			{ "come with", "accompany" }, { "coming with", "accompanying" }, { "came with", "accompanied" },
+			{ "talk to", "converse with" }, { "talking to", "conversing with" }, { "talked to", "conversed with" }, { "talks to", "converses with" },
+			{ "try to", "endeavor to" }, { "tried to", "endeavored to" }, { "trying to", "endeavoring to" },
+			{ "hurry up", "make haste" }, { "in a hurry", "in some haste" },
+			{ "meet me", "attend me" }, { "meet us", "attend us" }, { "meet up", "convene" },
+			{ "meet at", "convene at" }, { "meet in", "convene in" }, { "meet here", "convene here" }, { "meet there", "convene there" },
+			{ "tell me", "inform me" }, { "told me", "informed me" },
+			{ "thanks for", { "my thanks for", "much obliged for" } }, { "thank you for", "I am obliged to you for" },
+			{ "the help", "the assistance" }, { "your help", "your assistance" }, { "my help", "my assistance" },
+			{ "some help", "some assistance" }, { "any help", "any assistance" }, { "more help", "more assistance" },
+			{ "for help", "for assistance" }, { "need help", "require assistance" }, { "needs help", "requires assistance" },
+			{ "needed help", "required assistance" }, { "no help", "no assistance" },
+			{ "take care", "mind yourself" }, { "take a break", "take some repose" },
+			{ "of course", { "naturally", "but of course" } },
+		},
+
+		guards = {
+			-- the Lexicon turns the verb "loot" into "spoils"; "I will loot" must not read "I will rightful due"
+			{ word = "spoils", to = "collect", after = { "will", "to", "can", "should", "must", "shall", "would", "could", "i", "we", "they", "you", "let", "please" } },
+			{ word = "run", to = "hasten", after = { "to", "will", "should", "must", "can", "we", "i", "they", "you", "would", "could", "let", "and" }, notBefore = { "the", "this", "that", "a", "it", "them", "out", "into" } },
+			{ word = "take", to = "claim", before = { "the", "all", "those", "these" } },
 		},
 	},
 
@@ -53,12 +195,16 @@ ns.RegisterVoiceV2({
 	syntax = {
 		{ pattern = "%f[%a]very%f[%A]", replace = "frightfully", minLevel = "heavy" },
 		{ pattern = "%f[%a]Very%f[%A]", replace = "Frightfully", minLevel = "heavy" },
-		{ pattern = "%.$", replace = ", I dare say.", minLevel = "heavy" },
+		{ pattern = "^we should not (.+)", replace = "we ought not to %1", sentenceType = "suggestive", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^we should (.+)", replace = "we ought to %1", sentenceType = "suggestive", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^you should not (.+)", replace = "you ought not to %1", sentenceType = "suggestive", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^you should (.+)", replace = "you ought to %1", sentenceType = "suggestive", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^I think (.+)", replace = "I dare say %1", sentenceType = "statement", chance = 0.4 },
 	},
 
 	pragmatics = {
-		cooldownMessages = 5,
-		cooldownSeconds = 45,
+		cooldownMessages = 15,
+		cooldownSeconds = 300,
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "Good day to you, I suppose", "Ah, you. Greetings", "One acknowledges your presence", "Well met, my good fellow" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "You are dismissed", "Farewell; one has matters of consequence", "Do run along, then", "Until we are forced to meet again" } },
@@ -98,7 +244,7 @@ ns.RegisterVoiceV2({
 			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly" }, phrases = { "One shall return shortly; do not touch anything", "A brief absence; keep the household in order", "One withdraws momentarily" } },
 			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "One moment; you shall wait", "Do be patient, commoner", "Hold, one is not finished" } },
 			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post" }, phrases = { "One steps away; carry on without me", "A brief absence; do behave", "One is indisposed a moment" } },
-			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "Adequate; do not let it go to your heads", "Satisfactory, for the help", "Tolerable work; one is nearly pleased" } },
+			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "Adequate; do not let it go to your heads", "Satisfactory, given the company", "Tolerable work; one is nearly pleased" } },
 			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "You are welcome, naturally", "It was nothing; to one of my station", "Think nothing of it" } },
 			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure" }, phrases = { "One is not informed on the matter", "No notion; such details are for servants", "One has no idea, and has no interest" } },
 			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "One concurs", "Quite right, and so say I", "Precisely my view" } },
@@ -113,9 +259,9 @@ ns.RegisterVoiceV2({
 			whatever = { mode = "replace", triggers = { "whatever", "i don't care", "i do not care" }, phrases = { "How tiresome; whatever you like", "One does not care in the least", "Do as you please; one is above it" } },
 			-- raw "please" is always pre-rewritten by the shared lexicon to "if you would".
 			please = { mode = "replace", triggers = { "please", "i beg you", "if you would" }, phrases = { "If you would be so good", "One asks it of you, as a courtesy", "If one must ask, then do oblige" } },
-			help = { mode = "replace", triggers = { "help", "help me" }, phrases = { "Assist me, at once", "One requires assistance; the help had best attend", "Someone, assist; one is not accustomed to this" } },
-			ready = { mode = "replace", triggers = { "ready", "i'm ready", "i am ready", "are we ready" }, phrases = { "One is ready; are you", "Prepared, naturally; are the help", "Ready, and not a moment late" } },
-			where = { mode = "replace", triggers = { "where are you", "where is everyone", "where are you all" }, phrases = { "Where have you got to, you wretches?", "Where is the help?", "Where is everyone? How tiresome" } },
+			help = { mode = "replace", triggers = { "help", "help me" }, phrases = { "Assist me, at once", "One requires assistance; the servants had best attend", "Someone, assist; one is not accustomed to this" } },
+			ready = { mode = "replace", triggers = { "ready", "i'm ready", "i am ready", "are we ready" }, phrases = { "One is ready; are you", "Prepared, naturally; are you", "Ready, and not a moment late" } },
+			where = { mode = "replace", triggers = { "where are you", "where is everyone", "where are you all" }, phrases = { "Where have you got to, you wretches?", "Where are the servants?", "Where is everyone? How tiresome" } },
 			follow = { mode = "replace", triggers = { "follow me" }, phrases = { "Follow me, and keep a respectful distance", "Attend me, commoners", "Follow, and do not trample the hedges" } },
 			omw = { mode = "replace", triggers = { "on my way", "on the way" }, phrases = { "One is en route; do not fret", "On my way, naturally", "One approaches, and shall be worth the wait" } },
 			-- raw "incoming" is always pre-rewritten by the shared lexicon to "they approach".
@@ -132,12 +278,18 @@ ns.RegisterVoiceV2({
 			who = { mode = "replace", triggers = { "who", "who is that", "who was that", "who are you" }, phrases = { "Who is that, pray?", "And who might you be?", "Who goes there, commoner?" } },
 			anyone = { mode = "replace", triggers = { "anyone", "anybody", "anyone there", "anybody there" }, phrases = { "Is anyone attending?", "Is there no one of use about?", "Anybody? How very tiresome" } },
 
-			questionLead = { mode = "prefix", sentenceTypes = { question = true }, phrases = { "Pray tell:", "I must ask:", "One wonders:" } },
-			questionTail = { mode = "suffix", sentenceTypes = { question = true }, phrases = { "pray?", "my good fellow?", "if one may ask?" } },
-			suggestiveLead = { mode = "prefix", sentenceTypes = { suggestive = true }, phrases = { "One proposes:", "Hear me, commoners:", "I dare say:" } },
-			imperativeTail = { mode = "suffix", sentenceTypes = { imperative = true }, phrases = { "at once!", "do hurry!", "and no dawdling!" } },
-			exclamationTail = { mode = "suffix", sentenceTypes = { exclamation = true }, phrases = { "how tiresome!", "I dare say!", "most irregular!" } },
-			opener = { mode = "prefix", sentenceTypes = { statement = true }, phrases = { "I dare say,", "One feels,", "Frankly,", "If one must say," } },
+			-- Rare, context-triggered tags only (no stock openers/closers); the pattern is tested
+			-- against the translated text.
+			fightTail = { mode = "suffix", sentenceTypes = { exclamation = true }, requiresCombatVerb = true, combatPattern = "affray", phrases = { "How tedious.", "Do try to keep it tidy.", "One trusts the carpets will survive." } },
+			fightTail2 = { mode = "suffix", sentenceTypes = { exclamation = true }, requiresCombatVerb = true, combatPattern = "brute", phrases = { "Distasteful work, but someone must.", "Do mind the silver." } },
+			moneyTail = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "pittance", phrases = { "Hardly worth the trouble.", "One has spent more on gloves." } },
+			moneyTail2 = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "coin", phrases = { "How vulgar to discuss it.", "I suppose." } },
+			waitTail = { mode = "suffix", sentenceTypes = { imperative = true }, requiresCombatVerb = true, combatPattern = "tarry", phrases = { "One is not accustomed to waiting.", "Do not dawdle." } },
 		},
 	},
-})
+}
+
+extend(voice.semantics.phrases, tankPhrases)
+extend(voice.semantics.phrases, tankProgressive)
+extend(voice.semantics.phrases, needPhrases)
+ns.RegisterVoiceV2(voice)

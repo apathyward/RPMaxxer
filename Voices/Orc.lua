@@ -33,7 +33,7 @@ ns.RegisterVoiceV2({
 		levelOrder = { "light", "heavy" },
 		levels = {
 			light = { densityCap = 0.30, randomFlavorChance = 0 },
-			heavy = { densityCap = 0.55, randomFlavorChance = 0.05 },
+			heavy = { densityCap = 0.55, randomFlavorChance = 0.03 },
 		},
 	},
 
@@ -136,7 +136,7 @@ ns.RegisterVoiceV2({
 			-- combat
 			{ root = "fight", to = "fight", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { ed = "fought" } },
 			{ root = "attack", to = "hack", regular = true }, -- "strike" converged across half the roster; orcs are blunter
-			{ root = "kill", to = { light = "cut down", heavy = "smash" }, regular = true, forms = { s = { light = "cuts down", heavy = "smashes" }, ing = { light = "cutting down", heavy = "smashing" }, ed = { light = "cut down", heavy = "smashed" } } },
+			{ root = "kill", to = { light = "slay", heavy = "crush" }, regular = true, forms = { s = { light = "slays", heavy = "crushes" }, ing = { light = "slaying", heavy = "crushing" }, ed = { light = "slew", heavy = "crushed" } } },
 			{ root = "die", to = "fall", regular = true },
 			{ root = "block", to = "block", regular = true },
 			{ root = "dodge", to = "dodge", regular = true },
@@ -174,7 +174,7 @@ ns.RegisterVoiceV2({
 			{ root = "cure", to = "mend", regular = true },
 			{ root = "bandage", to = "patch {obj} up", obj = true, regular = true, forms = { s = "patches {obj} up", ing = "patching {obj} up", ed = "patched {obj} up" } },
 			{ root = "protect", to = "guard", regular = true },
-			{ root = "rescue", to = "pull out of the fire for", regular = true, forms = { s = "pulls out of the fire for", ing = "pulling out of the fire for", ed = "pulled out of the fire for" } },
+			{ root = "rescue", to = "pull out of the fire for", obj = true, regular = true, forms = { s = "pulls out of the fire for", ing = "pulling out of the fire for", ed = "pulled out of the fire for" } },
 			{ root = "save", to = "save", regular = true },
 			{ root = "comfort", to = "steady", regular = true },
 			{ root = "calm", to = "settle", regular = true },
@@ -422,6 +422,20 @@ ns.RegisterVoiceV2({
 			{ "girl", "shaman" }, { "woman", "warrior" }, { "man", "warrior" },
 			{ "liar", "oathbreaker" }, { "traitor", "oathbreaker" }, { "thief", "sneak" }, { "coward", "weakling" },
 			{ "boss", "warchief" }, { "leader", "warchief" }, { "teammate", "clanmate" }, { "teammates", "clanmates" },
+			-- the shared Lexicon renders a raid/dungeon boss as "champion" and a tank as "shield-bearer"
+			-- before voice rules run
+			{ "champion", { light = "beast", heavy = "warlord" } }, { "champions", { light = "beasts", heavy = "warlords" } },
+			{ "shield-bearer", { light = "shield-bearer", heavy = "shield-brother" } },
+			{ "shield-bearers", { light = "shield-bearers", heavy = "shield-brothers" } },
+			{ "need help", "need aid" }, { "needs help", "needs aid" }, { "needed help", "needed aid" },
+			{ "some help", "some aid" }, { "your help", "your aid" }, { "my help", "my aid" },
+			{ "for help", "for aid" }, { "any help", "any aid" }, { "more help", "more aid" }, { "the help", "the aid" },
+			{ "thanks for the help", { light = "my thanks for the aid", heavy = "me thank you, brother" } },
+			{ "thank you for the help", { light = "my thanks for the aid", heavy = "me thank you, brother" } },
+			{ "group", "war band" }, { "party", "war band" }, { "guild", "clan" }, { "ally", "brother-in-arms" },
+			{ "allies", "brothers-in-arms" }, { "monster", "beast" }, { "monsters", "beasts" }, { "mobs", "beasts" },
+			{ "cowards", "weaklings" }, { "noob", "whelp" }, { "noobs", "whelps" }, { "victory", "glory" },
+			{ "battle", "battle" }, { "war", "war" }, { "healer", "mender" }, { "healers", "menders" },
 			{ "stranger", "outsider" }, { "tribe", "clan" },
 			{ "enemy", "foe" }, { "enemies", "foes" },
 			-- virtue and vice
@@ -512,8 +526,9 @@ ns.RegisterVoiceV2({
 			{ word = "run", to = "run", notBefore = { "the", "this", "that" } },
 			{ word = "pull", to = "pull", before = { "the", "it", "them" } },
 			{ word = "pull", to = "haul", notBefore = { "the", "it", "them" } },
-			{ word = "tank", to = "tank", before = { "it", "this", "them" } },
-			{ word = "tank", to = "hold", notBefore = { "it", "this", "them" } },
+			{ word = "tank", to = "hold the line against", before = { "it", "this", "them", "the", "that", "these", "champion", "beast", "warlord", "boss" } },
+			{ word = "tank", to = "hold the line", notBefore = { "it", "this", "them", "the", "that", "these", "champion", "beast", "warlord", "boss" } },
+			-- "help" as a noun must not get the verb swap
 			{ word = "roll", to = "need roll", after = { "i'll", "we'll", "just" } },
 			{ word = "roll", to = "roll", notAfter = { "i'll", "we'll", "just" } },
 			{ word = "drop", to = "spoils", after = { "boss", "the" } },
@@ -578,7 +593,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^maybe we should (.+)", replace = "we best %1", sentenceType = "suggestive", chance = 0.6 },
 		{ pattern = "^we should (.+)", replace = "we best %1", sentenceType = "suggestive", chance = 0.5 },
 		{ pattern = "^you should (.+)", replace = "you best %1", sentenceType = "suggestive", chance = 0.5 },
-		{ pattern = "^let's (.+)", replace = "let us %1, for the Horde", sentenceType = "suggestive", chance = 0.3 },
+		{ pattern = "^let's (.+)", replace = "let us %1, for the Horde", sentenceType = "suggestive", chance = 0.08 },
 		{ pattern = "^please (.+)", replace = "%1", sentenceType = "imperative", chance = 0.5 },
 		{ pattern = "^can you please (.+)%?$", replace = "can you %1?", sentenceType = "question" },
 		{ pattern = "^go (.+)!$", replace = "move, %1!", sentenceType = "imperative", minLevel = "heavy", chance = 0.5 },
@@ -643,8 +658,8 @@ ns.RegisterVoiceV2({
 	-- PRAGMATICS -- whole-remark replies and cooldown-gated flavor lines.
 	-- ===================================================================
 	pragmatics = {
-		cooldownMessages = 6,
-		cooldownSeconds = 60,
+		cooldownMessages = 15,
+		cooldownSeconds = 300,
 		intents = {
 			greeting = {
 				mode = "replace",
@@ -669,7 +684,7 @@ ns.RegisterVoiceV2({
 			thanks = {
 				mode = "replace",
 				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm", "many thanks" },
-				phrases = { "Aka'magosh" },
+				phrases = { "Aka'magosh", "My thanks, brother", "You have my gratitude, warrior", "Well done, brother" },
 			},
 			apology = {
 				mode = "replace",
@@ -748,25 +763,14 @@ ns.RegisterVoiceV2({
 				triggers = { "how are you", "how's it going", "hows it going", "whats up", "what's up", "sup", "how fare you" },
 				phrases = { "How fares the war band", "Still standing", "Strong as ever", "Ready for battle", "Unbroken" },
 			},
-			flavorOpener = {
-				mode = "prefix",
-				sentenceTypes = { statement = true },
-				phrases = { "Tch, ", "Hmph, ", "Bah, " },
-			},
-			questionLead = {
-				mode = "prefix",
-				sentenceTypes = { question = true },
-				phrases = { "Speak plainly, ", "Tell me, ", "Answer true, " },
-			},
+			-- Battle cry, only on exclamations that mention a fight (no stock openers or leads:
+			-- the voice comes from word choice, see docs/VOICE_THEMES.md rule 1).
 			exclaimTail = {
 				mode = "suffix",
 				sentenceTypes = { exclamation = true },
-				phrases = { "Lok'tar ogar!", "For the Horde!" },
-			},
-			suggestiveLead = {
-				mode = "prefix",
-				sentenceTypes = { suggestive = true },
-				phrases = { "I say:", "The war band says:", "To battle:" },
+				requiresCombatVerb = true,
+				combatPattern = "fight",
+				phrases = { "Lok'tar ogar!", "For the Horde!", "Blood and thunder!", "Victory or death!", "Strength and honor!" },
 			},
 		},
 	},

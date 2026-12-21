@@ -7,56 +7,55 @@ local E = ns.Loom
 -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
-  _tails = { ", spirit-kin", ", *ears flat*" },
-  yes = { "*huffs* yes", "yes, the spirits agree", "*nods* yes" },
-  no = { "*growls low* no", "no, the spirits say no" },
-  ok = { "*huffs* fine", "very well, the spirits allow" },
-  nice = { "*tail wags* good", "the spirits are pleased", "*howls softly* good" },
-  laugh = { "*huffs amused*", "*wolfish grin*", "*yips*" },
-  careful = { "*ears prick* careful", "watch out, the spirits whisper danger", "careful, pack" },
-  behind = { "*snarls* behind you" },
-  heal = { "*whimpers* heal me", "the spirits wane, heal me", "*limps* heal" },
-  mana = { "my spirit runs thin", "*pants* no mana" },
-  back = { "*pads back* here", "the wolf returns" },
-  brb = { "*fades* back soon", "back soon, pack" },
-  afk = { "*lies down* away a moment", "the wolf rests a moment" },
-  wp = { "*howls* well done", "good hunt, pack", "the spirits honor that" },
-  yw = { "*huffs* welcome", "the pack provides" },
-  idk = { "*tilts head*", "the spirits have not shown me" },
-  agree = { "*nods* same", "the pack agrees", "*huffs* agreed" },
-  maybe = { "perhaps, the winds shift", "maybe, *sniffs*" },
-  ofcourse = { "of course, pack", "*huffs* of course" },
-  noway = { "*growls* no way", "never, the spirits forbid" },
-  really = { "*ears perk* really?", "truly?" },
-  wow = { "*howls*", "by the spirits" },
-  damn = { "*snarls*", "*growls*", "spirits curse it" },
-  ohno = { "*whines* oh no", "the spirits warn, oh no" },
-  stop = { "*growls* stop", "hold, pack" },
-  go = { "*lopes ahead* let's go", "run with me", "*howls* come on" },
-  attack = { "*lunges*", "*snarls* attack", "fangs out, pack" },
-  run = { "*bolts* run", "scatter, pack", "flee, quickly" },
-  whatever = { "*huffs* whatever", "the winds do not care" },
+  yes = { "yes, the spirits agree", "aye, packmate", "yes, the ancestors nod" },
+  no = { "no, the spirits say no", "nay, packmate", "no, the wind says no" },
+  ok = { "very well, the spirits allow", "the spirits agree", "so it shall be" },
+  nice = { "the spirits are pleased", "paw-sitively good", "a fine hunt" },
+  laugh = { "ha, wolfish", "hah, the spirits chuckle", "ha, a wolf's grin" },
+  careful = { "careful, the spirits whisper danger", "careful, pack", "mind the hunt" },
+  behind = { "they stalk behind you", "prey behind you" },
+  heal = { "the spirits wane, heal me", "mend me, shaman-kin", "heal me, my spirit thins" },
+  mana = { "my spirit runs thin", "no spirit left in me" },
+  back = { "the wolf returns", "back from the spirit-walk" },
+  brb = { "back soon, pack", "the wolf steps into the mist" },
+  afk = { "the wolf rests a moment", "away, the wolf sleeps beneath the moon" },
+  wp = { "good hunt, pack", "the spirits honor that", "well hunted" },
+  yw = { "the pack provides", "the spirits share it freely" },
+  idk = { "the spirits have not shown me", "the ancestors have not whispered it" },
+  agree = { "the pack agrees", "same, the spirits agree", "agreed, packmate" },
+  maybe = { "perhaps, the winds shift", "maybe, the spirits are silent" },
+  ofcourse = { "of course, pack", "of course, the spirits know it" },
+  noway = { "never, the spirits forbid", "no way, not even the ancestors would" },
+  really = { "truly?", "really, packmate?" },
+  wow = { "by the spirits", "the ancestors stir" },
+  damn = { "spirits curse it", "ghost-bitten luck", "cursed moon" },
+  ohno = { "the spirits warn, oh no", "oh no, the wind turns" },
+  stop = { "hold, pack", "stop, the spirits say stop" },
+  go = { "let's spirit-walk", "run with me", "come, the moon rises" },
+  attack = { "fangs out, pack", "hunt them down", "pounce" },
+  run = { "scatter, pack", "flee, quickly", "run before they catch the scent" },
+  whatever = { "the winds do not care", "whatever, the moon will rise anyway" },
   friend = { "friend", "packmate", "brother", "sister" },
   friends = { "friends", "the pack" },
-  please = { "*whines* please", "please, pack" },
-  wait = { "*sits* wait", "hold, pack", "*waits* one moment" },
-  help = { "*howls* help", "help, pack" },
-  ready = { "*crouches* ready", "the wolf is ready", "ready, pack" },
-  where = { "*sniffs* where are you?", "where is the pack?" },
-  follow = { "*lopes off* follow", "run with me, pack" },
-  omw = { "*padding over*", "the wolf comes" },
-  inc = { "*snarls* incoming", "the spirits warn, incoming" },
-  sorry = { "*ears droop* sorry", "*whines* sorry" },
-  wb = { "*tail wags* welcome back", "the pack is whole again" },
-  welcome = { "*huffs* welcome", "welcome to the pack" },
+  please = { "please, pack", "if the spirits allow" },
+  wait = { "hold, pack", "wait, the wolf lingers", "one moment, the wind is slow" },
+  help = { "help, pack", "the pack is needed", "lend me a paw" },
+  ready = { "the wolf is ready", "ready, pack", "ready, the moon is high" },
+  where = { "where is the pack?", "where do you roam?" },
+  follow = { "run with me, pack", "follow my scent" },
+  omw = { "the wolf comes", "spirit-walking to you now" },
+  inc = { "the spirits warn, incoming", "the pack's prey approaches" },
+  sorry = { "my apologies, packmate", "forgive me, the spirits are watching" },
+  wb = { "welcome back", "the pack is whole again" },
+  welcome = { "welcome to the pack", "welcome, spirit-kin" },
   goodluck = { "good hunting", "spirits run with you" },
-  gtg = { "*fades* must go", "the wolf must run" },
-  fight = { "*snarls* fight", "fangs out" },
-  why = { "why?", "*whines* why?", "why, pack-mate?" },
-  what = { "what?", "*ears up* what?", "what happen?" },
+  gtg = { "the wolf must run", "the moon calls me away" },
+  fight = { "fangs out", "the hunt begins" },
+  why = { "why?", "why, pack-mate?", "why do the spirits ask it?" },
+  what = { "what?", "what do you say, packmate?" },
   howlong = { "how long?", "how long must the wolf wait?" },
-  who = { "who dat?", "*sniffs the wind* who?" },
-  anyone = { "anyone there?", "*howls* anyone?" },
+  who = { "who goes there?", "who is on the wind?" },
+  anyone = { "anyone there?", "does anyone hear the pack?" },
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
@@ -72,11 +71,6 @@ local rules = E.Everyday(everyday, {
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
   { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
-  { "hello", { "the spirits greet you", "well met, spirit-kin" } },
-  { "hello there", { "the spirits greet you", "well met, spirit-kin" } },
-  { "hi", "hoy" }, { "hey", "hoy" }, { "greetings", "the spirits greet you" },
-  { "goodbye", "run with the ancestors" }, { "farewell", "until the spirits call again" },
-  { "bye", "run with the ancestors" },
   { "how are you", { "the spirit runs strong in me", "the wind carries me well", "steady as the wind", "the ancestors keep me well", "strong, and you" } },
   { "how are you today", { "the spirit runs strong today", "the wind carries me well today", "steady as the wind today", "the ancestors keep me well today", "strong today, and you" } },
   { "how are you doing", { "the spirit runs strong in me", "the wind carries me well", "steady as the wind", "the ancestors keep me well", "strong, and you" } },
@@ -89,38 +83,44 @@ local rules = E.Everyday(everyday, {
   { "yes", "aye" }, { "aye", "aye" }, { "ok", "the spirits agree" }, { "okay", "the spirits agree" },
   { "very well", "the spirits agree" }, { "alright", "the spirits agree" }, { "all right", "the spirits agree" },
   { "sure", "aye" }, { "indeed", "aye" }, { "no", "nay" }, { "no problem", "no trouble on the wind" },
-  { "thank you", "my spirit thanks you" }, { "thanks", "my spirit thanks you" },
+  { "thank you", { "my spirit thanks you", "the ancestors thank you", "I am grateful, packmate", "you have my gratitude" } },
+  { "thanks", { "my spirit thanks you", "the pack is grateful", "the ancestors thank you", "I am grateful" } },
   { "sorry", "my apologies" }, { "my apologies", "my apologies" },
-  { "good luck", "may the wind guide you" }, { "see you later", "until our paths cross the wind again" },
+  { "good luck", { "may the wind guide you", "good hunting" } },
   { "wow", "the spirits stir" }, { "ha", "hah" }, { "ha ha", "hah" }, { "heh", "hah" },
   -- the world, spirit-touched
   { "friend", "packmate" }, { "friends", "packmates" }, { "enemy", "prey" }, { "enemies", "prey" },
-  { "everyone", "the whole pack" }, { "people", "pack" }, { "guys", "pack" }, { "group", "pack" },
-  { "home", "the spirit plains" }, { "house", "the spirit plains" }, { "fast", "swift as the wind" },
-  { "quickly", "swift as the wind" }, { "run", "race the wind" }, { "walk", "pace the wind" },
-  { "fight", "howl for battle" }, { "kill", "prey upon" }, { "angry", "snarling" }, { "mad", "snarling" },
-  { "happy", "howling with joy" }, { "tired", "spirit-worn" }, { "weary", "spirit-worn" },
+  { "everyone", "the whole pack" }, { "people", "pack" }, { "guys", "pack" }, { "party", "pack" }, { "team", "pack" }, { "raid", "great pack" },
+  { "leader", "alpha" }, { "champion", "alpha" }, { "champions", "alphas" }, { "band", "pack" },
+  { "home", "the den" }, { "go home", "return to the den" }, { "going home", "returning to the den" }, { "house", "den" }, { "town", "den-town" }, { "city", "great den" },
+  { "inn", "howling den" }, { "tavern", "howling den" },
+  { "weapon", "fang" }, { "weapons", "fangs" }, { "sword", "fang of steel" }, { "battle", "hunt" }, { "battles", "hunts" },
+  { "food", "meat" }, { "dinner", "a feast of meat" },
+  { "boss", "alpha" }, { "bosses", "alphas" }, { "dungeon", "dark den" }, { "quest", "hunt" },
+  { "fast", "swift as the wind" }, { "quickly", "swift as the wind" },
+  { "angry", "snarling" }, { "mad", "snarling" }, { "happy", "howling with joy" },
+  { "tired", "spirit-worn" }, { "weary", "spirit-worn" },
   { "gold", "trinkets" }, { "coin", "trinkets" }, { "money", "trinkets" },
   { "hurry", "run with the wind" }, { "afraid", "spirit-shaken" }, { "scared", "spirit-shaken" },
-  { "danger", "peril" }, { "totem", "spirit anchor" },
-  -- Lexicon pre-renames restored (farm/loot/tank/horse/house arrive renamed; angry as wrathful)
-  { "wrathful", "snarling" }, { "an wrathful", "snarling" }, { "my hut", "my spirit plains" }, { "my home", "my spirit plains" }, { "my house", "my spirit plains" },
-  { "hut", "the spirit plains" }, { "steed", "horse" }, { "spoils", "loot" }, { "shield-bearer the", "tank the" }, { "shield-bearer", "tank" },
+  { "spooky", "ghostly" }, { "creepy", "ghostly" }, { "dark", "moonless" }, { "danger", "peril" }, { "totem", "spirit anchor" },
+  { "positive", "paw-sitive" }, { "definitely", "paw-sitively" }, { "absolutely", "paw-sitively" },
+  { "by myself", "as a lone wolf" }, { "on my own", "as a lone wolf" },
+  { "at night", "by moonlight" }, { "tonight", "this moonlit night" },
+  { "you are wrong", "you bark up the wrong tree" }, { "liar", "one who cries wolf" },
+  { "i heard", "the spirits whisper" }, { "i hear", "the spirits whisper" }, { "rumor", "whisper of the spirits" }, { "rumors", "whispers of the spirits" },
+  { "teamwork", "pack mentality" }, { "ancestor", "ancestor spirit" },
+  { "let us eat", "let us wolf down some meat" }, { "let's eat", "let's wolf down some meat" },
+  { "call forth", "howl forth" },
+  -- Lexicon pre-renames restored (loot/tank/horse/house/gold arrive renamed)
+  { "wrathful", "snarling" }, { "an wrathful", "snarling" }, { "my hut", "my den" },
+  { "hut", "den" }, { "steed", "horse" }, { "spoils", "bounty" }, { "shield-bearer", "guard" }, { "tank", "guard" },
 })
 
-local closers = {
-  ["!"] = { "*howls*", "Awooo!", "*bares teeth to the wind*" },
-  ["?"] = {},
-  ["."] = { "The wind sighs.", "*ghostly howl*", "The spirits stir." },
-}
-local questionLeads = { "*ears perk to the wind*", "*tilts head*" }
-local openers = { "The wind whispers.", "The spirits stir.", "The ancestors listen." }
-
--- Spirit-touched: questions put to the wind, exclamations a howl, suggestions guided by the pack.
+-- Rare, context-triggered howl: only on heavy-trance exclamations, with a long gap between uses.
+local howls = { "The spirits howl!", "Awooo!", "The moon hears us!" }
+local sinceHowl = 99
 local sentenceStyles = {
-  question = { lead = { "The spirits ask:", "Tell me, packmate," }, chance = 0.2 },
-  exclamation = { tail = { "The spirits howl!" }, chance = 0.15 },
-  suggestive = { lead = { "I say we", "Let the pack: we should" }, chance = 0.2 },
+  exclamation = { tail = howls, chance = 0.04 },
 }
 
 local genderSwaps = {
@@ -141,31 +141,44 @@ ns.RegisterVoiceV2({
 
   morphology = {},
 
-  semantics = { phrases = rules },
+  semantics = {
+    phrases = rules,
+    verbs = {
+      { root = "travel", to = "spirit-walk", regular = true },
+      { root = "walk", to = "pad", regular = true },
+      { root = "kill", to = "hunt down", obj = true, regular = true, forms = { s = "hunts down", ing = "hunting down", ed = "hunted down" } },
+      { root = "fight", to = "hunt", regular = true },
+      { root = "attack", to = "pounce on", obj = true, regular = true, forms = { s = "pounces on", ing = "pouncing on", ed = "pounced on" } },
+      { root = "find", to = "track", regular = true, sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { ed = "tracked" } },
+      { root = "search", to = "sniff out", obj = true, regular = true, forms = { s = "sniffs out", ing = "sniffing out", ed = "sniffed out" } },
+      { root = "shout", to = "howl", regular = true },
+      { root = "yell", to = "howl", regular = true },
+      { root = "scream", to = "howl", regular = true },
+      { root = "help", to = "aid", regular = true },
+      { root = "heal", to = "mend", regular = true },
+      { root = "bring", to = "fetch", regular = true, sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { ed = "fetched" } },
+      { root = "give", to = "grant", regular = true, sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { ed = "granted" } },
+      { root = "take", to = "claim", regular = true, sourceForms = { s = "takes", ing = "taking", ed = "took" }, forms = { ed = "claimed" } },
+      { root = "wait", to = "linger", regular = true },
+    },
+  },
 
   hooks = {
   postTranslate = function(text, level, ctx)
-    local kind = E.SentenceType(text)
     local s = text
     local isThick = level == "heavy"
     -- the spirit trance drags: commas become a trailing pause on deeper trance (thick)
     if isThick and ctx.extras then
       s = s:gsub(",%s", function() return math.random() < 0.3 and "... " or ", " end)
     end
-    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-    s = E.Tidy(s)
-    if ctx.extras and isThick and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
-    if ctx.extras and math.random() < (isThick and 0.3 or 0.15) then
-      local mark = s:match("([%.!%?])[\"']?$") or "."
-      if mark == "?" then
-        -- a trailing action would bury the question mark, so it leads instead
-        s = E.Pick(questionLeads) .. " " .. s
-      else
-        if not E.EndsWithMark(s) then s = s .. "." end
-        s = s .. " " .. E.Pick(closers[mark])
-      end
+    sinceHowl = sinceHowl + 1
+    if ctx.extras and isThick and sinceHowl > 8 then
+      local kind = E.SentenceType(s)
+      local styled = E.ApplySentenceStyle(s, kind, sentenceStyles)
+      if styled ~= s then sinceHowl = 0 end
+      s = styled
     end
-    return s
+    return E.Tidy(s)
   end,
   addressForTarget = genderSwaps,
   },
