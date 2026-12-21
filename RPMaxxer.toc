@@ -50,6 +50,8 @@ Voices\Chaotic.lua
 Voices\Paranoid.lua
 Voices\Warm.lua
 Voices\Cold.lua
+Voices\Gangster.lua
+Voices\Corporate.lua
 Data\Settings.lua
 Data\Feedback.lua
 Data\CustomWords.lua

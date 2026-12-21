@@ -15,6 +15,9 @@ races' full-vocabulary audits complete.
 
 **Not yet migrated** (V1 style): Cold (in progress).
 
+**New personalities built** (V2, wired in `.toc`): Gangster, Corporate. Still to build: Noble, Prophet,
+Veteran, Actor, Detached Scholar.
+
 **Order of remaining work:** the remaining 8 V1 personalities -> the 7 new personalities
 (`docs/PERSONALITIES.md`) -> probe-quality pass + full re-verification -> backlog below.
 
