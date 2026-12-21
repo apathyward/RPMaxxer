@@ -11,7 +11,7 @@ local _, ns = ...
 --
 -- `meta.kind == "personality"` makes Loom/Pipeline.lua also derive `.everyday` and `.overlay`
 -- straight from the `pragmatics.intents` table below.
-ns.RegisterVoiceV2({
+local def = {
 	meta = {
 		id = "corporate",
 		label = "Corporate",
@@ -36,8 +36,20 @@ ns.RegisterVoiceV2({
 			-- movement
 			{ root = "go", to = "proceed", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "proceeds", ing = "proceeding", ed = "proceeded" } },
 			{ root = "flee", to = "withdraw", sourceForms = { s = "flees", ing = "fleeing", ed = "fled" }, forms = { s = "withdraws", ing = "withdrawing", ed = "withdrew" } },
-			{ root = "wait", to = "hold", regular = true, forms = { s = "holds", ing = "holding", ed = "held" } },
+			{ root = "wait", to = "pause", regular = true, forms = { s = "pauses", ing = "pausing", ed = "paused" } },
 			{ root = "return", to = "revert", regular = true, forms = { s = "reverts", ing = "reverting", ed = "reverted" } },
+			{ root = "come", to = "report", sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = "reports", ing = "reporting", ed = "reported" } },
+			{ root = "stay", to = "remain", regular = true, forms = { s = "remains", ing = "remaining", ed = "remained" } },
+			{ root = "escape", to = "exit", regular = true, forms = { s = "exits", ing = "exiting", ed = "exited" } },
+			{ root = "follow", to = "align with", obj = true, regular = true, forms = { s = "aligns with", ing = "aligning with", ed = "aligned with" } },
+			{ root = "join", to = "partner with", obj = true, regular = true, forms = { s = "partners with", ing = "partnering with", ed = "partnered with" } },
+			{ root = "send", to = "dispatch", sourceForms = { s = "sends", ing = "sending", ed = "sent" }, forms = { s = "dispatches", ing = "dispatching", ed = "dispatched" } },
+			{ root = "carry", to = "shoulder", sourceForms = { s = "carries", ing = "carrying", ed = "carried" }, forms = { s = "shoulders", ing = "shouldering", ed = "shouldered" } },
+			{ root = "say", to = "state", sourceForms = { s = "says", ing = "saying", ed = "said" }, forms = { s = "states", ing = "stating", ed = "stated" } },
+			{ root = "tell", to = "inform", sourceForms = { s = "tells", ing = "telling", ed = "told" }, forms = { s = "informs", ing = "informing", ed = "informed" } },
+			{ root = "see", to = "observe", sourceForms = { s = "sees", ing = "seeing", ed = "seed" }, forms = { s = "observes", ing = "observing", ed = "observed" } },
+			{ root = "think", to = "assess", sourceForms = { s = "thinks", ing = "thinking", ed = "thinked" }, forms = { s = "assesses", ing = "assessing", ed = "assessed" } },
+			{ root = "lose", to = "forfeit", sourceForms = { s = "loses", ing = "losing", ed = "losed" }, forms = { s = "forfeits", ing = "forfeiting", ed = "forfeited" } },
 
 			-- combat
 			{ root = "kill", to = { light = "neutralize", heavy = "eliminate" }, regular = true, forms = { s = { light = "neutralizes", heavy = "eliminates" }, ing = { light = "neutralizing", heavy = "eliminating" }, ed = { light = "neutralized", heavy = "eliminated" } } },
@@ -64,7 +76,7 @@ ns.RegisterVoiceV2({
 			-- wants and trade
 			{ root = "need", to = "require", regular = true },
 			{ root = "want", to = "desire", regular = true, forms = { s = "desires", ing = "desiring", ed = "desired" } },
-			{ root = "use", to = "leverage", regular = true, forms = { s = "leverages", ing = "leveraging", ed = "leveraged" } },
+			{ root = "use", to = "leverage", sourceForms = { s = "uses", ing = "using", ed = "useded" }, forms = { s = "leverages", ing = "leveraging", ed = "leveraged" } }, -- "used" lives in guards so "used to" survives
 			{ root = "try", to = "attempt", sourceForms = { s = "tries", ing = "trying", ed = "tried" }, forms = { s = "attempts", ing = "attempting", ed = "attempted" } },
 			{ root = "start", to = "initiate", regular = true, forms = { s = "initiates", ing = "initiating", ed = "initiated" } },
 			{ root = "begin", to = "commence", sourceForms = { s = "begins", ing = "beginning", ed = "began" }, forms = { s = "commences", ing = "commencing", ed = "commenced" } },
@@ -87,6 +99,12 @@ ns.RegisterVoiceV2({
 			rich = "well-capitalized", poor = "under-budgeted", lucky = "fortunate", stupid = "ill-advised",
 			fast = "expedited", quick = "expedited", slow = "delayed", scared = "apprehensive",
 			quickly = "expeditiously",
+			big = "substantial", large = "sizable", huge = "significant", small = "modest", tiny = "minimal",
+			afraid = "apprehensive", new = "net-new", worse = "more suboptimal", worst = "most suboptimal",
+			stronger = "more robust", weaker = "less resourced", alive = "operational", perfect = "optimal",
+			terrible = "subpar", awful = "substandard", horrible = "substandard", boring = "low-engagement",
+			crazy = "unprecedented", impossible = "infeasible", annoying = "high-friction", empty = "depleted",
+			late = "behind schedule", lazy = "low-output",
 		},
 
 		phrases = {
@@ -165,6 +183,73 @@ ns.RegisterVoiceV2({
 			{ "from now on", "going forward" }, { "for now", "for the time being" }, { "not now", "not at this time" },
 			{ "for example", "for instance" }, { "a lot of", "a significant volume of" }, { "a lot", "a great deal" },
 			{ "also", "additionally" },
+
+			-- more people and places
+			{ "warband", "organization" }, { "warbands", "organizations" }, { "a warband", "an organization" },
+			{ "companion", "direct report" }, { "companions", "direct reports" }, { "a companion", "a direct report" },
+			{ "steed", "company vehicle" }, { "steeds", "company vehicles" }, { "a steed", "a company vehicle" },
+			{ "mount", "company vehicle" }, { "mounts", "company vehicles" }, { "a mount", "a company vehicle" },
+			{ "youngling", "junior associate" }, { "younglings", "junior associates" }, { "a youngling", "a junior associate" },
+			{ "kid", "junior associate" }, { "kids", "junior associates" }, { "a kid", "a junior associate" },
+			{ "the man", "the individual" }, { "a man", "an individual" }, { "that man", "that individual" }, { "this man", "this individual" },
+			{ "old man", "senior individual" }, { "young man", "junior individual" }, { "men", "individuals" },
+			{ "woman", "individual" }, { "women", "individuals" }, { "a woman", "an individual" },
+			{ "player", "participant" }, { "players", "participants" }, { "a player", "a participant" },
+			{ "king", "CEO" }, { "kings", "CEOs" }, { "the king", "the CEO" }, { "queen", "CEO" }, { "the queen", "the CEO" },
+			{ "road", "thoroughfare" }, { "roads", "thoroughfares" }, { "the road ahead", "the path forward" }, { "on the road", "in transit" },
+			{ "a drink", "a refreshment" }, { "armor", "protective equipment" }, { "my armor", "my protective equipment" }, { "your armor", "your protective equipment" },
+			{ "gear", "equipment" }, { "old gear", "legacy equipment" },
+			{ "tonight", "this evening" }, { "at night", "after hours" }, { "last night", "yesterday evening" },
+			{ "all night", "around the clock" }, { "all day", "around the clock" }, { "every day", "on a daily basis" }, { "each day", "on a daily basis" },
+			{ "one day", "at some point" }, { "next day", "following business day" }, { "the next day", "the following business day" },
+			{ "a win", "a quick win" }, { "a trade", "a transaction" }, { "a deal", "an agreement" }, { "a heal", "a recovery action" },
+			{ "the heal", "the recovery action" }, { "my heals", "my recovery actions" }, { "your heals", "your recovery actions" },
+			{ "the attack", "the offensive" }, { "an attack", "an offensive" }, { "the start", "the kickoff" }, { "at the start", "at kickoff" }, { "a start", "a kickoff" },
+
+			-- verbs that need a particle or object to read naturally
+			{ "come back", "circle back" }, { "came back", "circled back" }, { "coming back", "circling back" }, { "comes back", "circles back" },
+			{ "get back", "circle back" }, { "got back", "circled back" }, { "getting back", "circling back" }, { "gets back", "circles back" },
+			{ "go back", "circle back" }, { "went back", "circled back" }, { "going back", "circling back" }, { "goes back", "circles back" },
+			{ "come on", "let us proceed" }, { "come up with", "develop" }, { "came up with", "developed" }, { "coming up with", "developing" },
+			{ "come from", "originate from" }, { "came from", "originated from" }, { "comes from", "originates from" }, { "coming from", "originating from" },
+			{ "go away", "disengage" }, { "wait up", "pause" }, { "fall back", "reposition" }, { "falling back", "repositioning" },
+			{ "run out of", "exhaust the supply of" }, { "ran out of", "exhausted the supply of" }, { "running out of", "exhausting the supply of" }, { "runs out of", "exhausts the supply of" },
+			{ "hurry up", "accelerate the timeline" }, { "hurried", "expedited" }, { "hurrying", "expediting" }, { "hurries", "expedites" }, { "in a hurry", "on a tight timeline" },
+			{ "make sure", "ensure" }, { "made sure", "ensured" }, { "making sure", "ensuring" }, { "makes sure", "ensures" },
+			{ "make money", "generate revenue" }, { "make coin", "generate revenue" }, { "made money", "generated revenue" }, { "made coin", "generated revenue" },
+			{ "make a deal", "close a deal" }, { "made a deal", "closed a deal" },
+			{ "think about", "evaluate" }, { "thinking about", "evaluating" }, { "thought about", "evaluated" }, { "thinks about", "evaluates" }, { "think so", "believe so" },
+			{ "an easy", "a low-effort" }, { "an important", "a mission-critical" }, { "an empty", "a depleted" },
+			{ "an annoying", "a high-friction" }, { "an awful", "a substandard" }, { "an horrible", "a substandard" },
+			{ "let me know", "keep me posted" }, { "let us know", "keep us posted" }, { "see if", "verify whether" }, { "see whether", "verify whether" },
+			{ "tell the truth", "be transparent" }, { "told the truth", "was transparent" },
+			{ "ask about", "follow up on" }, { "asked about", "followed up on" }, { "asking about", "following up on" },
+			{ "bring me", "provide me with" }, { "brought me", "provided me with" }, { "bring us", "provide us with" }, { "brought us", "provided us with" },
+			{ "leave the", "vacate the" }, { "left the", "vacated the" }, { "leaving the", "vacating the" }, { "leaves the", "vacates the" },
+			{ "leave it", "table it" }, { "leave them", "deprioritize them" }, { "leave him", "deprioritize him" }, { "leave her", "deprioritize her" },
+			{ "stay here", "remain on site" }, { "join in", "participate" },
+			{ "take me", "transport me" }, { "take us", "transport us" },
+			{ "take care of", "handle" }, { "took care of", "handled" }, { "taking care of", "handling" }, { "takes care of", "handles" },
+			{ "take out", "neutralize" }, { "took out", "neutralized" }, { "taking out", "neutralizing" }, { "takes out", "neutralizes" },
+			{ "take over", "assume ownership of" }, { "took over", "assumed ownership of" }, { "taking over", "assuming ownership of" },
+			{ "take a look", "conduct a review" }, { "took a look", "conducted a review" },
+			{ "take damage", "sustain damage" }, { "took damage", "sustained damage" }, { "taking damage", "sustaining damage" }, { "takes damage", "sustains damage" },
+			{ "look at", "review" }, { "looked at", "reviewed" }, { "looking at", "reviewing" }, { "looks at", "reviews" },
+			{ "look for", "seek" }, { "looked for", "sought" }, { "looking for", "seeking" }, { "looks for", "seeks" },
+			{ "looks like", "appears to be" }, { "look like", "appear to be" }, { "looked like", "appeared to be" },
+			{ "call out", "flag" }, { "called out", "flagged" }, { "calling out", "flagging" }, { "call off", "cancel" }, { "called off", "canceled" },
+			{ "call for help", "escalate for support" }, { "called for help", "escalated for support" }, { "call for", "request" }, { "called for", "requested" },
+			{ "talk to", "connect with" }, { "talked to", "connected with" }, { "talking to", "connecting with" }, { "talks to", "connects with" },
+			{ "talk with", "connect with" }, { "talk about", "discuss" }, { "talked about", "discussed" }, { "talking about", "discussing" }, { "talks about", "discusses" },
+			{ "meet the", "connect with the" }, { "met with", "synced with" }, { "meet with", "sync with" },
+			{ "pay for", "fund" }, { "paid for", "funded" }, { "paying for", "funding" }, { "pay me", "remunerate me" }, { "paid me", "remunerated me" },
+			{ "go to sleep", "go offline" }, { "going to sleep", "going offline" }, { "went to sleep", "went offline" }, { "need sleep", "require downtime" },
+			{ "some sleep", "some downtime" }, { "more sleep", "more downtime" }, { "sleep", "recharge" }, { "slept", "recharged" },
+			{ "mount up", "mobilize" },
+
+			-- smalltalk words used mid-sentence
+			{ "maybe", "potentially" }, { "perhaps", "potentially" }, { "tbh", "to be candid" }, { "imo", "in my assessment" },
+			{ "by the ancestors", "remarkably" },
 		},
 
 		guards = {
@@ -186,6 +271,42 @@ ns.RegisterVoiceV2({
 			{ word = "brought", to = "delivered", notBefore = { "me", "us", "him", "her", "them", "you", "along", "back", "up", "down", "it" } },
 			{ word = "fight", to = "engagement", after = { "a", "the", "that", "this", "good", "great", "big", "hard", "epic", "fine", "solid", "strong", "excellent" } },
 			{ word = "drink", to = "refreshment", after = { "a", "the", "that", "this", "one", "another" } },
+
+			-- words that are also nouns/adjectives, so they only swap next to a verb-like neighbour
+			{ word = "used", to = "leveraged", notBefore = { "to" } },
+			{ word = "get", to = "obtain", before = { "the", "some", "more", "all", "those", "these", "my", "your", "their", "our" } },
+			{ word = "got", to = "obtained", before = { "the", "some", "more", "all", "those", "these", "my", "your", "their", "our" } },
+			{ word = "gets", to = "obtains", before = { "the", "some", "more", "all", "those", "these", "my", "your", "their", "our" } },
+			{ word = "saw", to = "observed", after = { "i", "we", "you", "he", "she", "they", "who" } },
+			{ word = "thought", to = "assessed", after = { "i", "we", "you", "he", "she", "they" }, notBefore = { "about" } },
+			{ word = "lost", to = "forfeited", before = { "the", "a", "my", "our", "your", "his", "her", "their", "all", "this", "that", "it", "them", "him", "another", "every" } },
+			{ word = "win", to = "secure", after = { "to", "will", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "may", "might", "gonna" } },
+			{ word = "won", to = "secured", after = { "i", "we", "you", "they", "he", "she", "have", "has", "had", "who", "already" } },
+			{ word = "winning", to = "securing", after = { "are", "is", "was", "were", "keep", "keeps", "be", "been", "am" } },
+			{ word = "trade", to = "exchange", after = { "to", "will", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "gonna" } },
+			{ word = "traded", to = "exchanged", after = { "i", "we", "you", "they", "he", "she", "have", "has", "had" } },
+			{ word = "trading", to = "exchanging", after = { "are", "is", "was", "were", "be", "been", "am", "keep" } },
+			{ word = "cast", to = "deploy", before = { "a", "an", "the", "my", "your", "this", "that", "some", "it", "them", "heals", "spells" } },
+			{ word = "casts", to = "deploys", before = { "a", "an", "the", "my", "your", "this", "that", "some", "it", "them" } },
+			{ word = "casting", to = "deploying", before = { "a", "an", "the", "my", "your", "this", "that", "some", "it", "them" } },
+			{ word = "stop", to = "halt", before = { "the", "it", "that", "this", "them", "him", "her", "me", "us", "you", "all", "casting", "attacking", "running", "and", "now", "here", "doing", "talking" } },
+			{ word = "stopped", to = "halted", before = { "the", "it", "that", "this", "them", "him", "her", "me", "us", "you", "all", "casting", "attacking", "running", "and", "because", "when" } },
+			{ word = "stopping", to = "halting", before = { "the", "it", "that", "this", "them", "him", "her", "me", "us", "you", "all" } },
+			{ word = "watch", to = "monitor", before = { "the", "this", "that", "my", "your", "him", "her", "them", "us", "me", "it", "for", "how" } },
+			{ word = "watches", to = "monitors", before = { "the", "this", "that", "my", "your", "him", "her", "them", "us", "me", "it" } },
+			{ word = "watched", to = "monitored", before = { "the", "this", "that", "my", "your", "him", "her", "them", "us", "me", "it" } },
+			{ word = "watching", to = "monitoring", before = { "the", "this", "that", "my", "your", "him", "her", "them", "us", "me", "it", "for" } },
+			{ word = "call", to = "contact", before = { "me", "us", "him", "her", "them", "you", "my", "your", "our", "his", "their", "the", "all" } },
+			{ word = "calls", to = "contacts", before = { "me", "us", "him", "her", "them", "you", "my", "your", "our", "his", "their", "the", "all" } },
+			{ word = "called", to = "contacted", after = { "i", "we", "you", "he", "she", "they" }, before = { "me", "us", "him", "her", "them", "you", "my", "your", "our", "his", "their", "the", "all" } },
+			{ word = "calling", to = "contacting", before = { "me", "us", "him", "her", "them", "you", "my", "your", "our", "his", "their", "the", "all" } },
+			{ word = "invite", to = "onboard", before = { "me", "us", "him", "her", "them", "you", "the", "everyone", "all", "more" } },
+			{ word = "invites", to = "onboards", before = { "me", "us", "him", "her", "them", "you", "the", "everyone", "all", "more" } },
+			{ word = "invited", to = "onboarded", before = { "me", "us", "him", "her", "them", "you", "the", "everyone", "all", "more" } },
+			{ word = "inviting", to = "onboarding", before = { "me", "us", "him", "her", "them", "you", "the", "everyone", "all", "more" } },
+			{ word = "met", to = "synced with", after = { "i", "we", "you", "they", "he", "she", "have", "has", "had" }, notBefore = { "with" } },
+			{ word = "hard", to = "challenging", after = { "is", "are", "was", "were", "be", "so", "too", "very", "really", "pretty", "a", "that", "this", "quite", "not" }, notBefore = { "at", "on", "and", "enough" } },
+			{ word = "old", to = "legacy", before = { "one", "ones", "system", "systems", "version", "plan", "plans", "process", "method", "methods", "ways", "guard", "tools", "data" } },
 		},
 	},
 
@@ -193,6 +314,12 @@ ns.RegisterVoiceV2({
 	-- SYNTAX -- heavy-only asides. Ordered so no rule re-matches its own output.
 	-- ===================================================================
 	syntax = {
+		{ pattern = "%f[%a]([Ii]) think so%f[%A]", replace = "%1 believe so", minLevel = "heavy" },
+		{ pattern = "^[Aa]ye([,%.!])", replace = "Confirmed%1" },
+		{ pattern = "^[Nn]o,", replace = "Negative," },
+		{ pattern = "^[Nn]ope,", replace = "Negative," },
+		{ pattern = "^[Vv]ery well,", replace = "Noted," },
+		{ pattern = "^[Mm]y apologies,", replace = "Apologies for the oversight," },
 		{ pattern = "%f[%a][Ww]e should%f[%A]", replace = "we should proactively", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ii] think%f[%A]", replace = "I assess", minLevel = "heavy" },
 		{ pattern = "%f[%a][Aa]fter that%f[%A]", replace = "subsequently", minLevel = "heavy" },
@@ -285,4 +412,28 @@ ns.RegisterVoiceV2({
 			deadlineTail = { mode = "suffix", sentenceTypes = { imperative = true }, requiresCombatVerb = true, combatPattern = "at this time", phrases = { "Thanks in advance." } },
 		},
 	},
-})
+}
+
+-- "help me kill X" must not become "assist me neutralize X": generate "help <pron> <verb>" frames
+-- that carry the gerund so the sentence stays grammatical.
+local helpVerbs = {
+	{ "kill", { light = "neutralizing", heavy = "eliminating" } }, { "fight", "engaging" }, { "defeat", "outperforming" },
+	{ "find", "locating" }, { "get", "obtaining" }, { "take", "taking" }, { "carry", "shouldering" }, { "clear", "clearing" },
+	{ "win", "securing" }, { "save", "preserving" }, { "escape", "exiting" }, { "gather", "sourcing" }, { "move", "moving" },
+	{ "beat", "outperforming" }, { "protect", "safeguarding" }, { "defend", "safeguarding" }, { "finish", "concluding" },
+	{ "check", "validating" }, { "do", "executing" }, { "stop", "halting" }, { "reach", "reaching" }, { "fix", "remediating" },
+	{ "build", "building" }, { "complete", "completing" }, { "survive", "surviving" }, { "hold", "holding" }, { "run", "running" },
+}
+for _, pron in ipairs({ "me", "us", "him", "her", "them", "you" }) do
+	for _, hv in ipairs(helpVerbs) do
+		local to
+		if type(hv[2]) == "table" then
+			to = { light = "assist " .. pron .. " in " .. hv[2].light, heavy = "assist " .. pron .. " in " .. hv[2].heavy }
+		else
+			to = "assist " .. pron .. " in " .. hv[2]
+		end
+		def.semantics.phrases[#def.semantics.phrases + 1] = { "help " .. pron .. " " .. hv[1], to }
+	end
+end
+
+ns.RegisterVoiceV2(def)
