@@ -58,7 +58,7 @@ ns.RegisterVoiceV2({
 			-- warmth cools
 			{ "amazing", "fine" }, { "awesome", "fine" }, { "wonderful", "fine" }, { "fantastic", "fine" }, { "great", "fine" }, { "excellent", "fine" }, { "perfect", "fine" }, { "beautiful", "fine" }, { "lovely", "fine" },
 			{ "love", "tolerate" }, { "loved", "tolerated" }, { "adore", "tolerate" }, { "excited", "aware" }, { "thrilled", "aware" }, { "happy", "fine" }, { "glad", "fine" }, { "fun", "tolerable" },
-			{ "friend", "you" }, { "friends", "you lot" }, { "buddy", "you" }, { "pal", "you" }, { "mate", "you" }, { "dude", "you" }, { "bro", "you" }, { "man", "you" }, { "guys", "you lot" },
+ { "buddy", "you" }, { "pal", "you" }, { "mate", "you" }, { "dude", "you" }, { "bro", "you" }, { "man", "you" }, { "guys", "you lot" },
 			{ "sweetheart", "you" }, { "darling", "you" }, { "dear", "you" }, { "everyone", "all of you" }, { "everybody", "all of you" },
 			{ "terrible", "bad" }, { "horrible", "bad" }, { "awful", "bad" }, { "disaster", "problem" }, { "nightmare", "problem" }, { "crazy", "odd" }, { "insane", "odd" },
 			{ "hate", "dislike" }, { "furious", "annoyed" }, { "angry", "annoyed" }, { "scared", "concerned" }, { "afraid", "concerned" }, { "terrified", "concerned" },
@@ -66,6 +66,12 @@ ns.RegisterVoiceV2({
 			{ "i'm sorry", "noted" }, { "i am sorry", "noted" }, { "my apologies", "noted" }, { "apologies", "noted" },
 			{ "oh my god", "hm" }, { "oh my", "hm" },
 			{ "a lot", "" }, { "lots", "some" }, { "tons", "some" }, { "forever", "a while" }, { "ages", "a while" }, { "everything", "it" },
+		},
+		guards = {
+			{ word = "friend", to = "friend", after = { "my", "your", "his", "her", "our", "their", "a", "the", "old", "good", "best", "close" } },
+			{ word = "friend", to = "you", notAfter = { "my", "your", "his", "her", "our", "their", "a", "the", "old", "good", "best", "close" } },
+			{ word = "friends", to = "friends", after = { "my", "your", "his", "her", "our", "their", "the", "old", "good", "best", "close" } },
+			{ word = "friends", to = "you lot", notAfter = { "my", "your", "his", "her", "our", "their", "the", "old", "good", "best", "close" } },
 		},
 	},
 

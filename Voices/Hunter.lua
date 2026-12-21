@@ -89,7 +89,7 @@ ns.RegisterVoiceV2({
 			-- see Lexicon/Gaming.lua's chance = 0 note on the same ambiguity.
 
 			-- combat
-			{ root = "fight", to = "take the shot at", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "takes the shot at", ing = "taking the shot at", ed = "took the shot at" } },
+			{ root = "fight", to = "hunt", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "hunts", ing = "hunting", ed = "hunted" } },
 			{ root = "attack", to = "loose an arrow at", regular = true, forms = { s = "looses an arrow at", ing = "loosing an arrow at", ed = "loosed an arrow at" } },
 			{ root = "kill", to = "bring {obj} down", obj = true, regular = true, forms = { s = "brings {obj} down", ing = "bringing {obj} down", ed = "brought {obj} down" } },
 			{ root = "die", to = "fall", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "falls", ing = "falling", ed = "fell" } },
@@ -192,7 +192,7 @@ ns.RegisterVoiceV2({
 			{ root = "practice", to = "drill", regular = true },
 			{ root = "learn", to = "pick {obj} up", obj = true, sourceForms = { s = "learns", ing = "learning", ed = "learned" }, forms = { s = "picks {obj} up", ing = "picking {obj} up", ed = "picked {obj} up" } },
 			{ root = "teach", to = "show the ropes to", sourceForms = { s = "teaches", ing = "teaching", ed = "taught" }, forms = { s = "shows the ropes to", ing = "showing the ropes to", ed = "showed the ropes to" } },
-			{ root = "fail", to = "miss the shot for", regular = true, forms = { s = "misses the shot for", ing = "missing the shot for", ed = "missed the shot for" } },
+			{ root = "fail", to = "miss the shot for", obj = true, regular = true, forms = { s = "misses the shot for", ing = "missing the shot for", ed = "missed the shot for" } },
 			{ root = "succeed", to = "land the shot for", regular = true, forms = { s = "lands the shot for", ing = "landing the shot for", ed = "landed the shot for" } },
 		},
 
@@ -353,6 +353,8 @@ ns.RegisterVoiceV2({
 			{ "good luck", "good hunting" },
 			{ "bad luck", "bad sign" },
 			{ "watch out", "eyes open" },
+			{ "a watch", "a timepiece" },
+			{ "my watch", "my timepiece" },
 			{ "look out", "eyes open" },
 			{ "be careful", "mind your step" },
 			{ "take care", "safe hunting" },
@@ -744,7 +746,7 @@ ns.RegisterVoiceV2({
 			},
 			readyCheck = {
 				mode = "replace",
-				triggers = { "ready", "im ready", "i am ready", "ready check" },
+				triggers = { "im ready", "i am ready", "ready check" },
 				phrases = { "Ready.", "Bow's ready.", "Locked on, ready." },
 			},
 			idk = {

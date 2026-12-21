@@ -57,7 +57,7 @@ ns.RegisterVoiceV2({
 	-- old heavy-only "thick" table (softeners stripped, hedges and modals bluntly shortened).
 	-- ===================================================================
 	syntax = {
-		{ pattern = "%.$", replace = "!", minLevel = "heavy" },
+		{ pattern = "^(.-[^.])%.$", replace = "%1!", minLevel = "heavy" },
 		{ pattern = "%f[%a][Pp]lease,?%s*", replace = "", minLevel = "heavy" },
 		{ pattern = "%f[%a][Kk]indly%s*", replace = "", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ii] think%f[%A]%s*", replace = "", minLevel = "heavy" },

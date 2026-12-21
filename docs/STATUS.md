@@ -57,16 +57,19 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
 
 ## Post-migration backlog (do AFTER all voices are on V2, not before)
 1. Build the 7 new personalities and add their `.toc` lines. DONE.
-2. Probe-quality pass: probes DONE (`tests/probes.lua`: 10 categories incl. `sloppy` bad grammar, ~900 runs
-   per voice; flags: protected tokens, dialect-aware negation lost, "?" lost, mixed terminal punctuation,
-   far-shorter output, leaked tokens, space before punctuation). Fix pass DONE for Dwarf, Troll, Undead and
-   the shared engine/Lexicon (verb "tank", OOC `(..)`/`//`/`<..>` text, times like 5pm, "?" kept on
-   whole-remark replies, ".!" bug). Remaining flags per voice (`lua5.1 tests/probes.lua <key> --flag-only`):
-   Mage 28, Ghostwolf 27, Walrus 19, Chicken 16, Bear 15, Hunter 10, Orc 9, Warrior 9, Priest 8, Cold 7,
-   Gnome 7, Nightelf 7, Undead 7, Human 6, rest 0-4. Many are false positives (form-voice noise, "ok ok ok"
-   collapsing); real ones: Troll "nooooo dont do it" drops "dont", "were is the bank at" -> "Be be". Next:
-   one agent per voice with the worst counts (own file only), then expansion (item 7).
-3. Update `Voices/context.md` / `Loom/context.md` (still lists some voices as unmigrated; document
+2. Probe-quality pass: DONE. `tests/probes.lua` has 10 categories (incl. `sloppy` bad grammar, ~970 runs per
+   voice); every voice was fixed against it. Final flags: 0 everywhere except Cold 5 (its deliberate ten-word
+   heavy cut-off drops numbers/length), NightElf 1, Undead 1, Walrus 1 (all judged false positives). Shared
+   engine fixes made: verb "tank", OOC `(..)`/`//`/`<..>` protection, times like 5pm, "?" kept on whole-remark
+   replies, ".!" bug, `fewerCommas` keeps "1,234". Recurring voice-bug patterns (check in any new voice):
+   bare `ready` intent trigger eating "?", noun uses of fight/pass/watch/mine/kill rewritten as verbs, tags
+   burying "?", dropped negation in "I don't know", `^(.-)%.$` rules hitting "...".
+   Known unfixed (Lexicon/Loom, report-only): "dying"->"falling", "who's sword", `no`->"nay" in "i dont no where",
+   "thx for the help" and "listen to" doubling "to" in several voices, "should of gone" -> "gone took leave",
+   "gonna go" doubling, "less people" -> wrong noun, "hit"/"cast" past==root verbs ("He hit me" -> "impact"),
+   noun "mine" -> pronoun rule (Orc/Bear/Tauren), and ~10-45 shapecheck suspects per voice (intransitive verbs
+   given a pronoun object, e.g. "pause a moment you").
+3. DONE (context docs updated; they used to list some voices as unmigrated; document
    `tests/probes.lua`, `tests/shapecheck.lua`, the allLower stash lowercase rule).
 4. Engine fixes noted by agents: `E.Speak` should lowercase allLower output AFTER restoring the stash
    (removes the per-voice workaround); `RegisterVoiceV2` should pass `levelNotes` through (Undead sets it

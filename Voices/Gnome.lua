@@ -87,7 +87,8 @@ ns.RegisterVoiceV2({
 			{ root = "block", to = "deflect", regular = true },
 			{ root = "dodge", to = "evade", regular = true },
 			{ root = "strike", to = "zap", sourceForms = { s = "strikes", ing = "striking", ed = "struck" } },
-			{ root = "hit", to = "impact", sourceForms = { s = "hits", ing = "hitting", ed = "hit" } },
+			{ root = "hit", to = "impact", sourceForms = { s = "hits", ing = "hitting", ed = "hit" },
+				forms = { s = "impacts", ing = "impacting", ed = "impacted" } },
 			{ root = "shoot", to = "fire", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" } },
 			{ root = "stab", to = "puncture", regular = true },
 			{ root = "slash", to = "slice", regular = true },
@@ -605,7 +606,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^I think (.+)", replace = "my hypothesis is %1", chance = 0.7 },
 		{ pattern = "^I guess (.+)", replace = "my working theory is %1", chance = 0.6 },
 		{ pattern = "^I suppose (.+)", replace = "my working theory is %1", chance = 0.5 },
-		{ pattern = "^I do not know (.+)", replace = "insufficient data on %1", chance = 0.6 },
+		{ pattern = "^I do not know (.+)", replace = "I have no data on %1", chance = 0.6 },
 		{ pattern = "^I know (.+)", replace = "I have confirmed %1", chance = 0.5 },
 		{ pattern = "^do you know (.+)%?$", replace = "do you have data on %1?", sentenceType = "question" },
 		{ pattern = "^do you want (.+)%?$", replace = "would you prefer %1?", sentenceType = "question", chance = 0.5 },
@@ -749,7 +750,7 @@ ns.RegisterVoiceV2({
 			},
 			readyCheck = {
 				mode = "replace",
-				triggers = { "ready", "im ready", "i am ready", "ready check", "are we ready", "are you ready" },
+				triggers = { "im ready", "i am ready", "ready check", "are we ready", "are you ready" },
 				phrases = { "Ready.", "All systems go.", "Ready and calibrated." },
 			},
 			notReady = {

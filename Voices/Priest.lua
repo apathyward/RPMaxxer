@@ -163,7 +163,7 @@ ns.RegisterVoiceV2({
 			{ root = "disagree", to = "see it otherwise", regular = true, forms = { s = "sees it otherwise", ing = "seeing it otherwise", ed = "saw it otherwise" } },
 			{ root = "argue", to = "contend", regular = true },
 			{ root = "joke", to = "jest", regular = true },
-			{ root = "trust", to = "place my faith in", regular = true, forms = { s = "places my faith in", ing = "placing my faith in", ed = "placed my faith in" } },
+			{ root = "trust", to = "have faith in", regular = true, obj = true, forms = { s = "has faith in", ing = "having faith in", ed = "had faith in" } },
 			{ root = "promise", to = "give my word", regular = true, forms = { s = "gives my word", ing = "giving my word", ed = "gave my word" } },
 			{ root = "lie", to = "speak falsely", sourceForms = { s = "lies", ing = "lying", ed = "lied" }, forms = { s = "speaks falsely", ing = "speaking falsely", ed = "spoke falsely" } },
 			{ root = "boast", to = "speak of my own worth", regular = true, forms = { s = "speaks of my own worth", ing = "speaking of my own worth", ed = "spoke of my own worth" } },
@@ -177,7 +177,7 @@ ns.RegisterVoiceV2({
 			{ root = "forget", to = "let slip from mind", sourceForms = { s = "forgets", ing = "forgetting", ed = "forgot" }, forms = { s = "lets slip from mind", ing = "letting slip from mind", ed = "let slip from mind" } },
 			{ root = "confide", to = "confide", regular = true },
 			{ root = "confess", to = "confess", regular = true },
-			{ root = "listen", to = "lend an ear to", regular = true, obj = true, forms = { s = "lends an ear to", ing = "lending an ear to", ed = "lent an ear to" } },
+			{ root = "listen", to = "lend an ear", regular = true, forms = { s = "lends an ear", ing = "lending an ear", ed = "lent an ear" } },
 
 			-- trade / crafting
 			{ root = "buy", to = "purchase", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, regular = true },
@@ -583,7 +583,9 @@ ns.RegisterVoiceV2({
 			{ word = "need", to = "claim need", before = { "it", "that", "this" } },
 			{ word = "need", to = "require", notBefore = { "it", "that", "this" } },
 			{ word = "pass", to = "pass on it", before = { "it", "that", "on" } },
-			{ word = "pass", to = "go by", notBefore = { "it", "that", "on" } },
+			{ word = "pass", to = "pass", before = { "the", "a", "this", "my", "your", "out", "up", "around", "me", "him", "her", "them", "us" } },
+			{ word = "pass", to = "pass", after = { "the", "a", "this", "that", "mountain", "narrow", "through", "over" } },
+			{ word = "pass", to = "go by", notBefore = { "it", "that", "on", "the", "a", "this", "my", "your", "out", "up", "around", "me", "him", "her", "them", "us" }, notAfter = { "the", "a", "this", "that", "mountain", "narrow", "through", "over" } },
 			{ word = "focus", to = "focus my prayers on", before = { "it", "them", "target" } },
 			{ word = "focus", to = "concentrate", notBefore = { "it", "them", "target" } },
 			{ word = "spot", to = "spot", before = { "the", "a" } },

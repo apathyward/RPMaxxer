@@ -577,8 +577,8 @@ ns.RegisterVoiceV2({
 			{ "king", "sovereign" },
 			{ "queen", "sovereign" },
 			{ "castle", "palace" },
-			{ "i can't believe", "scarcely can I credit" },
-			{ "i cannot believe", "scarcely can I credit" },
+			{ "i can't believe", "I cannot credit" },
+			{ "i cannot believe", "I cannot credit" },
 			{ "i hate it when", "how I detest it when" },
 			{ "i love it when", "how I delight when" },
 			{ "that was amazing", "magnificent, that performance" },
@@ -871,7 +871,7 @@ ns.RegisterVoiceV2({
 			},
 			readyCheck = {
 				mode = "replace",
-				triggers = { "ready", "im ready", "i am ready", "ready check", "are we ready" },
+				triggers = { "im ready", "i am ready", "ready check" },
 				phrases = { "Ready, as ever.", "Quite ready.", "I am prepared." },
 			},
 			notReady = {

@@ -90,7 +90,8 @@ local rules = E.Everyday(everyday, {
   { "friend", "flockmate" }, { "friends", "flockmates" }, { "everyone", "the whole flock" }, { "people", "flock" },
   { "guys", "flock" }, { "group", "flock" }, { "band", "flock" },
   { "food", "grain" }, { "eat", "peck at" }, { "drink", "sip" }, { "hungry", "peckish" },
-  { "gold", "grain" }, { "coin", "grain" }, { "money", "grain" },
+  { "gold coin", "grain" }, { "gold coins", "grain" }, { "why not", "why not" },
+  { "grain coin", "grain" }, { "gold", "grain" }, { "coin", "grain" }, { "money", "grain" },
   { "good", "egg-cellent" }, { "great", "egg-cellent" }, { "perfect", "egg-cellent" }, { "excellent", "egg-cellent" },
   { "mighty", "egg-cellent" }, { "bad", "fowl" }, { "terrible", "fowl" }, { "awful", "fowl" }, { "worst", "fowlest" },
   { "run", "scurry" }, { "jump", "hop" }, { "hurry", "flap along" }, { "fast", "quick" },
@@ -131,7 +132,7 @@ end
 
 local lines = {
   ["!"] = { "BAWK!", "BA-GAWK!", "*flaps wildly*" },
-  ["?"] = { "Bawk?", "*tilts head*" },
+  ["?"] = { "Bawk?", "Cluck?", "Bwak-bwak?" },
   ["."] = { "Cluck.", "Bawk.", "*pecks the ground*", "*ruffles feathers*", "Buk-buk-bukaw." },
 }
 
@@ -172,6 +173,7 @@ ns.RegisterVoiceV2({
       if v:find("^%u[%a']*$") then ctx.saved[i] = v:lower() end
     end
     s = E.MapWords(s, peck(isThick and 0.3 or 0.07))
+    s = s:gsub("g%-grain grain", "grain"):gsub("grain grain", "grain")
     -- panicked clucks replace some commas
     if isThick and ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.2 and ", cluck, " or ", " end) end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end

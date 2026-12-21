@@ -409,6 +409,8 @@ ns.RegisterVoiceV2({
 			{ "would you mind", "you mind" }, { "would you like", "you want" }, { "could you", "can you" },
 			{ "would you kindly", "you" }, { "i beg you", "hear me" },
 			{ "i think", "I say" }, { "i believe", "I say" }, { "perhaps", "maybe" },
+			{ "a watch", "a timepiece" },
+			{ "the pass", "the pass" }, { "no do not", "no, do not" }, { "no dont", "no, dont" },
 			{ "sorry", "my fault" }, { "my apologies", "my fault" }, { "my apology", "my fault" },
 			{ "no trouble", "no matter" }, { "no problem", "no matter" },
 			-- people and family
@@ -549,9 +551,12 @@ ns.RegisterVoiceV2({
 	-- SYNTAX -- clause / sentence-structure reshaping.
 	-- ===================================================================
 	syntax = {
+		{ pattern = "^(.-)[Ii] am my apologies(.*)", replace = "%1my fault%2" },
+		{ pattern = "^(.-)[Ii] am so my apologies(.*)", replace = "%1my fault%2" },
 		{ pattern = "^I am going to (.+)", replace = "Me go %1", minLevel = "heavy", sentenceType = "statement" },
 		{ pattern = "^I am not (.+)", replace = "Me no %1", minLevel = "heavy" },
 		{ pattern = "^I am (.+)", replace = "Me %1", minLevel = "heavy" },
+		{ pattern = "^I will mine (.+)", replace = "Me dig %1", minLevel = "heavy" },
 		{ pattern = "^I will not (.+)", replace = "Me no %1", minLevel = "heavy" },
 		{ pattern = "^I will (.+)", replace = "Me %1", minLevel = "heavy" },
 		{ pattern = "^I would (.+)", replace = "Me %1", minLevel = "heavy" },
@@ -559,7 +564,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^I think (.+)", replace = "I say %1", chance = 0.7 },
 		{ pattern = "^I guess (.+)", replace = "I say %1", chance = 0.6 },
 		{ pattern = "^I suppose (.+)", replace = "I say %1", chance = 0.5 },
-		{ pattern = "^I do not know (.+)", replace = "who can say %1", minLevel = "heavy" },
+		{ pattern = "^I do not know (.+)", replace = "I know not %1", minLevel = "heavy" },
 		{ pattern = "^do you know (.+)%?$", replace = "you know %1?", minLevel = "heavy", sentenceType = "question" },
 		{ pattern = "^do you want (.+)%?$", replace = "you want %1?", sentenceType = "question", chance = 0.6 },
 		{ pattern = "^would you like (.+)%?$", replace = "you want %1?", sentenceType = "question", chance = 0.6 },

@@ -823,6 +823,8 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	syntax = withTankFixes({
 		-- Gutterspeak: short and clipped, "I" is "me", no future/linking words.
+		{ pattern = "(%f[%a][Hh]eal me) ([Ii] am)", replace = only("heavy", "%1, %2") },
+		{ pattern = "^(.-%f[%a]me) [Ii] am (.+)", replace = only("heavy", "%1, me %2") },
 		{ pattern = "^[Ii] will not (.+)", replace = only("heavy", "me no %1") },
 		{ pattern = "^[Ii] will (.+)", replace = only("heavy", "me %1") },
 		{ pattern = "^[Ii] am not (.+)", replace = only("heavy", "me not %1") },

@@ -469,7 +469,7 @@ E.RegisterStage(70, "phonology", stagePhonology)
 local function applyPunctuation(s, cfg)
   if not cfg then return s end
   if cfg.collapseTo then s = s:gsub("[!?]+", cfg.collapseTo) end
-  if cfg.fewerCommas then s = s:gsub("%s*,%s*", " ") end
+  if cfg.fewerCommas then s = s:gsub("%s*,%s*", function(...) return " " end):gsub("(%d) (%d%d%d)%f[%D]", "%1,%2") end
   if cfg.stripTrailingFiller then
     for _, pat in ipairs(cfg.stripTrailingFiller) do s = s:gsub(pat .. "%s*$", "") end
   end

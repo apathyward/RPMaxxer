@@ -84,7 +84,7 @@ ns.RegisterVoiceV2({
 			{ root = "roam", to = "roam the plains", regular = true, forms = { s = "roams the plains", ing = "roaming the plains", ed = "roamed the plains" } },
 
 			-- combat
-			{ root = "fight", to = { light = "fight", heavy = "do battle" }, sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = { light = "fights", heavy = "does battle" }, ing = { light = "fighting", heavy = "doing battle" }, ed = { light = "fought", heavy = "did battle" } } },
+			{ root = "fight", to = "fight", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = { light = "fights", heavy = "does battle" }, ing = { light = "fighting", heavy = "doing battle" }, ed = { light = "fought", heavy = "did battle" } } },
 			{ root = "attack", to = "strike", regular = true },
 			{ root = "kill", to = { light = "bring down", heavy = "bring down" }, regular = true, forms = { s = "brings down", ing = "bringing down", ed = "brought down" } },
 			{ root = "die", to = "return to the Earth Mother", regular = true, forms = { s = "returns to the Earth Mother", ing = "returning to the Earth Mother", ed = "returned to the Earth Mother" } },
@@ -747,7 +747,7 @@ ns.RegisterVoiceV2({
 			},
 			readyCheck = {
 				mode = "replace",
-				triggers = { "ready", "im ready", "i am ready", "ready check" },
+				triggers = { "im ready", "i am ready", "ready check" },
 				phrases = { "I am ready.", "The herd is ready.", "My totem stands ready." },
 			},
 			notReady = {

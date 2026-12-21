@@ -101,6 +101,7 @@ local rules = E.Everyday(everyday, {
   { "good morning", { "sun up. good", "good sun-up cub", n .. " smell sun. good", "sun up, cub up too" } }, { "good day", { "sun up. good", "good sun-up cub" } },
   { "good evening", { "sun go down soon", "dark come. good", "dark come. good, cub" } }, { "good afternoon", { "sun high. good", "good sun cub" } }, { "good night", { "dark time. sleep cub", n .. " sleep now. cub sleep too", n .. " go cave. sleep tight cub", "dark now. dream of honey" } },
   { "what news", { "what cub smell?", "what cub bring " .. n .. "?" } },
+  { "i will mine", n .. " dig" }, { "i can mine", n .. " can dig" }, { "mine the", "dig" },
   { "i am", n }, { "i will", n }, { "i shall", n }, { "i have", n }, { "i would", n .. " would" },
   { "i", n }, { "me", n }, { "my", n .. "'s" }, { "mine", n .. "'s" }, { "myself", n .. " self" },
   { "we", n .. " and cub" }, { "us", n .. " and cub" }, { "our", n .. " and cub's" },
@@ -308,7 +309,7 @@ local openers = { "*grunts*", "Rawr.", "*huffs*" }
 
 -- Bear keeps third-person self-reference, so only tails (no name-dependent lead-ins) are added.
 local sentenceStyles = {
-  question = { tail = { "*tilts head*" }, chance = 0.2 },
+  question = { lead = { "*tilts head*" }, chance = 0.2 },
   exclamation = { tail = { "Rawr!" }, chance = 0.2 },
 }
 
@@ -348,7 +349,7 @@ ns.RegisterVoiceV2({
       s = E.Tidy(s)
       if ctx.extras then
         if math.random() < 0.08 then s = E.Pick(openers) .. " " .. s end
-        if math.random() < 0.15 then
+        if math.random() < 0.15 and not s:find("%?%s*$") then
           if not E.EndsWithMark(s) then s = s .. "." end
           s = s .. " " .. E.Pick(closers)
         end
