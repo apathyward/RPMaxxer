@@ -84,7 +84,7 @@ ns.RegisterVoiceV2({
 
 			-- combat
 			{ root = "attack", to = "strike", regular = true },
-			{ root = "fight", to = "do battle", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "does battle", ing = "doing battle", ed = "did battle" } },
+			{ root = "fight", to = "fight", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { ed = "fought" } },
 			{ root = "defend", to = "guard", regular = true },
 			{ root = "protect", to = "shield", regular = true },
 			{ root = "kill", to = "slay", regular = true, forms = { ed = "slew" } },
@@ -372,7 +372,7 @@ ns.RegisterVoiceV2({
 			sharp = "keen",
 			blunt = "dull",
 			modern = "new-made",
-			rare = "uncommon",
+			rare = "scarce",
 			common = "commonplace",
 			expensive = "costly",
 			cheap = "of little cost",
