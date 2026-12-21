@@ -26,7 +26,15 @@ stay a toggle and apply on top of race or class, never on a personality.
 overlay saves migrate into the voice pick (`Data/Settings.lua`). The `.overlay`/`.everyday` pieces the
 Pipeline derives for personalities are now unused by the UI; leave them unless the cleanup is requested.
 
-**Order of remaining work:** the remaining 8 V1 personalities -> the 7 new personalities
+**Thematic redo (PR #16): DONE for all 39 voices** per `docs/VOICE_THEMES.md` (creative brief). Sample
+outputs: `docs/VOICE_EXAMPLES.md`. Shared-Lexicon fixes: "gg" -> "well fought", dungeon kept as dungeon,
+"run/do a dungeon" -> "delve into", "run a raid" -> "lead", loot verb -> "plunder" (noun stays "spoils")
+(`Lexicon/Azeroth.lua`). Known remaining: Bear is cave-man speech (`tests/run.lua` requires it), Tauren
+"shield-bearer" verb line, fight->duel turns "well fought" into "well dueled", "an mighty" article.
+**Voice expansion (more nouns/verbs per voice) is DELAYED until the user says go.** The in-game test of
+the radio-button voice picker is still needed.
+
+**Order of remaining work (superseded by the redo note above):** the remaining 8 V1 personalities -> the 7 new personalities
 (`docs/PERSONALITIES.md`) -> probe-quality pass + full re-verification -> backlog below.
 
 **Personality migration note (read before migrating the next one):** personality voices (unlike
