@@ -384,6 +384,37 @@ E.RegisterStage(15, "uncontract", stageUncontract)
 local function stageNicknames(job)
   if job.shortCircuit then return end
   job.text = E.Apply(job.text, E.Nicknames(job.voiceKey), nil, job.budget)
+  -- Shield the chosen nickname so the voice's own word swaps and accent can't rewrite it
+  -- ("Quiet tusk" -> "Hushed tusk"); allLower voices get it lowercased since the stash is restored last.
+  local map = ns.nicknames and ns.nicknames[job.voiceKey]
+  local saved = job.ctx.saved
+  if not (map and saved) then return end
+  local voice = ns.voices and ns.voices[job.voiceKey]
+  local lower = voice and voice.allLower
+  local names = {}
+  for _, to in pairs(map) do
+    if type(to) == "table" then
+      for _, t in ipairs(to) do names[#names + 1] = t end
+    else
+      names[#names + 1] = to
+    end
+  end
+  table.sort(names, function(a, b) return #a > #b end)
+  for _, name in ipairs(names) do
+    local pat = "%f[%w]" .. name:gsub("%p", "%%%0") .. "%f[%W]"
+    -- the article is fixed here because a stashed name hides its first letter from the later a/an pass
+    local article = name:find("^[AEIOUaeiou]") and "n" or ""
+    job.text = job.text:gsub("%f[%a]([Aa])n?(%s+)" .. pat, function(a, sp)
+      local n = #saved + 1
+      saved[n] = lower and name:lower() or name
+      return a .. article .. sp .. "\1" .. n .. "\2"
+    end)
+    job.text = job.text:gsub(pat, function()
+      local n = #saved + 1
+      saved[n] = lower and name:lower() or name
+      return "\1" .. n .. "\2"
+    end)
+  end
 end
 E.RegisterStage(45, "nicknames", stageNicknames)
 
