@@ -157,7 +157,7 @@ Everything below this spec now lives in separate, labeled files — **read these
 
 Full engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
 
-**Current state (supersedes the older notes below; release version 1.20.1):** every voice (race, class, form, personality) is on V2 and the
+**Current state (supersedes the older notes below; release version 1.20.2):** every voice (race, class, form, personality) is on V2 and the
 7 new personalities exist. The user picks exactly one of race/class/personality (radio buttons; personalities never
 layer). Probes (`tests/probes.lua`, 10 categories incl. `sloppy`), the per-voice fix pass, the thematic redo and
 the vocabulary expansion are all done for all 39 voices. Next: the user's in-game test (deferred; user is
