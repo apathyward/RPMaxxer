@@ -20,6 +20,7 @@ ns.AddFixes({
   { "i", "I" },
   -- contractions typed without the apostrophe
   { "im", "I'm" }, { "ive", "I've" }, { "ima", "I'm going to" }, { "imma", "I'm going to" },
+  { "dont no", "don't know" }, { "don't no", "don't know" }, { "dont know", "don't know" },
   { "dont", "don't" }, { "doesnt", "doesn't" }, { "didnt", "didn't" }, { "cant", "can't" },
   { "wont", "won't" }, { "isnt", "isn't" }, { "arent", "aren't" }, { "wasnt", "wasn't" },
   { "werent", "weren't" }, { "havent", "haven't" }, { "hasnt", "hasn't" }, { "hadnt", "hadn't" },

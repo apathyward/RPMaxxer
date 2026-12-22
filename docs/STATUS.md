@@ -50,6 +50,12 @@ longer says "my mistake, my mistake" (E.Tidy collapses a repeated 2+ word clause
 Checked and left alone: digit tokens (2v2, 3k, 50%) are fine; guards are already context-gated per entry, so a
 global noun check would break intentional noun guards; density caps work as configured per level.
 
+**Open-issue sweep (re-tested on orc, mage, undead, walrus):** "i dont no where" now becomes "don't know" (Fixes);
+"should of", "thx for the help", "listen to", "afk for a sec", "make sure", "angry", the Walrus "ice to huddle"
+greeting (an intentional pun) and "wtf" all read fine today and are CLOSED. Accepted as in-character heavy pidgin,
+not bugs: Orc/Undead heavy "It 3 o'clock" (copula dropped) and Undead heavy "listen him". "carry" -> "bear the burden
+for" and "dying" -> "falling in battle" are intentional flavor. `docs/VOICE_EXAMPLES.md` regenerated (Hype is uppercase).
+
 **Thematic redo (PR #16): DONE for all 39 voices** per `docs/VOICE_THEMES.md` (creative brief). Sample
 outputs: `docs/VOICE_EXAMPLES.md`. Shared-Lexicon fixes: "gg" -> "well fought", dungeon kept as dungeon,
 "run/do a dungeon" -> "delve into", "run a raid" -> "lead", loot verb -> "plunder" (noun stays "spoils")
@@ -67,11 +73,10 @@ indeed"; "afk for a sec" doubles "for a moment"; Prophet/Veteran `go`/`wait` + p
    voice picker and voices live; wait for their feedback before calling the project finished. Do not
    block other work on it.
 2. Fix whatever the in-game test finds.
-3. Engine fixes (backlog item 4) and shared-Lexicon cleanup (backlog items 5-6; the known Lexicon issues
-   listed above).
-4. Known unfixed grammar bugs listed in backlog item 2 ("Known unfixed").
-5. Optional: remove the unused personality `.overlay`/`.everyday` pieces (only when the user asks).
-6. Final: full regression (`tests/run.lua`, `tests/samples.lua`, shapecheck over everything), refresh stale
+3. DONE: engine fixes, shared-Lexicon cleanup and the known-unfixed grammar list (see "Open-issue sweep" and
+   "Moderate pass" above).
+4. Optional: remove the unused personality `.overlay`/`.everyday` pieces (only when the user asks).
+5. Final: full regression (`tests/run.lua`, `tests/samples.lua`, shapecheck over everything), refresh stale
    docs (`update.md` current-state note), README/changelog and version bump, release (check for a PR
    template first).
 Backlog items 1-3 and 7 below are DONE (item 7's expansion finished; only its in-game hand-off remains,
