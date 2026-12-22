@@ -568,6 +568,13 @@ function E.Tidy(s)
     end)
   end
   s = s:gsub("%s+", " ")
+  -- a two-word-or-longer clause said twice in a row ("my mistake, my mistake") is two rules landing on one phrase
+  s = s:gsub("(%a[%a']*%s+[%a%s']-)%s*,%s*(%a[%a']*%s+[%a%s']-)(%f[%A])", function(c1, c2, tail)
+    if c1:lower() == c2:lower() and c1:find(" ") then return c1 .. tail end
+  end)
+  -- "this gear" becomes the plural phrase "arms and armor", so its demonstrative has to follow
+  s = s:gsub("%f[%a]([Tt])his (arms and)", function(t, rest) return (t == "T" and "These " or "these ") .. rest end)
+  s = s:gsub("%f[%a]([Tt])hat (arms and)", function(t, rest) return (t == "T" and "Those " or "those ") .. rest end)
   -- after a vocative ("well fought friends that was mighty") the next clause needs a comma
   s = s:gsub("(%a[%a%-']*)(%s+)([TtDd]h?at)(%s+)(%a+)", function(prev, sp, that, sp2, nxt)
     local n = nxt:lower()

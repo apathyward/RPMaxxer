@@ -44,6 +44,12 @@ lighter, then falls back to plain text. Set `E.SanityLog = function(key, level, 
 First real catch: Rogue "charge" -> "rush in" doubled the particle ("rush in in"). Agreement/tense was measured across
 all voices (he/she + base verb, I/we + -s verb, a/an, did + past): no real violations, so no fixer stage was built.
 
+**Moderate pass:** a capital after a sentence end is no longer shielded as a proper noun (previously every
+sentence after the first kept its first word untranslated); "this gear" -> "these arms and mail"; "mb, my bad" no
+longer says "my mistake, my mistake" (E.Tidy collapses a repeated 2+ word clause); Orc "write" and "parry" fixed.
+Checked and left alone: digit tokens (2v2, 3k, 50%) are fine; guards are already context-gated per entry, so a
+global noun check would break intentional noun guards; density caps work as configured per level.
+
 **Thematic redo (PR #16): DONE for all 39 voices** per `docs/VOICE_THEMES.md` (creative brief). Sample
 outputs: `docs/VOICE_EXAMPLES.md`. Shared-Lexicon fixes: "gg" -> "well fought", dungeon kept as dungeon,
 "run/do a dungeon" -> "delve into", "run a raid" -> "lead", loot verb -> "plunder" (noun stays "spoils")
