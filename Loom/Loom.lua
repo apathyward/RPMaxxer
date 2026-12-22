@@ -170,6 +170,14 @@ function E.Protect(text)
   return text, saved
 end
 
+function E.UpperStash(saved)
+  local up = {}
+  for i, v in pairs(saved) do
+    if v:find("[|{%%]") or v:find("^/") then up[i] = v else up[i] = v:upper() end
+  end
+  return up
+end
+
 function E.Restore(text, saved)
   return (text:gsub("\1(%d+)\2", function(i) return saved[tonumber(i)] end))
 end
@@ -851,7 +859,14 @@ function E.Speak(raceKey, level, text, max, opts)
     end
     -- Druid forms don't capitalize: a bear or a chicken never learned its letters.
     if race.allLower then out = out:lower() end
-    out = E.Restore(out, saved)
+    -- Hype shouts: uppercase everything, including stashed plain words (names, numbers), but never links,
+    -- colour codes, raid marks or slash commands, which the client parses case-sensitively.
+    local stash = saved
+    if race.allUpper or (personality and personality.allUpper) then
+      out = out:upper()
+      stash = E.UpperStash(saved)
+    end
+    out = E.Restore(out, stash)
     if opts.racialGloss then out = E.GlossRacials(out) end
     if not max or #out <= max then return out end
   end

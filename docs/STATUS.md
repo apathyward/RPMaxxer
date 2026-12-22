@@ -117,3 +117,6 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
 
 ## Protected names
 `Lexicon/Names.lua` lists WoW proper names (dungeons, raids, battlegrounds, zones, characters, factions, expansions, languages, items, addons) that `E.Protect` stashes before any word swap. `any` = every capitalisation; `caps` = only when capitalised (ambiguous words like "The Nexus", or items such as Hearthstone that are translated in lowercase). Playable race names are deliberately excluded because voices nickname them. Add new names to that file.
+
+## Hype is always uppercase
+`meta.allUpper = true` (Voices/Hype.lua, wired through Loom/Pipeline.lua) makes `E.Speak` uppercase the whole message, including layered over a race/class voice. Stashed plain words (names, numbers) are uppercased too via `E.UpperStash`; links, colour codes, raid marks and slash commands are left as typed.

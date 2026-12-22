@@ -17,6 +17,7 @@ ns.RegisterVoiceV2({
 		id = "hype",
 		label = "Hype Teammate",
 		kind = "personality",
+		allUpper = true,
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
 		levels = {

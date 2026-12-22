@@ -633,7 +633,7 @@ function ns.RegisterVoiceV2(bp)
   ns.RegisterVoice({
     key = meta.id, label = meta.label or meta.id, kind = meta.kind or "race",
     raceTokens = meta.raceTokens, classTokens = meta.classTokens, faction = meta.faction,
-    levels = levelIds, levelNotes = meta.levelNotes, allLower = meta.allLower, disclaimer = meta.disclaimer,
+    levels = levelIds, levelNotes = meta.levelNotes, allLower = meta.allLower, allUpper = meta.allUpper, disclaimer = meta.disclaimer,
     translate = translate,
     everyday = isPersonality and buildPersonalityEveryday(bp) or nil,
     overlay = isPersonality and buildPersonalityOverlay(bp) or nil,
