@@ -88,9 +88,9 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
    replies, ".!" bug, `fewerCommas` keeps "1,234". Recurring voice-bug patterns (check in any new voice):
    bare `ready` intent trigger eating "?", noun uses of fight/pass/watch/mine/kill rewritten as verbs, tags
    burying "?", dropped negation in "I don't know", `^(.-)%.$` rules hitting "...".
-   Known unfixed (Lexicon/Loom, report-only): "dying"->"falling", "who's sword", `no`->"nay" in "i dont no where",
+   Known unfixed (Lexicon/Loom, report-only): "dying"->"falling", `no`->"nay" in "i dont no where",
    "thx for the help" and "listen to" doubling "to" in several voices, "should of gone" -> "gone took leave",
-   "gonna go" doubling, "less people" -> wrong noun, "hit"/"cast" past==root verbs ("He hit me" -> "impact"),
+   "gonna go" doubling, "hit"/"cast" past==root verbs only fixed where the voice sets `forms.ed` (Orc/Tauren/Dwarf/Gnome; engine rule in Pipeline.lua `verbRules`; other voices unchecked). Fixed: "who's <noun>"->"whose", "less people"->"fewer people".
    noun "mine" -> pronoun rule (Orc/Bear/Tauren), and ~10-45 shapecheck suspects per voice (intransitive verbs
    given a pronoun object, e.g. "pause a moment you").
 3. DONE (context docs updated; they used to list some voices as unmigrated; document
