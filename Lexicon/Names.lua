@@ -78,4 +78,11 @@ ns.protectedNames = {
   "Horde", "Alliance", "Scourge", "Hearthstone", "Soulstone", "Healthstone", "Bloodlust", "Heroism",
   "Legion", "Cataclysm", "Shadowlands",
   },
+  -- Common chat abbreviations that expand to the real name (and are then protected).
+  aliases = {
+    ony = "Onyxia", naxx = "Naxxramas", bwl = "Blackwing Lair", zg = "Zul'Gurub", brd = "Blackrock Depths",
+    ubrs = "Upper Blackrock Spire", lbrs = "Lower Blackrock Spire", scholo = "Scholomance", strat = "Stratholme",
+    rfc = "Ragefire Chasm", sfk = "Shadowfang Keep", bfd = "Blackfathom Deeps", aq = "Ahn'Qiraj", kara = "Karazhan",
+    icc = "Icecrown Citadel", wsg = "Warsong Gulch", ab = "Arathi Basin", av = "Alterac Valley", eots = "Eye of the Storm",
+  },
 }

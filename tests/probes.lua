@@ -638,7 +638,9 @@ end
 local function mustSurvive(line)
   local t = {}
   for link in line:gmatch("|H.-|h.-|h") do t[#t + 1] = link end
-  for num in line:gsub("|H.-|h.-|h", ""):gmatch("%d[%d,%.]*%%?") do
+  -- digits inside shorthand ("g2g", "l2p", "lf2m") are expanded, not data
+  local bare = line:gsub("|H.-|h.-|h", ""):gsub("%f[%w][GgLl]2[GgPp]%f[%W]", ""):gsub("%f[%w][Ll][Ff]%d[Mm]%f[%W]", "")
+  for num in bare:gmatch("%d[%d,%.]*%%?") do
     num = num:gsub("[%.,]+$", "")
     if #num > 0 then t[#t + 1] = num end
   end

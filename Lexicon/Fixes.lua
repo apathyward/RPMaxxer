@@ -37,7 +37,7 @@ ns.AddFixes({
   { "mightve", "might have" }, { "woulda", "would have" }, { "coulda", "could have" },
   { "shoulda", "should have" }, { "musta", "must have" },
   -- spoken shortcuts
-  { "kinda", "kind of" }, { "sorta", "sort of" }, { "lotta", "lot of" }, { "lotsa", "lots of" },
+  { "kinda", "somewhat" }, { "sorta", "somewhat" }, { "lotta", "lot of" }, { "lotsa", "lots of" },
   { "outta", "out of" }, { "gonna go", "about to go" }, { "gonna", "going to" }, { "gotta", "got to" }, { "wanna", "want to" },
   { "hafta", "have to" }, { "hasta", "has to" }, { "oughta", "ought to" }, { "gotcha", "I understand" },
   { "dunno", "do not know" }, { "lemme", "let me" }, { "gimme", "give me" }, { "ya", "you" },

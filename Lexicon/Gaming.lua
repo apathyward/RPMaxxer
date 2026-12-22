@@ -59,7 +59,7 @@ ns.AddLexicon({
   { "focus", "strike" , chance = 0 }, { "stun", "daze" }, { "stunned", "dazed" }, { "stunlock", "endless daze" },
   { "interrupt", "silence" }, { "interrupted", "silenced" }, { "kick", "break the spell", chance = 0 },
   { "taunt", "provoke" }, { "taunting", "provoking" }, { "enrage", "frenzy" }, { "enraged", "frenzied" },
-  { "gz", "well earned" }, { "grats", "well earned" }, { "gratz", "well earned" }, { "gj", "well done" },
+  { "gz", "congratulations" }, { "grats", "congratulations" }, { "gratz", "congratulations" }, { "gj", "well done" },
   { "nt", "a fine try" }, { "ns", "a fine stroke" }, { "ez", "child's play" }, { "rekt", "crushed" },
   { "pwned", "crushed" }, { "owned", "crushed" }, { "pwn", "crush" }, { "git gud", "grow stronger" },
   { "tilted", "furious" }, { "toxic", "venomous" }, { "sweaty", "overzealous" }, { "tryhard", "zealot" },
