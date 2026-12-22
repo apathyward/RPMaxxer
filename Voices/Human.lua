@@ -19,6 +19,7 @@ ns.RegisterVoiceV2({
 		-- uncontracted yet); let the automatic stage 15 uncontract pass handle that instead, so
 		-- every rule below only has to spell out the uncontracted form once.
 		levelOrder = { "light", "heavy" },
+		syntaxClauses = true,
 		levels = {
 			light = { densityCap = 0.30, randomFlavorChance = 0 },
 			heavy = { densityCap = 0.55, randomFlavorChance = 0.02 },

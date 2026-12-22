@@ -866,5 +866,15 @@ do
   check("orc particle verb takes object inside: " .. out, out:lower():find("rally him up"))
 end
 
+-- Syntax patterns also reshape later clauses for voices with meta.syntaxClauses (Orc is one)
+do
+  local ok = false
+  for _ = 1, 20 do
+    local out = E.Speak("orc", "heavy", "we go now and I will rest", 255, { ic = false })
+    if out:find("and me rest") then ok = true end
+  end
+  check("orc reshapes the second clause", ok)
+end
+
 if fails == 0 then print("All tests passed") else os.exit(1) end
 

@@ -20,6 +20,7 @@ ns.RegisterVoiceV2({
 		-- simpler and more faithful to the old voice's literal "i'm" -> "me be" style rules.
 		keepContractions = true,
 		levelOrder = { "light", "heavy" },
+		syntaxClauses = true,
 		levels = {
 			light = { densityCap = 0.30, randomFlavorChance = 0 },
 			heavy = { densityCap = 0.55, randomFlavorChance = 0.02 },
