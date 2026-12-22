@@ -31,7 +31,7 @@ ns.AddLexicon({
   { "rdy", "ready" }, { "need before greed", "claim only what you need" },
   { "bio break", "short rest" },
   { "brb", { "back shortly", "back in a moment" } }, { "bbl", "back later" }, { "bbs", "back soon" },
-  { "afk", { "away for a moment", "stepping away a moment" } }, { "gtg", "I must be off" }, { "g2g", "I must be off" }, { "l2p", "learn the craft" }, { "qq", "weep" }, { "mb", "my mistake" }, { "mats", "materials" },
+  { "afk", { "away for a moment", "stepping away for a moment" } }, { "gtg", "I must be off" }, { "g2g", "I must be off" }, { "l2p", "learn the craft" }, { "qq", "weep" }, { "mb", "my mistake" }, { "mats", "materials" },
   { "gotta go", "I must be off" }, { "ttyl", "until we speak again" }, { "gn", "good night" },
   { "cya", "farewell" }, { "bye", "farewell" },
   { "nvm", "never mind" }, { "idk", "I do not know" }, { "idc", "I do not care" },

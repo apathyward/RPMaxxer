@@ -48,16 +48,26 @@ do
       rules[#rules + 1] = { f .. " " .. d, f .. " " .. d }
     end
   end
-  -- "crit" as a verb ("he crit me for 5k") after a subject; as a noun it stays "grievous blow"
-  for _, subj in ipairs({ "i", "we", "you", "they" }) do
-    rules[#rules + 1] = { subj .. " crit for", subj .. " landed a grievous blow for" }
-    rules[#rules + 1] = { subj .. " crit", subj .. " landed a grievous blow upon" }
+  -- "crit" as a verb ("he crit me for 5k") after a subject or auxiliary; as a noun it stays "grievous blow".
+  -- "upon" is only added when an object follows, so a bare "I crit" does not end on a dangling preposition.
+  local critObjs = { "me", "you", "him", "her", "it", "them", "us", "the", "a", "that", "this", "my", "his", "their", "your", "our" }
+  local function critRules(lead, past, third)
+    local verb = third and "lands" or (past and "landed" or "land")
+    local word = third and "crits" or "crit"
+    rules[#rules + 1] = { lead .. " " .. word .. " for", lead .. " " .. verb .. " a grievous blow for" }
+    rules[#rules + 1] = { lead .. " " .. word, lead .. " " .. verb .. " a grievous blow" }
+    for _, o in ipairs(critObjs) do
+      rules[#rules + 1] = { lead .. " " .. word .. " " .. o, lead .. " " .. verb .. " a grievous blow upon " .. o }
+    end
   end
-  for _, subj in ipairs({ "he", "she", "it", "who" }) do
-    rules[#rules + 1] = { subj .. " crit for", subj .. " landed a grievous blow for" }
-    rules[#rules + 1] = { subj .. " crit", subj .. " landed a grievous blow upon" }
-    rules[#rules + 1] = { subj .. " crits for", subj .. " lands a grievous blow for" }
-    rules[#rules + 1] = { subj .. " crits", subj .. " lands a grievous blow upon" }
+  for _, subj in ipairs({ "i", "we", "you", "they", "he", "she", "it", "who" }) do critRules(subj, true, false) end
+  for _, subj in ipairs({ "he", "she", "it", "who" }) do critRules(subj, false, true) end
+  for _, aux in ipairs({ "will", "can", "could", "shall", "would", "might", "must", "to", "gonna", "going to", "didn't", "don't", "did", "do" }) do
+    rules[#rules + 1] = { aux .. " crit for", aux .. " land a grievous blow for" }
+    rules[#rules + 1] = { aux .. " crit", aux .. " land a grievous blow" }
+    for _, o in ipairs(critObjs) do
+      rules[#rules + 1] = { aux .. " crit " .. o, aux .. " land a grievous blow upon " .. o }
+    end
   end
   -- "one shot" is being killed in a single blow, not a shooting verb
   for _, f in ipairs({ "one shot", "one-shot", "oneshot", "one shotted", "one-shotted", "oneshotted" }) do
