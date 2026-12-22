@@ -99,8 +99,8 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
    `tests/probes.lua`, `tests/shapecheck.lua`, the allLower stash lowercase rule).
 4. Engine fixes noted by agents: `E.Speak` lowercases allLower output BEFORE restoring the stash on purpose
    (DECIDED: keep; lowercasing after would corrupt item/player links and the color codes the stash protects, so the
-   per-voice lowercase-stash workaround in Bear/Cat/Chicken/Walrus stays); `levelNotes` passes through `RegisterVoiceV2` (DONE; Undead sets it in meta); `tests/selftest.lua` now runs custom sentences at every declared level (DONE); confirm the pipeline applies nicknames (Cat dropped its V1 `E.Nicknames` call); lich
-   should skip nicknames as in V1.
+   per-voice lowercase-stash workaround in Bear/Cat/Chicken/Walrus stays); `levelNotes` passes through `RegisterVoiceV2` (DONE; Undead sets it in meta); `tests/selftest.lua` now runs custom sentences at every declared level (DONE); nicknames CONFIRMED applied and now shielded for all 23 voices incl. lich (see docs/NICKNAMES.md);
+   Undead lich now uses nicknames too (kept; V1 skipped them).
 5. Known open voice issues: Undead "I will farm it" stays "gather it"; heavy "It's 3 o'clock" ->
    "It 3 o'clock"; Walrus/Chicken "angry" -> "an wrathful" (Lexicon), "tank" -> "shield-bearer" is not
    restorable (hyphen defeats matching), "hello/hi there" two-word rules not matching.
