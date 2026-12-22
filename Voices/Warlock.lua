@@ -535,6 +535,7 @@ ns.RegisterVoiceV2({
 			{ word = "right", to = "right", notAfter = { "is", "are", "that's", "you're" }, notBefore = { "turn", "go" } },
 			{ word = "well", to = "well", atStart = true },
 			{ word = "well", to = "hale", after = { "doing", "feeling", "looking" } },
+			{ word = "like", to = "like", after = { "i", "we", "you", "they", "he", "she", "do", "does", "did", "don't", "not", "really", "truly", "just", "also", "would", "will", "to", "still", "always", "never", "also", "kinda", "sorta" } },
 			{ word = "like", to = "akin to", before = { "that", "this", "it" } },
 			{ word = "like", to = "like", notBefore = { "that", "this", "it" } },
 			{ word = "back", to = "returned from the Nether", after = { "i", "we", "am", "is", "are" } },

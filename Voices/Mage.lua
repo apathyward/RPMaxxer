@@ -406,7 +406,6 @@ ns.RegisterVoiceV2({
 			serene = "stable",
 			chaotic = "entropic",
 			orderly = "ordered",
-			just = "equitable",
 			unjust = "inequitable",
 			merciful = "lenient",
 			merciless = "merciless",
@@ -688,7 +687,7 @@ ns.RegisterVoiceV2({
 			{ word = "well", to = "indeed", atStart = true },
 			{ word = "well", to = "whole", after = { "doing", "feeling", "looking" } },
 			{ word = "well", to = "well", notAfter = { "doing", "feeling", "looking" } },
-			{ word = "like", to = "find intellectually appealing", before = { "that", "this", "it" } },
+			{ word = "like", to = "like", after = { "i", "we", "you", "they", "he", "she", "do", "does", "did", "don't", "not", "really", "truly", "just", "also", "would", "will", "to", "still", "always", "never", "also", "kinda", "sorta" } },
 			{ word = "like", to = "like", notBefore = { "that", "this", "it" } },
 			-- directional "back" (go/come/fall back) only -- avoid misfiring on the common
 			-- "I'm back"/"back shortly" sense, which should stay "back" rather than "retreat".
@@ -700,6 +699,7 @@ ns.RegisterVoiceV2({
 			{ word = "pull", to = "haul", notBefore = { "the", "it", "them" } },
 			{ word = "tank", to = "absorb", before = { "it", "this", "them" } },
 			{ word = "tank", to = "shoulder the burden of", notBefore = { "it", "this", "them" } },
+			{ word = "just", to = "equitable", after = { "a", "an", "the", "most", "very", "so", "more" } },
 			{ word = "roll", to = "cast the dice", after = { "i'll", "we'll", "just" } },
 			{ word = "roll", to = "tumble", notAfter = { "i'll", "we'll", "just" } },
 			{ word = "drop", to = "yield", after = { "boss", "the" } },
