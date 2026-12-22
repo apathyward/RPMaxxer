@@ -48,6 +48,17 @@ do
       rules[#rules + 1] = { f .. " " .. d, f .. " " .. d }
     end
   end
+  -- "crit" as a verb ("he crit me for 5k") after a subject; as a noun it stays "grievous blow"
+  for _, subj in ipairs({ "i", "we", "you", "they" }) do
+    rules[#rules + 1] = { subj .. " crit for", subj .. " landed a grievous blow for" }
+    rules[#rules + 1] = { subj .. " crit", subj .. " landed a grievous blow upon" }
+  end
+  for _, subj in ipairs({ "he", "she", "it", "who" }) do
+    rules[#rules + 1] = { subj .. " crit for", subj .. " landed a grievous blow for" }
+    rules[#rules + 1] = { subj .. " crit", subj .. " landed a grievous blow upon" }
+    rules[#rules + 1] = { subj .. " crits for", subj .. " lands a grievous blow for" }
+    rules[#rules + 1] = { subj .. " crits", subj .. " lands a grievous blow upon" }
+  end
   -- "make sure" / "afk for a sec" would otherwise be re-swapped word by word ("make indeed", "for a moment for a moment")
   rules[#rules + 1] = { "make sure", "make certain" }
   rules[#rules + 1] = { "less people", "fewer people" }

@@ -679,6 +679,7 @@ check("tidy !.", E.Tidy("for the horde!.") == "For the horde!")
 check("tidy .?", E.Tidy("bear wait how long.?") == "Bear wait how long?")
 check("tidy keeps ellipsis", E.Tidy("well... maybe") == "Well... maybe")
 check("tidy keeps ?!", E.Tidy("what?!") == "What?!")
+check("number suffixes stay intact (5k, 1.5m, 2nd)", E.Speak("orc", "heavy", "crit for 5k, 1.5m dmg, 2nd boss", 255, { ic = true }):find("5k", 1, true) and E.Speak("human", "light", "10k gold and 1.5m dmg", 255, { ic = true }):find("1.5m", 1, true) ~= nil)
 
 -- E.Compile/E.Apply `whole` flag
 do
