@@ -96,9 +96,7 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
 3. DONE (context docs updated; they used to list some voices as unmigrated; document
    `tests/probes.lua`, `tests/shapecheck.lua`, the allLower stash lowercase rule).
 4. Engine fixes noted by agents: `E.Speak` should lowercase allLower output AFTER restoring the stash
-   (removes the per-voice workaround); `RegisterVoiceV2` should pass `levelNotes` through (Undead sets it
-   manually); `tests/selftest.lua` should accept custom sentences at every level (it only does
-   light/heavy); confirm the pipeline applies nicknames (Cat dropped its V1 `E.Nicknames` call); lich
+   (removes the per-voice workaround); `levelNotes` passes through `RegisterVoiceV2` (DONE; Undead sets it in meta); `tests/selftest.lua` now runs custom sentences at every declared level (DONE); confirm the pipeline applies nicknames (Cat dropped its V1 `E.Nicknames` call); lich
    should skip nicknames as in V1.
 5. Known open voice issues: Undead "I will farm it" stays "gather it"; heavy "It's 3 o'clock" ->
    "It 3 o'clock"; Walrus/Chicken "angry" -> "an wrathful" (Lexicon), "tank" -> "shield-bearer" is not

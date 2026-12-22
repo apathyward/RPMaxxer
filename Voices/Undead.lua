@@ -601,6 +601,13 @@ ns.RegisterVoiceV2({
 		raceTokens = { "Scourge", "Undead" },
 		faction = "Horde",
 		allLower = false,
+		levelNotes = {
+			light = "Locked jaw",
+			heavy = "Gutterspeak (clicks and clacks)",
+			apothecary = "Royal Apothecary Society",
+			scourge = "Scourge thrall-speech (hive-mind)",
+			lich = "Lich: haughty overlord",
+		},
 		levelOrder = LEVELS,
 		levels = {
 			light = { densityCap = 0.60, randomFlavorChance = 0.01 },
@@ -1164,13 +1171,3 @@ ns.RegisterVoiceV2({
 	},
 })
 
--- The V2 registration does not carry level descriptions; the Settings dropdown reads them off the voice.
-if ns.voices and ns.voices.undead then
-	ns.voices.undead.levelNotes = {
-		light = "Locked jaw",
-		heavy = "Gutterspeak (clicks and clacks)",
-		apothecary = "Royal Apothecary Society",
-		scourge = "Scourge thrall-speech (hive-mind)",
-		lich = "Lich: haughty overlord",
-	}
-end
