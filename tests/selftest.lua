@@ -84,8 +84,10 @@ for _, level in ipairs({ "light", "heavy" }) do
   end
 end
 
+-- extra sentences run at every level the voice declares (Undead has five), not just light/heavy
+local extraLevels = (ns.voices and ns.voices[key] and ns.voices[key].levels) or { "light", "heavy" }
 for i = 2, #arg do
-  for _, level in ipairs({ "light", "heavy" }) do
+  for _, level in ipairs(extraLevels) do
     local ok, out = pcall(E.Speak, key, level, arg[i], 255, { ic = true })
     if ok then
       print(string.format("[%s] extra: %s", level, out))

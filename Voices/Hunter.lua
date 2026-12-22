@@ -834,7 +834,7 @@ ns.RegisterVoiceV2({
 			go = {
 				mode = "replace",
 				triggers = { "go", "lets go", "let's go", "let us go", "lets move", "let's move", "let us move", "come on" },
-				phrases = { "Let's move.", "Come on.", "Move out, quietly." },
+				phrases = { "Let's move.", "Move up.", "Move out, quietly." },
 			},
 			battlecry = {
 				mode = "replace",

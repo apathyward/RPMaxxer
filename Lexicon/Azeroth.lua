@@ -35,6 +35,25 @@ do
   end
   for _, p in ipairs(pre) do rules[#rules + 1] = { p .. " loot", p .. " plunder" } end
   rules[#rules + 1] = { "looting", "plundering" }
+  -- "carry" is only the boost-slang ("bear the burden for") before a person; before a thing it is literal
+  for _, f in ipairs({ "carry", "carries", "carrying" }) do
+    for _, d in ipairs({ "the", "a", "an", "my", "your", "his", "her", "our", "their", "this", "that", "these",
+      "those", "some", "on", "out", "over", "it", "them", "all" }) do
+      rules[#rules + 1] = { f .. " " .. d, f .. " " .. d }
+    end
+  end
+  -- "make sure" / "afk for a sec" would otherwise be re-swapped word by word ("make indeed", "for a moment for a moment")
+  rules[#rules + 1] = { "make sure", "make certain" }
+  rules[#rules + 1] = { "makes sure", "makes certain" }
+  rules[#rules + 1] = { "making sure", "making certain" }
+  rules[#rules + 1] = { "made sure", "made certain" }
+  for _, u in ipairs({ "sec", "second", "minute", "min", "moment", "bit", "while" }) do
+    rules[#rules + 1] = { "afk for a " .. u, "away for a moment" }
+    rules[#rules + 1] = { "brb in a " .. u, "back in a moment" }
+  end
+  for _, m in ipairs({ "should", "could", "would", "must", "might" }) do
+    rules[#rules + 1] = { m .. " of", m .. " have" }
+  end
   ns.AddLexicon(rules)
 end
 
