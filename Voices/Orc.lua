@@ -418,6 +418,7 @@ ns.RegisterVoiceV2({
 			{ "i understand", "dabu" }, { "understood", "dabu" }, { "got it", "dabu" }, { "i see", "dabu" },
 			{ "yes sir", "zug zug" }, { "yes ma'am", "zug zug" }, { "work work", "zug zug" },
 			{ "ha", "kek" }, { "ha ha", "kek" }, { "hah", "kek" }, { "heh", "kek" },
+			{ "on my way to", "marching to" },
 			{ "on my way", "marching your way, warrior" },
 			-- speaker-gendered kinship, see speakerKin() above
 			{ "friend", { light = speakerKin(true), heavy = "clanmate" } },

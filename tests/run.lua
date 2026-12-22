@@ -849,5 +849,11 @@ for _, v in ipairs({ "bear", "orc", "troll", "mage", "human" }) do
 end
 check("protected possessive", E.Speak("orc", "heavy", "Ragnaros's hammer", 255, { ic = false }):find("Ragnaros"))
 
+-- MMO shorthand
+check("lf2m", E.Speak("human", "heavy", "LF2M for key", 255, { ic = false }):find("Seeking two more"))
+check("grats", E.Speak("human", "light", "grats on the mount", 255, { ic = true }):lower():find("congratulations"))
+check("ty gg", E.Speak("human", "light", "ty gg", 255, { ic = true }):lower():find("thanks, "))
+check("dungeon alias", E.Speak("bear", "heavy", "lfg for brd", 255, { ic = true }):find("Blackrock Depths"))
+
 if fails == 0 then print("All tests passed") else os.exit(1) end
 

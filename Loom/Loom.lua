@@ -40,8 +40,18 @@ local function undrop(w)
   if stem then return stem .. "ing" end
 end
 
+-- Shorthand with a digit inside ("lf2m", "g2g", "l2p") would be split at the digit by the word matcher.
+local NUMBER_WORDS = { "one", "two", "three", "four", "five" }
+local function expandDigitShorthand(text)
+  text = text:gsub("%f[%w][Ll][Ff]([1-5])[Mm]%f[%W]", function(n) return "seeking " .. NUMBER_WORDS[tonumber(n)] .. " more" end)
+  text = text:gsub("%f[%w][Gg]2[Gg]%f[%W]", "gtg")
+  text = text:gsub("%f[%w][Ll]2[Pp]%f[%W]", "learn the craft")
+  return text
+end
+
 function ns.Normalize(text)
   if not fixCompiled then fixCompiled = E.Compile(fixRules) end
+  text = expandDigitShorthand(text)
   return E.Apply(E.MapWords(E.MapWords(text, squash), undrop), fixCompiled)
 end
 
@@ -62,6 +72,11 @@ local function buildNameIndex()
       if not list then list = {}; nameIndex[first] = list end
       list[#list + 1] = { lower = name:lower(), len = #name, caps = kind == "caps" }
     end
+  end
+  for alias, full in pairs(src.aliases or {}) do
+    local list = nameIndex[alias]
+    if not list then list = {}; nameIndex[alias] = list end
+    list[#list + 1] = { lower = alias, len = #alias, to = full }
   end
   for _, list in pairs(nameIndex) do
     table.sort(list, function(a, b) return a.len > b.len end)
@@ -91,7 +106,7 @@ local function protectNames(text, stash)
               end
             end
             if capsOk then
-              out[#out + 1] = stash(cand)
+              out[#out + 1] = stash(c.to or cand)
               pos = pos + c.len
               matched = true
               break
@@ -178,6 +193,10 @@ local TRAILING_PREPOSITIONS = {
 local function matchCase(src, to)
   if to == "" then return "" end
   if src == "I" or src:find("^I'") or src:find("^I ") then return to end
+  -- a typed acronym ("LFM") expands to a normal phrase, not a shouted one
+  if #src > 1 and #src <= 4 and not src:find("%s") and src:find("%a") and src == src:upper() and to:find(" ") then
+    return (to:gsub("^([^%a]*)(%a)", function(a, b) return a .. b:upper() end))
+  end
   if #src > 1 and src:find("%a") and src == src:upper() then return to:upper() end
   if src:find("^%u") then
     return (to:gsub("^([^%a]*)(%a)", function(a, b) return a .. b:upper() end))

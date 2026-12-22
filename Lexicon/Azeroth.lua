@@ -79,6 +79,23 @@ do
   -- "make sure" / "afk for a sec" would otherwise be re-swapped word by word ("make indeed", "for a moment for a moment")
   rules[#rules + 1] = { "make sure", "make certain" }
   rules[#rules + 1] = { "less people", "fewer people" }
+  for _, p in ipairs({ "ty", "thx", "thanks", "tyvm" }) do
+    rules[#rules + 1] = { p .. " gg", "thanks, well fought" }
+  end
+  for _, who in ipairs({ "me", "us", "him", "her", "them" }) do
+    rules[#rules + 1] = { "invite " .. who, "take " .. who .. " into the company" }
+    rules[#rules + 1] = { "inv " .. who, "take " .. who .. " into the company" }
+  end
+  rules[#rules + 1] = { "pst", "send word" }
+  rules[#rules + 1] = { "ks'd", "poached the prey of" }
+  rules[#rules + 1] = { "ksed", "poached the prey of" }
+  for _, o in ipairs({ "the", "us", "them", "him", "her", "everyone", "everybody", "our", "my", "your", "his", "their" }) do
+    rules[#rules + 1] = { "wiped " .. o, "doomed " .. o }
+  end
+  rules[#rules + 1] = { "buff up", "bolster yourselves" }
+  rules[#rules + 1] = { "bubble hearth", "bubble and return home" }
+  rules[#rules + 1] = { "bubble-hearth", "bubble and return home" }
+  rules[#rules + 1] = { "no problem", "no trouble" }
   rules[#rules + 1] = { "makes sure", "makes certain" }
   rules[#rules + 1] = { "making sure", "making certain" }
   rules[#rules + 1] = { "made sure", "made certain" }
@@ -166,6 +183,7 @@ ns.AddLexicon({
   { "quest", "task" }, { "quests", "tasks" }, { "questing", "adventuring" },
   { "quest log", "list of tasks" }, { "achievement", "feat" }, { "achievements", "feats" },
   { "dc", { "lost the thread", "phased out", "drifted away" } },
+  { "dc'd", { "lost the thread", "phased out", "drifted away" } },
   { "dced", { "lost the thread", "phased out", "drifted away" } },
   { "disconnected", { "lost the thread", "phased out", "drifted away" } },
   { "disconnect", { "lose the thread", "phase out", "drift away" } },
