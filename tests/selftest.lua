@@ -43,6 +43,9 @@ for _, f in ipairs(files) do
   if fn then fn("RPMaxxer", ns) end
 end
 
+local control = loadfile("tests/ControlVoice.lua")
+if control then control("RPMaxxer", ns) end
+
 local E = ns.Loom
 if not E or not E.Speak then
   print("FAIL: Loom.Speak not found - engine failed to load")

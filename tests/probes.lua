@@ -40,6 +40,9 @@ for line in io.lines("RPMaxxer.toc") do
     if fn then fn("RPMaxxer", ns) end
   end
 end
+local control = loadfile("tests/ControlVoice.lua")
+if control then control("RPMaxxer", ns) end
+
 local E = ns.Loom
 local voice = ns.voices and ns.voices[key]
 if not E or not E.Speak or not voice then
