@@ -649,7 +649,7 @@ ns.RegisterVoiceV2({
 			{ word = "kite", to = "lead astray", before = { "it", "them" } },
 			{ word = "kite", to = "fly a kite", notBefore = { "it", "them" } },
 			{ word = "mark", to = "mark", before = { "it", "them", "the" } },
-			{ word = "mark", to = "take heed of", notBefore = { "it", "them", "the" } },
+			{ word = "mark", to = "heed", notBefore = { "it", "them", "the" } },
 			{ word = "check", to = "check", before = { "it", "this", "that" } },
 			{ word = "check", to = "mind", notBefore = { "it", "this", "that" } },
 			{ word = "need", to = "need", before = { "it", "that", "this", "to" } },

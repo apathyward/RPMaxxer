@@ -214,7 +214,7 @@ ns.RegisterVoiceV2({
 			{ root = "see", to = { light = "see", heavy = "perceive" }, sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, forms = { s = { light = "sees", heavy = "perceives" }, ing = { light = "seeing", heavy = "perceiving" }, ed = { light = "saw", heavy = "perceived" } } },
 			{ root = "leave", to = "take leave of", obj = true, sourceForms = { s = "leaves", ing = "leaving", ed = "leaved" }, forms = { s = "takes leave of", ing = "taking leave of", ed = "took leave of" } }, -- "left" is left alone (also a direction)
 			{ root = "interrupt", to = "silence", regular = true },
-			{ root = "signal", to = "give the sign", regular = true, forms = { s = "gives the sign", ing = "giving the sign", ed = "gave the sign" } },
+			{ root = "signal", to = "give the sign to", obj = true, regular = true, forms = { s = "gives the sign to", ing = "giving the sign to", ed = "gave the sign to" } },
 			{ root = "dispel", to = "scour away", regular = true, forms = { s = "scours away", ing = "scouring away", ed = "scoured away" } },
 
 			-- cognition / miscellaneous everyday verbs
@@ -650,7 +650,7 @@ ns.RegisterVoiceV2({
 			{ word = "kite", to = "lead astray", before = { "it", "them" } },
 			{ word = "kite", to = "fly a kite", notBefore = { "it", "them" } },
 			{ word = "mark", to = "mark", before = { "it", "them", "the" } },
-			{ word = "mark", to = "take heed of", notBefore = { "it", "them", "the" } },
+			{ word = "mark", to = "heed", notBefore = { "it", "them", "the" } },
 			{ word = "check", to = "check", before = { "it", "this", "that" } },
 			{ word = "check", to = "mind", notBefore = { "it", "this", "that" } },
 			{ word = "need", to = "need", before = { "to" } },

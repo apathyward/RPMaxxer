@@ -91,12 +91,13 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
    Known unfixed (Lexicon/Loom, report-only): "dying"->"falling", `no`->"nay" in "i dont no where",
    "thx for the help" and "listen to" doubling "to" in several voices, "should of gone" -> "gone took leave",
    "hit"/"cast" past==root verbs only fixed where the voice sets `forms.ed` (Orc/Tauren/Dwarf/Gnome; engine rule in Pipeline.lua `verbRules`; other voices unchecked). Fixed: "who's <noun>"->"whose", "less people"->"fewer people".
-   noun "mine" -> pronoun rule (fixed for Orc/Bear/Tauren), and ~10-45 shapecheck suspects per voice (intransitive verbs
-   given a pronoun object, e.g. "pause a moment you").
+   noun "mine" -> pronoun rule (fixed for Orc/Bear/Tauren). Shapecheck suspects are resolved: intransitive verbs
+   are skipped for the pronoun shape (`INTRANSITIVE` in tests/shapecheck.lua), "signal" now takes "to", Paladin/Priest/Shaman "mark" -> "heed".
 3. DONE (context docs updated; they used to list some voices as unmigrated; document
    `tests/probes.lua`, `tests/shapecheck.lua`, the allLower stash lowercase rule).
-4. Engine fixes noted by agents: `E.Speak` should lowercase allLower output AFTER restoring the stash
-   (removes the per-voice workaround); `levelNotes` passes through `RegisterVoiceV2` (DONE; Undead sets it in meta); `tests/selftest.lua` now runs custom sentences at every declared level (DONE); confirm the pipeline applies nicknames (Cat dropped its V1 `E.Nicknames` call); lich
+4. Engine fixes noted by agents: `E.Speak` lowercases allLower output BEFORE restoring the stash on purpose
+   (DECIDED: keep; lowercasing after would corrupt item/player links and the color codes the stash protects, so the
+   per-voice lowercase-stash workaround in Bear/Cat/Chicken/Walrus stays); `levelNotes` passes through `RegisterVoiceV2` (DONE; Undead sets it in meta); `tests/selftest.lua` now runs custom sentences at every declared level (DONE); confirm the pipeline applies nicknames (Cat dropped its V1 `E.Nicknames` call); lich
    should skip nicknames as in V1.
 5. Known open voice issues: Undead "I will farm it" stays "gather it"; heavy "It's 3 o'clock" ->
    "It 3 o'clock"; Walrus/Chicken "angry" -> "an wrathful" (Lexicon), "tank" -> "shield-bearer" is not

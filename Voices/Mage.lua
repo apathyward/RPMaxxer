@@ -220,7 +220,7 @@ ns.RegisterVoiceV2({
 			{ root = "watch", to = "keep a watchful eye over", regular = true, forms = { s = "keeps a watchful eye over", ing = "keeping a watchful eye over", ed = "kept a watchful eye over" } },
 			{ root = "interrupt", to = "counterspell", regular = true },
 			{ root = "count", to = "tally", forms = { s = "tallies", ing = "tallying", ed = "tallied" } },
-			{ root = "signal", to = "give the arcane sign", regular = true, forms = { s = "gives the arcane sign", ing = "giving the arcane sign", ed = "gave the arcane sign" } },
+			{ root = "signal", to = "give the arcane sign to", obj = true, regular = true, forms = { s = "gives the arcane sign to", ing = "giving the arcane sign to", ed = "gave the arcane sign to" } },
 			{ root = "dispel", to = "dispel", regular = true },
 
 			-- cognition / miscellaneous everyday verbs

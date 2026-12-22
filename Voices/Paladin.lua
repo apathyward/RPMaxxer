@@ -196,7 +196,7 @@ ns.RegisterVoiceV2({
 			{ root = "watch", to = "keep watch over", regular = true, forms = { s = "keeps watch over", ing = "keeping watch over", ed = "kept watch over" } },
 			{ root = "interrupt", to = "silence them", regular = true, forms = { s = "silences them", ing = "silencing them", ed = "silenced them" } },
 			{ root = "count", to = "count it down", regular = true, forms = { s = "counts it down", ing = "counting it down", ed = "counted it down" } },
-			{ root = "signal", to = "give the sign", regular = true, forms = { s = "gives the sign", ing = "giving the sign", ed = "gave the sign" } },
+			{ root = "signal", to = "give the sign to", obj = true, regular = true, forms = { s = "gives the sign to", ing = "giving the sign to", ed = "gave the sign to" } },
 			{ root = "check", to = "check", regular = true },
 
 			-- miscellaneous useful
@@ -636,7 +636,7 @@ ns.RegisterVoiceV2({
 			{ word = "kite", to = "lead astray", before = { "it", "them" } },
 			{ word = "kite", to = "fly a kite", notBefore = { "it", "them" } },
 			{ word = "mark", to = "mark", before = { "it", "them", "the" } },
-			{ word = "mark", to = "take heed of", notBefore = { "it", "them", "the" } },
+			{ word = "mark", to = "heed", notBefore = { "it", "them", "the" } },
 			{ word = "check", to = "check", before = { "it", "this", "that" } },
 			{ word = "check", to = "mind", notBefore = { "it", "this", "that" } },
 			{ word = "need", to = "need", before = { "it", "that", "this", "to" } },
