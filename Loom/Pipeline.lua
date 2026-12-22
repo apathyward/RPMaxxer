@@ -120,16 +120,16 @@ local function verbRules(entry, level, levelIds)
   end
   local past = target("ed", formED) or target("past", formED)
   local rules = {
-    { root, to, chance = entry.chance, obj = entry.obj },
-    { src.s, target("s", formS), chance = entry.chance, obj = entry.obj },
-    { src.ing, target("ing", formING), chance = entry.chance, obj = entry.obj },
-    { src.ed, past, chance = entry.chance, obj = entry.obj },
+    { root, to, chance = entry.chance, obj = entry.obj, verb = true },
+    { src.s, target("s", formS), chance = entry.chance, obj = entry.obj, verb = true },
+    { src.ing, target("ing", formING), chance = entry.chance, obj = entry.obj, verb = true },
+    { src.ed, past, chance = entry.chance, obj = entry.obj, verb = true },
   }
   -- Verbs whose past equals the present ("hit", "cast", "put"): the bare word always matches the
   -- present rule, so when the voice gives an explicit `forms.ed`, a clear past context gets its own rule ("he hit me" -> past, not "he strike me").
   if src.ed == root and dst.ed ~= nil and type(past) == "string" and past ~= to then
     for _, ctx in ipairs({ "he", "she", "it", "who", "had", "was", "were", "got", "been", "just", "yesterday", "then" }) do
-      rules[#rules + 1] = { ctx .. " " .. root, ctx .. " " .. past, chance = entry.chance, obj = entry.obj }
+      rules[#rules + 1] = { ctx .. " " .. root, ctx .. " " .. past, chance = entry.chance, obj = entry.obj, verb = true }
     end
   end
   return rules

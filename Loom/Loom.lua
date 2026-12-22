@@ -260,7 +260,7 @@ function E.Compile(list)
   for idx, r in ipairs(list) do
     local words = {}
     for w in r[1]:lower():gmatch("[%a']+") do words[#words + 1] = w end
-    local rule = { words = words, n = #words, to = r[2], chance = r.chance or 1, idx = idx, whole = r.whole, obj = r.obj }
+    local rule = { words = words, n = #words, to = r[2], chance = r.chance or 1, idx = idx, whole = r.whole, obj = r.obj, verb = r.verb }
     local bucket = c.by[words[1]]
     if not bucket then bucket = {}; c.by[words[1]] = bucket end
     bucket[#bucket + 1] = rule
@@ -366,6 +366,24 @@ function E.Everyday(replies, rules)
   return rules
 end
 
+-- Noun/verb disambiguation for verb rules (`verb = true`, set by Loom/Pipeline.lua's verbRules).
+-- English verbs like "shot", "run", "heal", "kill" double as nouns; a verb swap on the noun reading
+-- gives "a cheap loosed an arrow". The previous word decides: a determiner/possessive/number or a
+-- common adjective directly before the word means it is the noun and the verb rule must not fire.
+-- Deliberately excludes "this/that/her/all", which can just as well precede a verb.
+local NOUN_BEFORE = {}
+for w in ([[a an the my your his our their its some any no another every each one two three four five
+  several many few more other same whole entire big small quick cheap good bad great nice long short final first
+  last next new old hard easy solid clean nasty lucky fast slow full huge major minor free perfect clutch massive
+  tiny sweet epic crazy insane decent proper real total complete clear lone single double triple big wasted
+  nice solid sick wild random sudden critical heavy light mortal killing]]):gmatch("%a+") do NOUN_BEFORE[w] = true end
+
+local function nounContext(toks, i)
+  local sep, prev = toks[i - 1], toks[i - 2]
+  return sep and not sep.w and sep.t == " " and prev and prev.w and NOUN_BEFORE[prev.t:lower()] or false
+end
+E.NounContext = nounContext
+
 -- `saved` is optional: when given (the same stash array E.Protect/E.Restore use), each
 -- matched replacement is stashed and swapped for a "\1N\2" placeholder instead of being
 -- spliced in directly, so no later pass (lexicon, voice grammar, another E.Apply call) can
@@ -395,6 +413,7 @@ function E.Apply(text, compiled, saved, budget)
         end
         -- `whole` rules stand in for a complete remark ("sure" -> "Obviously"), so they only
         -- fire when the phrase is a whole clause: nothing but punctuation on either side.
+        if ok and r.verb and nounContext(toks, i) then ok = false end
         if ok and r.whole then
           local before, after = toks[i - 1], toks[j + 1]
           if before and (before.w or not before.t:find("[,%.!%?;:%-]")) then ok = false end
