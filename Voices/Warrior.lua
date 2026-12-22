@@ -23,6 +23,8 @@ ns.RegisterVoiceV2({
 		kind = "class",
 		allLower = false,
 		levelOrder = { "light", "heavy" },
+		syntaxClauses = true,
+		generation = 3,
 		levels = {
 			light = { densityCap = 0.30, randomFlavorChance = 0 },
 			heavy = { densityCap = 0.55, randomFlavorChance = 0.03 },

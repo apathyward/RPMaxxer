@@ -321,6 +321,8 @@ ns.RegisterVoiceV2({
 		kind = "personality",
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
+		syntaxClauses = true,
+		generation = 3,
 		levels = {
 			light = { densityCap = 1000, randomFlavorChance = 0.05 },
 			heavy = { densityCap = 1000, randomFlavorChance = 0.1 },

@@ -25,6 +25,8 @@ local bp = {
 		kind = "personality",
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
+		syntaxClauses = true,
+		generation = 3,
 		levels = {
 			light = { densityCap = 1000, randomFlavorChance = 0.12 },
 			heavy = { densityCap = 1000, randomFlavorChance = 0.2 },

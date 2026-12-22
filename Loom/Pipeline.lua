@@ -461,12 +461,13 @@ E.RegisterStage(30, "pragmatics-whole", stagePragmaticsWhole)
 -- Stage 40 - Syntax: ordered clause/sentence-pattern reshaping, each entry a Lua pattern +
 -- capture-template replacement, optionally gated by `minLevel`/`sentenceType`/`chance`.
 ---------------------------------------------------------------------------
-local function runSyntaxRules(job, text)
+local function runSyntaxRules(job, text, anchoredOnly)
   for _, r in ipairs(job.compiled.syntax) do
     local levelOk = not r.minLevel or levelRank(job.levelIds, job.level) >= levelRank(job.levelIds, r.minLevel)
     local typeOk = not r.sentenceType or r.sentenceType == job.sentenceType
     local chanceOk = not r.chance or math.random() <= r.chance
-    if levelOk and typeOk and chanceOk then
+    local anchorOk = not anchoredOnly or r.pattern:sub(1, 1) == "^"
+    if anchorOk and levelOk and typeOk and chanceOk then
       local new = text:gsub(r.pattern, r.replace)
       if new ~= text then text = new end
     end
@@ -495,7 +496,7 @@ local function stageSyntax(job)
     local parts = splitClauses(job.text)
     if #parts > 1 then
       for k = 2, #parts do
-        local new = runSyntaxRules(job, parts[k])
+        local new = runSyntaxRules(job, parts[k], true)
         -- mid-sentence clauses must not pick up a sentence-initial capital from a rewrite
         if new ~= parts[k] and not parts[k - 1]:find("[%.!%?]+%s+$") then new = E.LowerFirst(new) end
         parts[k] = new

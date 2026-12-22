@@ -19,6 +19,8 @@ ns.RegisterVoiceV2({
 		-- automatic stage-15 uncontract run so syntax patterns only ever match the plain,
 		-- uncontracted English ("I am", "I do not know") the old voice's own rules already did.
 		levelOrder = { "light", "heavy" },
+		syntaxClauses = true,
+		generation = 3,
 		levels = {
 			light = { densityCap = 0.30, randomFlavorChance = 0 },
 			heavy = { densityCap = 0.55, randomFlavorChance = 0.05 },

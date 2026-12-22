@@ -133,6 +133,7 @@ local voice = {
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
 		syntaxClauses = true,
+		generation = 3,
 		levels = {
 			light = { densityCap = 0.55, randomFlavorChance = 0.03 },
 			heavy = { densityCap = 0.85, randomFlavorChance = 0.08 },

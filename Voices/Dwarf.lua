@@ -14,6 +14,8 @@ ns.RegisterVoiceV2({
 		allLower = false,
 		keepContractions = true, -- rules target contracted forms directly (you're, don't, I'm, ...)
 		levelOrder = { "light", "heavy" },
+		syntaxClauses = true,
+		generation = 3,
 		levels = {
 			light = { densityCap = 0.30, randomFlavorChance = 0 },
 			heavy = { densityCap = 0.55, randomFlavorChance = 0.02 },
