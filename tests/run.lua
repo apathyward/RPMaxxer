@@ -850,5 +850,15 @@ check("hype uppercase", hypeOut:find("LOOK") and hypeOut:find("STORMWIND"), hype
 check("hype keeps link intact", hypeOut:find("|cff0070dd|Hitem:19019::::::::|h[Thunderfury]|h|r", 1, true), hypeOut)
 check("hype keeps slash command", hypeOut:find("/dance", 1, true), hypeOut)
 
+-- Noun readings of verb-like words are left alone ("a cheap shot" must not become "a cheap loosed an arrow")
+do
+  for _, v in ipairs({ "orc", "human", "troll" }) do
+    local noun = E.Speak(v, "heavy", "that was a cheap shot", 255, { ic = false })
+    check(v .. " noun shot untouched: " .. noun, noun:lower():find("cheap shot") ~= nil)
+  end
+  local verb = E.Speak("orc", "heavy", "he shot me", 255, { ic = false })
+  check("orc verb shot still swapped: " .. verb, verb:lower():find("loosed an arrow"))
+end
+
 if fails == 0 then print("All tests passed") else os.exit(1) end
 
