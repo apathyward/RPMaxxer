@@ -461,15 +461,46 @@ E.RegisterStage(30, "pragmatics-whole", stagePragmaticsWhole)
 -- Stage 40 - Syntax: ordered clause/sentence-pattern reshaping, each entry a Lua pattern +
 -- capture-template replacement, optionally gated by `minLevel`/`sentenceType`/`chance`.
 ---------------------------------------------------------------------------
-local function stageSyntax(job)
-  if job.shortCircuit then return end
+local function runSyntaxRules(job, text)
   for _, r in ipairs(job.compiled.syntax) do
     local levelOk = not r.minLevel or levelRank(job.levelIds, job.level) >= levelRank(job.levelIds, r.minLevel)
     local typeOk = not r.sentenceType or r.sentenceType == job.sentenceType
     local chanceOk = not r.chance or math.random() <= r.chance
     if levelOk and typeOk and chanceOk then
-      local new = job.text:gsub(r.pattern, r.replace)
-      if new ~= job.text then job.text = new end
+      local new = text:gsub(r.pattern, r.replace)
+      if new ~= text then text = new end
+    end
+  end
+  return text
+end
+
+-- Voices that set `meta.syntaxClauses` also get every `^`-anchored pattern run on each later clause
+-- ("I will heal you and I will kill it" reshapes both halves, not just the first). Clauses start after
+-- ", ", "; ", sentence-ending punctuation, or a joining word (and/but/then/so/because/while).
+local CLAUSE_JOINERS = { "and", "but", "then", "so", "because", "while" }
+local function splitClauses(text)
+  local marked = text:gsub("([,;:]%s+)", "%1\0"):gsub("([%.!%?]+%s+)", "%1\0")
+  for _, w in ipairs(CLAUSE_JOINERS) do
+    marked = marked:gsub("(%s)(" .. w .. ")(%s+)", "%1%2%3\0")
+  end
+  local parts = {}
+  for piece in (marked .. "\0"):gmatch("(.-)%z") do parts[#parts + 1] = piece end
+  return parts
+end
+
+local function stageSyntax(job)
+  if job.shortCircuit then return end
+  job.text = runSyntaxRules(job, job.text)
+  if job.blueprint.meta.syntaxClauses then
+    local parts = splitClauses(job.text)
+    if #parts > 1 then
+      for k = 2, #parts do
+        local new = runSyntaxRules(job, parts[k])
+        -- mid-sentence clauses must not pick up a sentence-initial capital from a rewrite
+        if new ~= parts[k] and not parts[k - 1]:find("[%.!%?]+%s+$") then new = E.LowerFirst(new) end
+        parts[k] = new
+      end
+      job.text = table.concat(parts)
     end
   end
 end
