@@ -37,7 +37,7 @@ ns.RegisterVoiceV2({
 	semantics = {
 		verbs = {
 			-- movement
-			{ root = "go", to = "slip away", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "slips away", ing = "slipping away", ed = "slipped away" } },
+			{ root = "go", to = "slip away", sourceForms = { s = "goes", ing = "goingx", ed = "went" }, forms = { s = "slips away", ing = "slipping away", ed = "slipped away" } },
 			{ root = "run", to = { light = "dash", heavy = "slink" }, sourceForms = { s = "runs", ing = "running", ed = "ran" }, forms = { s = { light = "dashes", heavy = "slinks" }, ing = { light = "dashing", heavy = "slinking" }, ed = { light = "dashed", heavy = "slunk" } } },
 			{ root = "wait", to = { light = "wait", heavy = "linger" }, regular = true, forms = { s = { light = "waits", heavy = "lingers" }, ing = { light = "waiting", heavy = "lingering" }, ed = { light = "waited", heavy = "lingered" } } },
 			{ root = "sit", to = "get comfortable", sourceForms = { s = "sits", ing = "sitting", ed = "sat" }, forms = { s = "gets comfortable", ing = "getting comfortable", ed = "got comfortable" } },
@@ -50,7 +50,7 @@ ns.RegisterVoiceV2({
 			{ root = "kill", to = { light = "undo", heavy = "overwhelm" }, regular = true, forms = { s = { light = "undoes", heavy = "overwhelms" }, ing = { light = "undoing", heavy = "overwhelming" }, ed = { light = "undid", heavy = "overwhelmed" } } },
 			{ root = "attack", to = "pounce on", obj = true, regular = true, forms = { s = "pounces on", ing = "pouncing on", ed = "pounced on" } },
 			{ root = "die", to = { light = "die", heavy = "swoon" }, regular = true, forms = { s = { light = "dies", heavy = "swoons" }, ing = { light = "dying", heavy = "swooning" }, ed = { light = "died", heavy = "swooned" } } },
-			{ root = "defend", to = "keep {obj} safe", obj = true, regular = true, forms = { s = "keeps {obj} safe", ing = "keeping {obj} safe", ed = "kept {obj} safe" } },
+			{ root = "defend", to = { light = "guard", heavy = "shield" }, regular = true, forms = { s = { light = "guards", heavy = "shields" }, ing = { light = "guarding", heavy = "shielding" }, ed = { light = "guarded", heavy = "shielded" } } },
 			{ root = "protect", to = { light = "protect", heavy = "shelter" }, regular = true },
 
 			-- support
@@ -60,6 +60,28 @@ ns.RegisterVoiceV2({
 			{ root = "drink", to = "sip", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, forms = { s = "sips", ing = "sipping", ed = "sipped" } },
 			{ root = "want", to = { light = "desire", heavy = "crave" }, regular = true },
 			{ root = "need", to = { light = "need", heavy = "crave" }, regular = true },
+
+			-- giving, taking, trading (objects stay after the verb; "give/buy me|you|us" are phrases)
+			{ root = "give", to = "offer", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "offers", ing = "offering", ed = "offered" } },
+			{ root = "buy", to = "splurge on", obj = true, sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "splurges on", ing = "splurging on", ed = "splurged on" } },
+			{ root = "sell", to = "part with", obj = true, sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "parts with", ing = "parting with", ed = "parted with" } },
+
+			-- speech
+			{ root = "say", to = { light = "murmur", heavy = "purr" }, sourceForms = { s = "says", ing = "saying", ed = "said" }, forms = { s = { light = "murmurs", heavy = "purrs" }, ing = { light = "murmuring", heavy = "purring" }, ed = { light = "murmured", heavy = "purred" } } },
+			{ root = "tell", to = "whisper to", obj = true, sourceForms = { s = "tells", ing = "telling", ed = "told" }, forms = { s = "whispers to", ing = "whispering to", ed = "whispered to" } },
+
+			-- coming and going
+			{ root = "leave", to = "slip out of", obj = true, sourceForms = { s = "leaves", ing = "leaving", ed = "leavedx" }, forms = { s = "slips out of", ing = "slipping out of", ed = "slipped out of" } },
+			{ root = "follow", to = "tag along with", obj = true, regular = true, forms = { s = "tags along with", ing = "tagging along with", ed = "tagged along with" } },
+			{ root = "join", to = { light = "join", heavy = "slip in with" }, obj = true, regular = true, forms = { s = { light = "joins", heavy = "slips in with" }, ing = { light = "joining", heavy = "slipping in with" }, ed = { light = "joined", heavy = "slipped in with" } } },
+			{ root = "stop", to = "pause", regular = true, forms = { s = "pauses", ing = "pausing", ed = "paused" } },
+
+			-- appetites and rest
+			{ root = "eat", to = "feast on", obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "feasts on", ing = "feasting on", ed = "feasted on" } },
+			{ root = "sleep", to = "curl up", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "curls up", ing = "curling up", ed = "curled up" } },
+
+			-- magic (past == present, so "casted" is the only separate source form)
+			{ root = "cast", to = "weave", sourceForms = { s = "casts", ing = "casting", ed = "casted" }, forms = { s = "weaves", ing = "weaving", ed = "wove" } },
 		},
 
 		modifiers = {
@@ -98,9 +120,27 @@ ns.RegisterVoiceV2({
 			ready = "primed",
 			prepared = "primed",
 			really = { light = "truly", heavy = "positively" },
+			bad = { light = "naughty", heavy = "wicked" },
+			big = { light = "impressive", heavy = "formidable" },
+			huge = "formidable",
+			small = "dainty",
+			tiny = "dainty",
+			weak = "delicate",
+			slow = { light = "unhurried", heavy = "languid" },
+			slowly = { light = "unhurriedly", heavy = "languidly" },
+			new = "fresh",
+			old = "seasoned",
+			simple = "effortless",
+			dead = "lifeless",
+			sad = "wistful",
 		},
 
 		guards = {
+			{ word = "see", to = "spy", before = { "a", "an", "the", "this", "those", "these", "some", "another", "my", "your", "his", "her", "their", "our", "him", "them", "it" } },
+			{ word = "use", to = "make good use of", before = { "the", "a", "an", "this", "that", "it", "them", "him", "her", "my", "your", "his", "their", "our", "these", "those", "some" } },
+			{ word = "start", to = "kindle", before = { "the", "a", "an", "this", "that", "it", "another", "our", "your", "my", "their", "his", "her" } },
+			{ word = "trade", to = "swap", before = { "with", "it", "them", "him", "her", "us" } },
+			{ word = "watch", to = "eye", before = { "the", "my", "your", "his", "her", "their", "our", "him", "them", "you", "us", "these", "those" } },
 			{ word = "like", to = "adore", before = { "you", "it", "this", "that", "him", "her", "them", "me", "the", "your", "my" } },
 			{ word = "love", to = "adore", before = { "you", "it", "this", "that", "him", "her", "them", "the", "your" } },
 			{ word = "tank", to = "take every blow for", after = { "will", "to", "can", "should", "must", "shall", "would", "could", "i", "you", "we", "they", "let's", "gonna" }, before = { "the", "this", "that", "it", "them", "him", "her", "me", "us" } },
@@ -121,7 +161,7 @@ ns.RegisterVoiceV2({
 
 			-- nouns
 			{ "enemy", "wicked rival" }, { "enemies", "wicked rivals" },
-			{ "champion", "big, brawny brute" }, { "champions", "big, brawny brutes" },
+			{ "champion", "burly, brawny brute" }, { "champions", "burly, brawny brutes" },
 			{ "band", "cozy little band" },
 			{ "coin", "shiny coin" }, { "coins", "shiny coins" }, { "gold", "shiny coin" }, { "money", "shiny coin" },
 			{ "spoils", "sweet spoils" },
@@ -137,6 +177,85 @@ ns.RegisterVoiceV2({
 			{ "food", "tempting bites" },
 			{ "the town", "the lovely little town" }, { "in town", "in our little town" }, { "to town", "to our little town" }, { "into town", "into our little town" },
 			{ "afraid of", "flustered by" },
+
+			-- more nouns (determiner-led where the bare word is also a verb or part of a compound)
+			{ "sword", "sleek blade" }, { "swords", "sleek blades" },
+			{ "armor", "snug armor" }, { "armour", "snug armor" },
+			{ "city", "glittering city" }, { "cities", "glittering cities" },
+			{ "road", "winding road" }, { "roads", "winding roads" },
+			{ "cash", "shiny coin" },
+			{ "a drink", "a sweet little nightcap" }, { "the drink", "the sweet little nightcap" },
+			{ "dungeon", "shadowy dungeon" }, { "dungeons", "shadowy dungeons" },
+			{ "dungeon run", "dungeon delve" }, { "dungeon runs", "dungeon delves" },
+			{ "warband", "devoted warband" },
+			{ "companion", "devoted companion" }, { "companions", "devoted companions" },
+			{ "task", "tempting task" }, { "tasks", "tempting tasks" },
+			{ "potion", "heady potion" }, { "potions", "heady potions" },
+			{ "spell", "bewitching spell" }, { "spells", "bewitching spells" },
+			{ "player", "playmate" }, { "players", "playmates" },
+			{ "foe", "wicked rival" }, { "foes", "wicked rivals" },
+			{ "ally", "dear ally" }, { "allies", "dear allies" },
+			{ "stranger", "mysterious stranger" },
+			{ "my mount", "my handsome steed" }, { "your mount", "your handsome steed" }, { "a mount", "a handsome steed" },
+			{ "the mount", "the handsome steed" }, { "mounts", "handsome steeds" }, { "mount up", "saddle up" },
+			{ "a home", "a cozy little home" }, { "the home", "the cozy little home" },
+			{ "his home", "his cozy little home" }, { "her home", "her cozy little home" }, { "their home", "their cozy little home" },
+			{ "the leader", "the dashing leader" }, { "our leader", "our dashing leader" }, { "your leader", "your dashing leader" },
+			{ "my leader", "my dashing leader" }, { "a leader", "a dashing leader" }, { "their leader", "their dashing leader" },
+			{ "a man", "a handsome man" }, { "the man", "the handsome man" }, { "that man", "that handsome man" },
+			{ "a woman", "a lovely woman" }, { "the woman", "the lovely woman" }, { "that woman", "that lovely woman" },
+			{ "kid", "cutie" }, { "kids", "cuties" },
+			{ "the king", "the dashing king" }, { "a king", "a dashing king" },
+			{ "the queen", "the stunning queen" }, { "a queen", "a stunning queen" },
+			{ "the night", "the velvet night" }, { "at night", "after dark" }, { "all night", "all night long" }, { "every night", "every velvet night" },
+			{ "all day", "all day long" }, { "every day", "every lovely day" }, { "this day", "this lovely day" }, { "one day", "one lovely day" },
+			{ "some sleep", "some beauty rest" }, { "need sleep", "need some beauty rest" }, { "more sleep", "more beauty rest" }, { "enough sleep", "enough beauty rest" },
+			{ "go to sleep", "turn in for the night" }, { "to sleep", "to dream" },
+			-- noun senses of verbs the lexicon would otherwise swap
+			{ "an attack", "a sudden pounce" }, { "the attack", "the pounce" }, { "this attack", "this pounce" }, { "that attack", "that pounce" },
+			{ "attack on", "pounce on" },
+			{ "the kill", "the conquest" }, { "my kill", "my conquest" }, { "your kill", "your conquest" }, { "a kill", "a conquest" },
+			{ "a run", "a little dash" }, { "the run", "the dash" }, { "this run", "this dash" }, { "our run", "our dash" },
+
+			-- adjective collocations
+			{ "is hard", "takes some effort" }, { "was hard", "took some effort" }, { "are hard", "take some effort" }, { "were hard", "took some effort" },
+			{ "a hard", "a demanding" },
+
+			-- verb collocations that the plain verb swaps would break
+			{ "going to the", "slipping away to the" }, { "going to a", "slipping away to a" }, { "going home", "slipping away home" },
+			{ "going back", "slipping back" }, { "going in", "slipping in" }, { "going out", "slipping out" },
+			{ "going to", "about to" },
+			{ "get out", "slip out" }, { "get in", "slip in" }, { "get away", "slip away" },
+			{ "give up", "surrender" }, { "gave up", "surrendered" }, { "giving up", "surrendering" }, { "sold out", "all gone" },
+			{ "buy me", "treat me to" }, { "buy you", "treat you to" }, { "buy us", "treat us to" },
+			{ "bought me", "treated me to" }, { "bought you", "treated you to" },
+			{ "gave us", "treated us to" }, { "gave him", "offered him" }, { "gave her", "offered her" }, { "gave them", "offered them" },
+			{ "stop it", "behave yourself" }, { "stop that", "behave yourself" },
+			{ "leave me alone", "let me be" }, { "leave it", "let it be" }, { "leave you", "tear myself away from you" }, { "leaving you", "tearing myself away from you" },
+			{ "helping you", "lending you a hand" }, { "helping me", "lending me a hand" }, { "helping us", "lending us a hand" },
+			{ "helping him", "lending him a hand" }, { "helping her", "lending her a hand" }, { "helping them", "lending them a hand" },
+			{ "help you out", "lend you a hand, sweetheart" }, { "help me out", "lend me a hand, handsome" }, { "help out", "lend a hand" },
+			{ "helped us", "lent us a hand" }, { "helped him", "lent him a hand" }, { "helped her", "lent her a hand" }, { "helped them", "lent them a hand" },
+			{ "come to me", "come closer to me" }, { "come and", "come closer and" }, { "come with us", "come along with us, darling" },
+			{ "take your time", "take your sweet time" }, { "take it simple", "take it nice and easy" }, { "take a break", "steal a quiet moment" },
+			{ "take a look", "take a long, lingering look" }, { "take care of", "look after" }, { "takes care of", "looks after" },
+			{ "took care of", "looked after" }, { "taking care of", "looking after" },
+			{ "make sure", "make quite sure" },
+			{ "let me know", "let me know, handsome" }, { "let us know", "let us know, darling" },
+			{ "think about", "dream about" }, { "thinking about", "dreaming about" }, { "think of", "dream of" }, { "thinking of", "dreaming of" },
+			{ "i think", "I rather fancy" }, { "do you think", "do you suppose" }, { "i do not think", "I do not suppose" }, { "i thought", "I fancied" },
+			{ "ask for", "beg sweetly for" }, { "asked for", "begged sweetly for" }, { "asking for", "begging sweetly for" },
+			{ "look for", "hunt for" }, { "looks for", "hunts for" }, { "looked for", "hunted for" }, 			{ "looking for", "hunting for" }, { "looking for band", "hunting for a cozy little band" },
+			{ "looking at", "gazing at" }, { "look around", "gaze around" }, { "look out for", "keep a sharp eye out for" },
+			{ "look forward to", "long for" }, { "looks forward to", "longs for" }, { "looked forward to", "longed for" }, { "looking forward to", "longing for" },
+			{ "watch out for", "mind" }, { "watching out for", "minding" }, { "watch out", "mind yourself" },
+			{ "call for", "beckon for" }, { "calls for", "beckons for" }, { "called for", "beckoned for" }, { "calling for", "beckoning for" },
+			{ "meet up", "get together" }, { "meet up with", "get together with" },
+			{ "win the", "claim the" }, { "win this", "claim this" }, { "win that", "claim that" }, { "won the", "claimed the" }, { "won this", "claimed this" },
+
+			-- smalltalk and sloppy-texting leftovers after the lexicon pre-renames
+			{ "aye", "oh yes" }, { "greetings", "well hello" }, { "farewell", "until next time" }, { "my apologies", "do forgive me" },
+			{ "by the ancestors", "oh my" }, { "great spirits", "oh my" }, { "what in the nether", "what on earth" },
 
 			-- phrase-level wooing
 			{ "thanks for", "you're too sweet for" }, { "thank you for", "you're too sweet for" },
@@ -212,11 +331,11 @@ ns.RegisterVoiceV2({
 			ok = { mode = "replace", triggers = { "ok", "okay", "alright", "very well" }, phrases = { "anything for you" } },
 			sure = { mode = "replace", triggers = { "sure", "certainly" }, phrases = { "for you? always" } },
 			disagreement = { mode = "replace", triggers = { "no", "nope", "nah" }, phrases = { "not today, sorry darling" } },
-			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks" }, phrases = { "you flatter me" } },
+			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks", "thank you so much", "thank you very much", "thanks a lot", "thanks so much", "thanks very much" }, phrases = { "you flatter me" } },
 			thanksCasual = { mode = "replace", triggers = { "thanks" }, phrases = { "much obliged, sweetheart", "oh, you're too kind", "such a charmer" } },
 			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies" }, phrases = { "forgive me, darling" } },
 			goodluck = { mode = "replace", triggers = { "good luck", "good fortune" }, phrases = { "go get 'em, gorgeous" } },
-			wow = { mode = "replace", triggers = { "wow", "whoa", "omg" }, phrases = { "my, my" } },
+			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "by the ancestors", "great spirits", "what in the nether" }, phrases = { "my, my" } },
 			laugh = { mode = "replace", triggers = { "lol", "haha", "ha", "hehe", "lmao", "ha ha", "hah", "heh" }, phrases = { "heh, you're charming" } },
 			nice = { mode = "replace", triggers = { "nice", "cool", "awesome", "great", "amazing", "sweet", "neat" }, phrases = { "ooh, I like that", "gorgeous", "now that's attractive", "mm, lovely" } },
 			careful = { mode = "replace", triggers = { "careful", "watch out", "be careful", "look out" }, phrases = { "careful, I'd hate to see you hurt", "watch yourself, handsome", "easy there, darling" } },

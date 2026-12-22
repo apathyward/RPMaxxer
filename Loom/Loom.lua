@@ -470,6 +470,16 @@ function E.Tidy(s)
     if lw == "one" or lw == "once" or lw:find("^eu") then return nil end
     return art .. "n" .. sp .. word
   end)
+  -- "an mighty" -> "a mighty" (a swap can leave "an" before a consonant sound; silent-h words and
+  -- acronyms such as "an NPC" keep "an")
+  s = s:gsub("(%f[%a])([Aa])n(%s+)([b-df-hj-np-tv-zB-DF-HJ-NP-TV-Z][%w%-']*)", function(_, art, sp, word)
+    local lw = word:lower()
+    if word:find("^%u%u") or lw:find("^hour") or lw:find("^hono") or lw:find("^heir")
+        or lw:find("^honest") or lw:find("^herb") then
+      return nil
+    end
+    return art .. sp .. word
+  end)
   s = s:gsub("^([^%a\1]*)(%l)", function(a, b) return a .. b:upper() end)
   s = s:gsub("()([%.!%?]+)(%s+)([\"']?)(%l)", function(_, p, sp, q, c)
     if p == "..." then return nil end

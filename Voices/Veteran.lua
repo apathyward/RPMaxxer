@@ -49,6 +49,22 @@ ns.RegisterVoiceV2({
 			{ root = "find", to = "locate", sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "locates", ing = "locating", ed = "located" } },
 			{ root = "eat", to = "chow down on", obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "chows down on", ing = "chowing down on", ed = "chowed down on" } },
 			{ root = "complain", to = "gripe", regular = true },
+			-- movement and posting
+			{ root = "come", to = "report", sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = "reports", ing = "coming", ed = "reported" } },
+			{ root = "run", to = "sprint", sourceForms = { s = "runs", ing = "running", ed = "ran" }, forms = { s = "sprints", ing = "sprinting", ed = "sprinted" } },
+			{ root = "join", to = "fall in with", obj = true, regular = true, forms = { s = "falls in with", ing = "falling in with", ed = "fell in with" } },
+			{ root = "meet", to = "rendezvous with", obj = true, sourceForms = { s = "meets", ing = "meeting", ed = "met" }, forms = { s = "rendezvouses with", ing = "rendezvousing with", ed = "rendezvoused with" } },
+			{ root = "hurry", to = "double-time", sourceForms = { s = "hurries", ing = "hurrying", ed = "hurried" }, forms = { s = "double-times", ing = "double-timing", ed = "double-timed" } },
+			{ root = "sleep", to = "bed down", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "beds down", ing = "bedding down", ed = "bedded down" } },
+			{ root = "start", to = "kick off", sourceForms = { s = "starts", ing = "starting", ed = "started" }, forms = { s = "kicks off", ing = "kicking off", ed = "kicked off" } },
+			-- supply and the fight
+			{ root = "bring", to = "haul", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "hauls", ing = "hauling", ed = "hauled" } },
+			{ root = "drink", to = "swig", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, forms = { s = "swigs", ing = "swigging", ed = "swigged" } },
+			{ root = "trade", to = "barter", regular = true },
+			{ root = "try", to = "attempt", sourceForms = { s = "tries", ing = "trying", ed = "tried" }, forms = { s = "attempts", ing = "attempting", ed = "attempted" } },
+			{ root = "win", to = "prevail", sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "prevails", ing = "prevailing", ed = "prevailed" } },
+			{ root = "cast", to = "loose", sourceForms = { s = "casts", ing = "casting", ed = "casted" }, forms = { s = "looses", ing = "loosing", ed = "loosed" } },
+			{ root = "plunder", to = "scavenge", regular = true },
 		},
 
 		modifiers = {
@@ -59,6 +75,11 @@ ns.RegisterVoiceV2({
 			weak = "soft", strong = "tough", brave = "steady",
 			stupid = "green", dumb = "green", hungry = "famished", safe = "secure",
 			quickly = "double-time",
+			large = "hulking", huge = "massive", small = "slight", tiny = "slight",
+			happy = "content", glad = "content", injured = "wounded",
+			wrathful = "seething", simple = "cushy", easy = "cushy", mighty = "damn fine", new = "fresh",
+			rich = "flush", expensive = "steep", careful = "wary", perfect = "textbook", famous = "decorated",
+			nice = "decent", lucky = "charmed", afraid = "rattled",
 		},
 
 		phrases = {
@@ -85,9 +106,8 @@ ns.RegisterVoiceV2({
 			{ "enemy", "hostile" }, { "enemies", "hostiles" }, { "monster", "hostile" }, { "monsters", "hostiles" }, { "mob", "hostile" }, { "mobs", "hostiles" },
 			-- feelings
 			{ "scared of", "rattled by" }, { "afraid of", "rattled by" }, { "scared", "rattled" },
-			{ "tired", "worn down" }, { "weary", "worn down" },
 			-- places (the lexicon turns dungeon into "deep delve", house into "hut" and bar/pub into "tavern")
-			{ "dungeon", "trench run" }, { "dungeons", "trench runs" }, { "deep delve", "trench run" }, { "deep delves", "trench runs" },
+			{ "dungeon", "trench push" }, { "dungeons", "trench pushes" }, { "deep delve", "trench push" }, { "deep delves", "trench pushes" },
 			{ "raid", "campaign" }, { "raids", "campaigns" }, { "quest", "mission" }, { "quests", "missions" },
 			{ "go home", "head for the barracks" }, { "goes home", "heads for the barracks" }, { "going home", "heading for the barracks" }, { "went home", "headed for the barracks" },
 			{ "get home", "reach the barracks" }, { "got home", "reached the barracks" }, { "come home", "report to the barracks" }, { "back home", "back at the barracks" },
@@ -119,6 +139,42 @@ ns.RegisterVoiceV2({
 			{ "i think", "I reckon" }, { "i believe", "I reckon" }, { "i guess", "I reckon" },
 			{ "very much", "much" }, { "very", { light = "", heavy = "damn" } },
 			{ "thank goodness", "thank the stars" }, { "oh my god", "good grief" },
+			-- the lexicon renames (task, warband, companion, ...) arrive here already swapped
+			{ "task", "mission" }, { "tasks", "missions" }, { "war band", "campaign" }, { "war bands", "campaigns" }, { "warband", "company" }, { "warbands", "companies" },
+			{ "companion", "battle buddy" }, { "companions", "battle buddies" },
+			{ "an mighty", "a damn fine" }, { "an simple", "a cushy" }, { "an wrathful", "a seething" },
+			{ "fall as one", "take heavy casualties" }, { "falls as one", "takes heavy casualties" }, { "fell as one", "took heavy casualties" }, { "falling as one", "taking heavy casualties" },
+			{ "call forth", "muster" }, { "calls forth", "musters" }, { "called forth", "mustered" }, { "calling forth", "mustering" },
+			{ "plundered", "scavenged" }, { "plunders", "scavenges" }, { "plundering", "scavenging" },
+			-- more nouns
+			{ "sword", "blade" }, { "swords", "blades" }, { "city", "garrison" }, { "cities", "garrisons" }, { "road", "supply road" }, { "roads", "supply roads" },
+			{ "player", "soldier" }, { "players", "soldiers" }, { "men", "fellas" }, { "woman", "lass" }, { "women", "lasses" },
+			{ "king", "sovereign" }, { "kings", "sovereigns" }, { "leaders", "brass" }, { "problem", "snag" }, { "problems", "snags" },
+			{ "potion", "tonic" }, { "potions", "tonics" }, { "lunch", "chow" }, { "dinner", "supper" }, { "breakfast", "morning mess" },
+			{ "at night", "after dark" }, { "all night", "the whole watch" }, { "all day", "from dawn to dusk" },
+			{ "some sleep", "some shut-eye" }, { "more sleep", "more shut-eye" }, { "enough sleep", "enough shut-eye" }, { "a win", "a victory" }, { "the win", "the victory" },
+			-- verb collocations
+			{ "go to sleep", "turn in" }, { "going to sleep", "turning in" }, { "went to sleep", "turned in" }, { "go to bed", "turn in" }, { "going to bed", "turning in" },
+			{ "get ready", "stand to" }, { "getting ready", "standing to" }, { "got ready", "stood to" }, { "gets ready", "stands to" },
+			{ "get back", "fall back" }, { "get out", "clear out" }, { "get out of", "clear out of" },
+			{ "hurry up", "step lively" }, { "in a hurry", "in a rush" },
+			{ "look at", "eyeball" }, { "looks at", "eyeballs" }, { "looked at", "eyeballed" }, { "looking at", "eyeballing" },
+			{ "look for", "scout for" }, { "looks for", "scouts for" }, { "looked for", "scouted for" }, { "looking for", "scouting for" },
+			{ "look around", "scout around" }, { "looking around", "scouting around" },
+			{ "meet up", "rendezvous" }, { "meeting up", "rendezvousing" }, { "met up", "rendezvoused" },
+			{ "take a break", "stand down a spell" }, { "taking a break", "standing down a spell" }, { "take a rest", "stand down a spell" },
+			{ "take care of", "see to" }, { "took care of", "saw to" }, { "taking care of", "seeing to" }, { "takes care of", "sees to" },
+			{ "win the", "carry the" }, { "won the", "carried the" }, { "winning the", "carrying the" },
+			{ "make sure", { light = "make certain", heavy = "make damn sure" } }, { "made sure", "made certain" },
+			{ "want to", "aim to" }, { "wants to", "aims to" }, { "wanted to", "aimed to" }, { "wanting to", "aiming to" },
+			{ "ask for help", "call for backup" }, { "asked for help", "called for backup" }, { "asking for help", "calling for backup" }, { "asks for help", "calls for backup" },
+			{ "ask for", "call for" }, { "asked for", "called for" }, { "asking for", "calling for" },
+			{ "tell him to", "order him to" }, { "tell her to", "order her to" }, { "tell them to", "order them to" }, { "tell you to", "order you to" }, { "tell me to", "order me to" }, { "tell us to", "order us to" },
+			{ "told him to", "ordered him to" }, { "told her to", "ordered her to" }, { "told them to", "ordered them to" }, { "told you to", "ordered you to" }, { "told me to", "ordered me to" },
+			{ "we think", "we reckon" }, { "you think", "you reckon" }, { "they think", "they reckon" }, { "he thinks", "he reckons" }, { "she thinks", "she reckons" },
+			{ "think about", "mull over" }, { "thinking about", "mulling over" }, { "thought about", "mulled over" },
+			{ "thanks for", "much obliged for" },
+			{ "take it easy", "stand at ease" }, { "an easy", "a cushy" }, { "stayed", "held fast" }, { "saw", "spotted" }, { "sees", "spots" },
 		},
 
 		guards = {
@@ -127,7 +183,32 @@ ns.RegisterVoiceV2({
 			{ word = "tank", to = "hold the line", notBefore = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her" }, notAfter = { "a", "the", "our", "my", "your", "main", "off" } },
 			{ word = "shield-bearer", to = "hold the line against", before = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her" } },
 			{ word = "shield-bearer", to = "point man", notBefore = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her" } },
+			{ word = "weary", to = "worn down", notAfter = { "bone", "dog" } },
+			{ word = "weary", to = "tired", after = { "bone", "dog" } },
+			{ word = "bone", to = "dog", before = { "weary" } },
+			{ word = "an", to = "a", before = { "bone", "dog" } },
+			{ word = "squad", to = "campaign", after = { "war" } }, { word = "squads", to = "campaigns", after = { "war" } },
+			{ word = "stay", to = "hold fast", notBefore = { "alive", "safe", "sharp", "low", "calm", "close", "put", "out", "away", "tuned", "strong", "well", "back", "up", "in", "down", "with" } },
+			{ word = "see", to = "spot", notBefore = { "you", "if", "what", "how", "why", "who", "where", "whether", "that", "ya", "through", "to" } },
 		},
+	},
+
+	syntax = {
+		{ pattern = "([Hh])elp (%a+) (%a+)", replace = function(h, pro, verb)
+			local pronouns = { me = true, us = true, you = true, him = true, her = true, them = true }
+			local verbs = { kill = true, fight = true, defend = true, protect = true, find = true, carry = true, clear = true, move = true, heal = true,
+				loot = true, farm = true, run = true, win = true, beat = true, finish = true, escape = true, stop = true, fix = true, get = true,
+				hold = true, take = true, hunt = true, hide = true, flee = true, bring = true, plunder = true, defeat = true }
+			if pronouns[pro:lower()] and verbs[verb:lower()] then return h .. "elp " .. pro .. " and " .. verb end
+		end },
+		-- hyphenated lexicon words cannot be matched as phrases
+		{ pattern = "[Ww]ar[%- ]bands", replace = "campaigns" },
+		{ pattern = "[Ww]ar[%- ]band", replace = "campaign" },
+		{ pattern = "shield%-bearers", replace = "point men" },
+		{ pattern = "shield%-bearer (it)%f[%A]", replace = "hold the line against %1" }, { pattern = "shield%-bearer (them)%f[%A]", replace = "hold the line against %1" },
+		{ pattern = "shield%-bearer (the)%f[%A]", replace = "hold the line against %1" }, { pattern = "shield%-bearer (this)%f[%A]", replace = "hold the line against %1" },
+		{ pattern = "shield%-bearer", replace = "point man" },
+		{ pattern = "%f[%a]an dog%-tired", replace = "a dog-tired" }, { pattern = "%f[%a]An dog%-tired", replace = "A dog-tired" },
 	},
 
 	cadence = {
@@ -139,7 +220,7 @@ ns.RegisterVoiceV2({
 		cooldownSeconds = 600,
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "Soldier", "Kid. Stay sharp", "Well met. Keep your head down", "Greenhorn" } },
-			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "Watch your back", "Keep your head down, kid", "Stay sharp out there", "If we both live" } },
+			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "see you soon", "see you tomorrow", "see ya", "later", "take care", "until next time", "cya" }, phrases = { "Watch your back", "Keep your head down, kid", "Stay sharp out there", "If we both live" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "Morning. Another one survived", "Dawn. Stay sharp", "Morning, soldier" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "Evening. Watch the perimeter", "Quiet evening. Don't trust it", "Evening, soldier" } },
 			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "Get some sleep. Sentries stay up", "Night. Sleep light", "Rest while you can" } },
@@ -151,10 +232,11 @@ ns.RegisterVoiceV2({
 			sure = { mode = "replace", triggers = { "sure", "certainly" }, phrases = { "Aye, sure", "You got it", "Count on it" } },
 			disagreement = { mode = "replace", triggers = { "no", "nope", "nah", "nay" }, phrases = { "Negative", "No. Not happening", "Not a chance, kid" } },
 			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks" }, phrases = { "I owe you one, soldier", "Appreciated. I won't forget it", "Good of you" } },
-			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm" }, phrases = { "Appreciated", "Owe you one", "Good man" } },
-			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault" }, phrases = { "My mistake. Won't happen twice", "On me. Moving on", "My fault. Noted" } },
+			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm", "thanks a lot", "thanks again", "thanks so much", "thanks very much", "thank you so much", "thank you very much" }, phrases = { "Appreciated", "Owe you one", "Good man" } },
+			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault", "sorry about that", "my apologies about that", "sorry for that", "sry" }, phrases = { "My mistake. Won't happen twice", "On me. Moving on", "My fault. Noted" } },
 			goodluck = { mode = "replace", triggers = { "good luck", "good fortune" }, phrases = { "Keep your head down", "Luck's for rookies. Stay sharp", "Make it back in one piece" } },
-			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "by the ancestors" }, phrases = { "Huh. Seen better", "Well, I'll be", "Hm. Not bad" } },
+			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "oh my god", "by the ancestors" }, phrases = { "Huh. Seen better", "Well, I'll be", "Hm. Not bad" } },
+			wtf = { mode = "replace", triggers = { "wtf", "what the hell", "what the heck", "what in the world", "what is going on", "what's going on", "what the" }, phrases = { "What in hell", "Somebody explain that", "What the hell was that" } },
 			damn = { mode = "replace", triggers = { "damn", "dammit", "ugh", "crap", "curse it", "bah", "dung" }, phrases = { "Damn it all", "Hell", "Figures" } },
 			ohno = { mode = "replace", triggers = { "oh no", "uh oh", "alas" }, phrases = { "Here we go", "Been here before. Never ends well", "Brace yourselves" } },
 			laugh = { mode = "replace", triggers = { "lol", "haha", "ha", "hehe", "lmao", "ha ha", "hah", "heh" }, phrases = { "*dry chuckle*", "Ha. Not bad, kid", "*grunts, amused*" } },
@@ -166,8 +248,8 @@ ns.RegisterVoiceV2({
 			back = { mode = "replace", triggers = { "i'm back", "i am back", "back now" }, phrases = { "Back on post", "Reporting in. Missed anything", "Back. Miss me" } },
 			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly" }, phrases = { "Back shortly. Hold the line", "Stepping off. Don't die", "Right back. Keep watch" } },
 			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "Hold", "Hold position", "Easy. One moment" } },
-			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post" }, phrases = { "Off post a minute. Cover me", "Stepping away. Keep watch", "Leave of absence. Brief" } },
-			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "Solid work, soldier", "Well fought. Seen worse", "Good work. Now stay sharp" } },
+			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post", "afk", "away from keyboard", "bio break" }, phrases = { "Off post a minute. Cover me", "Stepping away. Keep watch", "Leave of absence. Brief" } },
+			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight", "gg", "good game", "gj" }, phrases = { "Solid work, soldier", "Well fought. Seen worse", "Good work. Now stay sharp" } },
 			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "Don't mention it", "Comrades look out for each other", "Anytime, soldier" } },
 			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure" }, phrases = { "Couldn't tell you, kid", "No intel on that", "Don't know. Never been here before" } },
 			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "Agreed", "Same here, soldier", "Couldn't say it better" } },

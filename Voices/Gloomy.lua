@@ -8,6 +8,87 @@
 -- phrasing, so it is not picked by default for any channel and the UI nudges players to check
 -- the preview before using it.
 local _, ns = ...
+
+-- Adjective/adverb swaps. Kept as a local so "an <vowel word>" -> "an <consonant word>" fixes can
+-- be generated from it (the engine fixes a -> an after a swap, but never an -> a).
+local MODS = {
+	good = "passable", great = "less terrible", wonderful = "tolerable", lovely = "tolerable",
+	awesome = "less terrible", amazing = "less terrible", excellent = "passable",
+	mighty = "less terrible", perfect = "adequate", nice = "tolerable",
+	better = "less awful", best = "least bad", fun = "tolerable",
+	happy = "less miserable", sad = "miserable", easy = "less hopeless", hard = "punishing",
+	dangerous = "doom-laden", danger = "doom", lucky = "briefly lucky", hopeful = "foolishly hopeful",
+	tired = "worn through", weary = "worn through", angry = "wrathful, to no end",
+	afraid = "resigned to it", scared = "resigned to it",
+	safe = "temporarily safe", quickly = "hastily", fast = "hasty", quick = "hasty",
+	eventually = "inevitably", finally = "at long last, inevitably", unfortunately = "alas",
+	really = "", very = "",
+	bad = "grim", big = "looming", huge = "looming", small = "meager", tiny = "meager",
+	strong = "briefly strong", weak = "frail", slow = "plodding", slowly = "wearily",
+	ready = "braced", new = "short-lived", brave = "foolhardy", beautiful = "fleeting",
+	cool = "tolerable", strongest = "least frail", amazingly = "improbably",
+	seen = "glimpsed",
+}
+
+-- "an easy" -> "a less hopeless" (an + consonant-initial replacement is ungrammatical, and the
+-- engine's a/an fixer only goes a -> an).
+local ANFIX = {
+	{ "an wrathful", "a wrathful" }, { "an simple", "a simple" },
+	{ "an armor", "a dented armor" }, { "an armour", "a dented armor" },
+	{ "an old", "a worn-out" }, { "an old man", "a withered old man" },
+	{ "an old woman", "a withered old woman" },
+}
+for word, to in pairs(MODS) do
+	if to ~= "" and word:find("^[aeiou]") and to:find("^[^aeiou]") then
+		ANFIX[#ANFIX + 1] = { "an " .. word, "a " .. to }
+	end
+end
+
+local function cat(a, b)
+	for _, p in ipairs(b) do a[#a + 1] = p end
+	return a
+end
+
+-- Ambiguous verbs (noun senses: watch, drink, use, ...) are guarded by the word before them.
+local GUARDS = {}
+local function guard(word, to, after, extra)
+	local g = { word = word, to = to, after = after }
+	if extra then for k, v in pairs(extra) do g[k] = v end end
+	GUARDS[#GUARDS + 1] = g
+end
+local INF = { "to", "will", "would", "can", "could", "must", "should", "shall", "may", "might", "not", "let", "us", "please", "i", "we", "you", "they", "then", "and", "gonna", "wanna" }
+local SUBJ = { "i", "we", "you", "he", "she", "they", "who", "it", "just", "then", "had", "have", "has", "already", "never", "and" }
+local BE = { "am", "is", "are", "was", "were", "be", "been", "still", "keep", "keeps" }
+local OBJ = { "a", "an", "the", "him", "her", "them", "it", "us", "me", "my", "your", "his", "their", "our", "some", "any" }
+for _, v in ipairs({
+	{ "watch", "warily watch" }, { "drink", "glumly drink" }, { "use", "squander" }, { "try", "vainly try" },
+	{ "stop", "halt" }, { "start", "reluctantly begin" }, { "sleep", "fitfully sleep" }, { "trade", "barter" },
+	{ "call", "send word to" },
+}) do guard(v[1], v[2], INF, v[1] == "call" and { notBefore = { "forth", "for", "out", "on", "upon", "off", "it", "in" } } or nil) end
+for _, v in ipairs({
+	{ "watched", "warily watched" }, { "tried", "vainly tried" }, { "started", "reluctantly began" },
+	{ "stopped", "halted" }, { "traded", "bartered" }, { "called", "sent word to" }, { "slept", "fitfully slept" },
+	{ "drank", "glumly drank" }, { "left", "departed" }, { "thought", "suspected" }, { "lost", "forfeited" },
+}) do guard(v[1], v[2], SUBJ) end
+for _, v in ipairs({
+	{ "watching", "warily watching" }, { "trying", "vainly trying" }, { "starting", "reluctantly beginning" },
+	{ "sleeping", "fitfully sleeping" }, { "drinking", "glumly drinking" }, { "following", "trailing behind" },
+	{ "meeting", "crossing paths with" }, { "saying", "muttering" }, { "using", "squandering" },
+	{ "calling", "sending word to" }, { "trading", "bartering" },
+}) do guard(v[1], v[2], BE) end
+for _, v in ipairs({ { "see", "glimpse" }, { "saw", "glimpsed" }, { "seeing", "glimpsing" } }) do
+	guard(v[1], v[2], nil, { before = OBJ })
+end
+guard("get", "come by", nil, { before = { "a", "an", "the", "some", "my", "your", "our", "more", "another" } })
+guard("got", "came by", nil, { before = { "a", "an", "the", "some", "my", "your", "our", "more", "another" } })
+guard("make", "cobble together", nil, { before = { "the", "some", "more", "another" } })
+guard("made", "cobbled together", nil, { before = { "the", "some", "more", "another" } })
+guard("leaves", "departs", { "he", "she", "it", "who", "that" })
+guard("used", "squandered", SUBJ, { notBefore = { "to" } })
+guard("tank", "shield-bearer", { "a", "the", "our", "my", "your", "no", "any", "another", "one", "good", "great", "proper" })
+guard("tank", "take the blows from", nil, { before = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her", "you" } })
+guard("tank", "take the blows", nil, { notBefore = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her", "you" } })
+guard("run", "endure", nil, { before = { "the", "this", "that" } })
 --
 -- `meta.kind == "personality"` makes Loom/Pipeline.lua also derive `.everyday` (a standalone
 -- whole-remark reply table, used when this voice is layered as an overlay before the base
@@ -61,32 +142,40 @@ ns.RegisterVoiceV2({
 			{ root = "kill", to = "put {obj} down", obj = true, regular = true, forms = { s = "puts {obj} down", ing = "putting {obj} down", ed = "put {obj} down" } },
 			{ root = "slay", to = "put {obj} down", obj = true, sourceForms = { s = "slays", ing = "slaying", ed = "slew" }, forms = { s = "puts {obj} down", ing = "putting {obj} down", ed = "put {obj} down" } },
 			{ root = "defeat", to = "narrowly outlast", obj = true, regular = true, forms = { s = "narrowly outlasts", ing = "narrowly outlasting", ed = "narrowly outlasted" } },
-			{ root = "win", to = "delay the inevitable", sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "delays the inevitable", ing = "delaying the inevitable", ed = "delayed the inevitable" } },
+			{ root = "win", to = "delay the inevitable for", obj = true, sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "delays the inevitable for", ing = "delaying the inevitable for", ed = "delayed the inevitable for" } },
 			-- support / social / trade
-			{ root = "help", to = "try to help", regular = true, forms = { s = "tries to help", ing = "trying to help", ed = "tried to help" } },
-			{ root = "heal", to = "try to mend", regular = true, forms = { s = "tries to mend", ing = "trying to mend", ed = "tried to mend" } },
+			{ root = "help", to = "futilely help", regular = true, forms = { s = "futilely helps", ing = "futilely helping", ed = "futilely helped" } },
+			{ root = "heal", to = "futilely mend", regular = true, forms = { s = "futilely mends", ing = "futilely mending", ed = "futilely mended" } },
 			{ root = "give", to = "grudgingly give", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "grudgingly gives", ing = "grudgingly giving", ed = "grudgingly gave" } },
 			{ root = "take", to = "grudgingly take", sourceForms = { s = "takes", ing = "taking", ed = "took" }, forms = { s = "grudgingly takes", ing = "grudgingly taking", ed = "grudgingly took" } },
 			{ root = "bring", to = "grudgingly bring", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "grudgingly brings", ing = "grudgingly bringing", ed = "grudgingly brought" } },
 			{ root = "need", to = "have need of", obj = true, regular = true, forms = { s = "has need of", ing = "having need of", ed = "had need of" } },
 			{ root = "want", to = "wish for", obj = true, regular = true, forms = { s = "wishes for", ing = "wishing for", ed = "wished for" } },
+			-- further common verbs; ambiguous ones (watch, drink, use, try, call, ...) are in GUARDS
+			{ root = "come", to = "straggle", sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = "straggles", ing = "straggling", ed = "straggled" } },
+			{ root = "find", to = "unearth", sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "unearths", ing = "unearthing", ed = "unearthed" } },
+			-- "leaved"/"followinx"/"meetinx"/"sayinx"/"thinked" are deliberate non-words: the real forms are nouns/adjectives too and are guarded instead
+			{ root = "leave", to = "depart", sourceForms = { s = "leavez", ing = "leaving", ed = "leaved" }, forms = { s = "departs", ing = "departing", ed = "departed" } },
+			{ root = "follow", to = "trail behind", sourceForms = { s = "follows", ing = "followinx", ed = "followed" }, forms = { s = "trails behind", ing = "trailing behind", ed = "trailed behind" } },
+			{ root = "join", to = "throw in with", obj = true, regular = true, forms = { s = "throws in with", ing = "throwing in with", ed = "threw in with" } },
+			{ root = "buy", to = "squander coin on", obj = true, sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "squanders coin on", ing = "squandering coin on", ed = "squandered coin on" } },
+			{ root = "sell", to = "pawn", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "pawns", ing = "pawning", ed = "pawned" } },
+			{ root = "defend", to = "make a doomed stand for", obj = true, regular = true, forms = { s = "makes a doomed stand for", ing = "making a doomed stand for", ed = "made a doomed stand for" } },
+			{ root = "protect", to = "futilely shield", regular = true, forms = { s = "futilely shields", ing = "futilely shielding", ed = "futilely shielded" } },
+			{ root = "cast", to = "weakly cast", sourceForms = { s = "casts", ing = "casting", ed = "casted" }, forms = { s = "weakly casts", ing = "weakly casting", ed = "weakly cast" } },
+			{ root = "eat", to = "grimly eat", sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "grimly eats", ing = "grimly eating", ed = "grimly ate" } },
+			{ root = "tell", to = "mournfully tell", sourceForms = { s = "tells", ing = "telling", ed = "told" }, forms = { s = "mournfully tells", ing = "mournfully telling", ed = "mournfully told" } },
+			{ root = "ask", to = "plaintively ask", regular = true, forms = { s = "plaintively asks", ing = "plaintively asking", ed = "plaintively asked" } },
+			{ root = "say", to = "mutter", sourceForms = { s = "says", ing = "sayinx", ed = "said" }, forms = { s = "mutters", ing = "muttering", ed = "muttered" } },
+			{ root = "think", to = "suspect", sourceForms = { s = "thinks", ing = "thinking", ed = "thinked" }, forms = { s = "suspects", ing = "suspecting", ed = "suspected" } },
+			{ root = "meet", to = "cross paths with", obj = true, sourceForms = { s = "meets", ing = "meetinx", ed = "met" }, forms = { s = "crosses paths with", ing = "crossing paths with", ed = "crossed paths with" } },
+			{ root = "hurry", to = "hasten", regular = true, forms = { s = "hastens", ing = "hastening", ed = "hastened" } },
+			{ root = "lose", to = "forfeit", sourceForms = { s = "loses", ing = "losing", ed = "losed" }, forms = { s = "forfeits", ing = "forfeiting", ed = "forfeited" } },
 		},
 
-		modifiers = {
-			good = "passable", great = "less terrible", wonderful = "tolerable", lovely = "tolerable",
-			awesome = "less terrible", amazing = "less terrible", excellent = "passable",
-			mighty = "less terrible", perfect = "adequate", nice = "tolerable",
-			better = "less awful", best = "least bad", fun = "tolerable",
-			happy = "less miserable", sad = "miserable", easy = "less hopeless", hard = "punishing",
-			dangerous = "doom-laden", danger = "doom", lucky = "briefly lucky", hopeful = "foolishly hopeful",
-			tired = "worn through", weary = "worn through", angry = "wrathful, to no end",
-			afraid = "resigned to it", scared = "resigned to it",
-			safe = "temporarily safe", quickly = "hastily", fast = "hasty",
-			eventually = "inevitably", finally = "at long last, inevitably", unfortunately = "alas",
-			really = "", very = "",
-		},
+		modifiers = MODS,
 
-		phrases = {
+		phrases = cat({
 			{ "you all", { "all of you", "the rest of you" } }, -- yall / y'all / you guys arrive here as "you all"
 			{ "my name is", { "they call me", "I'm", "I suppose I'm", "I go by" } },
 			-- people
@@ -160,15 +249,79 @@ ns.RegisterVoiceV2({
 			{ "sooner or later", "inevitably" }, { "soon", "all too soon" },
 			{ "i am tired", "I am worn through" }, { "i am hungry", "I am hungry, naturally" },
 			{ "of course", "naturally" }, { "by the way", "for what it's worth" },
-		},
+			-- ===== expanded collocations and nouns =====
+			-- verb collocations (the bare verb swaps live in semantics.verbs / guards)
+			{ "take a look at", "spare a weary glance for" }, { "took a look at", "spared a weary glance for" },
+			{ "taking a look at", "sparing a weary glance for" }, { "take a look", "spare a weary glance" },
+			{ "took a look", "spared a weary glance" }, { "have a look at", "spare a weary glance for" },
+			{ "look at", "peer wearily at" }, { "looked at", "peered wearily at" }, { "looking at", "peering wearily at" },
+			{ "look for", "search in vain for" }, { "looked for", "searched in vain for" }, { "looking for", "searching in vain for" },
+			{ "looking forward to", "faintly hoping for" }, { "look forward to", "faintly hope for" },
+			{ "watch out for", "beware of" }, { "look out for", "beware of" }, { "watch out", "beware" },
+			{ "find out", "learn" }, { "found out", "learned" }, { "finds out", "learns" }, { "finding out", "learning" },
+			{ "think about", "brood over" }, { "thinking about", "brooding over" }, { "thought about", "brooded over" },
+			{ "think of", "brood on" }, { "thinking of", "brooding on" }, { "think so", "fear so" },
+			{ "hurry up", "hasten along" }, { "in a hurry", "in a rush" }, { "wait up", "linger a moment" },
+			{ "come on", "straggle along" }, { "come along", "straggle along" },
+			{ "meet up with", "gather with" }, { "meet up", "gather" }, { "met up with", "gathered with" },
+			{ "get out", "slink out" }, { "got out", "slunk out" }, { "get away", "slink away" }, { "got away", "slunk away" },
+			{ "make sure", "be certain" },
+			{ "go fight", "go forth and fight" }, { "go kill", "go forth and kill" }, { "go heal", "go forth and heal" },
+			{ "go find", "go forth and find" }, { "go get", "go forth and get" }, { "go buy", "go forth and buy" },
+			{ "go sell", "go forth and sell" }, { "go help", "go forth and help" }, { "go loot", "go forth and loot" },
+			{ "go eat", "go forth and eat" }, { "go sleep", "go forth and sleep" }, { "go see", "go forth and see" },
+			{ "go meet", "go forth and meet" }, { "go join", "go forth and join" }, { "go ask", "go forth and ask" },
+			{ "make it to", "limp to" }, { "made it to", "limped to" }, { "making it to", "limping to" },
+			{ "make it back", "limp back" }, { "made it back", "limped back" }, { "make it out", "limp out" }, { "made it out", "limped out" },
+			{ "make it", "scrape through" }, { "made it", "scraped through" }, { "makes it", "scrapes through" }, { "making it", "scraping through" },
+			{ "let us say", "let us suppose" },
+			{ "call for help", "cry out for aid" }, { "called for help", "cried out for aid" }, { "calling for help", "crying out for aid" },
+			{ "call it a day", "give up for the day" }, { "called it a day", "gave up for the day" },
+			{ "call out", "cry out" }, { "called out", "cried out" },
+			{ "leave me alone", "let me be" }, { "leave us alone", "let us be" }, { "leave him alone", "let him be" },
+			{ "leave her alone", "let her be" }, { "leave them alone", "let them be" }, { "leave it alone", "let it be" },
+			{ "leave me", "abandon me" }, { "leave us", "abandon us" }, { "leave him", "abandon him" }, { "leave her", "abandon her" },
+			{ "leave them", "abandon them" }, { "leave it", "abandon it" }, { "leave you", "abandon you" },
+			{ "left me", "abandoned me" }, { "left us", "abandoned us" }, { "left him", "abandoned him" }, { "left her", "abandoned her" },
+			{ "left them", "abandoned them" }, { "left it", "abandoned it" }, { "left you", "abandoned you" },
+			{ "try to", "struggle to" }, { "tried to", "struggled to" }, { "trying to", "struggling to" }, { "tries to", "struggles to" },
+			{ "cast heal on", "spare a feeble mending for" }, { "cast a heal on", "spare a feeble mending for" },
+			{ "casting heal on", "sparing a feeble mending for" }, { "cast heal", "spare a feeble mending" },
+			{ "a heal", "a feeble mending" }, { "the heal", "the feeble mending" }, { "your heal", "your feeble mending" },
+			{ "my heal", "my feeble mending" },
+			{ "sold out", "all gone" },
+			{ "is dead", "is already dead" }, { "are dead", "are already dead" }, { "was dead", "was already dead" },
+			{ "were dead", "were already dead" }, { "am dead", "am already dead" }, { "ready check", "readiness check" },
+			{ "easy kill", "merciful end" }, { "a kill", "a grim end" }, { "the kill", "the grim end" }, { "kill count", "body count" },
+			{ "great spirits", "by the spirits" }, { "what is new", "what is the latest ruin" }, { "brand new", "freshly made" },
+			-- people and roles
+			{ "leader", "reluctant leader" }, { "leaders", "reluctant leaders" },
+			{ "mender", "overworked mender" }, { "menders", "overworked menders" },
+			{ "healer", "overworked healer" }, { "healers", "overworked healers" },
+			{ "player", "poor soul" }, { "players", "poor souls" },
+			{ "a man", "a poor man" }, { "the man", "the poor man" }, { "that man", "that poor man" }, { "this man", "this poor man" },
+			{ "young man", "poor young man" }, { "old man", "withered old man" }, { "men", "doomed men" },
+			{ "woman", "poor woman" }, { "women", "poor women" },
+			{ "youngling", "hapless youngling" }, { "younglings", "hapless younglings" },
+			{ "king", "doomed king" }, { "kings", "doomed kings" }, { "queen", "doomed queen" }, { "lich king", "lich king" },
+			{ "companion", "doomed companion" }, { "companions", "doomed companions" },
+			{ "steed", "weary steed" }, { "steeds", "weary steeds" },
+			{ "a mount", "a weary mount" }, { "my mount", "my weary mount" }, { "your mount", "your weary mount" },
+			{ "the mount", "the weary mount" }, { "mounts", "weary mounts" },
+			-- things and places
+			{ "armor", "dented armor" }, { "armour", "dented armor" }, { "gear", "threadbare gear" },
+			{ "road", "bleak road" }, { "roads", "bleak roads" },
+			{ "drinks", "bitter drinks" }, { "homes", "drafty homes" },
+			{ "a home", "a drafty home" }, { "his home", "his drafty home" }, { "her home", "her drafty home" }, { "their home", "their drafty home" },
+			{ "dungeon", "doomed dungeon" }, { "dungeons", "doomed dungeons" },
+			{ "war party", "war-party" }, { "warband", "doomed warband" }, { "warbands", "doomed warbands" },
+			{ "task", "doomed errand" }, { "tasks", "doomed errands" },
+			{ "night elf", "night elf" }, { "night elves", "night elves" }, { "night", "bleak night" }, { "nights", "bleak nights" },
+			{ "all day long", "all the grey day long" }, { "all day", "all the grey day long" },
+			{ "day", "grey day" }, { "days", "grey days" },
+		}, ANFIX),
 
-		guards = {
-			-- "tank" arrives un-renamed as a verb ("tank the boss") and renamed as a noun
-			{ word = "tank", to = "shield-bearer", after = { "a", "the", "our", "my", "your", "no", "any", "another", "one", "good", "great", "proper" } },
-			{ word = "tank", to = "take the blows from", before = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her", "you" } },
-			{ word = "tank", to = "take the blows", notBefore = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her", "you" } },
-			{ word = "run", to = "endure", before = { "the", "this", "that" } },
-		},
+		guards = GUARDS,
 	},
 
 	-- ===================================================================
@@ -213,9 +366,11 @@ ns.RegisterVoiceV2({
 			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm" }, phrases = { "thanks, for what it's worth", "Thanks, I suppose." } },
 			-- raw "sorry"/"my bad" are always pre-rewritten by the shared lexicon to "my
 			-- apologies"/"my fault" before this voice ever sees them.
-			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault" }, phrases = { "sorry, as usual", "Sorry, as always", "My fault, naturally" } },
+			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault", "sry" }, phrases = { "sorry, as usual", "Sorry, as always", "My fault, naturally" } },
 			goodluck = { mode = "replace", triggers = { "good luck", "good fortune" }, phrases = { "good luck, for all the good it'll do", "Good luck, you'll need it", "Luck. Ha" } },
-			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "by the ancestors", "by the spirits", "great spirits" }, phrases = { "huh. figures", "Huh", "Well. That happened" } },
+			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "by the ancestors", "by the spirits", "great spirits", "omfg" }, phrases = { "huh. figures", "Huh", "Well. That happened" } },
+			-- "wtf" arrives from the shared lexicon as "what in the nether"
+			wtf = { mode = "replace", triggers = { "wtf", "what the hell", "what in the nether", "what the" }, phrases = { "What in the... of course", "What now, of all things", "Why would that happen. Naturally it did" } },
 			-- raw "damn"/"dammit"/"ugh"/"crap" are always pre-rewritten by the shared lexicon to
 			-- "curse it"/"bah"/"dung" before this voice ever sees them.
 			damn = { mode = "replace", triggers = { "damn", "dammit", "ugh", "crap", "curse it", "bah", "dung" }, phrases = { "Of course", "Typical", "Ugh" } },
@@ -230,12 +385,12 @@ ns.RegisterVoiceV2({
 			heal = { mode = "replace", triggers = { "heal me", "need healing", "need mending", "need heals", "need a heal" }, phrases = { "Heal me, if you care to", "I'm dying, as usual", "Healing would be nice, I suppose" } },
 			mana = { mode = "replace", triggers = { "need mana", "out of mana", "oom", "low on mana" }, phrases = { "Out of mana, of course", "Empty, like everything" } },
 			back = { mode = "replace", triggers = { "i'm back", "i am back", "back now" }, phrases = { "I'm back, sadly", "Back. Did anyone notice" } },
-			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly" }, phrases = { "Back shortly, probably", "Stepping away, not that it matters" } },
+			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly", "brb", "bbl", "be back later" }, phrases = { "Back shortly, probably", "Stepping away, not that it matters" } },
 			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "Wait", "Hold on, a moment", "One moment, sigh" } },
-			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post" }, phrases = { "Away a moment", "Gone a while, you won't miss me" } },
+			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post", "afk" }, phrases = { "Away a moment", "Gone a while, you won't miss me" } },
 			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "Well done, I suppose", "Good work, for once", "It could have been worse" } },
-			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "Don't mention it", "It was nothing, like most things" } },
-			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure" }, phrases = { "I don't know. I rarely do", "No idea, as always" } },
+			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries", "np", "yw" }, phrases = { "Don't mention it", "It was nothing, like most things" } },
+			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure", "idk", "dunno", "i dunno" }, phrases = { "I don't know. I rarely do", "No idea, as always" } },
 			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "Agreed, sadly", "Same, unfortunately", "I suppose so" } },
 			maybe = { mode = "replace", triggers = { "maybe", "perhaps" }, phrases = { "Maybe. Probably not", "Perhaps, but I doubt it" } },
 			noway = { mode = "replace", triggers = { "no way" }, phrases = { "No way", "Never, obviously" } },
@@ -246,7 +401,7 @@ ns.RegisterVoiceV2({
 			run = { mode = "replace", triggers = { "run", "flee", "run away", "get out" }, phrases = { "Run, as usual", "Flee, we always do" } },
 			whatever = { mode = "replace", triggers = { "whatever", "i don't care", "i do not care" }, phrases = { "Whatever", "Does it matter" } },
 			-- raw "please" is always pre-rewritten by the shared lexicon to "if you would".
-			please = { mode = "replace", triggers = { "please", "i beg you", "if you would" }, phrases = { "Please", "Please, if it's not too much" } },
+			please = { mode = "replace", triggers = { "please", "i beg you", "if you would", "pls", "plz" }, phrases = { "Please", "Please, if it's not too much" } },
 			help = { mode = "replace", triggers = { "help", "help me" }, phrases = { "Help, if anyone cares", "Help me, I suppose" } },
 			ready = { mode = "replace", triggers = { "i'm ready", "i am ready" }, phrases = { "Ready, I suppose", "As ready as I'll ever be" } },
 			where = { mode = "replace", triggers = { "where are you", "where is everyone", "where are you all" }, phrases = { "Where are you?", "Where did everyone go? Typical" } },

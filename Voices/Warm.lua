@@ -12,9 +12,13 @@ local _, ns = ...
 -- Neighbor guards are checked across punctuation, so verb readings are anchored on the
 -- word BEFORE (a modal/pronoun) as well as the object after, keeping noun uses ("the help,
 -- my friend") untouched.
-local VERB_BEFORE = { "will", "would", "can", "could", "should", "must", "shall", "might", "may", "to", "not", "i", "we", "they", "you", "us", "please", "let", "gladly" }
+local VERB_BEFORE = { "will", "would", "can", "could", "should", "must", "shall", "might", "may", "to", "not", "i", "we", "they", "you", "us", "please", "let", "gladly", "go", "come", "and", "or", "then", "just", "now", "also", "gonna", "wanna", "gotta", "always", "never", "help", "really", "kindly" }
 local OBJECTS = { "me", "us", "you", "him", "her", "them", "it", "everyone", "the", "my", "our", "your", "his", "their", "this", "that", "these", "those" }
 local PRONOUN_OBJECTS = { "me", "us", "you", "him", "her", "them", "everyone" }
+local THINGS = { "the", "a", "an", "some", "my", "your", "our", "his", "her", "their", "this", "that", "these", "those", "any", "more", "extra" }
+local GIVE_BEFORE = { "him", "them", "you", "us", "her" }
+local RUN_BEFORE = { "to", "back", "home", "there", "here", "over", "ahead", "inside", "outside" }
+local NOUN_BEFORE = { "the", "a", "an", "my", "your", "our", "his", "her", "their", "this", "that", "first", "big", "quick", "good", "last", "great", "no" }
 local TANK_OBJ = { "it", "this", "them", "the", "that", "these", "champion", "boss", "big" }
 local GUARDS = {
 	-- help -> lend a hand (the "help me <verb>" shapes are rewritten as phrases further down)
@@ -45,15 +49,73 @@ local GUARDS = {
 	{ word = "tank", to = "step up to face", before = TANK_OBJ },
 	{ word = "tank", to = "step up", notBefore = TANK_OBJ },
 	-- the Lexicon pre-renames loot -> spoils: restore the verb reading, otherwise the noun
+	{ word = "spoils", to = "treasure", before = { "was", "is", "has", "looks", "belongs", "drops" }, notAfter = VERB_BEFORE },
 	{ word = "spoils", to = "gather", after = VERB_BEFORE },
 	{ word = "spoils", to = "treasures", notAfter = VERB_BEFORE },
 	-- boss -> champion (Lexicon) -> "the big one"; "one-shot" would double the word
 	{ word = "champion", to = "big fellow", before = { "one" } },
 	{ word = "champion", to = "big one", notBefore = { "one" } },
 	{ word = "champions", to = "big ones" },
+	-- more collocations (kill/fight/heal/attack forms the first set did not reach)
+	{ word = "killing", to = "dealing with", before = OBJECTS, notAfter = { "the", "a", "an", "this", "that" } },
+	{ word = "fighting", to = "working together against", before = { "the", "a", "an", "this", "that", "them", "him", "her", "it", "these", "those" }, notAfter = { "the", "a", "an", "of", "in", "this", "that" } },
+	{ word = "fought", to = "worked together against", before = OBJECTS },
+	{ word = "healing", to = "looking after", before = PRONOUN_OBJECTS, notAfter = { "the", "a", "an", "need", "some", "more", "my", "your" } },
+	{ word = "heals", to = "looks after", after = { "he", "she", "it", "who", "that" }, before = OBJECTS },
+	{ word = "waiting", to = "waiting patiently", before = { "for", "until", "here", "there", "outside", "inside" } },
+	-- give/ask/watch/love/fix: only the verb reading (an object follows), so nouns stay alone
+	{ word = "give", to = "offer", after = VERB_BEFORE, before = GIVE_BEFORE },
+	{ word = "gives", to = "offers", before = GIVE_BEFORE },
+	{ word = "gave", to = "offered", before = GIVE_BEFORE, notBefore = { "me" } },
+	{ word = "giving", to = "offering", before = GIVE_BEFORE, notAfter = { "the", "a", "an" } },
+	{ word = "ask", to = "kindly ask", after = VERB_BEFORE, before = PRONOUN_OBJECTS },
+	{ word = "asked", to = "kindly asked", before = PRONOUN_OBJECTS },
+	{ word = "watch", to = "keep an eye on", after = VERB_BEFORE, before = OBJECTS },
+	{ word = "watching", to = "keeping an eye on", before = OBJECTS, notAfter = { "the", "a", "an" } },
+	{ word = "watched", to = "kept an eye on", before = OBJECTS },
+	{ word = "love", to = "cherish", after = VERB_BEFORE, notAfter = { "would", "gladly" }, before = OBJECTS },
+	{ word = "loved", to = "cherished", before = OBJECTS },
+	{ word = "fix", to = "mend", after = VERB_BEFORE, before = OBJECTS },
+	{ word = "fixed", to = "mended", before = OBJECTS },
+	{ word = "fixing", to = "mending", before = OBJECTS, notAfter = { "the", "a", "an" } },
+	{ word = "repair", to = "mend", after = VERB_BEFORE, before = OBJECTS },
+	{ word = "repaired", to = "mended", before = OBJECTS },
+	{ word = "protect", to = "watch over", after = VERB_BEFORE },
+	{ word = "protects", to = "watches over", after = { "he", "she", "it", "who", "that" } },
+	{ word = "protected", to = "watched over" },
+	{ word = "protecting", to = "watching over", notAfter = { "the", "a", "an" } },
+	{ word = "defend", to = "stand up for", after = VERB_BEFORE, before = OBJECTS },
+	{ word = "defended", to = "stood up for", before = OBJECTS },
+	{ word = "defending", to = "standing up for", before = OBJECTS, notAfter = { "the", "a", "an" } },
+	-- cast keeps its form in the past, so only base/-s/-ing before an object turn cozy
+	{ word = "cast", to = "weave", after = VERB_BEFORE, before = { "a", "an", "some", "my", "your", "our", "his", "her", "their", "more" } },
+	{ word = "casts", to = "weaves", before = { "a", "an", "some", "my", "your", "our", "his", "her", "their", "more" } },
+	{ word = "casting", to = "weaving", before = THINGS, notAfter = { "the", "a", "an" } },
+	{ word = "eat", to = "tuck into", after = VERB_BEFORE, before = { "some", "a", "an", "my", "your", "our", "more", "extra" } },
+	{ word = "drink", to = "sip", after = VERB_BEFORE, before = THINGS },
+	{ word = "drank", to = "sipped", before = THINGS },
+	{ word = "drinking", to = "sipping", before = THINGS, notAfter = { "the", "a", "an" } },
+	{ word = "trade", to = "swap", after = VERB_BEFORE, before = { "with", "for", "me", "you", "it", "the", "my", "your", "a", "some" } },
+	{ word = "trading", to = "swapping", before = { "with", "for", "me", "you", "it", "the", "my", "your", "a", "some" }, notAfter = { "the", "a", "an" } },
+	{ word = "win", to = "triumph", after = VERB_BEFORE, notBefore = THINGS },
+	{ word = "won", to = "triumphed", after = { "we", "i", "they", "you", "he", "she" }, notBefore = THINGS },
+	{ word = "lose", to = "come up short", after = VERB_BEFORE, atEnd = true },
+	{ word = "buy", to = "pick up", after = VERB_BEFORE, before = THINGS },
+	{ word = "bought", to = "picked up", before = THINGS },
+	{ word = "buying", to = "picking up", before = THINGS, notAfter = { "the", "a", "an" } },
+	{ word = "leave", to = "head off", after = VERB_BEFORE, atEnd = true },
+	{ word = "leave", to = "head off", after = VERB_BEFORE, before = { "now", "soon", "early", "already", "tonight", "first" } },
+	{ word = "leaving", to = "heading off", before = { "now", "soon", "early", "already", "tonight" } },
+	{ word = "run", to = "hurry along", after = VERB_BEFORE, before = RUN_BEFORE },
+	{ word = "ran", to = "hurried along", before = RUN_BEFORE },
+	{ word = "running", to = "hurrying along", before = RUN_BEFORE },
+	{ word = "get", to = "fetch", after = VERB_BEFORE, before = { "the", "a", "an", "some", "more", "my", "your", "our", "his", "her", "their" } },
+	{ word = "hard", to = "tricky", before = { "to", "for", "one", "fight", "time", "task", "mode", "decision", "choice", "lesson", "day" } },
+	{ word = "happy", to = "glad", notBefore = { "birthday", "name", "hour", "holidays", "new", "ending", "halloween", "day", "camper" } },
+	{ word = "dead", to = "fallen", notBefore = { "tired", "end", "serious", "wrong", "last", "center", "zone", "slow", "on", "silence", "set", "line", "ahead", "sure", "certain" } },
 }
 
-local HELP_VERBS = { "fight", "find", "kill", "heal", "carry", "get", "win", "defend", "clear", "move", "escape", "survive", "protect", "pull", "reach", "finish", "gather", "stay", "save", "do", "make", "build", "look", "farm", "run", "go", "take", "bring" }
+local HELP_VERBS = { "fight", "find", "kill", "heal", "carry", "get", "win", "defend", "clear", "move", "escape", "survive", "protect", "pull", "reach", "finish", "gather", "stay", "save", "do", "make", "build", "look", "farm", "run", "go", "take", "bring", "delve", "plunder", "mend", "hold", "stand", "deal", "slay", "bear", "call", "fix", "clean", "open", "cook", "catch", "learn", "stop", "rescue", "revive", "attack", "fetch" }
 local PRONOUNS = { "me", "us", "you", "him", "her", "them" }
 
 local function extraPhrases()
@@ -118,7 +180,7 @@ local VOICE = {
 			-- movement: "go" only swaps in clear phrases (bare "go" is a noun/verb/"let's go" soup)
 			{ "we should go", "we should head over together" }, { "we need to go", "we need to head over together" }, { "we have to go", "we have to head over together" },
 			{ "we must go", "we must head over together" }, { "we will go", "we will head over together" }, { "we can go", "we can head over together" },
-			{ "go ahead", "please, go right ahead" }, { "go home", "head on home" }, { "go back", "head back" }, { "go there", "head over there" }, { "go here", "come on over here" },
+			{ "go ahead", "please, go right ahead" }, { "go home", "head on home" }, { "go back", "head back" }, { "go back shortly", "go back shortly" }, { "go back in a moment", "go back in a moment" }, { "go there", "head over there" }, { "go here", "come on over here" },
 			{ "go to the", "head over to the" }, { "go to my", "head over to my" }, { "go to your", "head over to your" }, { "go to our", "head over to our" },
 			{ "went to the", "headed over to the" }, { "goes to the", "heads over to the" },
 			{ "go find", "go and find" }, { "come find", "come and find" }, { "go get", "go and get" },
@@ -136,7 +198,7 @@ local VOICE = {
 			{ "an insane", "a wild" }, { "crazy", "wild" }, { "insane", "wild" },
 			-- "kill" the noun keeps its meaning; "kill" the verb becomes "deal with"
 			{ "the kill", "the kill" }, { "a kill", "a kill" }, { "this kill", "this kill" }, { "that kill", "that kill" }, { "my kill", "my kill" }, { "your kill", "your kill" }, { "his kill", "his kill" }, { "her kill", "her kill" }, { "our kill", "our kill" }, { "their kill", "their kill" }, { "first kill", "first kill" }, { "kill steal", "kill steal" },
-			{ "die", "fall" }, { "died", "fell" }, { "killed", "dealt with" }, { "destroy", "see off" },
+			{ "die", "fall" }, { "died", "fell" }, { "killed", "dealt with" }, { "destroy", "see off" }, { "destroy it", "see it off" }, { "destroy them", "see them off" }, { "destroy him", "see him off" }, { "destroy her", "see her off" }, { "destroy us", "see us off" },
 			{ "afraid so", "afraid so" }, { "afraid not", "afraid not" }, { "afraid that", "afraid that" }, { "scared", "nervous" }, { "afraid", "nervous" }, { "tired", "weary" }, { "sad", "heavy-hearted" },
 			-- address (an "everyone" stays "everyone"; "man" is left alone since "the man" is not an address)
 			{ "dude", "friend" }, { "bro", "friend" }, { "you guys", "all of you" }, { "guys", "friends" }, { "guy", "fellow" }, { "kid", "little one" }, { "kids", "little ones" },
@@ -156,9 +218,68 @@ local VOICE = {
 			{ "good luck", "good luck" }, { "good night", "good night" }, { "good morning", "good morning" }, { "good evening", "good evening" }, { "good afternoon", "good afternoon" },
 			{ "good day", "good day" }, { "good enough", "good enough" }, { "good riddance", "good riddance" }, { "for good", "for good" }, { "no good", "no good" }, { "good grief", "good grief" },
 			{ "good", { "lovely", "wonderful", "good" } }, { "nice", "lovely" }, { "cool", "wonderful" }, { "great", "wonderful" },
+			-- Lexicon sees "omg/wtf/lol" first, so these are the forms that reach the voice mid-sentence
+			{ "by the ancestors", "oh my" }, { "great spirits", "oh my" }, { "what in the nether", "what on earth" }, { "what in the world", "what on earth" },
+			{ "ha, by the light", "hehe" }, { "i jest", "I'm only teasing" }, { "very well", "all right" }, { "aye", "yes" }, { "nay", "no" },
+			{ "away from my post", "away for a moment" }, { "stepping away a moment", "stepping away for a moment" }, { "to away for a moment", "to step away for a moment" }, { "to stepping away a moment", "to step away for a moment" },
+			{ "band up", "gather round" }, { "band together", "gather together" }, { "call me to", "invite me to" }, { "call us to", "invite us to" }, { "call him to", "invite him to" }, { "call her to", "invite her to" }, { "call them to", "invite them to" }, { "if you would call me", "if you would invite me" },
+			{ "can we if you would", "can we please" }, { "could we if you would", "could we please" }, { "can you if you would", "can you please" }, { "could you if you would", "could you please" }, { "can i if you would", "can I please" }, { "may i if you would", "may I please" },
+			{ "am my apologies", "am truly sorry" }, { "are my apologies", "are truly sorry" }, { "is my apologies", "is truly sorry" }, { "so my apologies", "so sorry" }, { "feel my apologies", "feel so sorry" }, { "no trouble", "no trouble at all" },
+			{ "thanks", "thank you" }, { "greetings", "hello" }, { "farewell", "take care" },
+			-- movement and meeting up
+			{ "go with", "go along with" }, { "go in", "head in" }, { "go out", "head out" }, { "go up", "head up" }, { "go down", "head down" }, { "go into", "head into" }, { "go through", "head through" },
+			{ "go inside", "head inside" }, { "go outside", "head outside" }, { "go on ahead", "go on ahead" },
+			{ "went in", "headed in" }, { "went out", "headed out" }, { "went back", "headed back" }, { "went home", "headed home" }, { "went there", "headed over there" }, { "went with", "went along with" }, { "went to", "headed over to" },
+			{ "going home", "heading home" }, { "going back", "heading back" }, { "going in", "heading in" }, { "going out", "heading out" }, { "going there", "heading over there" },
+			{ "come here", "come over here" }, { "come back", "come on back" }, { "came back", "came on back" }, { "come with", "come along with" }, { "come in", "come on in" }, { "come over", "come on over" },
+			{ "meet me", "gather with me" }, { "meet us", "gather with us" }, { "meet up", "gather" }, { "meet at", "gather at" }, { "meet in", "gather in" }, { "meet here", "gather here" }, { "meet there", "gather there" }, { "let us meet", "let us gather" },
+			{ "join us", "come and join us" }, { "join me", "come and join me" }, { "follow me", "come along with me" }, { "follow us", "come along with us" },
+			{ "stay with me", "stay close to me" }, { "stay behind me", "stay close behind me" }, { "stay close", "stay close" },
+			{ "looking for", "hoping to find" }, { "look for", "search for" }, { "look at", "take a look at" }, { "looked at", "took a look at" }, { "look after", "look after" },
+			{ "wait a moment", "wait just a moment" }, { "wait a minute", "wait just a moment" }, { "wait a sec", "wait just a moment" }, { "wait a second", "wait just a moment" },
+			{ "take care", "take good care" }, { "take a break", "take a nice rest" }, { "take a rest", "take a nice rest" }, { "take your time", "take all the time you need" }, { "take it simple", "take it gently" }, { "take it easy", "take it gently" },
+			{ "make sure", "be sure" }, { "see you later", "see you again soon" },
+			{ "dies", "falls" }, { "dying", "fading" }, { "is dead", "has fallen" }, { "are dead", "have fallen" }, { "am dead", "have fallen" }, { "was dead", "had fallen" },
+			-- orders passed along gently
+			{ "tell me to", "gently ask me to" }, { "tell you to", "gently ask you to" }, { "tell him to", "gently ask him to" }, { "tell her to", "gently ask her to" }, { "tell them to", "gently ask them to" }, { "tell us to", "gently ask us to" },
+			{ "told me to", "gently asked me to" }, { "told you to", "gently asked you to" }, { "told him to", "gently asked him to" }, { "told her to", "gently asked her to" }, { "told them to", "gently asked them to" },
+			{ "tell me if", "let me know if" }, { "tell me when", "let me know when" }, { "tell us if", "let us know if" }, { "tell us when", "let us know when" },
+			{ "said that", "mentioned that" },
+			-- wants and needs
+			{ "do you want to", "would you like to" }, { "do you want", "would you like" }, { "do they want to", "would they like to" }, { "did you want to", "did you want to" },
+			{ "you want to", "you would like to" }, { "they want to", "they would like to" }, { "he wants to", "he would like to" }, { "she wants to", "she would like to" },
+			{ "do you need", "could you use" }, { "do you need to", "do you need to" }, { "does he need", "could he use" }, { "does she need", "could she use" }, { "do they need", "could they use" },
+			-- places and things
+			{ "my home", "my cozy home" }, { "our home", "our hearth and home" }, { "your home", "your lovely home" }, { "at home", "at home" },
+			{ "an inn", "a cozy inn" }, { "inns", "cozy inns" }, { "inn", "cozy inn" }, { "an ale", "a mug of ale" },
+			{ "an armor", "a snug armor" }, { "an old", "a dear old" }, { "the old", "the dear old" }, { "my old", "my dear old" }, { "our old", "our dear old" }, { "your old", "your dear old" }, { "this old", "this dear old" }, { "that old", "that dear old" },
+			{ "old friend", "dear old friend" }, { "old friends", "dear old friends" }, { "an mighty", "a wonderful" }, { "an simple", "a nice and simple" }, { "an easy", "a nice and simple" },
+			{ "an afraid", "a nervous" }, { "an angry", "an upset" }, { "an wrathful", "an upset" }, { "an exhausted", "a weary" }, { "an awesome", "a wonderful" }, { "an amazing", "a wonderful" },
+			{ "the king", "the good king" }, { "our king", "our dear king" }, { "a king", "a kind king" }, { "the queen", "the good queen" }, { "our queen", "our dear queen" }, { "a queen", "a kind queen" },
+			{ "a man", "a gentleman" }, { "the man", "the gentleman" }, { "that man", "that gentleman" }, { "this man", "this gentleman" }, { "young man", "young gentleman" }, { "men", "gentlemen" },
+			{ "my mount", "my faithful steed" }, { "your mount", "your faithful steed" }, { "our mount", "our faithful steed" }, { "a mount", "a faithful steed" }, { "the mount", "the faithful steed" },
+			{ "this day", "this lovely day" }, { "every day", "every single day" }, { "all day", "all day long" }, { "this night", "this quiet night" },
 		},
 		verbs = {
 			{ root = "hate", to = "dislike", regular = true },
+			{ root = "sleep", to = "rest", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "rests", ing = "resting", ed = "rested" } },
+			{ root = "hug", to = "cuddle", regular = true, sourceForms = { s = "hugs", ing = "hugging", ed = "hugged" }, forms = { s = "cuddles", ing = "cuddling", ed = "cuddled" } },
+			{ root = "annoy", to = "trouble", regular = true, forms = { s = "troubles", ing = "troubling", ed = "troubled" } },
+			{ root = "laugh", to = "chuckle", regular = true, forms = { s = "chuckles", ing = "chuckling", ed = "chuckled" } },
+			{ root = "revive", to = "bring {obj} back", obj = true, sourceForms = { s = "revives", ing = "reviving", ed = "revived" }, forms = { s = "brings {obj} back", ing = "bringing {obj} back", ed = "brought {obj} back" } },
+			{ root = "slay", to = "deal with", obj = true, sourceForms = { s = "slays", ing = "slaying", ed = "slew" }, forms = { s = "deals with", ing = "dealing with", ed = "dealt with" } },
+		},
+		modifiers = {
+			-- adjectives
+			small = "little", tiny = "wee little", weak = "frail", strong = "sturdy", mighty = "wonderful", simple = "nice and simple",
+			big = { light = "big", heavy = "great big" }, lonely = "lonesome", hungry = "peckish",
+			-- nouns: the Lexicon's renamed forms get a softer face
+			companion = "dear companion", companions = "dear companions", mender = "kind mender", menders = "kind menders",
+			steed = "faithful steed", steeds = "faithful steeds", task = "errand", tasks = "errands", warband = "guild family", warbands = "guild families",
+			leader = "guide", leaders = "guides", sword = "trusty sword", swords = "trusty swords", armor = "snug armor", armour = "snug armor",
+			potion = "tonic", potions = "tonics", youngling = "little one", younglings = "little ones", woman = "lady", women = "ladies",
+			people = "folk", player = "fellow adventurer", players = "fellow adventurers", road = "path", roads = "paths",
+			city = "lovely city", cities = "lovely cities", tavern = "cozy tavern", taverns = "cozy taverns", campfire = "cozy campfire", mom = "dear mother", dad = "dear father",
 		},
 		guards = GUARDS,
 	},
@@ -169,6 +290,8 @@ local VOICE = {
 	-- same words, and none of them can re-match its own output.
 	-- ===================================================================
 	syntax = {
+		{ pattern = "%f[%a][Ii] need (%a+) for%f[%A]", replace = "I would be grateful to have %1 for", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ww]e need (%a+) for%f[%A]", replace = "we would be grateful to have %1 for", minLevel = "heavy" },
 		{ pattern = "%f[%a][Cc]ould you%f[%A]", replace = "could you, please,", minLevel = "heavy" },
 		{ pattern = "%f[%a][Ww]ould you%f[%A]", replace = "would you, please,", minLevel = "heavy" },
 		{ pattern = "%f[%a][Cc]an you%f[%A]", replace = "could you, please,", minLevel = "heavy" },
@@ -292,6 +415,22 @@ for _, p in ipairs(extraPhrases()) do
 end
 for _, r in ipairs(tankSyntax()) do
 	VOICE.syntax[#VOICE.syntax + 1] = r
+end
+-- Hyphenated Lexicon forms cannot be phrase-matched; these run after the tank verb readings above.
+for _, r in ipairs({
+	{ pattern = "%f[%a]([Aa])n bone%-weary%f[%A]", replace = "%1 worn out" },
+	{ pattern = "%f[%a]([Aa])n bone%-tired%f[%A]", replace = "%1 worn out" },
+	{ pattern = "%f[%a]bone%-weary%f[%A]", replace = "worn out" },
+	{ pattern = "%f[%a]bone%-tired%f[%A]", replace = "worn out" },
+	{ pattern = "%f[%a]shield%-bearing%f[%A]", replace = "standing guard over" },
+}) do
+	VOICE.syntax[#VOICE.syntax + 1] = r
+end
+for _, w in ipairs({ "someone", "anyone", "who", "can", "could", "cannot", "never", "just", "also" }) do
+	VOICE.syntax[#VOICE.syntax + 1] = { pattern = "(%f[%a][" .. w:sub(1, 1):upper() .. w:sub(1, 1):lower() .. "]" .. w:sub(2) .. ") shield%-bearer%f[%A]", replace = "%1 step up" }
+end
+for _, w in ipairs({ "the", "a", "our", "my", "your", "this", "that", "one", "his", "her", "their" }) do
+	VOICE.syntax[#VOICE.syntax + 1] = { pattern = "(%f[%a][" .. w:sub(1, 1):upper() .. w:sub(1, 1) .. "]" .. w:sub(2) .. ") shield%-bearer", replace = "%1 sturdy shield-bearer" }
 end
 ns.RegisterVoiceV2(VOICE)
 

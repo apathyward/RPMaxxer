@@ -165,7 +165,7 @@ local rules = E.Everyday(everyday, {
   { "unbearable", "un-bear-able" }, { "awful", "un-bear-able" }, { "terrible", "un-bear-able" },
   { "tough", "grizzly" }, { "brutal", "grizzly" }, { "gruesome", "grizzly" }, { "scary", "grizzly" }, { "grisly", "grizzly" },
   { "hibernate", "hibernate" }, { "nap", "hibernate" }, { "reward", "honey" }, { "rewards", "honey" }, { "spoils", "honey" }, { "treasure", "honey" },
-  { "feast", "salmon feast" }, { "meal", "salmon" }, { "fish", "salmon" }, { "ale", "honey mead" }, { "drink", "honey mead" },
+  { "feast", "salmon feast" }, { "meal", "salmon" }, { "fish", "salmon" }, { "ale", "honey mead" }, { "a drink", "honey mead" }, { "drinks", "honey mead" },
   { "hair", "fur" }, { "coat", "fur" }, { "gear", "fur and claws" }, { "sword", "big claw" }, { "dagger", "small claw" },
   { "battle", "brawl" }, { "war", "big brawl" }, { "town", "den-town" }, { "city", "big den-town" }, { "village", "den-town" }, { "camp", "den" },
   { "food", { "honey", "salmon" } }, { "gold", { "shiny", "honey-coin" } }, { "coin", { "shiny", "shiny", "honey-coin" } }, { "money", { "shiny", "honey-coin" } }, { "home", "den" },
@@ -185,7 +185,25 @@ local rules = E.Everyday(everyday, {
   { "dungeon", "deep den" }, { "raid", "big hunt" }, { "quest", "hunt" }, { "party", "pack" },
   { "group", "pack" }, { "band", "pack" }, { "guild", "clan" }, { "monster", "beast" }, { "monsters", "beast" },
   { "weapon", "claw" }, { "armor", "thick fur" }, { "potion", "magic juice" }, { "forest", "woods" },
+  { "go home", "go to den" }, { "went home", "go to den" }, { "going home", "go to den" },
   { "right now", "now" }, { "give up", "quit" }, { "run away", "flee" }, { "of course", "sure" },
+  -- more nouns: plurals are listed because the plural strip only runs after the swap
+  { "leader", "alpha bear" }, { "leaders", "alpha bears" }, { "player", "cub" }, { "players", "cubs" },
+  { "man", "two-leg" }, { "woman", "two-leg she" }, { "king", "bear king" }, { "queen", "bear queen" },
+  { "lord", "big bear" }, { "road", "trail" }, { "roads", "trails" }, { "path", "trail" },
+  { "day", "sun" }, { "days", "suns" }, { "weapons", "claws" }, { "swords", "big claws" },
+  { "daggers", "small claws" }, { "dungeons", "deep dens" }, { "quests", "hunts" }, { "raids", "big hunts" },
+  { "cities", "big den-towns" }, { "towns", "den-towns" }, { "homes", "dens" }, { "houses", "dens" },
+  { "guilds", "clans" }, { "groups", "packs" }, { "bosses", "big enemies" }, { "enemies", "enemy" }, { "warband", "clan" }, { "warbands", "clans" },
+  { "companion", "paw-friend" }, { "companions", "paw-friends" },
+  { "foe", "foe" }, { "meals", "salmon" }, { "potions", "magic juice" }, { "forests", "woods" },
+  { "wrathful", "mad" }, { "weak", "puny" }, { "happy", "honey-happy" },
+  { "omg", { "oh bear", "wow, grr", "grizzly wow" } }, { "if you would", "please" },
+  { "rest", "hibernate" }, { "sleep", "hibernate" }, { "afraid", "scared" },
+  { "army", "big pack" }, { "enemy camp", "enemy den" }, { "base", "den" }, { "cave", "den" },
+  { "tree", "big wood" }, { "trees", "big wood" }, { "rock", "stone" }, { "river", "salmon stream" },
+  { "lake", "salmon water" },
+  { "stranger", "new cub" }, { "strangers", "new cubs" }, { "traveler", "lumber cub" },
   -- Lexicon pre-renames (steed/spoils/glade/shield-bearer/bore the burden) that read badly in cave-man
   { "bore the burden", "carry" }, { "greetings there", { "hello cub", "hello, den-mate" } },
   { "ho there", { "hello cub", "hey, cub" } },
@@ -234,6 +252,9 @@ local verbs = {
   irregular("drink", "drank", "drinking"), irregular("swim", "swam", "swimming"),
   irregular("begin", "began", "beginning"), irregular("die", "died", "dying"),
   irregular("hit", "hit", "hitting", nil, "swat"),
+  irregular("leave", "left", "leaving"), irregular("meet", "met", "meeting"), irregular("pay", "paid", "paying"),
+  irregular("send", "sent", "sending"), irregular("build", "built", "building"),
+  irregular("steal", "stole", "stealing", nil, "snatch"),
   -- regular verbs; the object-taking ones read fine bare, so none needs `obj`
   verb("attack", "maul"), verb("kill", "maul"), verb("hunt", "hunt"), verb("heal", "heal"),
   verb("help", "help"), verb("hurt", "hurt"), verb("need", "need"), verb("want", "want"),
@@ -246,13 +267,28 @@ local verbs = {
   verb("jump", "jump"), verb("climb", "climb"), verb("rest", "hibernate"), verb("play", "play"),
   verb("work", "work"), verb("kick", "kick"), verb("bite", "bite"),
   verb("slay", "maul"), verb("destroy", "maul"), verb("scratch", "claw"),
+  verb("join", "join"), verb("stop", "stop"), verb("start", "start"), verb("hurry", "hurry"),
+  verb("defeat", "maul"), verb("crush", "maul"), verb("fix", "mend"),
+  verb("save", "guard"), verb("rescue", "guard"), verb("guard", "guard"), verb("kiss", "nuzzle"),
+  verb("share", "share"), verb("learn", "learn"), verb("remember", "remember"),
+  verb("trade", "trade"), verb("open", "open"), verb("enter", "enter"), verb("explore", "sniff around"),
+  verb("invite", "invite"), verb("visit", "visit"), verb("travel", "lumber"),
+  verb("cook", "cook"),
 }
+-- a few verbs read better in bear dress ("growl" for say, "guzzle" for drink); the tests pin
+-- heal/eat/run to themselves
+for _, v in ipairs(verbs) do
+  if v.root == "say" then v.to = "growl"; v.forms = { s = "growl", ing = "growl", ed = "growl" }
+  elseif v.root == "drink" then v.to = "guzzle"; v.forms = { s = "guzzle", ing = "guzzle", ed = "guzzle" }
+  elseif v.root == "kick" then v.to = "swat"; v.forms = { s = "swat", ing = "swat", ed = "swat" }
+  end
+end
 -- "sniff out" ends in a bare particle and is transitive
 for _, v in ipairs(verbs) do if v.root == "find" then v.obj = true end end
 
 -- Words that are neither plain plural/-ly strips nor verbs: irregular forms and cave-man swaps.
 local modifiers = {
-  gone = "go", been = "", mice = "mouse", wolves = "wolf", men = "man", women = "woman",
+  gone = "go", been = "", mice = "mouse", wolves = "wolf", men = "two-leg", women = "two-leg she",
   quickly = "fast", quick = "fast", slowly = "slow", terrible = "bad", horrible = "bad",
   awful = "bad", amazing = "good", wonderful = "good", huge = "big", enormous = "big",
   giant = "big", tiny = "small", little = "small", angry = "mad", furious = "mad",

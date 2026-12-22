@@ -253,7 +253,7 @@ ns.RegisterVoiceV2({
 			{ root = "send", to = "send", sourceForms = { s = "sends", ing = "sending", ed = "sent" }, forms = { ed = "sent" } },
 			{ root = "keep", to = "keep", sourceForms = { s = "keeps", ing = "keeping", ed = "kept" }, forms = { ed = "kept" } },
 			{ root = "lose", to = "lose", sourceForms = { s = "loses", ing = "losing", ed = "lost" }, forms = { ed = "lost" } },
-			{ root = "win", to = "triumph", regular = true },
+			{ root = "win", to = "triumph", sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "triumphs", ing = "triumphing", ed = "triumphed" } },
 			{ root = "draw", to = "draw", sourceForms = { s = "draws", ing = "drawing", ed = "drew" }, forms = { ed = "drew" } },
 			{ root = "throw", to = "cast", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, forms = { s = "casts", ing = "casting", ed = "cast" } },
 			{ root = "hold", to = "hold", sourceForms = { s = "holds", ing = "holding", ed = "held" }, forms = { ed = "held" } },
@@ -272,6 +272,20 @@ ns.RegisterVoiceV2({
 			{ root = "boast", to = "boast", regular = true },
 			{ root = "complain", to = "lament", regular = true },
 			{ root = "worry", to = "fret", regular = true },
+
+			-- added: everyday action verbs
+			{ root = "join", to = "fall in with", obj = true, sourceForms = { s = "joins", ing = "joining", ed = "joined" }, forms = { s = "falls in with", ing = "falling in with", ed = "fell in with" } },
+			{ root = "use", to = "employ", regular = true, forms = { s = "employs", ing = "employing", ed = "employed" } },
+			{ root = "carry", to = "bear", sourceForms = { s = "carries", ing = "carrying", ed = "carried" }, forms = { s = "bears", ing = "bearing", ed = "bore" } },
+			{ root = "steal", to = "pilfer", sourceForms = { s = "steals", ing = "stealing", ed = "stole" }, forms = { s = "pilfers", ing = "pilfering", ed = "pilfered" } },
+			{ root = "destroy", to = "unmake", sourceForms = { s = "destroys", ing = "destroying", ed = "destroyed" }, forms = { s = "unmakes", ing = "unmaking", ed = "unmade" } },
+			{ root = "defeat", to = "vanquish", regular = true, forms = { s = "vanquishes", ing = "vanquishing", ed = "vanquished" } },
+			{ root = "fix", to = "mend", sourceForms = { s = "fixes", ing = "fixing", ed = "fixed" }, forms = { s = "mends", ing = "mending", ed = "mended" } },
+			{ root = "burn", to = "scorch", sourceForms = { s = "burns", ing = "burning", ed = "burned" }, forms = { s = "scorches", ing = "scorching", ed = "scorched" } },
+			{ root = "beg", to = "entreat", sourceForms = { s = "begs", ing = "begging", ed = "begged" }, forms = { s = "entreats", ing = "entreating", ed = "entreated" } },
+			{ root = "visit", to = "call upon", obj = true, sourceForms = { s = "visits", ing = "visiting", ed = "visited" }, forms = { s = "calls upon", ing = "calling upon", ed = "called upon" } },
+			{ root = "enjoy", to = "delight in", obj = true, sourceForms = { s = "enjoys", ing = "enjoying", ed = "enjoyed" }, forms = { s = "delights in", ing = "delighting in", ed = "delighted in" } },
+			{ root = "hurry", to = "make haste", sourceForms = { s = "hurries", ing = "hurrying", ed = "hurried" }, forms = { s = "makes haste", ing = "making haste", ed = "made haste" } },
 		},
 
 		-- ===================================================================
@@ -306,7 +320,7 @@ ns.RegisterVoiceV2({
 			probably = "likely",
 			new = "young",
 			old = "ancient",
-			honest = "true of word",
+			honest = "upright",
 			big = "vast",
 			small = "slight",
 			tiny = "slight",
@@ -334,7 +348,7 @@ ns.RegisterVoiceV2({
 			rich = "wealthy",
 			poor = "destitute",
 			dangerous = "perilous",
-			easy = "simple",
+			easy = "effortless",
 			hard = "arduous",
 			smart = "keen-witted",
 			clever = "cunning",
@@ -401,6 +415,18 @@ ns.RegisterVoiceV2({
 			wrong = "amiss",
 			afraid = "fearful",
 			scared = "fearful",
+			good = "fine",
+			great = "grand",
+			weak = "frail",
+			ready = "prepared",
+			boring = "wearisome",
+			funny = "amusing",
+			annoying = "irksome",
+			lucky = "favored",
+			unlucky = "ill-starred",
+			busy = "occupied",
+			lazy = "idle",
+			late = "tardy",
 		},
 
 		-- ===================================================================
@@ -426,7 +452,9 @@ ns.RegisterVoiceV2({
 			{ "tutor", { light = "teacher", heavy = "shan'do" } }, { "tutors", { light = "teachers", heavy = "shan'do" } }, -- teacher(s) -> tutor(s) upstream
 			{ "my fault", "the fault is mine" }, -- "my bad" -> "my fault" upstream
 			-- address
-			{ "man", "friend" }, { "dude", "friend" }, { "bro", "brother" }, { "guys", "friends" }, { "guy", "one" },
+			{ "man", "fellow" }, { "dude", "friend" }, { "bro", "brother" }, { "guys", "friends" }, { "guy", "fellow" },
+			{ "woman", "lady" }, { "women", "ladies" }, { "men", "folk" }, { "people", "folk" }, { "person", "soul" },
+			{ "king", "sovereign" }, { "queen", "sovereign" }, { "player", "wanderer" }, { "players", "wanderers" },
 			{ "kid", "young one" }, { "kids", "young ones" }, { "child", "young one" }, { "children", "young ones" },
 			{ "girl", "young one" }, { "boy", "young one" }, { "everyone", "all of you" }, { "everybody", "all of you" },
 			{ "old man", "elder" }, { "old woman", "elder" },
@@ -453,7 +481,7 @@ ns.RegisterVoiceV2({
 			{ "sword", "glaive" }, { "weapon", "glaive" }, { "knife", "blade" },
 			{ "monster", { light = "monster", heavy = "fell beast" } }, { "monsters", { light = "monsters", heavy = "fell beasts" } },
 			-- time
-			{ "night", "the hours of Elune" }, { "tonight", "this night" }, { "today", "this day" },
+			{ "tonight", "this night" }, { "today", "this day" },
 			{ "tomorrow", "when the moon next rises" }, { "later", "in time" }, { "soon", "ere long" },
 			{ "year", "season" }, { "years", "seasons" }, { "hour", "passing of the moon" },
 			{ "minute", "moment" }, { "minutes", "moments" }, { "week", "turning of the moon" },
@@ -468,7 +496,7 @@ ns.RegisterVoiceV2({
 			{ "i'm hungry", "I am wanting forest fare" }, { "i'm starving", "I could eat my fill and more" },
 			{ "i'm tired", "I am sorely weary" }, { "i'm cold", "the chill has found me" },
 			-- manner / idiom
-			{ "long time", "an age" }, { "forever", "ten thousand years" }, { "ages", "ten thousand years" },
+			{ "long time", "ages" }, { "a long time", "an age" }, { "forever", "ten thousand years" }, { "ages", "ten thousand years" },
 			{ "humans", "the short-lived" }, { "human", "short-lived one" }, { "elf", "kaldorei" }, { "elves", "kaldorei" },
 			{ "courage", "valor" }, { "secret", "hidden truth" }, { "rumor", "tale carried on the wind" }, { "journey", "long path" },
 			{ "come on", "come" }, { "calm down", "be at peace" }, { "relax", "be at peace" },
@@ -541,6 +569,28 @@ ns.RegisterVoiceV2({
 			{ "gold", { light = "gold", heavy = "coin" } }, { "money", "coin" },
 			{ "need help", "need aid" }, { "your help", "your aid" }, { "my help", "my aid" }, { "some help", "some aid" },
 			{ "sorry", "my apologies" }, { "dinner", "the evening meal" }, { "snack", "morsel" },
+			-- added nouns
+			{ "road", "path" }, { "roads", "paths" }, { "city", "citadel" }, { "cities", "citadels" },
+			{ "guild", "fellowship" }, { "guilds", "fellowships" }, { "warband", "fellowship" }, { "warbands", "fellowships" },
+			{ "hurry up", "make haste" }, { "an vexing", "a vexing" },
+			{ "win the", "triumph in the" }, { "won the", "triumphed in the" }, { "wins the", "triumphs in the" }, { "winning the", "triumphing in the" },
+			{ "win a", "triumph in a" }, { "won a", "triumphed in a" }, { "win this", "triumph in this" }, { "won this", "triumphed in this" }, { "guildmates", "fellows" }, { "guildies", "fellows" },
+			{ "armor", "raiment" }, { "armour", "raiment" }, { "bow", "longbow" },
+			{ "go home", "fare to the grove" }, { "going home", "faring to the grove" }, { "went home", "fared to the grove" },
+			{ "head home", "fare to the grove" }, { "heading home", "faring to the grove" }, { "headed home", "fared to the grove" },
+			-- added smalltalk / sloppy words (mid-sentence; whole-remark ones are intents)
+			{ "maybe", "perhaps" },
+			{ "yeah", "yes" }, { "yep", "yes" }, { "yup", "yes" }, { "nope", "no" }, { "nah", "no" },
+			{ "okay", "well" }, { "ok", "well" }, { "alright", "well" },
+			{ "hi", "well met" }, { "hey", "hail" }, { "bye", "farewell" },
+			-- "a/an" repairs: the engine does not turn "an" back into "a" after a swap
+			{ "an hour", "a passing of the moon" }, { "an owl", "a wise one" }, { "an elf", "a kaldorei" },
+			{ "an enemy", { light = "an enemy", heavy = "a foe" } },
+			{ "an orc", { light = "an orc", heavy = "a green-skinned despoiler" } },
+			{ "an apprentice", { light = "an apprentice", heavy = "a thero'shan" } },
+			{ "an evil", "a fel" }, { "an wrathful", "a wrathful" }, { "an mighty", "a mighty" },
+			{ "an amazing", "a wondrous" }, { "an awesome", "a wondrous" },
+			{ "an old man", "an elder" }, { "an old woman", "an elder" },
 		},
 
 		-- ===================================================================

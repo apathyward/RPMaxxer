@@ -45,29 +45,40 @@ ns.RegisterVoiceV2({
 	semantics = {
 		verbs = {
 			-- movement
-			{ root = "go", to = "skip along", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "skips along", ing = "skipping along", ed = "skipped along" } },
+			-- "go" is guard-based so "went well"/"going to" keep their meaning
 			{ root = "walk", to = "toddle", regular = true, forms = { s = "toddles", ing = "toddling", ed = "toddled" } },
 			{ root = "wait", to = "stay put", sourceForms = { s = "waits", ing = "waiting", ed = "waited" }, forms = { s = "stays put", ing = "staying put", ed = "stayed put" } },
 			{ root = "hurry", to = "scoot", sourceForms = { s = "hurries", ing = "hurrying", ed = "hurried" }, forms = { s = "scoots", ing = "scooting", ed = "scooted" } },
 			{ root = "sleep", to = "snooze", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "snoozes", ing = "snoozing", ed = "snoozed" } },
 
 			-- combat, kept soft
-			{ root = "kill", to = "boop {obj} away", obj = true, regular = true, forms = { s = "boops {obj} away", ing = "booping {obj} away", ed = "booped {obj} away" } },
-			{ root = "slay", to = "boop {obj} away", obj = true, sourceForms = { s = "slays", ing = "slaying", ed = "slew" }, forms = { s = "boops {obj} away", ing = "booping {obj} away", ed = "booped {obj} away" } },
-			{ root = "defeat", to = "boop {obj} away", obj = true, regular = true, forms = { s = "boops {obj} away", ing = "booping {obj} away", ed = "booped {obj} away" } },
+			{ root = "kill", to = "boop", regular = true, forms = { s = "boops", ing = "booping", ed = "booped" } },
+			{ root = "slay", to = "boop", sourceForms = { s = "slays", ing = "slaying", ed = "slew" }, forms = { s = "boops", ing = "booping", ed = "booped" } },
+			{ root = "defeat", to = "boop", regular = true, forms = { s = "boops", ing = "booping", ed = "booped" } },
 			{ root = "destroy", to = "squish", regular = true, forms = { s = "squishes", ing = "squishing", ed = "squished" } },
 			{ root = "fight", to = "have a wittle scuffle with", obj = true, sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "has a wittle scuffle with", ing = "having a wittle scuffle with", ed = "had a wittle scuffle with" } },
 			{ root = "attack", to = "pounce on", obj = true, regular = true, forms = { s = "pounces on", ing = "pouncing on", ed = "pounced on" } },
 
 			-- healing / support
-			{ root = "heal", to = "kiss {obj} better", obj = true, regular = true, forms = { s = "kisses {obj} better", ing = "kissing {obj} better", ed = "kissed {obj} better" } },
-			{ root = "revive", to = "tickle {obj} awake", obj = true, regular = true, forms = { s = "tickles {obj} awake", ing = "tickling {obj} awake", ed = "tickled {obj} awake" } },
+			{ root = "heal", to = "give healing kisses to", obj = true, regular = true, forms = { s = "gives healing kisses to", ing = "giving healing kisses to", ed = "gave healing kisses to" } },
+			{ root = "revive", to = "give a wake-up tickle to", obj = true, regular = true, forms = { s = "gives a wake-up tickle to", ing = "giving a wake-up tickle to", ed = "gave a wake-up tickle to" } },
 
 			-- trade / food
 			{ root = "give", to = "gift", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "gifts", ing = "gifting", ed = "gifted" } },
 			{ root = "find", to = { light = "find", heavy = "spot" }, sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = { light = "finds", heavy = "spots" }, ing = { light = "finding", heavy = "spotting" }, ed = { light = "found", heavy = "spotted" } } },
 			{ root = "eat", to = "nibble", sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "nibbles", ing = "nibbling", ed = "nibbled" } },
 			{ root = "drink", to = "sip", regular = true, forms = { s = "sips", ing = "sipping", ed = "sipped" } },
+			{ root = "buy", to = "snag", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "snags", ing = "snagging", ed = "snagged" } },
+			{ root = "sell", to = "swap {obj} away", obj = true, sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "swaps {obj} away", ing = "swapping {obj} away", ed = "swapped {obj} away" } },
+
+			-- guarding and following
+			{ root = "defend", to = "guard", regular = true, obj = true, forms = { s = "guards", ing = "guarding", ed = "guarded" } },
+			{ root = "protect", to = "watch over", obj = true, regular = true, forms = { s = "watches over", ing = "watching over", ed = "watched over" } },
+			{ root = "join", to = "hop in with", obj = true, regular = true, forms = { s = "hops in with", ing = "hopping in with", ed = "hopped in with" } },
+
+			-- "dieing" is never typed, so the adjective "dying" is left alone
+			{ root = "die", to = "get knocked out", sourceForms = { s = "dies", ing = "dieing", ed = "died" }, forms = { s = "gets knocked out", ing = "getting knocked out", ed = "got knocked out" } },
+			{ root = "bring", to = "fetch", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "fetches", ing = "fetching", ed = "fetched" } },
 		},
 
 		modifiers = {
@@ -81,7 +92,18 @@ ns.RegisterVoiceV2({
 			dangerous = "scary", hard = "tricky", easy = "easy peasy",
 			fast = "zippy", quick = "zippy", quickly = "zippy-quick", stupid = "silly", crazy = "wacky", weird = "wacky",
 			strange = "wacky", boring = "snoozy", funny = "giggly", beautiful = "pretty", cold = "chilly",
-			ready = "all set", prepared = "all set", dead = "dead",
+			ready = "all set", prepared = "all set", dead = "knocked out",
+			big = "humongous", bigger = "more humongous", biggest = "most humongous", large = "humongous", huge = "humongous",
+			strong = "muscly", stronger = "more muscly", strongest = "most muscly",
+			weak = "wobbly", weaker = "wobblier", weakest = "wobbliest",
+			slow = "slooow", slowly = "slooowly", new = "shiny new",
+			simple = "easy peasy", mighty = "sparkly", exhausted = "sleepy", perhaps = "maybe",
+			maybe = { light = "maybe", heavy = "mayyybe" },
+			think = { light = "think", heavy = "fink" }, thinking = { light = "thinking", heavy = "finking" },
+			-- "cast" past/present are identical, so the base form lives in guards
+			casts = "sprinkles", casting = "sprinkling",
+			said = "squeaked", says = "squeaks",
+			lol = "hehe", lmao = "hehehe", wtf = "whaaat",
 		},
 
 		phrases = {
@@ -95,9 +117,9 @@ ns.RegisterVoiceV2({
 			{ "monster", "wittle monster" }, { "monsters", "wittle monsters" }, { "mobs", "meanies" }, { "mob", "meanie" },
 			{ "a monster", "a wittle monster" },
 			-- the shared Lexicon renders a boss as "champion"/"taskmaster" and a tank as "shield-bearer"
-			{ "champion", "big meanie" }, { "champions", "big meanies" }, { "a champion", "a big meanie" },
-			{ "boss", "big meanie" }, { "bosses", "big meanies" }, { "a boss", "a big meanie" },
-			{ "taskmaster", "big meanie" }, { "an overseer", "a big meanie" }, { "overseer", "big meanie" },
+			{ "champion", "mega meanie" }, { "champions", "mega meanies" }, { "a champion", "a mega meanie" },
+			{ "boss", "mega meanie" }, { "bosses", "mega meanies" }, { "a boss", "a mega meanie" },
+			{ "taskmaster", "mega meanie" }, { "an overseer", "a mega meanie" }, { "overseer", "mega meanie" },
 			{ "shield-bearer", "shieldy" }, { "shield-bearers", "shieldies" }, { "a shield-bearer", "a shieldy" },
 			{ "the tank", "the shieldy" }, { "a tank", "a shieldy" }, { "tanks", "shieldies" }, { "shield-bearing", "shield duty" },
 			{ "healer", "healy friend" }, { "healers", "healy friends" }, { "a healer", "a healy friend" },
@@ -149,6 +171,49 @@ ns.RegisterVoiceV2({
 			{ "an angry", "a grumpy" }, { "an awesome", "a sparkly" }, { "an amazing", "a sparkly" },
 			{ "an excellent", "a sparkly" }, { "an awful", "an icky" }, { "an easy", "an easy peasy" },
 			{ "an extremely", "a super duper" },
+			{ "an wrathful", "a grumpy" }, { "an mighty", "a sparkly" }, { "an simple", "an easy peasy" },
+			{ "an old", "a wrinkly" }, { "brand new", "shiny new" },
+			{ "dead tired", "super sleepy" }, { "dead end", "dead end" },
+
+			-- more nouns (people, places, gear)
+			{ "armor", "cozy armor" }, { "an armor", "a cozy armor" }, { "gear", "shiny gear" },
+			{ "city", "wittle city" }, { "cities", "wittle cities" }, { "a city", "a wittle city" },
+			{ "road", "wittle path" }, { "roads", "wittle paths" },
+			{ "mount up", "hop on up" }, { "a mount", "a wittle ride" }, { "the mount", "the wittle ride" },
+			{ "my mount", "my wittle ride" }, { "your mount", "your wittle ride" }, { "mounts", "wittle rides" },
+			{ "companion", "wittle buddy" }, { "companions", "wittle buddies" }, { "a companion", "a wittle buddy" },
+			{ "task", "wittle errand" }, { "tasks", "wittle errands" }, { "a task", "a wittle errand" },
+			{ "warband", "wittle club" }, { "warbands", "wittle clubs" }, { "a warband", "a wittle club" },
+			{ "leader", "head cutie" }, { "leaders", "head cuties" }, { "a leader", "a head cutie" },
+			{ "player", "wittle player" }, { "players", "wittle players" }, { "a player", "a wittle player" },
+			{ "people", "folks" }, { "a man", "a wittle fella" }, { "the man", "the wittle fella" },
+			{ "that man", "that wittle fella" }, { "this man", "this wittle fella" }, { "men", "fellas" },
+			{ "woman", "lady" }, { "women", "ladies" }, { "a woman", "a wittle lady" },
+			{ "kid", "kiddo" }, { "kids", "kiddos" }, { "a kid", "a kiddo" },
+			{ "the king", "the wittle king" }, { "a king", "a wittle king" }, { "the queen", "the wittle queen" },
+			{ "the night", "the starry night" }, { "a night", "a starry night" }, { "every night", "every starry night" },
+			{ "at night", "at nighty-night time" }, { "chapel", "wittle chapel" },
+			{ "day", "wittle day" }, { "days", "wittle days" },
+			{ "fall as one", "flop over together" },
+
+			-- verb collocations
+			{ "come back", "scamper back" }, { "came back", "scampered back" }, { "coming back", "scampering back" }, { "comes back", "scampers back" },
+			{ "come in", "pop in" }, { "came in", "popped in" }, { "join in", "hop in" }, { "joined in", "hopped in" },
+			{ "followed by", "followed by" }, { "as follows", "as follows" },
+			{ "meet up", "hang out" }, { "meet me", "come find me" },
+			{ "war party", "mega wittle gang" }, { "war parties", "mega wittle gangs" }, { "a war party", "a mega wittle gang" },
+			{ "call forth me", "poof me over" }, { "call forth you", "poof you over" }, { "call forth him", "poof him over" },
+			{ "call forth her", "poof her over" }, { "call forth them", "poof them over" }, { "call forth us", "poof us over" },
+			{ "call forth", "poof up" },
+			{ "call for", "holler for" }, { "called for", "hollered for" }, { "calling for", "hollering for" },
+			{ "tell me", "whisper to me" }, { "tell you", "whisper to you" }, { "tell him", "whisper to him" },
+			{ "tell her", "whisper to her" }, { "tell them", "whisper to them" }, { "tell us", "whisper to us" },
+			{ "told me", "whispered to me" }, { "told you", "whispered to you" }, { "told him", "whispered to him" },
+			{ "told her", "whispered to her" }, { "told them", "whispered to them" }, { "told us", "whispered to us" },
+			{ "aye", "yesss" }, { "farewell", "bye bye" },
+			{ "what in the nether", "what the fudge" },
+			{ "mender", "healy friend" }, { "menders", "healy friends" }, { "a mender", "a healy friend" },
+			{ "what the hell", "what the fudge" }, { "what the heck", "what the fudge" },
 		},
 
 		guards = {
@@ -163,10 +228,68 @@ ns.RegisterVoiceV2({
 			{ word = "drink", to = "sippy", after = { "a", "the", "that", "this", "one", "another" } },
 			{ word = "help", to = "lend a wittle hand to", before = { "the", "my", "our", "your", "everyone", "everybody", "him", "her", "them", "you", "his", "their" } },
 			{ word = "help", to = "lend a wittle hand with", before = { "with" } },
+			{ word = "follow", to = "tag along with", before = { "me", "you", "him", "her", "them", "us", "the", "my", "your", "our", "his", "their", "a", "this", "that", "it" } },
+			{ word = "followed", to = "tagged along with", before = { "me", "you", "him", "her", "them", "us", "the", "my", "your", "our", "his", "their", "a", "this", "that", "it" } },
+			{ word = "following", to = "tagging along with", before = { "me", "you", "him", "her", "them", "us", "my", "your", "our", "his", "their", "it" } },
+			{ word = "helped", to = "lent a wittle hand to", before = { "the", "my", "our", "your", "everyone", "everybody", "him", "her", "them", "you", "his", "their", "us", "me" } },
+			{ word = "helping", to = "lending a wittle hand to", before = { "the", "my", "our", "your", "everyone", "everybody", "him", "her", "them", "you", "his", "their", "us", "me" } },
+			{ word = "come", to = "scamper over", before = { "to", "here", "with", "over", "along", "see", "help", "join", "meet", "find", "and", "too" } },
+			{ word = "comes", to = "scampers over", before = { "to", "here", "with", "over", "along", "see", "help", "join", "meet", "find", "and", "too" } },
+			{ word = "came", to = "scampered over", before = { "to", "here", "with", "over", "along", "see", "help", "join", "meet", "find", "and", "too" } },
+			{ word = "coming", to = "scampering over", before = { "to", "here", "with", "over", "along", "see", "help", "join", "meet", "find", "and", "too" } },
+			{ word = "ran", to = "scampered", after = { "i", "we", "he", "she", "they", "you", "just" }, notBefore = { "out", "into", "the", "a", "an", "it" } },
+			{ word = "running", to = "scampering", notBefore = { "a", "an", "the", "this", "that", "out", "low", "late", "it", "them", "an" }, notAfter = { "the", "a", "an", "is", "was", "are", "were", "of" } },
+
+			{ word = "an", to = "a", before = { "bone" } },
+			{ word = "go", to = "skip along", before = { "to", "home", "there", "here", "with", "away", "outside", "inside", "back", "and", "now" } },
+			{ word = "go", to = "skip along", atEnd = true },
+			{ word = "goes", to = "skips along", before = { "to", "home", "there", "here", "with", "away", "outside", "inside", "back", "and", "now" } },
+			{ word = "went", to = "skipped along", before = { "to", "home", "there", "here", "with", "away", "outside", "inside", "back", "and", "now" } },
+			{ word = "went", to = "skipped along", atEnd = true },
+			{ word = "going", to = "skipping along", before = { "home", "there", "here", "with", "away", "outside", "inside", "back", "and", "now" } },
+
+			-- cast: base form after a modal/pronoun, past after an auxiliary
+			{ word = "cast", to = "sprinkle", after = { "to", "will", "can", "should", "must", "would", "could", "let", "let's", "please", "gonna", "wanna", "i", "we", "you", "they" } },
+			{ word = "cast", to = "sprinkled", after = { "just", "already", "had", "has", "have", "was", "were", "been" } },
+
+			{ word = "take", to = "grab", before = { "the", "a", "an", "my", "your", "our", "his", "her", "their", "this", "that", "it", "these", "those", "some", "any" } },
+			{ word = "takes", to = "grabs", before = { "the", "a", "an", "my", "your", "our", "his", "her", "their", "this", "that", "it", "these", "those", "some", "any" } },
+			{ word = "took", to = "grabbed", before = { "the", "a", "an", "my", "your", "our", "his", "her", "their", "this", "that", "it", "these", "those", "some", "any" } },
+			{ word = "taking", to = "grabbing", before = { "the", "a", "an", "my", "your", "our", "his", "her", "their", "this", "that", "it", "these", "those", "some", "any" } },
+			{ word = "use", to = "play with", before = { "the", "a", "an", "my", "your", "our", "his", "her", "their", "this", "that", "it", "them", "these", "those", "some", "any" } },
+			{ word = "used", to = "played with", before = { "the", "a", "an", "my", "your", "our", "his", "her", "their", "this", "that", "it", "them", "these", "those", "some", "any" } },
+			{ word = "using", to = "playing with", before = { "the", "a", "an", "my", "your", "our", "his", "her", "their", "this", "that", "it", "them", "these", "those", "some", "any" } },
+			{ word = "trade", to = "swap", before = { "with", "me", "you", "it", "them", "us", "him", "her", "the", "a", "my", "your", "items", "item", "gold", "coin" } },
+			{ word = "traded", to = "swapped", before = { "with", "me", "you", "it", "them", "us", "him", "her", "the", "a", "my", "your", "items", "item", "gold", "coin" } },
+			{ word = "trading", to = "swapping", before = { "with", "me", "you", "it", "them", "us", "him", "her", "the", "a", "my", "your", "items", "item", "gold", "coin" } },
+
+			-- sight and speech
+			{ word = "look", to = "peek", before = { "at", "around", "inside", "behind", "over" } },
+			{ word = "looked", to = "peeked", before = { "at", "around", "inside", "behind", "over" } },
+			{ word = "looking", to = "peeking", before = { "at", "around", "inside", "behind", "over" } },
+			{ word = "look", to = "hunt", before = { "for" } },
+			{ word = "looked", to = "hunted", before = { "for" } },
+			{ word = "looking", to = "hunting", before = { "for" } },
+			{ word = "watch", to = "keep an eye on", before = { "the", "my", "our", "your", "his", "her", "their", "him", "them", "us", "me", "you" } },
+			{ word = "watched", to = "kept an eye on", before = { "the", "my", "our", "your", "his", "her", "their", "him", "them", "us", "me", "you" } },
+			{ word = "watching", to = "keeping an eye on", before = { "the", "my", "our", "your", "his", "her", "their", "him", "them", "us", "me", "you" } },
+			{ word = "see", to = "spy", before = { "the", "a", "an", "him", "her", "them", "it", "that", "this", "my", "your", "his", "their", "our", "something", "anything", "nothing", "anyone", "everything" } },
+			{ word = "saw", to = "spied", before = { "the", "a", "an", "him", "her", "them", "it", "that", "this", "my", "your", "his", "their", "our", "something", "anything", "nothing", "anyone", "everything" } },
+			{ word = "seeing", to = "spying", before = { "the", "a", "an", "him", "her", "them", "it", "that", "this", "my", "your", "his", "their", "our", "something", "anything", "nothing", "anyone", "everything" } },
+			{ word = "say", to = "squeak", after = { "to", "will", "can", "should", "would", "could", "must", "gonna", "wanna", "just", "never" } },
+
+			-- old: "an old" is a phrase rule, the rest is a guard so "ten years old" stays intact
+			{ word = "old", to = "wrinkly", after = { "the", "a", "this", "that", "my", "your", "our", "his", "her", "their", "some", "very", "so", "too", "really", "super" } },
 		},
 	},
 
-	syntax = {},
+	syntax = {
+		-- hyphenated Lexicon words can't be matched by phrase rules
+		{ pattern = "%f[%a]war%-bands%f[%A]", replace = "mega wittle gangs" },
+		{ pattern = "%f[%a]war%-band%f[%A]", replace = "mega wittle gang" },
+		{ pattern = "%f[%a]shield%-bearers%f[%A]", replace = "shieldies" },
+		{ pattern = "%f[%a]shield%-bearer%f[%A]", replace = "shieldy" },
+	},
 
 	phonology = {
 		rules = {
@@ -227,6 +350,7 @@ ns.RegisterVoiceV2({
 			whatever = { mode = "replace", triggers = { "whatever", "i don't care", "i do not care" }, phrases = { "whatevs", "meh" } },
 			please = { mode = "replace", triggers = { "please", "i beg you", "if you would" }, phrases = { "pwease", "pretty pwease", "pleeease" } },
 			help = { mode = "replace", triggers = { "help", "help me" }, phrases = { "help, please", "heeelp", "help me, pretty please" } },
+			wtf = { mode = "replace", triggers = { "wtf", "what the hell", "what the heck", "what in the world", "what in the nether" }, phrases = { "whaaat", "wait, whaaat", "what the fudge" } },
 			ready = { mode = "replace", triggers = { "i'm ready", "i am ready" }, phrases = { "ready, yay", "all set" } },
 			where = { mode = "replace", triggers = { "where are you", "where is everyone", "where are you all" }, phrases = { "where are you?", "where'd everyone go?" } },
 			follow = { mode = "replace", triggers = { "follow me" }, phrases = { "follow me", "this way, c'mon" } },

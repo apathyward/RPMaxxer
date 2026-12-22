@@ -12,7 +12,8 @@ local P = {}
 local function add(from, to) P[#P + 1] = { from, to } end
 -- src = { base, s, ing, ed [, participle] }; the rest are alternative lists per form.
 local function verb(src, base, s, ing, ed)
-	add(src[1], base); add(src[2], s); add(src[3], ing); add(src[4], ed)
+	add(src[1], base); add(src[2], s); add(src[3], ing)
+	if src[4] then add(src[4], ed) end
 	if src[5] then add(src[5], ed) end
 end
 local function same(list) for _, w in ipairs(list) do add(w, w) end end
@@ -53,8 +54,8 @@ for _, o in ipairs(OBJ) do
 	add("heal " .. o, "glue " .. o .. " back together"); add("heals " .. o, "glues " .. o .. " back together")
 	add("healed " .. o, "glued " .. o .. " back together"); add("healing " .. o, "gluing " .. o .. " back together")
 end
-add("help", { "flap helpfully", "pitch in wiggly-style" }); add("helps", "flaps helpfully")
-add("helped", "flapped helpfully"); add("helping", "flapping helpfully")
+add("help", { "flap-help", "confetti-help" }); add("helps", { "flap-helps", "confetti-helps" })
+add("helped", { "flap-helped", "confetti-helped" }); add("helping", { "flap-helping", "confetti-helping" })
 for _, w in ipairs({ "need", "needs", "some", "your", "my", "the", "for", "any", "more", "no", "with", "without", "a little", "a bit of", "needed" }) do
 	add(w .. " help", w .. " flappy help")
 end
@@ -102,11 +103,227 @@ add("plan", { "scheme", "wobbly scheme" }); add("plans", { "schemes", "wobbly sc
 -- feelings and descriptions
 add("good", { "spectacular", "fluffy" })
 same({ "a fine fight", "fine fight", "good fight", "good game", "well played" })
-add("happy", { "giddy", "bouncy" }); add("angry", { "cranky", "grumpy as a pickle" }); add("wrathful", { "cranky", "grumpy as a pickle" })
-add("mad", { "cranky", "grumpy as a pickle" })
-add("tired", { "floppy", "sleepy as a turnip" }); add("weary", { "floppy", "sleepy as a turnip" })
+add("happy", { "giddy", "bouncy" }); add("angry", { "cranky", "grumpy" }); add("wrathful", { "cranky", "grumpy" })
+add("mad", { "cranky", "grumpy" })
+add("tired", { "floppy", "pooped" }); add("weary", { "floppy", "pooped" })
+add("tired of", { "fed up with", "sick to the pickles of" }); add("sick of", { "fed up with", "sick to the pickles of" })
 add("afraid", { "spooked", "jittery" }); add("scared", { "spooked", "jittery" })
 add("fast", { "zippy", "zoomy" }); add("quickly", { "zoomily", "like a startled turnip" })
+
+-- ===== expansion: more verbs (each keeps the original verb's grammar frame) =====
+local function split(s, sep)
+	local t = {}
+	for w in s:gmatch("[^" .. sep .. "]+") do t[#t + 1] = w end
+	return t
+end
+-- vv("see,sees,seeing,saw,seen", "spot|spots|spotting|spotted", ...): one alternative per "base|s|ing|ed" string.
+local function vv(srcs, ...)
+	local src, B, S, I, E = split(srcs, ","), {}, {}, {}, {}
+	for _, a in ipairs({ ... }) do
+		local f = split(a, "|")
+		B[#B + 1], S[#S + 1], I[#I + 1], E[#E + 1] = f[1], f[2], f[3], f[4]
+	end
+	verb(src, B, S, I, E)
+end
+-- keep("go", "to sleep", ...): protect fixed collocations from the one-word rule.
+local function keep(forms, ...)
+	for _, f in ipairs(split(forms, ",")) do
+		for _, p in ipairs({ ... }) do same({ f .. " " .. p }) end
+	end
+end
+local DET = { "a", "the", "my", "your", "our", "his", "her", "their", "this", "that", "some", "another", "one", "no", "every", "any" }
+-- noun uses of a word that is also a verb ("a try", "the watch")
+local function nounkeep(w, ...)
+	for _, d in ipairs(DET) do same({ d .. " " .. w }) end
+	for _, x in ipairs({ ... }) do same({ x .. " " .. w }) end
+end
+
+vv("come,comes,coming,came", "scuttle|scuttles|scuttling|scuttled", "waddle|waddles|waddling|waddled")
+keep("have,has,had,having", "come"); keep("come", "on", "true", "up with", "across", "about")
+nounkeep("go", "have a")
+vv("die,dies,dying,died", "keel over|keels over|keeling over|keeled over", "dramatically expire|dramatically expires|dramatically expiring|dramatically expired")
+vv("win,wins,winning,won", "gloriously win|gloriously wins|gloriously winning|gloriously won", "accidentally win|accidentally wins|accidentally winning|accidentally won")
+nounkeep("win", "big", "easy", "first")
+vv("lose,loses,losing,lost", "misplace|misplaces|misplacing|misplaced", "fumble|fumbles|fumbling|fumbled")
+keep("get,got,getting,gets", "lost"); keep("am,are,is,was,were,feel,feels,felt,feeling", "lost")
+same({ "lost city", "lost cause", "lost soul", "lost souls", "lost and found", "lost in" })
+vv("sleep,sleeps,sleeping,slept", "hibernate|hibernates|hibernating|hibernated", "snooze|snoozes|snoozing|snoozed")
+for _, w in ipairs({ "some", "more", "good", "no", "enough", "much", "deep", "beauty", "my", "your", "the", "a", "need", "needs", "get", "getting", "little", "any", "our", "to", "in", "at" }) do same({ w .. " sleep" }) end
+vv("eat,eats,eating,ate,eaten", "chomp|chomps|chomping|chomped", "gobble|gobbles|gobbling|gobbled")
+add("the drinks", "the fizzy potions"); add("some drinks", "some fizzy potions"); add("more drinks", "more fizzy potions"); add("free drinks", "free fizzy potions")
+vv("protect,protects,protecting,protected", "bubble-wrap|bubble-wraps|bubble-wrapping|bubble-wrapped", "cuddle-guard|cuddle-guards|cuddle-guarding|cuddle-guarded")
+vv("defend,defends,defending,defended", "blanket-fort|blanket-forts|blanket-forting|blanket-forted", "pillow-guard|pillow-guards|pillow-guarding|pillow-guarded")
+-- "cast" has no distinct past, so only swap it where the tense is clear
+for _, a in ipairs({ "will", "to", "can", "must", "should", "would", "could", "shall", "may", "might", "not", "please", "can not", "will not" }) do
+	add(a .. " cast", { a .. " hurl", a .. " fling" })
+end
+add("casts", { "hurls", "flings" }); add("casting", { "hurling", "flinging" })
+same({ "cast time", "cast bar", "the cast", "a cast", "have cast", "has cast", "had cast" })
+vv("join,joins,joining,joined", "wiggle-join|wiggle-joins|wiggle-joining|wiggle-joined", "cannonball-join|cannonball-joins|cannonball-joining|cannonball-joined")
+vv("follow,follows,following,followed", "duckling-follow|duckling-follows|duckling-following|duckling-followed", "conga-follow|conga-follows|conga-following|conga-followed")
+same({ "the following", "as follows", "following orders" })
+vv("use,uses,using,used", "brandish|brandishes|brandishing|brandished", "wiggle-wield|wiggle-wields|wiggle-wielding|wiggle-wielded")
+keep("used", "to"); keep("use", "to"); keep("get,got,getting,gets,am,are,is,was,were,be", "used to")
+nounkeep("use", "of", "in", "for", "its", "much", "little")
+vv("try,tries,trying,tried", "gamely try|gamely tries|gamely trying|gamely tried", "recklessly try|recklessly tries|recklessly trying|recklessly tried")
+nounkeep("try", "good", "worth a"); same({ "few tries", "more tries", "many tries", "some tries", "two tries", "three tries", "no tries", "your tries", "a few tries" })
+vv("start,starts,starting,started", "kick off|kicks off|kicking off|kicked off", "kaboom-start|kaboom-starts|kaboom-starting|kaboom-started")
+nounkeep("start", "fresh", "head", "good", "bad", "late", "early", "false", "clean")
+keep("start", "over", "again")
+vv("stop,stops,stopping,stopped", "screech-stop|screech-stops|screech-stopping|screech-stopped", "emergency-stop|emergency-stops|emergency-stopping|emergency-stopped")
+nounkeep("stop", "bus", "pit", "last", "full", "non", "next"); same({ "non-stop" })
+vv("stay,stays,staying,stayed", "stubbornly stay|stubbornly stays|stubbornly staying|stubbornly stayed", "obstinately stay|obstinately stays|obstinately staying|obstinately stayed")
+nounkeep("stay", "short", "long", "overnight")
+vv("leave,leaves,leaving", "ditch|ditches|ditching|ditched", "abandon|abandons|abandoning|abandoned")
+for _, p in ipairs({ "me alone", "us alone", "him alone", "her alone", "them alone", "it alone", "it be", "behind", "a message", "a note", "a review", "the tank", "me behind", "us behind", "him behind", "her behind", "them behind", "it behind" }) do
+	same({ "leave " .. p, "leaves " .. p, "leaving " .. p })
+end
+add("left behind", "left behind")
+for _, pr in ipairs({ "i", "we", "you", "they", "he", "she", "who", "have", "has", "had" }) do
+	add(pr .. " left", { pr .. " ditched", pr .. " abandoned" })
+end
+for _, pr in ipairs({ "he", "she", "it", "who" }) do add(pr .. " leaves", { pr .. " ditches", pr .. " abandons" }) end
+nounkeep("leave", "sick", "maternity", "on")
+vv("buy,buys,buying,bought", "snag|snags|snagging|snagged", "yoink-buy|yoink-buys|yoink-buying|yoink-bought")
+vv("sell,sells,selling,sold", "hawk|hawks|hawking|hawked", "fling-sell|fling-sells|fling-selling|fling-sold")
+vv("trade,trades,trading,traded", "swappity-swap|swappity-swaps|swappity-swapping|swappity-swapped", "barter-bonk|barter-bonks|barter-bonking|barter-bonked")
+nounkeep("trade", "fair", "good", "bad", "even", "free"); same({ "trading post", "trading card", "trade chat", "trade skill", "trade skills", "trade goods", "trade route", "trade channel", "trade district" })
+vv("see,sees,seeing,saw,seen", "spot|spots|spotting|spotted", "eyeball|eyeballs|eyeballing|eyeballed")
+keep("see", "you", "ya", "if", "what", "how", "who", "where", "why", "when", "whether", "which", "about", "to", "that", "red", "stars", "things", "ghosts")
+same({ "i see", "oh i see", "ah i see", "you see", "as you see", "let us see", "let me see", "we shall see", "will see", "to see", "can see" })
+vv("say,says,saying,said", "blurt|blurts|blurting|blurted", "squawk|squawks|squawking|squawked")
+keep("say", "no more", "so", "that", "hello", "when", "the word", "goodbye"); same({ "let us say", "to say", "i would say", "i will say", "that is to say" })
+vv("tell,tells,telling,told", "tattle-tell|tattle-tells|tattle-telling|tattle-told", "dramatically tell|dramatically tells|dramatically telling|dramatically told")
+vv("ask,asks,asking,asked", "squeak-ask|squeak-asks|squeak-asking|squeak-asked", "loudly ask|loudly asks|loudly asking|loudly asked")
+nounkeep("ask", "big")
+vv("know,knows,knowing,knew,known", "psychically know|psychically knows|psychically knowing|psychically knew", "secretly know|secretly knows|secretly knowing|secretly knew")
+same({ "you know", "i know", "do you know", "known as", "well known", "i knew" })
+vv("think,thinks,thinking,thought", "wildly suspect|wildly suspects|wildly suspecting|wildly suspected", "hazard a guess|hazards a guess|hazarding a guess|hazarded a guess")
+keep("think,thinks,thinking,thought", "about", "of", "so", "not", "twice", "over", "through", "ahead")
+nounkeep("thought", "second", "first", "last", "random"); same({ "thoughts", "my thoughts", "your thoughts", "our thoughts", "any thoughts", "some thoughts", "no thoughts", "all thoughts" })
+add("thought of", "thought of")
+
+-- "make" and "get" only when an object noun phrase follows (they have too many other senses)
+local OBJDET = { "a", "an", "the", "some", "more", "any", "another", "enough", "my", "your", "our", "his", "her", "their", "this", "that", "these", "those", "no" }
+for _, d in ipairs(OBJDET) do
+	add("make " .. d, "cook up " .. d); add("makes " .. d, "cooks up " .. d); add("making " .. d, "cooking up " .. d); add("made " .. d, "cooked up " .. d)
+	add("get " .. d, { "snaffle " .. d, "wrangle " .. d }); add("gets " .. d, { "snaffles " .. d, "wrangles " .. d })
+	add("getting " .. d, { "snaffling " .. d, "wrangling " .. d }); add("got " .. d, { "snaffled " .. d, "wrangled " .. d })
+	add("gotten " .. d, { "snaffled " .. d, "wrangled " .. d })
+end
+keep("have,has,had", "got")
+
+-- "look", "watch", "call" and "meet" only in clear senses
+add("look at", { "goggle at", "squint at" }); add("looks at", { "goggles at", "squints at" })
+add("looking at", { "goggling at", "squinting at" }); add("looked at", { "goggled at", "squinted at" })
+add("look for", { "snoop for", "sniff around for" }); add("looks for", { "snoops for", "sniffs around for" })
+add("looking for", { "snooping for", "sniffing around for" }); add("looked for", { "snooped for", "sniffed around for" })
+same({ "look like", "looks like", "looking like", "looked like", "look out for", "look out", "looks good", "look good", "looks bad", "look bad" })
+nounkeep("look", "quick", "good", "new", "first", "last", "hard", "long", "close")
+vv("watch,watches,watching,watched", "side-eye|side-eyes|side-eyeing|side-eyed", "eagle-watch|eagle-watches|eagle-watching|eagle-watched")
+keep("watch,watches,watching", "out", "your", "my", "for", "it", "the"); keep("watched", "over")
+nounkeep("watch", "night", "city", "death", "wrist", "pocket")
+add("watch over", "keep a googly eye on"); add("watching over", "keeping a googly eye on"); add("watched over", "kept a googly eye on")
+add("call forth", { "holler into being", "accidentally conjure" }); add("calls forth", { "hollers into being", "accidentally conjures" })
+add("calling forth", { "hollering into being", "accidentally conjuring" }); add("called forth", { "hollered into being", "accidentally conjured" })
+add("call out", { "holler out", "yodel out" }); add("calls out", { "hollers out", "yodels out" })
+add("calling out", { "hollering out", "yodeling out" }); add("called out", { "hollered out", "yodeled out" })
+keep("call,calls,calling,called", "me", "it", "him", "her", "them", "us", "you", "for", "a", "off", "of"); nounkeep("call", "close", "last", "roll", "phone", "judgment")
+keep("is,are,was,were", "called"); same({ "so called", "so-called" })
+vv("meet,meets,meeting,met", "bump-meet|bump-meets|bump-meeting|bump-met", "randomly meet|randomly meets|randomly meeting|randomly met")
+keep("meet,meets,meeting,met", "up", "me", "you", "us", "at", "in", "with", "the", "again"); same({ "meet up" })
+nounkeep("meeting", "a", "the", "team", "staff", "guild"); same({ "meeting point", "meeting place", "nice to meet" })
+nounkeep("run", "dungeon", "good", "great", "quick", "nice", "fun", "first", "last", "next", "bad", "long", "clean", "fast", "speed", "short")
+same({ "on the run", "in the long run", "in the run" })
+
+-- "give me the letter": the indirect object needs a verb that takes two objects
+for _, o in ipairs({ "me", "you", "us", "him", "her", "them" }) do
+	add("give " .. o, { "gift " .. o, "toss " .. o }); add("gives " .. o, { "gifts " .. o, "tosses " .. o })
+	add("gave " .. o, { "gifted " .. o, "tossed " .. o }); add("giving " .. o, { "gifting " .. o, "tossing " .. o })
+end
+
+-- ===== nouns =====
+add("ally", { "sidekick goblin", "buddy gremlin" }); add("allies", { "sidekick goblins", "buddy gremlins" })
+add("an ally", { "a sidekick goblin", "a buddy gremlin" })
+add("team", { "gremlin squad", "circus troupe" }); add("teams", { "gremlin squads", "circus troupes" })
+add("teammate", { "squad gremlin", "troupe mate" }); add("teammates", { "squad gremlins", "troupe mates" })
+add("armor", { "tin-can suit", "pillow-fort suit" }); add("armour", { "tin-can suit", "pillow-fort suit" }); add("an armor", { "a tin-can suit", "a pillow-fort suit" })
+add("city", { "pickle metropolis", "muffin metropolis" }); add("cities", { "pickle metropolises", "muffin metropolises" })
+add("road", { "wiggly path", "noodle trail" }); add("roads", { "wiggly paths", "noodle trails" })
+add("dungeon", { "spooky basement", "gremlin cellar" }); add("dungeons", { "spooky basements", "gremlin cellars" })
+add("cave", { "mud burrow", "echo pit" }); add("caves", { "mud burrows", "echo pits" })
+add("steed", { "rideable goose", "grumpy llama" }); add("steeds", { "rideable geese", "grumpy llamas" })
+for _, d in ipairs({ "a", "the", "my", "your", "our", "his", "her", "their" }) do add(d .. " mount", { d .. " rideable goose", d .. " grumpy llama" }) end
+add("mounts", { "rideable geese", "grumpy llamas" })
+add("companion", { "fuzzy sidekick", "pocket gremlin" }); add("companions", { "fuzzy sidekicks", "pocket gremlins" })
+add("task", { "silly mission", "mischief errand" }); add("tasks", { "silly missions", "mischief errands" })
+add("war-band", { "stampede of gremlins", "mega conga line" })
+add("warband", { "goblin collective", "gremlin clubhouse" }); add("warbands", { "goblin collectives", "gremlin clubhouses" })
+add("leader", { "head gremlin", "big noodle" }); add("leaders", { "head gremlins", "big noodles" })
+add("player", { "contestant", "gameplay goblin" }); add("players", { "contestants", "gameplay goblins" })
+for _, d in ipairs({ "a", "the", "that", "this", "one", "another", "some", "any", "old", "young", "strange", "big", "tall", "little" }) do
+	add(d .. " man", { d .. " gentleman-shaped goon", d .. " mustachioed goblin" })
+	add(d .. " woman", { d .. " lady-shaped menace", d .. " spiffy goblin" })
+end
+add("men", { "gentleman-shaped goons", "mustachioed goblins" }); add("women", { "lady-shaped menaces", "spiffy goblins" })
+add("youngling", { "tiny gremlin", "pocket-sized menace" }); add("younglings", { "tiny gremlins", "pocket-sized menaces" })
+add("kid", { "tiny gremlin", "pocket-sized menace" }); add("kids", { "tiny gremlins", "pocket-sized menaces" })
+add("king", { "crowned pickle", "Royal Large Gentleman" }); add("queen", { "crowned turnip", "Royal Noodle" })
+add("kings", { "crowned pickles", "Royal Large Gentlemen" }); add("queens", { "crowned turnips", "Royal Noodles" })
+same({ "night elf", "night elves", "night elven", "good night", "tonight", "night watch" })
+add("night", { "moonlit goblin hours", "spooky dark-o'clock" })
+add("day", { "banana cycle", "sunshine chunk" }); add("days", { "banana cycles", "sunshine chunks" })
+same({ "good day", "day off" })
+
+-- ===== adjectives =====
+add("strong", { "beefy", "muscly" }); add("stronger", { "beefier", "musclier" }); add("strongest", { "beefiest", "musclest" })
+add("weak", { "wibbly", "noodle-armed" }); add("weaker", { "more wibbly", "more noodle-armed" }); add("weakest", { "most wibbly", "most noodle-armed" })
+add("big", { "chonky", "gargantuan" }); add("bigger", { "chonkier", "more gargantuan" }); add("biggest", { "chonkiest", "most gargantuan" })
+add("small", { "teensy", "pocket-sized" }); add("smaller", { "teensier", "more pocket-sized" }); add("smallest", { "teensiest", "most pocket-sized" })
+add("great", { "stupendous", "kerplunk-tastic" })
+same({ "great spirits", "great deal", "great hall" })
+add("bad", { "rotten", "soggy" }); add("worse", { "rottener", "soggier" }); add("worst", { "rottenest", "soggiest" })
+add("faster", { "zippier", "zoomier" }); add("fastest", { "zippiest", "zoomiest" })
+add("slow", { "sluggish", "snail-paced" }); add("slower", { "more sluggish", "more snail-paced" }); add("slowest", { "most sluggish", "most snail-paced" })
+add("slowly", { "sluggishly", "like a sleepy snail" })
+add("exhausted", { "pancake-flat", "flopped-out" }); add("an exhausted", { "a pancake-flat", "a flopped-out" })
+add("simple", { "pudding-simple", "pie-easy" }); add("easy", { "pudding-simple", "pie-easy" })
+add("an easy", { "a pudding-simple", "a pie-easy" })
+add("an old", { "a crusty", "a fossilized" })
+for _, w in ipairs({ "the", "a", "my", "your", "our", "his", "her", "their", "this", "that", "some", "very", "so", "too", "quite", "pretty", "really", "is", "was", "are", "were", "be", "get", "getting", "grow", "growing" }) do
+	add(w .. " old", { w .. " crusty", w .. " fossilized" })
+	add(w .. " new", { w .. " shiny", w .. " fresh-from-the-oven" })
+end
+for _, w in ipairs({ "a", "too", "so", "is", "was", "are", "were", "be", "pretty", "quite", "really", "extra" }) do
+	add(w .. " hard", { w .. " spicy", w .. " bonkers-tough" })
+end
+add("hard to", { "spicy to", "bonkers-tough to" })
+same({ "hard work", "hard hit", "hard time", "hard drive", "hit hard", "try hard", "work hard", "hardly" })
+add("ready", { "primed", "kaboom-ready" }); add("ready to", { "primed to", "kaboom-ready to" })
+add("dead", { "extra flat", "very horizontal" })
+same({ "dead end", "dead serious", "dead zone", "dead on", "the dead" })
+
+-- ===== smalltalk and sloppy texting =====
+add("aye", { "ohhh yes", "yesyesyes", "oh absolutely" })
+add("maybe", { "maaaybe", "mebbe" }); add("perhaps", { "mayhaps", "perchance-ish" })
+add("thanks", { "thankies", "big thanks" })
+add("if you would", { "pretty please", "pretty please with sprinkles" })
+same({ "if you would like", "if you would rather", "if you would not", "if you would be so kind" })
+add("very well", { "okey-dokey", "sure sure" })
+same({ "did very well", "do very well", "done very well", "fought very well", "played very well", "went very well", "very well done", "very well made", "know very well", "knew very well" })
+add("my fault", { "my oopsie", "my whoopsie" })
+add("greetings", { "heyyy", "well helloooo", "hello hello" }); add("farewell", { "toodle-oo", "ta-ta" })
+add("ha", { "AHAHA", "hehehe" })
+add("by the ancestors", { "oh my goblins", "great gravy" }); add("what in the nether", { "what in the pickle", "what in the banana-verse" })
+add("back shortly", { "back in a bananasecond", "back in a blink or a bang" })
+add("stepping away a moment", { "wandering off a bit", "doing a mystery errand" }); add("away for a moment", { "off wandering for a bit", "away on a mystery errand" })
+add("stepping away", { "wandering off", "slipping off" })
+add("to stepping away a moment", { "to wander off a bit", "to run a mystery errand" }); add("to stepping away", { "to wander off", "to slip off" })
+add("group up", { "huddle up", "conga up" }); add("grouping up", { "huddling up", "conga-ing up" }); add("grouped up", { "huddled up", "conga-ed up" })
+for _, w in ipairs({ "everyone", "everybody" }) do
+	add(w .. " is", "all the gremlins are"); add(w .. " was", "all the gremlins were"); add(w .. " has", "all the gremlins have")
+	add(w .. " needs", "all the gremlins need"); add(w .. " wants", "all the gremlins want"); add(w .. " does", "all the gremlins do")
+end
 
 ns.RegisterVoiceV2({
 	meta = {
@@ -123,6 +340,22 @@ ns.RegisterVoiceV2({
 	},
 
 	morphology = {},
+
+	syntax = {
+		-- the Lexicon emits "an" before consonant-initial renames and "I am my apologies" for "I am sorry"
+		{ pattern = "%f[%a]([Aa])n (mighty)%f[%A]", replace = "%1 %2" },
+		{ pattern = "%f[%a]([Aa])n (simple)%f[%A]", replace = "%1 %2" },
+		{ pattern = "%f[%a]([Aa])n (wrathful)%f[%A]", replace = "%1 %2" },
+		{ pattern = "%f[%a]([Aa])n bone%-tired%f[%A]", replace = "%1 floppy" },
+		{ pattern = "%f[%a]([Aa])n bone%-weary%f[%A]", replace = "%1 floppy" },
+		{ pattern = "%f[%a]bone%-tired%f[%A]", replace = "pancake-flat" },
+		{ pattern = "%f[%a]bone%-weary%f[%A]", replace = "pancake-flat" },
+		{ pattern = "%f[%a]war%-bands%f[%A]", replace = "stampedes of gremlins" },
+		{ pattern = "%f[%a]war%-band%f[%A]", replace = "stampede of gremlins" },
+		{ pattern = "%f[%a]([Ii]) am so my apologies", replace = "%1 am so sorry" },
+		{ pattern = "%f[%a]([Ii]) am my apologies", replace = "%1 am sorry" },
+		{ pattern = "%f[%a]([Ww])e are my apologies", replace = "%1e are sorry" },
+	},
 
 	semantics = {
 		modifiers = {

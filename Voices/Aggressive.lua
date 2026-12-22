@@ -13,7 +13,12 @@ local _, ns = ...
 -- race/class voice's own translate) and `.overlay` (a tone-only pass - cadence/pragmatics only,
 -- no vocabulary swap - run over the base voice's already-translated output) straight from the
 -- `pragmatics.intents` table below, so nothing extra needs to be declared for that to work.
-ns.RegisterVoiceV2({
+-- neighbor lists shared by the guards below (words that signal a verb / a following noun phrase)
+local VERBAL = { "to", "will", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "and", "gotta", "wanna", "shall", "might", "just", "not" }
+local DET = { "the", "a", "an", "my", "your", "his", "her", "their", "our", "this", "that", "these", "those", "some", "any", "more", "another", "all" }
+local SUBJ = { "i", "we", "they", "you", "he", "she", "who", "it" }
+
+local bp = {
 	meta = {
 		id = "aggressive",
 		label = "Aggressive",
@@ -51,8 +56,19 @@ ns.RegisterVoiceV2({
 			{ root = "destroy", to = "wreck", regular = true },
 			{ root = "defeat", to = "flatten", regular = true },
 			{ root = "fight", to = "brawl with", obj = true, sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "brawls with", ing = "brawling with", ed = "brawled with" } },
-			{ root = "attack", to = "hit", regular = true },
+			{ root = "attack", to = "assault", regular = true },
 			{ root = "ambush", to = "jump", regular = true },
+			{ root = "protect", to = "guard", regular = true },
+			{ root = "die", to = "drop dead", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "drops dead", ing = "dropping dead", ed = "dropped dead" } },
+			{ root = "eat", to = "devour", sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "devours", ing = "devouring", ed = "devoured" } },
+			{ root = "come", to = "storm", sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = "storms", ing = "storming", ed = "stormed" } },
+
+			-- trade and travel
+			{ root = "buy", to = "pay for", obj = true, sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "pays for", ing = "paying for", ed = "paid for" } },
+			{ root = "sell", to = "dump", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "dumps", ing = "dumping", ed = "dumped" } },
+			{ root = "join", to = "throw in with", obj = true, regular = true, forms = { s = "throws in with", ing = "throwing in with", ed = "threw in with" } },
+			-- the fake "-ing" source keeps the adjective "the following" untouched
+			{ root = "follow", to = "keep up with", obj = true, sourceForms = { s = "follows", ing = "followin", ed = "followed" }, forms = { s = "keeps up with", ing = "keeping up with", ed = "kept up with" } },
 			{ root = "defend", to = "hold the line for", obj = true, regular = true, forms = { s = "holds the line for", ing = "holding the line for", ed = "held the line for" } },
 
 			-- healing / support
@@ -71,9 +87,16 @@ ns.RegisterVoiceV2({
 			great = { light = "decent", heavy = "not bad" },
 			awesome = "not bad", amazing = "not bad", excellent = "not bad", wonderful = "not bad", fantastic = "not bad",
 			bad = "garbage", terrible = "garbage", awful = "garbage", worst = "most pathetic",
-			angry = "furious", wrathful = "furious", mad = "furious", happy = "fired up",
+			angry = "furious", wrathful = "enraged", mad = "furious", happy = "fired up",
 			tired = "worn out", weary = "worn out", afraid = "spooked", scared = "spooked",
 			prepared = "ready", quickly = "fast",
+			-- "an awesome/epic" arrives from the Lexicon as "an mighty"; the phrases below fix the article
+			mighty = "brutal", easy = "trivial", simple = "trivial", difficult = "brutal",
+			big = "massive", huge = "colossal", small = "puny", tiny = "puny",
+			strong = "brutal", stronger = "more brutal", strongest = "most brutal",
+			weak = "pathetic", weaker = "more pathetic", weakest = "most pathetic",
+			slowly = "at a crawl", coward = "weakling", cowards = "weaklings", cowardly = "spineless",
+			useless = "worthless", boring = "dull", dangerous = "lethal", deadly = "lethal",
 		},
 
 		phrases = {
@@ -122,6 +145,59 @@ ns.RegisterVoiceV2({
 			{ "i want some", "I demand some" }, { "i want more", "I demand more" },
 			{ "we want a", "we demand a" }, { "we want the", "we demand the" },
 			{ "thanks for the help", "thanks for the backup" }, { "thank you for the help", "thanks for the backup" },
+
+			-- a/an repairs: the engine fixes a -> an after a swap but never an -> a
+			{ "an enemy", "a punk" }, { "an inn", "a dive" }, { "an armor", "a plate" }, { "an armour", "a plate" },
+			{ "an mighty", "a brutal" }, { "an simple", "a trivial" }, { "an easy", "a trivial" }, { "an ambush", "a sneak attack" },
+
+			-- more people and things
+			{ "sword", "cleaver" }, { "swords", "cleavers" }, { "dagger", "shiv" }, { "daggers", "shivs" },
+			{ "armor", "plate" }, { "armour", "plate" },
+			{ "warband", "outfit" }, { "warbands", "outfits" }, { "war party", "assault" }, { "war parties", "assaults" },
+			{ "city", "hole" }, { "cities", "holes" }, { "road", "dirt track" }, { "roads", "dirt tracks" },
+			{ "steed", "nag" }, { "steeds", "nags" }, { "companion", "mutt" }, { "companions", "mutts" },
+			{ "task", "chore" }, { "tasks", "chores" }, { "wine", "rotgut" },
+			{ "leader", "warlord" }, { "leaders", "warlords" },
+			{ "healer", "stitcher" }, { "healers", "stitchers" }, { "mender", "stitcher" }, { "menders", "stitchers" },
+			{ "player", "combatant" }, { "players", "combatants" },
+			{ "youngling", "brat" }, { "younglings", "brats" }, { "kid", "brat" }, { "kids", "brats" },
+			{ "the people", "the rabble" }, { "these people", "these wretches" }, { "those people", "those wretches" },
+			{ "the men", "the brutes" }, { "those men", "those brutes" }, { "these men", "these brutes" },
+			{ "the king", "the tyrant" }, { "our king", "our tyrant" }, { "the queen", "the tyrant" },
+			{ "all day", "all damn day" }, { "every day", "every damn day" }, { "all night", "all damn night" }, { "every night", "every damn night" },
+			{ "the dead", "the carrion" }, { "is dead", "is finished" }, { "are dead", "are finished" }, { "was dead", "was finished" }, { "were dead", "were finished" },
+			{ "too hard", "too brutal" }, { "so hard", "so brutal" }, { "very hard", "very brutal" }, { "really hard", "really brutal" }, { "is hard", "is brutal" }, { "was hard", "was brutal" }, { "a hard", "a brutal" },
+			{ "slow down", "ease off" }, { "calm down", "cool off" },
+
+			-- smalltalk words that survive mid-sentence after the Lexicon renames them
+			{ "very well", "fine" }, { "aye", "yeah" }, { "greetings", "oi" }, { "ho", "oi" }, { "farewell", "later" },
+			{ "never mind", "forget it" }, { "nevermind", "forget it" }, { "nvm", "forget it" },
+
+			-- verb frames
+			{ "come on", "move it" }, { "comes to", "boils down to" }, { "come along", "fall in" },
+			{ "come from", "hail from" }, { "comes from", "hails from" }, { "came from", "hailed from" }, { "coming from", "hailing from" },
+			{ "come up with", "cook up" }, { "came up with", "cooked up" },
+			{ "make sure", "make damn sure" }, { "made sure", "made damn sure" }, { "making sure", "making damn sure" },
+			{ "i want to", "I demand to" }, { "we want to", "we demand to" },
+			{ "want you to", "expect you to" }, { "want him to", "expect him to" }, { "want her to", "expect her to" },
+			{ "want them to", "expect them to" }, { "want us to", "expect us to" },
+			{ "do you know", "do you even know" }, { "did you know", "did you even know" },
+			{ "ask for", "demand" }, { "asked for", "demanded" }, { "asking for", "demanding" }, { "asks for", "demands" },
+			{ "look at", "glare at" }, { "looked at", "glared at" }, { "looking at", "glaring at" }, { "looks at", "glares at" },
+			{ "look for", "hunt for" }, { "looked for", "hunted for" }, { "looking for", "hunting for" }, { "looks for", "hunts for" },
+			{ "watch for", "keep your eyes peeled for" }, { "watched for", "kept eyes peeled for" }, { "watching for", "keeping eyes peeled for" },
+			{ "call for", "bellow for" }, { "called for", "bellowed for" }, { "calling for", "bellowing for" }, { "calls for", "bellows for" },
+			{ "meet up at", "converge at" }, { "meet up", "converge" }, { "meet at", "converge at" }, { "meet in", "converge in" },
+			{ "met at", "converged at" }, { "meeting at", "converging at" },
+			{ "go to sleep", "pass out" }, { "went to sleep", "passed out" }, { "going to sleep", "passing out" }, { "fall asleep", "pass out" }, { "fell asleep", "passed out" },
+			{ "stay here", "stand fast here" }, { "stay there", "stand fast there" }, { "stay put", "stand fast" },
+			{ "stay behind", "hang back" }, { "stay back", "stand back" }, { "stay close", "stick close" }, { "stay together", "stick together" },
+			{ "stay away", "keep away" }, { "stay out", "keep out" }, { "stayed behind", "hung back" }, { "staying behind", "hanging back" },
+			{ "leave now", "clear out now" }, { "leaving now", "clearing out now" }, { "leave here", "clear out of here" },
+			{ "we won", "we crushed them" }, { "i won", "I came out on top" }, { "they won", "they came out on top" },
+
+			-- "heals" as a noun (the verb form is "stitches {obj} up")
+			{ "my heals", "my patching" }, { "your heals", "your patching" }, { "more heals", "more patching" }, { "no heals", "no patching" }, { "some heals", "some patching" }, { "the heals", "the patching" },
 		},
 
 		guards = {
@@ -134,7 +210,52 @@ ns.RegisterVoiceV2({
 			{ word = "help", to = "get over here and help", after = { "will", "to", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "and", "gotta", "wanna", "shall", "might", "just" } },
 			{ word = "run", to = "move", after = { "to", "will", "should", "must", "can", "we", "i", "they", "you", "would", "could", "let", "and", "gotta", "wanna", "just" }, notBefore = { "the", "this", "that", "a", "it", "them" } },
 			{ word = "fight", to = "brawl", after = { "a", "the", "that", "this", "good", "great", "big", "hard", "epic", "fine", "our", "my", "your", "no" } },
+			{ word = "slow", to = "sluggish", after = { "is", "are", "was", "were", "be", "so", "too", "very", "really", "pretty", "quite", "a", "the", "that", "this", "not", "always", "how" } },
+			{ word = "hard", to = "brutal", after = { "is", "are", "was", "were", "be", "so", "too", "very", "really", "pretty", "quite", "not", "or", "how", "bit" }, notBefore = { "to", "on", "as", "for", "at" } },
+			{ word = "old", to = "decrepit", after = { "is", "are", "was", "were", "so", "too", "very", "really", "pretty", "quite", "such" }, notBefore = { "enough", "as", "are", "is", "do", "was" } },
+			{ word = "dead", to = "finished", after = { "he", "she", "it", "they", "we", "i", "you", "is", "are", "was", "were", "be", "already", "not", "almost" } },
+			{ word = "mount", to = "beast", after = { "my", "your", "his", "her", "our", "their", "the", "a", "new", "fast", "this", "that" } },
+			{ word = "mounts", to = "beasts", after = { "my", "your", "his", "her", "our", "their", "the", "all", "new", "fast", "these", "those" } },
 			{ word = "drink", to = "swig", after = { "a", "the", "that", "this", "one", "another" } },
+			{ word = "drink", to = "chug", after = VERBAL },
+			{ word = "get", to = "grab", before = DET },
+			{ word = "gets", to = "grabs", before = DET },
+			{ word = "getting", to = "grabbing", before = DET },
+			{ word = "got", to = "grabbed", before = { "the", "my", "your", "his", "her", "our", "their", "some", "another" } },
+			{ word = "want", to = "demand", after = { "i", "we", "they", "you", "who" }, before = { "the", "a", "an", "some", "more", "my", "your", "our", "to" } },
+			{ word = "wants", to = "demands", before = { "the", "a", "an", "some", "more", "my", "your", "his", "her", "their", "our", "to" } },
+			{ word = "wanted", to = "demanded", before = { "the", "a", "an", "some", "more", "my", "your", "his", "her", "their", "our", "to" } },
+			{ word = "think", to = "figure", after = { "i", "we", "you", "they", "he", "she", "who", "do", "not" }, before = { "that", "it", "so", "the", "we", "you", "he", "she", "they", "this", "there", "i" } },
+			{ word = "thought", to = "figured", after = SUBJ, before = { "that", "it", "so", "the", "we", "you", "he", "she", "they", "this", "there", "i" } },
+			{ word = "see", to = "spot", before = { "the", "a", "an", "them", "him", "her", "that", "this", "my", "your", "his", "their", "those", "these" } },
+			{ word = "sees", to = "spots", before = { "the", "a", "an", "them", "him", "her", "that", "this", "my", "your", "his", "their", "those", "these" } },
+			{ word = "saw", to = "spotted", before = { "the", "a", "an", "them", "him", "her", "that", "this", "my", "your", "his", "their", "those", "these" } },
+			{ word = "seen", to = "spotted", before = { "the", "a", "an", "them", "him", "her", "that", "this", "my", "your", "his", "their", "those", "these" } },
+			{ word = "say", to = "bark", after = VERBAL, before = { "that", "the", "i", "we", "you", "he", "she", "they", "it", "so", "this", "there", "nothing", "something", "no", "yes" } },
+			{ word = "says", to = "barks", before = { "that", "the", "i", "we", "you", "he", "she", "they", "it", "so", "this", "there", "nothing", "something", "no", "yes" } },
+			{ word = "said", to = "barked", after = SUBJ, before = { "that", "the", "i", "we", "you", "he", "she", "they", "it", "so", "this", "there", "nothing", "something", "no", "yes" } },
+			{ word = "leave", to = "ditch", after = VERBAL, before = DET },
+			{ word = "left", to = "ditched", after = SUBJ, before = DET },
+			{ word = "leaves", to = "ditches", before = DET },
+			{ word = "stay", to = "hold", after = { "will", "can", "should", "must", "would", "could", "let", "and", "gotta", "wanna", "just" }, before = { "calm", "strong", "sharp", "focused", "tight", "low" } },
+			{ word = "use", to = "unleash", after = VERBAL, before = DET },
+			{ word = "using", to = "unleashing", before = DET },
+			{ word = "cast", to = "hurl", after = VERBAL },
+			{ word = "casting", to = "hurling", before = DET },
+			{ word = "trade", to = "swap", after = VERBAL, before = DET },
+			{ word = "traded", to = "swapped", after = SUBJ, before = DET },
+			{ word = "win", to = "come out on top", after = VERBAL, notBefore = DET },
+			{ word = "lose", to = "blow", after = VERBAL, before = DET },
+			{ word = "lost", to = "blew", after = { "i", "we", "they", "you", "he", "she", "who" }, before = DET },
+			{ word = "sleep", to = "pass out", after = VERBAL },
+			{ word = "stop", to = "quit", before = { "talking", "doing", "that", "this", "it", "fighting", "moving", "running", "whining", "being", "pulling", "standing", "complaining", "arguing", "wasting" } },
+			{ word = "stop", to = "shut down", before = DET },
+			{ word = "stop", to = "halt", before = { "him", "her", "them", "us", "me" } },
+			{ word = "stopped", to = "quit", before = { "talking", "doing", "fighting", "moving", "running", "whining", "being", "pulling", "standing", "complaining", "arguing" } },
+			{ word = "stopped", to = "shut down", before = DET },
+			{ word = "start", to = "kick off", after = VERBAL, before = DET },
+			{ word = "started", to = "kicked off", after = SUBJ, before = DET },
+			{ word = "starting", to = "kicking off", before = DET },
 		},
 	},
 
@@ -163,7 +284,7 @@ ns.RegisterVoiceV2({
 		cooldownSeconds = 240,
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "yeah", "what do you want", "what", "yeah, what" } },
-			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "get lost then", "whatever, I'm out", "later" } },
+			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya", "later", "laters", "gn", "ttyl", "bb", "l8r", "bai", "adios", "so long" }, phrases = { "get lost then", "whatever, I'm out", "later" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "morning. don't talk to me yet" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "evening. what" } },
 			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "night. finally", "go to bed already" } },
@@ -173,23 +294,23 @@ ns.RegisterVoiceV2({
 			whatsup = { mode = "replace", triggers = { "what news", "how fare you", "what tidings", "what's up", "what is up", "sup", "wassup", "whassup", "wazzup" }, phrases = { "what do you want", "what now", "what is it this time", "what's it to you", "what do you need" } },
 			nicetomeet = { mode = "replace", triggers = { "nice to meet you", "pleased to meet you" }, phrases = { "don't waste my time", "we'll see if you're worth it", "hmph, fine", "try not to disappoint me", "good, now prove it" } },
 			smalltalk = { mode = "replace", triggers = { "how are you", "how are you today", "how are you doing", "how's it going", "hows it going" }, phrases = { "why do you care", "what's it to you", "how do I look, pal", "does it matter", "why are you asking" } },
-			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye", "indeed" }, phrases = { "obviously" } },
-			ok = { mode = "replace", triggers = { "ok", "okay", "very well", "alright", "all right" }, phrases = { "fine, whatever" } },
+			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye", "indeed", "yea", "ya", "yas", "yessir", "affirmative", "correct", "exactly" }, phrases = { "obviously" } },
+			ok = { mode = "replace", triggers = { "ok", "okay", "very well", "alright", "all right", "k", "kk", "okey", "okie", "oki", "okey dokey", "fine" }, phrases = { "fine, whatever" } },
 			sure = { mode = "replace", triggers = { "sure", "certainly" }, phrases = { "fine" } },
 			disagreement = { mode = "replace", triggers = { "no", "nope", "nah", "nay" }, phrases = { "no, end of discussion" } },
 			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks" }, phrases = { "yeah, whatever, thanks", "yeah, thanks" } },
 			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm" }, phrases = { "yeah, thanks" } },
 			-- raw "sorry"/"my bad" are always pre-rewritten by the shared lexicon to "my
 			-- apologies"/"my fault" before this voice ever sees them.
-			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault" }, phrases = { "tch, my bad" } },
-			goodluck = { mode = "replace", triggers = { "good luck", "good fortune" }, phrases = { "don't screw it up" } },
-			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "by the ancestors" }, phrases = { "huh" } },
+			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault", "sry", "soz", "sorry about that", "pardon me", "forgive me" }, phrases = { "tch, my bad" } },
+			goodluck = { mode = "replace", triggers = { "good luck", "good fortune", "gl", "gl hf", "glhf", "good hunting", "fortune favor you" }, phrases = { "don't screw it up" } },
+			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "by the ancestors", "omfg", "oh my god", "oh my gosh", "holy crap", "holy cow" }, phrases = { "huh" } },
 			-- raw "damn"/"dammit"/"ugh"/"crap" are always pre-rewritten by the shared lexicon to
 			-- "curse it"/"bah"/"dung" before this voice ever sees them.
 			damn = { mode = "replace", triggers = { "damn", "dammit", "ugh", "crap", "curse it", "bah", "dung" }, phrases = { "damn it", "ugh", "blast" } },
 			-- raw "oh no" is always pre-rewritten by the shared lexicon to "alas"; "uh oh" is not.
 			ohno = { mode = "replace", triggers = { "oh no", "uh oh", "alas" }, phrases = { "great, just great", "oh, perfect" } },
-			laugh = { mode = "replace", triggers = { "lol", "haha", "ha", "hehe", "lmao", "ha ha", "hah", "heh" }, phrases = { "ha", "hah, pathetic", "*snorts*" } },
+			laugh = { mode = "replace", triggers = { "lol", "haha", "ha", "hehe", "lmao", "ha ha", "hah", "heh", "rofl", "lel", "kek", "hahaha", "lolol", "xd" }, phrases = { "ha", "hah, pathetic", "*snorts*" } },
 			nice = { mode = "replace", triggers = { "nice", "cool", "awesome", "great", "amazing", "sweet", "neat" }, phrases = { "finally", "about time", "not bad, for once" } },
 			careful = { mode = "replace", triggers = { "careful", "watch out", "be careful", "look out" }, phrases = { "watch it", "don't screw this up", "careful, idiot" } },
 			behind = { mode = "replace", triggers = { "behind you" }, phrases = { "behind you, move" } },
@@ -197,12 +318,12 @@ ns.RegisterVoiceV2({
 			heal = { mode = "replace", triggers = { "heal me", "need healing", "need mending", "need heals", "need a heal" }, phrases = { "heal me, now", "where are my heals", "heal me, damn it" } },
 			mana = { mode = "replace", triggers = { "need mana", "out of mana", "oom", "low on mana" }, phrases = { "out of mana, hold on", "need mana, wait" } },
 			back = { mode = "replace", triggers = { "i'm back", "i am back", "back now" }, phrases = { "back. miss me?", "I'm back, move" } },
-			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly" }, phrases = { "back in a sec, don't die", "hold on, back shortly" } },
+			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly", "brb", "bbl", "be back later", "back in a bit", "right back" }, phrases = { "back in a sec, don't die", "hold on, back shortly" } },
 			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "wait", "hold on", "hang on, damn it" } },
-			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post" }, phrases = { "stepping away, don't touch anything", "away a sec" } },
+			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post", "afk", "away from keyboard", "afk a sec", "afk brb" }, phrases = { "stepping away, don't touch anything", "away a sec" } },
 			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "good. finally", "about damn time", "not bad" } },
-			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "yeah, yeah", "don't mention it. ever" } },
-			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure" }, phrases = { "how should I know", "no idea, figure it out" } },
+			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries", "np", "np at all", "anytime" }, phrases = { "yeah, yeah", "don't mention it. ever" } },
+			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure", "idk", "dunno", "i dunno", "no clue", "who knows" }, phrases = { "how should I know", "no idea, figure it out" } },
 			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "obviously", "yeah, same", "for once, agreed" } },
 			maybe = { mode = "replace", triggers = { "maybe", "perhaps" }, phrases = { "maybe", "doubt it" } },
 			ofcourse = { mode = "replace", triggers = { "of course" }, phrases = { "of course", "obviously" } },
@@ -214,7 +335,7 @@ ns.RegisterVoiceV2({
 			run = { mode = "replace", triggers = { "run", "flee", "run away", "get out" }, phrases = { "run", "get out, now", "move" } },
 			whatever = { mode = "replace", triggers = { "whatever", "i don't care", "i do not care" }, phrases = { "whatever", "don't care" } },
 			-- raw "please" is always pre-rewritten by the shared lexicon to "if you would".
-			please = { mode = "replace", triggers = { "please", "i beg you", "if you would" }, phrases = { "oh, manners. there, I said it", "just do it", "do it. now." } },
+			please = { mode = "replace", triggers = { "please", "i beg you", "if you would", "pls", "plz", "plox", "pretty please", "please please" }, phrases = { "oh, manners. there, I said it", "just do it", "do it. now." } },
 			help = { mode = "replace", triggers = { "help", "help me" }, phrases = { "help, now", "need a hand here", "help me, come on" } },
 			ready = { mode = "replace", triggers = { "ready", "i'm ready", "i am ready" }, phrases = { "ready", "ready now" } },
 			areready = { mode = "replace", triggers = { "are we ready" }, phrases = { "are we ready or what", "are we ready yet" } },
@@ -224,6 +345,9 @@ ns.RegisterVoiceV2({
 			-- raw "incoming" is always pre-rewritten by the shared lexicon to "they approach".
 			inc = { mode = "replace", triggers = { "incoming", "they approach" }, phrases = { "incoming", "here they come" } },
 			wb = { mode = "replace", triggers = { "welcome back" }, phrases = { "back already?", "about time you're back" } },
+			wtf = { mode = "replace", triggers = { "wtf", "what the hell", "what the heck", "what in the world", "what the" }, phrases = { "what the hell is this", "what is this garbage", "are you kidding me" } },
+			gg = { mode = "replace", triggers = { "gg", "good game", "gg wp", "ggwp", "gj" }, phrases = { "good. barely", "about time that was over", "not bad, for you lot" } },
+			congrats = { mode = "replace", triggers = { "congrats", "congratulations", "grats", "gz", "well met friend" }, phrases = { "about time", "good. don't get cocky" } },
 			welcome = { mode = "replace", triggers = { "welcome" }, phrases = { "welcome, don't slow us down", "welcome" } },
 			-- raw "gotta go" is always pre-rewritten by the shared lexicon to "got to go".
 			gtg = { mode = "replace", triggers = { "i must be off", "i have to go", "gotta go", "got to go", "i must go" }, phrases = { "gotta go", "I'm out" } },
@@ -246,4 +370,14 @@ ns.RegisterVoiceV2({
 			waitTail = { mode = "suffix", sentenceTypes = { imperative = true, statement = true }, requiresCombatVerb = true, combatPattern = "hold it", phrases = { "Damn it!", "Enough!" } },
 		},
 	},
-})
+}
+
+-- "tell/ask <pronoun> to ..." becomes an order, with every pronoun and tense spelled out
+for _, p in ipairs({ "him", "her", "them", "you", "me", "us" }) do
+	for _, f in ipairs({ { "tell", "order" }, { "told", "ordered" }, { "tells", "orders" }, { "telling", "ordering" }, { "ask", "order" }, { "asked", "ordered" }, { "asks", "orders" }, { "asking", "ordering" } }) do
+		local ph = bp.semantics.phrases
+		ph[#ph + 1] = { f[1] .. " " .. p .. " to", f[2] .. " " .. p .. " to" }
+	end
+end
+
+ns.RegisterVoiceV2(bp)
