@@ -8,6 +8,8 @@ Always allowed for agents (plain single commands, no pipes/redirects):
 | `lua5.1 tests/run.lua` | full regression (expect `All tests passed`) |
 | `lua5.1 tests/samples.lua` | golden corpus over every voice/level (expect 0 problems) |
 | `lua5.1 tests/selftest.lua <key> ["sentence" ...]` | quick checks; extra sentences probe verb shapes (light/heavy only) |
+
+`tests/ControlVoice.lua` is a test-only plain-English voice (`control`): it changes nothing itself, so its output shows what the shared engine (Normalize, Lexicon, protected names) does alone. It is loaded by `selftest.lua` and `probes.lua` only, is not in `RPMaxxer.toc` and is not in the release zip: `lua5.1 tests/selftest.lua control "sentence"`.
 | `lua5.1 tests/shapecheck.lua <key> [--flag-only] [--level light\|heavy]` | introspects a voice's verb roots and runs each through bare/pronoun/full-NP shapes at every level; flags dangling prepositions, missing connectors, doubled words. Some flags on intransitive idioms are expected false positives — use judgment |
 | `lua5.1 tests/probes.lua <key> [rp\|social\|slang\|verbshape\|traps\|combat\|group\|world\|edge\|sloppy] [--flag-only]` | categorized realistic RP/MMO chat corpus run through EVERY declared level; flags doubled words, dangling prepositions, "a <vowel>", double punctuation, known-bad fragments, protected tokens (links/numbers/names) changed, lost negation, lost "?", mixed terminal punctuation, far-shorter output, leaked internal tokens, space before punctuation, runaway letters; negation is learned per voice so dialect spellings ("nevah", "notk") are not false flags |
 
