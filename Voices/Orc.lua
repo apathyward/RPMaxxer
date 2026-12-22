@@ -141,7 +141,7 @@ ns.RegisterVoiceV2({
 			{ root = "die", to = "fall", regular = true },
 			{ root = "block", to = "block", regular = true },
 			{ root = "dodge", to = "dodge", regular = true },
-			{ root = "parry", to = "turn the blow aside", regular = true, forms = { s = "turns the blow aside", ing = "turning the blow aside", ed = "turned the blow aside" } },
+			{ root = "parry", to = "turn aside", forms = { s = "turns aside", ing = "turning aside", ed = "turned aside" } },
 			{ root = "retreat", to = "turn tail", regular = true, forms = { s = "turns tail", ing = "turning tail", ed = "turned tail" } }, -- contempt for cowardice, not the civilized "fall back"
 			{ root = "defend", to = "take the blows for", obj = true, regular = true, forms = { s = "takes the blows for", ing = "taking the blows for", ed = "took the blows for" } },
 			{ root = "guard", to = "stand watch over", regular = true, forms = { s = "stands watch over", ing = "standing watch over", ed = "stood watch over" } },
@@ -329,7 +329,7 @@ ns.RegisterVoiceV2({
 			{ root = "send", to = "send", sourceForms = { s = "sends", ing = "sending", ed = "sent" }, forms = { ed = "sent" } },
 			{ root = "listen", to = "listen", regular = true },
 			{ root = "read", to = "read", regular = true },
-			{ root = "write", to = "mark down", sourceForms = { s = "writes", ing = "writing", ed = "wrote" }, forms = { s = "marks down", ing = "marking down", ed = "marked down" } },
+			{ root = "write", to = "scratch", sourceForms = { s = "writes", ing = "writing", ed = "wrote" }, forms = { s = "scratches", ing = "scratching", ed = "scratched" } },
 			{ root = "measure", to = "size up", regular = true, forms = { s = "sizes up", ing = "sizing up", ed = "sized up" } },
 			{ root = "guess", to = "guess", regular = true },
 			{ root = "explain", to = "lay it out", regular = true, forms = { s = "lays it out", ing = "laying it out", ed = "laid it out" } },

@@ -1,5 +1,5 @@
--- Hype Teammate: a personality voice, selectable instead of a race/class/form on any channel, or
--- layered as a tone-only overlay on top of one. Rewritten on the declarative Pipeline engine
+-- Hype Teammate: a personality voice, selectable instead of a race/class/form on any channel
+-- (it no longer layers onto one). Always ALL CAPS. Rewritten on the declarative Pipeline engine
 -- (see Loom/Pipeline.lua); mined from the old hand-written Hype.lua - restructured, not
 -- reinvented. Relentlessly positive and encouraging, like the best cheerleader in the raid.
 -- Light: upbeat. Heavy: full hype-squad energy, more exclamation and rallying cries.

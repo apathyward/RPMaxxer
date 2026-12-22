@@ -35,7 +35,7 @@ ns.AddLexicon({
   { "yo", "ho" }, { "sup", "how fare you" }, { "wassup", "how fare you" }, { "howdy", "greetings" },
   { "bye", "farewell" }, { "goodbye", "farewell" }, { "later", "until next time", chance = 0 },
   { "please", "if you would" },
-  { "sorry", "my apologies" }, { "my bad", "my fault" }, { "congrats", "congratulations" },
+  { "sorry", "my apologies" }, { "mb, my bad", "my fault" }, { "mb my bad", "my fault" }, { "my bad", "my fault" }, { "congrats", "congratulations" },
   { "congratulations", "congratulations" }, { "cheers", "to your health" }, { "gg", "good fight" },
   { "stan", "admire" }, { "ghost", "vanish on", obj = true }, { "ghosted", "vanished on", obj = true }, { "simp", "doting fool" },
   { "karen", "shrew" }, { "noob", "greenhorn" }, { "newbie", "greenhorn" }, { "nub", "greenhorn" },

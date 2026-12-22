@@ -889,5 +889,17 @@ do
   check("broken voice falls back to plain text", E.Speak("brokentest", "light", "hello there", 255, { ic = false }):lower() == "hello there")
 end
 
+do
+  local out = E.Speak("human", "light", "Nice. Thanks for the help.", 255, { ic = false })
+  check("later sentence starts are translated, not shielded as names", not out:find("Thanks"), out)
+  check("a spelled-out name mid-message stays", E.Speak("human", "light", "Nice. Thrall is here.", 255, { ic = false }):find("Thrall"))
+  check("mb, my bad is not said twice", not E.Speak("human", "light", "mb, my bad", 255, { ic = false }):lower():find("mistake.*mistake"))
+  check("this gear agrees in number", E.Speak("human", "light", "I love this gear.", 255, { ic = true }):find("these arms"))
+  local p = E.Speak("orc", "light", "I will parry the blow.", 255, { ic = false })
+  check("orc parry does not repeat its object", not p:find("blow.*blow"), p)
+  local w = E.Speak("orc", "heavy", "Please write it down.", 255, { ic = false })
+  check("orc write keeps its particle sane", not w:find("notice") and not w:find("down.*down"), w)
+end
+
 if fails == 0 then print("All tests passed") else os.exit(1) end
 

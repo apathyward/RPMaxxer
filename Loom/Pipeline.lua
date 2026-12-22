@@ -372,11 +372,14 @@ local function stageShield(job)
   if not job.ctx.saved then return end
   local saved = job.ctx.saved
   local firstWordSeen = false
-  job.text = job.text:gsub("%f[%w/][%w/']+", function(w)
+  local text = job.text
+  job.text = text:gsub("()(%f[%w/][%w/']+)", function(pos, w)
     if w:find("^/%a") then
       local n = #saved + 1; saved[n] = w; return "\1" .. n .. "\2"
     end
-    if w:find("^%u%l") and w ~= "I" and firstWordSeen then
+    -- a capital after a sentence end is just the next sentence starting, not a proper noun
+    local sentenceStart = text:sub(1, pos - 1):find("[%.!%?]%s+$")
+    if w:find("^%u%l") and w ~= "I" and firstWordSeen and not sentenceStart then
       local n = #saved + 1; saved[n] = w; return "\1" .. n .. "\2"
     end
     if w:find("%a") then firstWordSeen = true end
