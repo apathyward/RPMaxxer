@@ -636,6 +636,9 @@ end
 -- Shared: spoken-style contractions written out (races that speak in full sentences)
 ---------------------------------------------------------------------------
 E.Uncontract = E.Compile({
+  { "he's been", "he has been" }, { "she's been", "she has been" }, { "it's been", "it has been" },
+  { "that's been", "that has been" }, { "there's been", "there has been" }, { "who's been", "who has been" },
+  { "he's got", "he has got" }, { "she's got", "she has got" }, { "it's got", "it has got" },
   { "i'm", "I am" }, { "you're", "you are" }, { "we're", "we are" }, { "they're", "they are" },
   { "he's", "he is" }, { "she's", "she is" }, { "it's", "it is" }, { "that's", "that is" },
   { "there's", "there is" }, { "what's", "what is" }, { "who's", "who is" }, { "here's", "here is" },

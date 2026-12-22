@@ -59,6 +59,23 @@ do
     rules[#rules + 1] = { subj .. " crits for", subj .. " lands a grievous blow for" }
     rules[#rules + 1] = { subj .. " crits", subj .. " lands a grievous blow upon" }
   end
+  -- "one shot" is being killed in a single blow, not a shooting verb
+  for _, f in ipairs({ "one shot", "one-shot", "oneshot", "one shotted", "one-shotted", "oneshotted" }) do
+    rules[#rules + 1] = { "got " .. f, "got slain in one blow" }
+    rules[#rules + 1] = { "get " .. f, "get slain in one blow" }
+    rules[#rules + 1] = { "was " .. f, "was slain in one blow" }
+    rules[#rules + 1] = { f, "slain in one blow" }
+  end
+  rules[#rules + 1] = { "afk for", "away for" }
+  -- "pretty" before an adjective is the intensifier "quite", not "beautiful"
+  for _, adj in ipairs({ "good", "great", "cool", "nice", "awesome", "bad", "hard", "easy", "tough", "strong", "fast",
+    "slow", "long", "big", "small", "sure", "much", "well", "close", "late", "early", "funny", "scary", "cold", "hot" }) do
+    rules[#rules + 1] = { "pretty " .. adj, "quite " .. adj }
+  end
+  -- "run a key" (a keystone dungeon) and "farm a mob"
+  add(runForms, { "key", "keys" }, { "tackle", "tackles", "tackled", "tackling", "tackle", "tackles", "tackled", "tackling" })
+  add({ "farm", "farms", "farmed", "farming" }, { "mob", "mobs", "boss", "bosses", "elite", "elites" },
+    { "hunt", "hunts", "hunted", "hunting" })
   -- "make sure" / "afk for a sec" would otherwise be re-swapped word by word ("make indeed", "for a moment for a moment")
   rules[#rules + 1] = { "make sure", "make certain" }
   rules[#rules + 1] = { "less people", "fewer people" }

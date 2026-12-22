@@ -625,7 +625,7 @@ ns.RegisterVoiceV2({
 			{ word = "well", to = "truly", atStart = true },
 			{ word = "well", to = "whole", after = { "doing", "feeling", "looking" } },
 			{ word = "well", to = "well", notAfter = { "doing", "feeling", "looking" } },
-			{ word = "like", to = "hold dear", before = { "that", "this", "it" } },
+			{ word = "like", to = "like", after = { "i", "we", "you", "they", "he", "she", "do", "does", "did", "don't", "not", "really", "truly", "just", "also", "would", "will", "to", "still", "always", "never", "also", "kinda", "sorta" } },
 			{ word = "like", to = "like", notBefore = { "that", "this", "it" } },
 			{ word = "back", to = "support", after = { "i", "we", "you'll" } },
 			-- directional "back" (go/come/fall back) only -- avoid misfiring on the common

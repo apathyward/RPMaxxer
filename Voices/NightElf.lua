@@ -601,7 +601,7 @@ ns.RegisterVoiceV2({
 		-- ===================================================================
 		guards = {
 			{ word = "right", to = "truly so", after = { "is", "are", "that's", "thats", "you're", "youre" } },
-			{ word = "like", to = "as if", before = { "that", "this", "it" } },
+			{ word = "like", to = "like", after = { "i", "we", "you", "they", "he", "she", "do", "does", "did", "don't", "not", "really", "truly", "just", "also", "would", "will", "to", "still", "always", "never", "also", "kinda", "sorta" } },
 			{ word = "back", to = "into the shadows", after = { "get", "go", "come", "head", "turn", "step", "fall", "pull", "sit", "stand", "move" } },
 			{ word = "run", to = "guide", before = { "the", "this", "that" } },
 			{ word = "pull", to = "draw forth", before = { "the", "it", "them" } },
