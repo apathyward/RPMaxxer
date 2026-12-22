@@ -44,6 +44,7 @@ do
   end
   -- "make sure" / "afk for a sec" would otherwise be re-swapped word by word ("make indeed", "for a moment for a moment")
   rules[#rules + 1] = { "make sure", "make certain" }
+  rules[#rules + 1] = { "less people", "fewer people" }
   rules[#rules + 1] = { "makes sure", "makes certain" }
   rules[#rules + 1] = { "making sure", "making certain" }
   rules[#rules + 1] = { "made sure", "made certain" }

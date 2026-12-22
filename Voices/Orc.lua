@@ -146,7 +146,7 @@ ns.RegisterVoiceV2({
 			{ root = "guard", to = "stand watch over", regular = true, forms = { s = "stands watch over", ing = "standing watch over", ed = "stood watch over" } },
 			{ root = "shoot", to = "loose an arrow at", obj = true, sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses an arrow at", ing = "loosing an arrow at", ed = "loosed an arrow at" } },
 			{ root = "throw", to = "hurl", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, regular = true },
-			{ root = "hit", to = "strike", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, regular = true },
+			{ root = "hit", to = "strike", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, regular = true, forms = { ed = "struck" } },
 			{ root = "punch", to = "club", regular = true },
 			{ root = "smash", to = "smash", regular = true },
 			{ root = "crush", to = "crush", regular = true },

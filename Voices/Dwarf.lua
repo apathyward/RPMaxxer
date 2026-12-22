@@ -145,7 +145,7 @@ ns.RegisterVoiceV2({
 			{ root = "cast", to = "hurl", sourceForms = { s = "casts", ing = "casting", ed = "cast" }, forms = { s = "hurls", ing = "hurlin'", ed = "hurled" } },
 			{ root = "shoot", to = "loose a shot at", obj = true, sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses a shot at", ing = "loosin' a shot at", ed = "loosed a shot at" } },
 			{ root = "throw", to = "fling", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, regular = true },
-			{ root = "hit", to = "clout", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, regular = true },
+			{ root = "hit", to = "clout", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, regular = true, forms = { ed = "clouted" } },
 			{ root = "punch", to = "clock", regular = true },
 			{ root = "smash", to = "stove in", regular = true, forms = { s = "stoves in", ing = "stovin' in", ed = "stove in" } },
 			{ root = "crush", to = "pulp", regular = true },

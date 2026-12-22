@@ -96,7 +96,7 @@ ns.RegisterVoiceV2({
 			{ root = "shoot", to = "fire", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" } },
 			{ root = "stab", to = "puncture", regular = true },
 			{ root = "slash", to = "slice", regular = true },
-			{ root = "cast", to = "activate", sourceForms = { s = "casts", ing = "casting", ed = "cast" } },
+			{ root = "cast", to = "activate", sourceForms = { s = "casts", ing = "casting", ed = "cast" }, forms = { ed = "activated" } },
 			{ root = "heal", to = "repair", regular = true },
 			{ root = "kill", to = "neutralize", regular = true },
 			{ root = "die", to = "deactivate", regular = true },

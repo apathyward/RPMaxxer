@@ -8,6 +8,13 @@ for _, v in ipairs({ "go", "do", "get", "see", "try", "start", "farm", "run", "w
   ns.AddFixes({ { "lets " .. v, "let's " .. v } })
 end
 
+-- "who's" before a noun is the possessive "whose", not "who is"
+for _, n in ipairs({ "sword", "axe", "staff", "bow", "dagger", "shield", "armor", "armour", "house", "pet", "mount",
+  "idea", "fault", "turn", "loot", "item", "name", "gear", "weapon", "wand", "horse", "guild", "team", "party",
+  "problem", "plan", "job", "call", "move", "deal", "drop", "roll" }) do
+  ns.AddFixes({ { "who's " .. n, "whose " .. n } })
+end
+
 ns.AddFixes({
   -- the lone "i"
   { "i", "I" },
