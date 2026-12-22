@@ -2,6 +2,11 @@
 
 Tools are listed in `docs/TOOLS.md`; status in `docs/STATUS.md`.
 
+## Versioning
+Semantic versioning, MAJOR.MINOR.PATCH: MAJOR for breaking changes (saved settings, removed features) or an engine
+overhaul, MINOR for new voices or features, PATCH for bug and data fixes. Keep `RPMaxxer.toc`, the README
+changelog, `docs/STATUS.md` and `update.md` in step. Run permission-gated commands in the main agent, not in sub-agents.
+
 ## Batching and review
 - Run 2 (at most 3) concurrent background agents, each scoped to exactly one voice file. Agents
   share one git working directory, so a broad revert by one can destroy a sibling's uncommitted work.
