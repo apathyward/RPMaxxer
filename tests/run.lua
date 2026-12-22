@@ -858,5 +858,13 @@ check("dungeon alias", E.Speak("bear", "heavy", "lfg for brd", 255, { ic = true 
 check("brb 10 min", E.Speak("human", "light", "brb 10 min", 255, { ic = true }):find("10 minutes"))
 check("bare crit has no dangling upon", not E.Speak("human", "light", "I crit", 255, { ic = true }):find("upon"))
 
+-- Hype is always uppercase, but links and slash commands stay intact
+local hypeOut = E.Speak("hype", "heavy", "look |cff0070dd|Hitem:19019::::::::|h[Thunderfury]|h|r in Stormwind /dance", 255, { ic = false })
+check("hype uppercase", hypeOut:find("LOOK") and hypeOut:find("STORMWIND"), hypeOut)
+check("hype keeps link intact", hypeOut:find("|cff0070dd|Hitem:19019::::::::|h[Thunderfury]|h|r", 1, true), hypeOut)
+check("hype keeps slash command", hypeOut:find("/dance", 1, true), hypeOut)
+local hypeLayered = E.Speak("orc", "heavy", "we kill the boss", 255, { ic = false, personality = "hype" })
+check("hype layered is uppercase", hypeLayered == hypeLayered:upper(), hypeLayered)
+
 if fails == 0 then print("All tests passed") else os.exit(1) end
 
