@@ -4,6 +4,8 @@ Living checklist for the V1 -> V2 voice migration. Spec: `update.md`. Working ru
 Tools: `docs/TOOLS.md`. New voices still to build: `docs/PERSONALITIES.md`.
 Engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
 
+**Release version: 1.20.0** (`RPMaxxer.toc`, README changelog and the download note all match; to be published as release v1.20.0 after the in-game test; the previous release is v1.19.0).
+
 ## Status (V1 dictionary/translate() -> V2 `ns.RegisterVoiceV2` Loom Pipeline)
 
 **Done** (migrated; races also thematically audited): Dwarf, Troll, Tauren, Human, Gnome, NightElf, Orc,
