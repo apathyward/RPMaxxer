@@ -18,6 +18,7 @@ Lexicon\Texting.lua
 Lexicon\Gaming.lua
 Lexicon\Life.lua
 Lexicon\Nicknames.lua
+Lexicon\Names.lua
 Voices\Orc.lua
 Voices\Troll.lua
 Voices\Tauren.lua
