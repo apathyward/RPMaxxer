@@ -158,6 +158,7 @@ ns.RegisterVoiceV2({
     label = "Ghost Wolf form",
     kind = "form",
     raceTokens = {},
+    allLower = true,
     levelOrder = { "light", "heavy" },
     -- Vocabulary swaps are the whole voice, so the density budget never trips.
     levels = { light = { densityCap = 1000 }, heavy = { densityCap = 1000 } },
@@ -221,6 +222,10 @@ ns.RegisterVoiceV2({
   hooks = {
   postTranslate = function(text, level, ctx)
     local s = text
+    -- allLower output is lowercased before the stash is restored; keep stashed names lowercase
+    for i, v in ipairs(ctx.saved or {}) do
+      if v:find("^%u[%a']*$") then ctx.saved[i] = v:lower() end
+    end
     local isThick = level == "heavy"
     -- the spirit trance drags: commas become a trailing pause on deeper trance (thick)
     if isThick and ctx.extras then
