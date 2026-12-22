@@ -205,6 +205,7 @@ end
 -- up with a pronoun directly after the verb ("heal you"), never with a full noun phrase
 -- ("heal the wounded", "carry the flag" read fine either word order), so a narrower match is
 -- safer than guessing at arbitrary following words.
+local SEPARABLE_PARTICLES = { up = true, down = true, out = true, off = true, away = true, aside = true, apart = true, together = true, forth = true }
 local OBJECT_PRONOUNS = { you = true, him = true, her = true, them = true, us = true, me = true, it = true, thee = true }
 
 -- Bare single-word prepositions that cannot stand on their own without a following object
@@ -437,6 +438,19 @@ function E.Apply(text, compiled, saved, budget)
             -- form into the placeholder and consume it so the main loop doesn't see it twice;
             -- otherwise collapse the placeholder away so the phrase still reads fine on its own
             -- ("I will patch up." for a bare "I will heal.").
+            -- A transitive verb whose target is a plain "verb particle" ("gather up") gets the same
+            -- treatment without anyone writing the placeholder: "gather up" + "him" -> "gather him up".
+            -- Phrases with an article or possessive ("turn the blow aside") are left alone.
+            if r.obj and objFollows and type(to) == "string" and not to:find("{obj}", 1, true) then
+              local prefix, particle = to:match("^(.-)%s+(%a+)$")
+              if prefix and SEPARABLE_PARTICLES[particle:lower()] and not prefix:find("[%.,]") then
+                local blocked = false
+                for w in prefix:lower():gmatch("%a+") do
+                  if NOUN_BEFORE[w] then blocked = true end
+                end
+                if not blocked then to = prefix .. " {obj} " .. particle end
+              end
+            end
             if r.obj and type(to) == "string" and to:find("{obj}", 1, true) then
               local objWord = nxt and nxt.w and nxt.t:lower()
               if sep and not sep.w and sep.t == " " and objWord and OBJECT_PRONOUNS[objWord] then
