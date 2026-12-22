@@ -34,6 +34,12 @@ do
     for _, p in ipairs(pre) do rules[#rules + 1] = { p .. " loot " .. o, p .. " plunder " .. o } end
   end
   for _, p in ipairs(pre) do rules[#rules + 1] = { p .. " loot", p .. " plunder" } end
+  -- "raid" as a verb after a subject/auxiliary ("we raid tonight") is a march, not a noun
+  for _, p in ipairs(pre) do
+    if p ~= "not" and p ~= "then" and p ~= "never" and p ~= "just" and p ~= "please" then
+      rules[#rules + 1] = { p .. " raid", p .. " march to war" }
+    end
+  end
   rules[#rules + 1] = { "looting", "plundering" }
   -- "carry" is only the boost-slang ("bear the burden for") before a person; before a thing it is literal
   for _, f in ipairs({ "carry", "carries", "carrying" }) do
