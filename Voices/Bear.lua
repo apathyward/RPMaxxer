@@ -103,6 +103,7 @@ local rules = E.Everyday(everyday, {
   { "good evening", { "sun go down soon", "dark come. good", "dark come. good, cub" } }, { "good afternoon", { "sun high. good", "good sun cub" } }, { "good night", { "dark time. sleep cub", n .. " sleep now. cub sleep too", n .. " go den. hibernate well cub", "dark now. dream of honey" } },
   { "what news", { "what cub smell?", "what cub bring " .. n .. "?" } },
   { "i will mine", n .. " dig" }, { "i can mine", n .. " can dig" }, { "mine the", "dig" },
+  { "the mine", "the mine" }, { "a mine", "a mine" }, { "coin mine", "coin mine" }, { "old mine", "old mine" }, { "this mine", "this mine" },
   { "i am", n }, { "i will", n }, { "i shall", n }, { "i have", n }, { "i would", n .. " would" },
   { "i", n }, { "me", n }, { "my", n .. "'s" }, { "mine", n .. "'s" }, { "myself", n .. " self" },
   { "we", n .. " and cub" }, { "us", n .. " and cub" }, { "our", n .. " and cub's" },
