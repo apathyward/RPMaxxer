@@ -113,3 +113,6 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
    functions live. Do not skip this hand-off; wait for their feedback before finishing.
 8. Final: full regression (`tests/run.lua`, `tests/samples.lua`, shapecheck over everything), then finish
    PR #13/#14 (check for a PR template first) and update docs/changelog.
+
+## Protected names
+`Lexicon/Names.lua` lists WoW proper names (dungeons, raids, battlegrounds, zones, characters, factions, expansions, languages, items, addons) that `E.Protect` stashes before any word swap. `any` = every capitalisation; `caps` = only when capitalised (ambiguous words like "The Nexus", or items such as Hearthstone that are translated in lowercase). Playable race names are deliberately excluded because voices nickname them. Add new names to that file.

@@ -836,5 +836,18 @@ do
   check("dabu glosses case-insensitively: " .. dabuOn, dabuOn:find("Dabu %(it is done%)") ~= nil, dabuOn)
 end
 
+-- protected WoW names: dungeons, zones and bosses pass through every voice untouched, in any case
+for _, v in ipairs({ "bear", "orc", "troll", "mage", "human" }) do
+  for _, name in ipairs({ "Blackrock Depths", "Old Hillsbrad Foothills", "Court of Stars", "Ragnaros", "Hearthstone", "Kael'thas" }) do
+    for _, typed in ipairs({ name, name:lower() }) do
+      if not (name == "Hearthstone" and typed ~= name) then
+        local out = E.Speak(v, "heavy", "go to " .. typed .. " now", 255, { ic = false }):lower()
+        check("protected name " .. v .. ": " .. typed, out:find(name:lower(), 1, true), out)
+      end
+    end
+  end
+end
+check("protected possessive", E.Speak("orc", "heavy", "Ragnaros's hammer", 255, { ic = false }):find("Ragnaros"))
+
 if fails == 0 then print("All tests passed") else os.exit(1) end
 

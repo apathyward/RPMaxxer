@@ -50,6 +50,65 @@ local concat, random = table.concat, math.random
 ---------------------------------------------------------------------------
 -- Protected spans: links, colour codes, textures, {raid marks} and %t pass through untouched.
 ---------------------------------------------------------------------------
+local MINOR_WORDS = { of = true, the = true, ["and"] = true }
+local nameIndex
+local function buildNameIndex()
+  nameIndex = {}
+  local src = ns.protectedNames or {}
+  for _, kind in ipairs({ "any", "caps" }) do
+    for _, name in ipairs(src[kind] or {}) do
+      local first = name:lower():match("^[%a]+")
+      local list = nameIndex[first]
+      if not list then list = {}; nameIndex[first] = list end
+      list[#list + 1] = { lower = name:lower(), len = #name, caps = kind == "caps" }
+    end
+  end
+  for _, list in pairs(nameIndex) do
+    table.sort(list, function(a, b) return a.len > b.len end)
+  end
+end
+
+-- Stashes known WoW proper names (Lexicon/Names.lua), longest match first. A possessive "'s" may follow.
+local function protectNames(text, stash)
+  if not nameIndex then buildNameIndex() end
+  local out, pos, len = {}, 1, #text
+  while pos <= len do
+    local s, e = text:find("^[%a]+", pos)
+    local prev = pos > 1 and text:sub(pos - 1, pos - 1) or ""
+    local matched
+    if s and not prev:find("[%w']") then
+      local list = nameIndex[text:sub(s, e):lower()]
+      if list then
+        for _, c in ipairs(list) do
+          local cand = text:sub(pos, pos + c.len - 1)
+          local nxt = text:sub(pos + c.len, pos + c.len)
+          local okEnd = not nxt:find("[%w]") and (nxt ~= "'" or not text:sub(pos + c.len + 1, pos + c.len + 1):find("^[^s]"))
+          if cand:lower() == c.lower and okEnd then
+            local capsOk = true
+            if c.caps then
+              for w in cand:gmatch("%a+") do
+                if not w:find("^%u") and not MINOR_WORDS[w] then capsOk = false; break end
+              end
+            end
+            if capsOk then
+              out[#out + 1] = stash(cand)
+              pos = pos + c.len
+              matched = true
+              break
+            end
+          end
+        end
+      end
+    end
+    if not matched then
+      local step = s and e or pos
+      out[#out + 1] = text:sub(pos, step)
+      pos = step + 1
+    end
+  end
+  return concat(out)
+end
+
 function E.Protect(text)
   local saved, n = {}, 0
   local function stash(s) n = n + 1; saved[n] = s; return "\1" .. n .. "\2" end
@@ -72,6 +131,7 @@ function E.Protect(text)
   text = text:gsub("<[^<>\n]+>", stash)
   text = text:gsub("^//.*$", stash)
   text = text:gsub("(%s)(//.*)$", function(sp, rest) return sp .. stash(rest) end)
+  text = protectNames(text, stash)
   return text, saved
 end
 
