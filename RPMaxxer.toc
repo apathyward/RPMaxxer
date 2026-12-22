@@ -2,7 +2,7 @@
 ## Title: RPMaxxer
 ## Notes: Keeps your chat in character: Horde and Alliance racial accents, class, druid-form and personality voices, and modern words turned into Azeroth terms. /rpmaxxer
 ## Author: apathyward
-## Version: 1.20.0
+## Version: 1.20.1
 ## Category: Roleplay
 ## IconTexture: Interface\Icons\Ability_Racial_BearForm
 ## SavedVariables: RPMaxxerDB
