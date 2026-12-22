@@ -132,6 +132,15 @@ local function checkDoubled(out)
   return nil
 end
 
+-- Intransitive (or idiom-only) verbs: "I will fly you." is not real input, so a voice's idiom
+-- ("take to the air") followed by a pronoun is not a bug and the pronoun shape is not flagged.
+local INTRANSITIVE = {}
+for w in ([[fly pray guess complain die laugh decide win swim continue wave wander wait try surrender
+  sing roam return retreat meditate lie kneel hurry hide explode escape dismount disagree cook atone
+  arrive apologize agree go tan spread mark parry]]):gmatch("%a+") do INTRANSITIVE[w] = true end
+-- Phrasal verbs whose particle is not a dangling preposition ("press on").
+local PARTICLE_OK = { ["press on"] = true, ["carry on"] = true, ["go on"] = true, ["move on"] = true, ["hold on"] = true }
+
 print(string.format("%s: %d verb root(s) from %s, level(s): %s\n", key, #roots, rootSource, table.concat(levels, ", ")))
 
 for _, root in ipairs(roots) do
@@ -153,10 +162,11 @@ for _, root in ipairs(roots) do
         local dup = checkDoubled(out)
         if shape.name == "bare" then
           local last = lower:match("(%a+)%s*[%.%!%?]*%s*$")
-          if last and TRAILING_PREPOSITIONS[last] then
+          local lastTwo = lower:match("(%a+%s+%a+)%s*[%.%!%?]*%s*$")
+          if last and TRAILING_PREPOSITIONS[last] and not PARTICLE_OK[lastTwo or ""] then
             flag(level, shape.name, root, out, "dangling trailing preposition")
           end
-        elseif shape.name == "pron" then
+        elseif shape.name == "pron" and not INTRANSITIVE[root] then
           if lower:match("the [%a]+ you[%.%!%?]?%s*$") or lower:match(" a [%a]+ you[%.%!%?]?%s*$") then
             flag(level, shape.name, root, out, "object after bare noun, no connecting preposition")
           end

@@ -267,7 +267,7 @@ ns.RegisterVoiceV2({
 			{ root = "watch", to = "keep an eye on", obj = true, regular = true, forms = { s = "keeps an eye on", ing = "keeping an eye on", ed = "kept an eye on" } },
 			{ root = "interrupt", to = "cut off", regular = true, forms = { s = "cuts off", ing = "cutting off", ed = "cut off" } },
 			{ root = "count", to = "count down", regular = true, forms = { s = "counts down", ing = "counting down", ed = "counted down" } },
-			{ root = "signal", to = "give the word", regular = true, forms = { s = "gives the word", ing = "giving the word", ed = "gave the word" } },
+			{ root = "signal", to = "give the word to", obj = true, regular = true, forms = { s = "gives the word to", ing = "giving the word to", ed = "gave the word to" } },
 			{ root = "flank", to = "flank", regular = true },
 			{ root = "rally", to = "rally", sourceForms = { s = "rallies", ing = "rallying", ed = "rallied" } },
 
