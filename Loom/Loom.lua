@@ -44,6 +44,26 @@ end
 local NUMBER_WORDS = { "one", "two", "three", "four", "five" }
 local function expandDigitShorthand(text)
   text = text:gsub("%f[%w][Ll][Ff]([1-5])[Mm]%f[%W]", function(n) return "seeking " .. NUMBER_WORDS[tonumber(n)] .. " more" end)
+  -- "10 min" / "30 secs": spell the unit out and pluralise it (the number is not a word to the matcher)
+  local UNITS = { { "mins?", "minute" }, { "secs?", "second" }, { "hrs?", "hour" } }
+  for _, u in ipairs(UNITS) do
+    text = text:gsub("(%d+)(%s*)" .. u[1] .. "%f[%W]", function(n, sp)
+      return n .. " " .. u[2] .. (n == "1" and "" or "s")
+    end)
+  end
+  -- a clause that opens with "gonna"/"wanna"/"gotta" has dropped its subject
+  for _, c in ipairs({ { "gonna", "I am going to" }, { "wanna", "I want to" }, { "gotta", "I have to" } }) do
+    local pat = "[Gg][Oo][Nn][Nn][Aa]"
+    if c[1] == "wanna" then pat = "[Ww][Aa][Nn][Nn][Aa]" elseif c[1] == "gotta" then pat = "[Gg][Oo][Tt][Tt][Aa]" end
+    text = text:gsub("^(%s*)" .. pat .. "(%s+)(%a+)", function(sp, sp2, w)
+      if c[1] == "gonna" and w:lower() == "go" then return nil end
+      return sp .. c[2] .. sp2 .. w
+    end)
+    text = text:gsub("([,.;!?]%s+)" .. pat .. "(%s+)(%a+)", function(pre, sp2, w)
+      if c[1] == "gonna" and w:lower() == "go" then return nil end
+      return pre .. c[2] .. sp2 .. w
+    end)
+  end
   text = text:gsub("%f[%w][Gg]2[Gg]%f[%W]", "gtg")
   text = text:gsub("%f[%w][Ll]2[Pp]%f[%W]", "learn the craft")
   return text

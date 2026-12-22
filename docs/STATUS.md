@@ -93,6 +93,7 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
    Known unfixed (Lexicon/Loom, report-only): "dying"->"falling", `no`->"nay" in "i dont no where",
    "thx for the help" and "listen to" doubling "to" in several voices, "should of gone" -> "gone took leave",
    "hit"/"cast" past==root verbs only fixed where the voice sets `forms.ed` (Orc/Tauren/Dwarf/Gnome; engine rule in Pipeline.lua `verbRules`; other voices unchecked). Fixed: "who's <noun>"->"whose", "less people"->"fewer people".
+   Fixed later: MMO shorthand (lf2m, g2g, l2p, "10 min", subjectless gonna/wanna/gotta, crit verb after auxiliaries, bubble hearth, grats). "wtf"->"what in the Nether" and "spec"->"calling" are intentional.
    noun "mine" -> pronoun rule (fixed for Orc/Bear/Tauren). Shapecheck suspects are resolved: intransitive verbs
    are skipped for the pronoun shape (`INTRANSITIVE` in tests/shapecheck.lua), "signal" now takes "to", Paladin/Priest/Shaman "mark" -> "heed".
 3. DONE (context docs updated; they used to list some voices as unmigrated; document

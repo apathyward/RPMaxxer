@@ -855,5 +855,8 @@ check("grats", E.Speak("human", "light", "grats on the mount", 255, { ic = true 
 check("ty gg", E.Speak("human", "light", "ty gg", 255, { ic = true }):lower():find("thanks, "))
 check("dungeon alias", E.Speak("bear", "heavy", "lfg for brd", 255, { ic = true }):find("Blackrock Depths"))
 
+check("brb 10 min", E.Speak("human", "light", "brb 10 min", 255, { ic = true }):find("10 minutes"))
+check("bare crit has no dangling upon", not E.Speak("human", "light", "I crit", 255, { ic = true }):find("upon"))
+
 if fails == 0 then print("All tests passed") else os.exit(1) end
 
