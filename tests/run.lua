@@ -605,25 +605,12 @@ do
     local t = says("dwarf", "why?"); check("dwarf why: " .. t, t:lower():find("lad") or t:lower():find("reason") or t:lower():find("why"))
     t = says("gnome", "how long?"); check("gnome how long: " .. t, t:lower():find("long") or t:lower():find("estimated"))
   end
-  -- a layered personality supplies the everyday remark, then the base voice accents it
-  local seen = {}
-  for _ = 1, 30 do
-    local t = E.Speak("troll", "light", "ok", 255, { ic = true, personality = "gloomy" })
-    seen[t] = true
-  end
-  local plain = {}
-  for _ = 1, 30 do plain[E.Speak("troll", "light", "ok", 255, { ic = true })] = true end
-  local differs = false
-  for t in pairs(seen) do if not plain[t] then differs = true end end
-  check("gloomy overlay colours troll ok", differs)
-  local sentence = E.Speak("troll", "light", "I think it is ok to wait here", 255, { ic = false, personality = "gloomy" })
-  check("gloomy overlay leaves mid-sentence ok alone: " .. sentence, sentence:lower():find("irie") or sentence:lower():find("ok") or sentence:lower():find("fine"))
 end
 
 -- Warm softens, Cold strips: both as a full voice and layered on a race voice
 do
-  local function say(voice, level, text, personality)
-    return E.Speak(voice, level, text, 255, { ic = false, personality = personality })
+  local function say(voice, level, text)
+    return E.Speak(voice, level, text, 255, { ic = false })
   end
   local out = say("cold", "light", "that was really amazing! I love it so much!")
   check("cold drops exclamation", not out:find("!"), out)
@@ -632,7 +619,6 @@ do
   local n = 0
   for _ in long:gmatch("%S+") do n = n + 1 end
   check("cold thick truncates with ellipsis", n <= 11 and long:find("%.%.%.$"), long)
-  check("cold overlay strips exclamation", not say("orc", "light", "for the horde!", "cold"):find("!"))
   local w = say("warm", "light", "shut up and give me the loot, idiot.")
   check("warm softens orders and insults", w:lower():find("hush") and w:lower():find("could i have") and w:lower():find("silly goose"), w)
   local wt = say("warm", "heavy", "I need a heal, friend.")
@@ -863,8 +849,6 @@ local hypeOut = E.Speak("hype", "heavy", "look |cff0070dd|Hitem:19019::::::::|h[
 check("hype uppercase", hypeOut:find("LOOK") and hypeOut:find("STORMWIND"), hypeOut)
 check("hype keeps link intact", hypeOut:find("|cff0070dd|Hitem:19019::::::::|h[Thunderfury]|h|r", 1, true), hypeOut)
 check("hype keeps slash command", hypeOut:find("/dance", 1, true), hypeOut)
-local hypeLayered = E.Speak("orc", "heavy", "we kill the boss", 255, { ic = false, personality = "hype" })
-check("hype layered is uppercase", hypeLayered == hypeLayered:upper(), hypeLayered)
 
 if fails == 0 then print("All tests passed") else os.exit(1) end
 

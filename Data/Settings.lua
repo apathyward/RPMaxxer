@@ -265,9 +265,3 @@ function ns.ActiveLevel(voice)
   if voice and E.LevelValid(voice, lvl) then return lvl end
   return "light"
 end
-
--- Personalities are never layered over another voice any more (one voice at a time), so there
--- is no overlay to apply. Kept as a stub so the Speak call sites and its options stay valid.
-function ns.ActivePersonality()
-  return nil
-end

@@ -55,7 +55,7 @@ function ns.ProcessInput(raw, chatType, channelNum, whisperTarget)
   -- already did when the player happens to have a player-type unit targeted.
   local targetGender = ns.TargetGender and ns.TargetGender(whisperTarget) or nil
   local out = E.Speak(voice, ns.ActiveLevel(voice), body, 255 - #prefix,
-    { ic = d.ic, personality = ns.ActivePersonality(ctype), targetGender = targetGender, racialGloss = d.racialGloss })
+    { ic = d.ic, targetGender = targetGender, racialGloss = d.racialGloss })
   if ctype ~= "WHISPER" then ns.CollectWords(body) end
   ns.RememberLine(body, out or body, voice)
   return prefix .. (out or body)

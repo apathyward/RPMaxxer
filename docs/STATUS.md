@@ -24,9 +24,9 @@ Detached Scholar (all 7 done).
 one voice TYPE via radio buttons (Race / Class / Personality) and then a voice of that type from a
 dropdown (`d.voiceType`, `d.race`, `d.class`, `d.personality`; `ns.BaseVoice()`). Druid forms / Ghost Wolf
 stay a toggle and apply on top of race or class, never on a personality.
-`ns.ActivePersonality()` is now a stub returning nil, the Personality settings page is gone, and old
-overlay saves migrate into the voice pick (`Data/Settings.lua`). The `.overlay`/`.everyday` pieces the
-Pipeline derives for personalities are now unused by the UI; leave them unless the cleanup is requested.
+The layering path is removed from `E.Speak` (no `opts.personality`); the Personality settings page is gone and old
+overlay saves migrate into the voice pick (`Data/Settings.lua`). The `.overlay`/`.everyday` pieces the Pipeline
+derives for personalities are unused; leave them unless cleanup is requested.
 
 **Thematic redo (PR #16): DONE for all 39 voices** per `docs/VOICE_THEMES.md` (creative brief). Sample
 outputs: `docs/VOICE_EXAMPLES.md`. Shared-Lexicon fixes: "gg" -> "well fought", dungeon kept as dungeon,

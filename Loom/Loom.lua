@@ -836,33 +836,18 @@ function E.Speak(raceKey, level, text, max, opts)
   -- neither the global lexicon nor the voice's own word-swap tables can override them.
   if ns.ApplyCustomByKind then base = ns.ApplyCustomByKind(base, raceKey, saved) end
   if opts.ic ~= false then base = ns.Azerothize(base) end
-  -- A layered personality gets a say in stand-alone everyday remarks ("ok", "brb", "lol") before
-  -- the race/class/form voice accents the result, so a gloomy Troll says "fine, me suppose"
-  -- rather than the same "irie" every other Troll does. Whole-clause rules only, so it never
-  -- rewrites words inside a sentence.
-  local personality = opts.personality and ns.voices[opts.personality]
-  if personality and personality.overlay and personality ~= race and personality.everyday then
-    base = E.Apply(base, personality.everyday)
-  end
 
   for _, extras in ipairs({ true, false }) do
     -- `saved` is also handed to the voice itself (ctx.saved) so a pipeline-built voice
     -- (see Loom/Pipeline.lua) can stash its own spans (mid-sentence proper nouns) into the
     -- same stash array E.Protect/E.Restore use, restored together below in one pass.
     local out = E.Tidy(race.translate(base, level, { extras = extras, targetGender = opts.targetGender, saved = saved }))
-    -- The personality overlay (if picked, and not already the base voice itself) then adds its
-    -- tone - openers, sentence leads/tails, punctuation shifts - without touching vocabulary
-    -- already settled by the race/class/form voice above.
-    if personality and personality.overlay and personality ~= race then
-      local pLevel = E.LevelValid(opts.personality, level) and level or "light"
-      out = E.Tidy(personality.overlay(out, pLevel, { extras = extras }))
-    end
     -- Druid forms don't capitalize: a bear or a chicken never learned its letters.
     if race.allLower then out = out:lower() end
     -- Hype shouts: uppercase everything, including stashed plain words (names, numbers), but never links,
     -- colour codes, raid marks or slash commands, which the client parses case-sensitively.
     local stash = saved
-    if race.allUpper or (personality and personality.allUpper) then
+    if race.allUpper then
       out = out:upper()
       stash = E.UpperStash(saved)
     end

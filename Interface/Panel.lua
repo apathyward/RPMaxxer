@@ -102,7 +102,7 @@ local function updatePreview(text)
   local d = ns.GetDB()
   local voice = ns.ActiveVoice()
   if not voice or not text or text == "" then previewOut:SetText(""); return end
-  previewOut:SetText(E.Speak(voice, ns.ActiveLevel(voice), text, nil, { ic = d.ic, personality = ns.ActivePersonality(), racialGloss = d.racialGloss }) or "")
+  previewOut:SetText(E.Speak(voice, ns.ActiveLevel(voice), text, nil, { ic = d.ic, racialGloss = d.racialGloss }) or "")
 end
 
 local function refreshCustomList()
