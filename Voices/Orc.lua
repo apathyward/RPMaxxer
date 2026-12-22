@@ -46,7 +46,6 @@ ns.RegisterVoiceV2({
 			["i"] = { light = "I", heavy = "me" },
 			me = "me",
 			my = { light = "my", heavy = "me" },
-			mine = { light = "mine", heavy = "me own" },
 			myself = { light = "myself", heavy = "meself" },
 			we = { light = "we", heavy = "us" },
 			our = { light = "our", heavy = "us" },
@@ -239,7 +238,6 @@ ns.RegisterVoiceV2({
 			{ root = "sell", to = "trade away", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "trades away", ing = "trading away", ed = "traded away" } },
 			{ root = "trade", to = "trade", regular = true },
 			{ root = "barter", to = "haggle", regular = true },
-			{ root = "mine", to = "dig", regular = true },
 			{ root = "smith", to = "hammer out", regular = true, forms = { s = "hammers out", ing = "hammering out", ed = "hammered out" } },
 			{ root = "forge", to = "forge", regular = true },
 			{ root = "build", to = "raise", sourceForms = { s = "builds", ing = "building", ed = "built" }, regular = true },
@@ -587,6 +585,11 @@ ns.RegisterVoiceV2({
 		-- GUARDS -- single ambiguous words, resolved by immediate neighbor.
 		-- ===================================================================
 		guards = {
+			-- "mine": digging verb after a verb-slot word, noun after a determiner, otherwise the pronoun (heavy "me own")
+			{ word = "mine", to = "dig", after = { "to", "will", "shall", "must", "may", "can", "could", "should", "would", "we", "i", "you", "they", "let's", "go" } },
+			{ word = "mine", to = "mine", after = { "the", "a", "this", "that", "coin", "gold", "old", "abandoned", "iron", "copper" } },
+			{ word = "mine", to = { light = "mine", heavy = "me own" }, notAfter = { "to", "will", "shall", "must", "may", "can", "could", "should", "would", "we", "i", "you", "they", "let's", "go", "the", "a", "this", "that", "coin", "gold", "old", "abandoned", "iron", "copper" } },
+			{ word = "mining", to = "digging" }, { word = "mined", to = "dug" },
 			{ word = "right", to = "aye", after = { "is", "are", "that's", "thats", "you're", "youre" } },
 			{ word = "right", to = "right", notAfter = { "is", "are", "that's", "thats", "you're", "youre" }, notBefore = { "turn", "take", "go" } },
 			{ word = "well", to = "aye", atStart = true },
