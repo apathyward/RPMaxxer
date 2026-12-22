@@ -860,5 +860,11 @@ do
   check("orc verb shot still swapped: " .. verb, verb:lower():find("loosed an arrow"))
 end
 
+-- Shared verb argument data: a transitive verb with a "verb particle" target moves the pronoun inside it
+do
+  local out = E.Speak("orc", "light", "I will gather him", 255, { ic = false })
+  check("orc particle verb takes object inside: " .. out, out:lower():find("rally him up"))
+end
+
 if fails == 0 then print("All tests passed") else os.exit(1) end
 

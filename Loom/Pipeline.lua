@@ -106,10 +106,32 @@ local function formED(root)
 end
 E.RegularVerbForms = function(root) return { s = formS(root), ing = formING(root), ed = formED(root) } end
 
+-- Verb argument data shared by every voice: roots that always take a direct object. A voice's own
+-- `obj` flag on a verb entry still wins (`obj = false` opts out); without one, a root listed here
+-- is treated as `obj = true`, so a bare "I will heal." loses a dangling "...for" preposition and
+-- "gather" + "him" splices as "gather him up" instead of "gather up him" (see E.Apply).
+E.TransitiveVerbs = {}
+for w in ([[absolve accuse admire advise aid allow analyze annoy anoint arrest assault assign assist astonish
+  attach avoid awaken ban befriend betray bewilder bind bite block bless bribe bury buy capture carry carve
+  catch cheat chop clean cleanse collect comfort command compel conquer console convince cook corral counsel
+  crush cure curse cut daze dazzle defeat defend deny despise destroy detach dismantle dispel distill divide
+  drag draw drink drop earn embrace enchant enjoy enslave escort examine extinguish extract fasten feed find
+  finish fix flank forbid forge forgive gather grab greet guard guide hate heal help hit hoard hold honor hug hurt
+  ignite ignore injure inspect inspire insult interrupt invite irritate kick kidnap kill kiss lead lift like
+  love lure measure meet mend mock nourish nurse obey observe obtain overpower parry pierce poison polish
+  praise protect provoke pull punch punish purify pursue push rescue respect restore resurrect revive reward
+  rob save scare scold scratch sell shield shoot silence slash slaughter slay smash smite snatch soothe stab
+  stalk steal strengthen strike stun support surprise surround taunt teach tease tempt thank threaten touch
+  track trap trick trust vanquish visit warn wash watch weaken welcome wound wrap]]):gmatch("%a+") do
+  E.TransitiveVerbs[w] = true
+end
+
 -- One verb entry -> up to 4 compiled-rule tuples (base/-s/-ing/-ed), source and target forms
 -- each computed with the same heuristics unless the entry overrides them (irregular verbs).
 local function verbRules(entry, level, levelIds)
   local root = entry.root
+  local obj = entry.obj
+  if obj == nil then obj = E.TransitiveVerbs[root] or nil end
   local to = resolveLevel(entry.to, level, levelIds)
   local src = entry.sourceForms or { s = formS(root), ing = formING(root), ed = formED(root) }
   local dst = entry.forms or {}
@@ -120,16 +142,16 @@ local function verbRules(entry, level, levelIds)
   end
   local past = target("ed", formED) or target("past", formED)
   local rules = {
-    { root, to, chance = entry.chance, obj = entry.obj, verb = true },
-    { src.s, target("s", formS), chance = entry.chance, obj = entry.obj, verb = true },
-    { src.ing, target("ing", formING), chance = entry.chance, obj = entry.obj, verb = true },
-    { src.ed, past, chance = entry.chance, obj = entry.obj, verb = true },
+    { root, to, chance = entry.chance, obj = obj, verb = true },
+    { src.s, target("s", formS), chance = entry.chance, obj = obj, verb = true },
+    { src.ing, target("ing", formING), chance = entry.chance, obj = obj, verb = true },
+    { src.ed, past, chance = entry.chance, obj = obj, verb = true },
   }
   -- Verbs whose past equals the present ("hit", "cast", "put"): the bare word always matches the
   -- present rule, so when the voice gives an explicit `forms.ed`, a clear past context gets its own rule ("he hit me" -> past, not "he strike me").
   if src.ed == root and dst.ed ~= nil and type(past) == "string" and past ~= to then
     for _, ctx in ipairs({ "he", "she", "it", "who", "had", "was", "were", "got", "been", "just", "yesterday", "then" }) do
-      rules[#rules + 1] = { ctx .. " " .. root, ctx .. " " .. past, chance = entry.chance, obj = entry.obj, verb = true }
+      rules[#rules + 1] = { ctx .. " " .. root, ctx .. " " .. past, chance = entry.chance, obj = obj, verb = true }
     end
   end
   return rules
