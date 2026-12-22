@@ -18,6 +18,8 @@ local def = {
 		kind = "personality",
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
+		syntaxClauses = true,
+		generation = 3,
 		levels = {
 			light = { densityCap = 0.6, randomFlavorChance = 0.02 },
 			heavy = { densityCap = 1000, randomFlavorChance = 0.05 },

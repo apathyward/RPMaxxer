@@ -18,6 +18,8 @@ ns.RegisterVoiceV2({
 		-- "can you", ...), never a contraction directly, so the automatic uncontract stage
 		-- (priority 15) can run first and every rule below only ever has to match clean English.
 		levelOrder = { "light", "heavy" },
+		syntaxClauses = true,
+		generation = 3,
 		levels = {
 			light = { densityCap = 0.30, randomFlavorChance = 0 },
 			heavy = { densityCap = 0.55, randomFlavorChance = 0.03 },

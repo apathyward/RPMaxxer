@@ -18,6 +18,8 @@ ns.RegisterVoiceV2({
 		-- to this voice's solemn register) -- that is now the automatic stage 15 default, so we
 		-- simply don't opt out of it (keepContractions left unset/false).
 		levelOrder = { "light", "heavy" },
+		syntaxClauses = true,
+		generation = 3,
 		levels = {
 			light = { densityCap = 0.30, randomFlavorChance = 0 },
 			heavy = { densityCap = 0.55, randomFlavorChance = 0.05 },

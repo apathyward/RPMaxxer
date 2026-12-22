@@ -21,6 +21,8 @@ ns.RegisterVoiceV2({
 		raceTokens = {},
 		allLower = true,
 		levelOrder = { "light", "heavy" },
+		syntaxClauses = true,
+		generation = 3,
 		levels = {
 			light = { densityCap = 0.45, randomFlavorChance = 0.03 },
 			heavy = { densityCap = 0.80, randomFlavorChance = 0.07 },

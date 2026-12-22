@@ -28,6 +28,16 @@ The layering path is removed from `E.Speak` (no `opts.personality`); the Persona
 overlay saves migrate into the voice pick (`Data/Settings.lua`). The `.overlay`/`.everyday` pieces the Pipeline
 derives for personalities are unused; leave them unless cleanup is requested.
 
+## v3 voices (clause-level pass)
+
+A voice is "v3" when its `meta` sets `generation = 3` and `syntaxClauses = true`: its anchored `syntax`
+patterns also run on later clauses (", " / "; " / sentence ends / and, but, then, so, because, while), on top of
+the engine-wide noun-context check and shared verb-argument data (`E.TransitiveVerbs`). Enabled for 30 voices.
+Not enabled: Hunter and Rogue (their telegraphic style drops "I" mid-sentence: "let us go, will after you"),
+Chaotic and Undead (random output makes before/after diffs unreadable - review by hand first) and the animal
+forms (no levels). Unanchored patterns never run per clause. Compare before/after with a fixed
+`math.random` stub; `tests/ControlVoice.lua` (`control`) is the plain-English baseline.
+
 **Thematic redo (PR #16): DONE for all 39 voices** per `docs/VOICE_THEMES.md` (creative brief). Sample
 outputs: `docs/VOICE_EXAMPLES.md`. Shared-Lexicon fixes: "gg" -> "well fought", dungeon kept as dungeon,
 "run/do a dungeon" -> "delve into", "run a raid" -> "lead", loot verb -> "plunder" (noun stays "spoils")
