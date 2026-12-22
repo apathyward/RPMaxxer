@@ -93,7 +93,7 @@ local function handle(msg)
   elseif cmd == "test" then
     local voice = ns.ActiveVoice()
     if not voice then ns.Say("No race selected.") return end
-    ns.Say(E.Speak(voice, ns.ActiveLevel(voice), arg, 255, { ic = d.ic, personality = ns.ActivePersonality(), racialGloss = d.racialGloss }) or arg)
+    ns.Say(E.Speak(voice, ns.ActiveLevel(voice), arg, 255, { ic = d.ic, racialGloss = d.racialGloss }) or arg)
   else
     ns.Say("Unknown command. Type /rpmaxxer help")
   end
