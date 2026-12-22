@@ -858,6 +858,32 @@ end
 
 -- Speak(raceKey, level, text, max, opts) -> the line in character, never longer than max bytes
 -- (falls back to dropping extras, then to the in-game terms only, then to the original line).
+-- Runtime safety net: true when a translation still looks well-formed. Catches engine leaks
+-- (template braces, pipeline NULs), stashed spans (links, names, numbers) lost or duplicated, an
+-- emptied message, and a doubled function word ("the the", "to to"). A failing translation is
+-- retried at a lighter level, then falls back to the plain text.
+local DOUBLED_OK = { that = true, had = true }
+local DOUBLED_BAD = { the = true, a = true, an = true, to = true, of = true, ["and"] = true, ["in"] = true,
+  on = true, ["for"] = true, with = true, is = true, are = true, was = true, be = true, it = true, my = true,
+  your = true, i = true, you = true, we = true, at = true, as = true, by = true, from = true }
+function E.Sane(out, base)
+  if out:find("[{}%z]") or out:find("^%s*$") then return false end
+  local want = {}
+  for n in base:gmatch("\1(%d+)\2") do want[n] = (want[n] or 0) + 1 end
+  local got = {}
+  for n in out:gmatch("\1(%d+)\2") do got[n] = (got[n] or 0) + 1 end
+  for n, c in pairs(want) do if got[n] ~= c then return false end end
+  local low, pos = out:lower(), 1
+  while true do
+    local _, e, w = low:find("([%a']+)", pos)
+    if not w then break end
+    local _, e2, w2 = low:find("^%s+([%a']+)", e + 1)
+    if w2 == w and DOUBLED_BAD[w] and not DOUBLED_OK[w] then return false end
+    pos = e + 1
+  end
+  return true
+end
+
 function E.Speak(raceKey, level, text, max, opts)
   opts = opts or {}
   local race = ns.voices[raceKey]
@@ -870,23 +896,34 @@ function E.Speak(raceKey, level, text, max, opts)
   if ns.ApplyCustomByKind then base = ns.ApplyCustomByKind(base, raceKey, saved) end
   if opts.ic ~= false then base = ns.Azerothize(base) end
 
-  for _, extras in ipairs({ true, false }) do
+  local lighter
+  for i, l in ipairs(race.levels) do
+    if l == level and i > 1 then lighter = race.levels[i - 1] end
+  end
+  local attempts = { { level, true }, { level, false } }
+  if lighter then attempts[#attempts + 1] = { lighter, false } end
+  for _, attempt in ipairs(attempts) do
+    local lvl, extras = attempt[1], attempt[2]
     -- `saved` is also handed to the voice itself (ctx.saved) so a pipeline-built voice
     -- (see Loom/Pipeline.lua) can stash its own spans (mid-sentence proper nouns) into the
     -- same stash array E.Protect/E.Restore use, restored together below in one pass.
-    local out = E.Tidy(race.translate(base, level, { extras = extras, targetGender = opts.targetGender, saved = saved }))
+    local out = E.Tidy(race.translate(base, lvl, { extras = extras, targetGender = opts.targetGender, saved = saved }))
     -- Druid forms don't capitalize: a bear or a chicken never learned its letters.
     if race.allLower then out = out:lower() end
-    -- Hype shouts: uppercase everything, including stashed plain words (names, numbers), but never links,
-    -- colour codes, raid marks or slash commands, which the client parses case-sensitively.
-    local stash = saved
-    if race.allUpper then
-      out = out:upper()
-      stash = E.UpperStash(saved)
+    if E.Sane(out, base) then
+      -- Hype shouts: uppercase everything, including stashed plain words (names, numbers), but never links,
+      -- colour codes, raid marks or slash commands, which the client parses case-sensitively.
+      local stash = saved
+      if race.allUpper then
+        out = out:upper()
+        stash = E.UpperStash(saved)
+      end
+      out = E.Restore(out, stash)
+      if opts.racialGloss then out = E.GlossRacials(out) end
+      if not max or #out <= max then return out end
+    elseif E.SanityLog then
+      E.SanityLog(raceKey, lvl, text, out)
     end
-    out = E.Restore(out, stash)
-    if opts.racialGloss then out = E.GlossRacials(out) end
-    if not max or #out <= max then return out end
   end
   local plain = E.Restore(E.Tidy(base), saved)
   if opts.racialGloss then plain = E.GlossRacials(plain) end

@@ -19,6 +19,8 @@ ns.RegisterVoiceV2({
 		raceTokens = {},
 		allLower = false,
 		levelOrder = { "light", "heavy" },
+		syntaxClauses = true,
+		generation = 3,
 		levels = {
 			light = { densityCap = 0.30, randomFlavorChance = 0 },
 			heavy = { densityCap = 0.55, randomFlavorChance = 0.02 },
@@ -87,7 +89,7 @@ ns.RegisterVoiceV2({
 			{ root = "block", to = "block" },
 			{ root = "dodge", to = "slip", forms = { s = "slips", ing = "slipping", ed = "slipped" } },
 			{ root = "parry", to = "turn aside", forms = { s = "turns aside", ing = "turning aside", ed = "turned aside" } },
-			{ root = "charge", to = "rush in", forms = { s = "rushes in", ing = "rushing in", ed = "rushed in" } },
+			{ root = "charge", to = "rush", forms = { s = "rushes", ing = "rushing", ed = "rushed" } },
 			{ root = "retreat", to = "fall back", forms = { s = "falls back", ing = "falling back", ed = "fell back" } },
 			{ root = "defend", to = "stand up for", obj = true, forms = { s = "stands up for", ing = "standing up for", ed = "stood up for" } },
 			{ root = "guard", to = "keep an eye on", obj = true, forms = { s = "keeps an eye on", ing = "keeping an eye on", ed = "kept an eye on" } },

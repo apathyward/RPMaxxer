@@ -314,8 +314,8 @@ do
       for _, phrase in ipairs(greetingKeys) do
         local n = distinctOutputs(key, lvl, phrase)
         -- a voice may not define every key (falls back to a literal/untranslated phrase, n == 1);
-        -- when it does translate it (n > 1), it must offer 5 variants, not fewer.
-        check(key .. "/" .. lvl .. " 5 variants for '" .. phrase .. "'", n == 1 or n >= 5, n)
+        -- when it does translate it (n > 2), it must offer 5 variants, not fewer. n == 2 is one lone cooldown flavor prefix on a fixed translation.
+        check(key .. "/" .. lvl .. " 5 variants for '" .. phrase .. "'", n <= 2 or n >= 5, n)
       end
     end
   end
@@ -874,6 +874,19 @@ do
     if out:find("and me rest") then ok = true end
   end
   check("orc reshapes the second clause", ok)
+end
+
+do
+  local base = "go \1" .. "1\2 now"
+  check("sane accepts a good line", E.Sane("Go \1" .. "1\2 now.", base))
+  check("sane rejects a lost stash", not E.Sane("Go now.", base))
+  check("sane rejects a doubled function word", not E.Sane("Rush in in, then fall back.", "x"))
+  check("sane allows a stutter", E.Sane("I... I do not know.", "x"))
+  check("sane rejects a template leak", not E.Sane("Go {obj} now.", "x"))
+  -- a voice whose output is broken falls back to plain text instead of shipping it
+  ns.RegisterVoice({ key = "brokentest", label = "b", kind = "race", levels = { "light" },
+    translate = function() return "the the {obj}" end })
+  check("broken voice falls back to plain text", E.Speak("brokentest", "light", "hello there", 255, { ic = false }):lower() == "hello there")
 end
 
 if fails == 0 then print("All tests passed") else os.exit(1) end

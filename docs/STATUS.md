@@ -32,11 +32,17 @@ derives for personalities are unused; leave them unless cleanup is requested.
 
 A voice is "v3" when its `meta` sets `generation = 3` and `syntaxClauses = true`: its anchored `syntax`
 patterns also run on later clauses (", " / "; " / sentence ends / and, but, then, so, because, while), on top of
-the engine-wide noun-context check and shared verb-argument data (`E.TransitiveVerbs`). Enabled for 30 voices.
-Not enabled: Hunter and Rogue (their telegraphic style drops "I" mid-sentence: "let us go, will after you"),
-Chaotic and Undead (random output makes before/after diffs unreadable - review by hand first) and the animal
-forms (no levels). Unanchored patterns never run per clause. Compare before/after with a fixed
+the engine-wide noun-context check and shared verb-argument data (`E.TransitiveVerbs`). Enabled for 34 voices
+(all but the animal forms, which have no levels). Hunter and Rogue keep their telegraphic style across clauses
+("will patch you up and will take out the boss"). Unanchored patterns never run per clause. Compare before/after with a fixed
 `math.random` stub; `tests/ControlVoice.lua` (`control`) is the plain-English baseline.
+
+**Runtime sanity check (`E.Sane`, `Loom/Loom.lua`):** every translation is checked before it is returned: no template
+leaks (`{`, `}`, NUL), no lost or duplicated stashed span (link, name, number), not empty, no doubled function word
+("in in", "the the"; "I... I" stutters are allowed). A failing result is retried without extras, then one level
+lighter, then falls back to plain text. Set `E.SanityLog = function(key, level, text, out) end` to see rejections.
+First real catch: Rogue "charge" -> "rush in" doubled the particle ("rush in in"). Agreement/tense was measured across
+all voices (he/she + base verb, I/we + -s verb, a/an, did + past): no real violations, so no fixer stage was built.
 
 **Thematic redo (PR #16): DONE for all 39 voices** per `docs/VOICE_THEMES.md` (creative brief). Sample
 outputs: `docs/VOICE_EXAMPLES.md`. Shared-Lexicon fixes: "gg" -> "well fought", dungeon kept as dungeon,

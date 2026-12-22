@@ -609,6 +609,8 @@ ns.RegisterVoiceV2({
 			lich = "Lich: haughty overlord",
 		},
 		levelOrder = LEVELS,
+		syntaxClauses = true,
+		generation = 3,
 		levels = {
 			light = { densityCap = 0.60, randomFlavorChance = 0.01 },
 			heavy = { densityCap = 0.65, randomFlavorChance = 0.02 },
