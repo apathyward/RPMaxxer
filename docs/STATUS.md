@@ -30,17 +30,28 @@ Pipeline derives for personalities are now unused by the UI; leave them unless t
 outputs: `docs/VOICE_EXAMPLES.md`. Shared-Lexicon fixes: "gg" -> "well fought", dungeon kept as dungeon,
 "run/do a dungeon" -> "delve into", "run a raid" -> "lead", loot verb -> "plunder" (noun stays "spoils")
 (`Lexicon/Azeroth.lua`). Known remaining: Bear is cave-man speech (`tests/run.lua` requires it), Tauren
-"shield-bearer" verb line, fight->duel turns "well fought" into "well dueled", "an mighty" article.
+"shield-bearer" verb line, fight->duel turns "well fought" into "well dueled". ("an mighty" is fixed
+engine-side in `Loom/Loom.lua`: "an" before a consonant word becomes "a".)
 **Voice expansion: DONE for all 39 voices** (more verbs, nouns, modifiers, phrases, collocation guards per
 voice, in the theme from `docs/VOICE_THEMES.md`; each verified with 0 probe flags, `tests/run.lua` and
-`tests/samples.lua` passing). Known remaining issues (shared Lexicon, not fixed): Lexicon emits "an mighty"/
-"an simple"/"an bone-tired" (voices patch it locally); "raid" -> "war-band"/"war party" reads oddly as a verb;
+`tests/samples.lua` passing). Known remaining issues (shared Lexicon, not fixed): "raid" -> "war-band"/"war party" reads oddly as a verb;
 "wtf" -> "What in the Nether" matches no intent; "carry" -> "bear the burden for"; "make sure" -> "make
 indeed"; "afk for a sec" doubles "for a moment"; Prophet/Veteran `go`/`wait` + pronoun shapecheck notes.
-The in-game test of the radio-button voice picker is still needed.
 
-**Order of remaining work (superseded by the redo note above):** the remaining 8 V1 personalities -> the 7 new personalities
-(`docs/PERSONALITIES.md`) -> probe-quality pass + full re-verification -> backlog below.
+**Order of remaining work (current):**
+1. **In-game test (user, DEFERRED - user cannot test right now).** Install in WoW, test the radio-button
+   voice picker and voices live; wait for their feedback before calling the project finished. Do not
+   block other work on it.
+2. Fix whatever the in-game test finds.
+3. Engine fixes (backlog item 4) and shared-Lexicon cleanup (backlog items 5-6; the known Lexicon issues
+   listed above).
+4. Known unfixed grammar bugs listed in backlog item 2 ("Known unfixed").
+5. Optional: remove the unused personality `.overlay`/`.everyday` pieces (only when the user asks).
+6. Final: full regression (`tests/run.lua`, `tests/samples.lua`, shapecheck over everything), refresh stale
+   docs (`update.md` current-state note), README/changelog and version bump, release (check for a PR
+   template first).
+Backlog items 1-3 and 7 below are DONE (item 7's expansion finished; only its in-game hand-off remains,
+see step 1).
 
 **Personality migration note (read before migrating the next one):** personality voices (unlike
 races/classes/forms) can also be *layered* as a tone-only overlay on top of whatever base voice is

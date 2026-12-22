@@ -159,9 +159,9 @@ Full engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
 
 **Current state (supersedes the older notes below):** every voice (race, class, form, personality) is on V2 and the
 7 new personalities exist. The user picks exactly one of race/class/personality (radio buttons; personalities never
-layer). Probes (`tests/probes.lua`, 10 categories incl. `sloppy`) are done; the per-voice fix pass is partly done.
-Next: finish the fix pass, then expand every voice with more words, then ask the user for an in-game test. See
-`docs/STATUS.md`. Background agents: 2 (max 3) concurrent, rules in `docs/PROCESS.md`.
+layer). Probes (`tests/probes.lua`, 10 categories incl. `sloppy`), the per-voice fix pass, the thematic redo and
+the vocabulary expansion are all done for all 39 voices. Next: the user's in-game test (deferred; user is
+unavailable), then engine/Lexicon cleanup and the final regression. See `docs/STATUS.md`. Background agents: 2 (max 3) concurrent, rules in `docs/PROCESS.md`.
 
 <!-- legacy conventions follow; superseded by docs/PROCESS.md and docs/TOOLS.md -->
 ### Established process conventions (legacy copy)
