@@ -215,7 +215,11 @@ function ns.RaceVoice()
   if d.race ~= "auto" then return d.race end
   local _, token = UnitRace("player")
   for key, v in pairs(ns.voices) do
-    for _, t in ipairs(v.raceTokens) do if t == token then return key end end
+    if type(v.raceTokens) == "table" then
+      for _, t in ipairs(v.raceTokens) do
+        if t == token then return key end
+      end
+    end
   end
   return nil
 end
