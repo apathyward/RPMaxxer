@@ -174,3 +174,6 @@ into the same kind of `translate` function. When migrating a remaining legacy vo
    (race/class/form/personality grouping) so players can actually pick it.
 4. Add a few lines to `tests/samples.lua`'s corpus coverage expectations if it introduces new
    slang/jargon that should be flagged when left untranslated.
+
+## update changes
+orc needs to refer to himself as Me or me. Me like to eat fish. Me get a haircut and become beautiful orc. analyze the rule im creating here and make the grammar work
