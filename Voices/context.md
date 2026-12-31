@@ -176,4 +176,7 @@ into the same kind of `translate` function. When migrating a remaining legacy vo
    slang/jargon that should be flagged when left untranslated.
 
 ## update changes
-orc needs to refer to himself as Me or me. Me like to eat fish. Me get a haircut and become beautiful orc. analyze the rule im creating here and make the grammar work
+orc needs to refer to himself as Me or me. Me like to eat fish. Me get a haircut and become beautiful orc. analyze the rule i want to create here and make the grammar work
+
+any other classes or races that could use a similar change?
+
