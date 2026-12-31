@@ -22,3 +22,14 @@ explaining why they need to run first.
 
 Run `lua5.1 tests/samples.lua` after adding/removing a lexicon rule — it flags lines where a
 modern/slang word should have been translated but wasn't, across every voice.
+
+##Update needed
+some of the files here trigger all the time regardless of race class form or personality. they should all have their own entries based on those. specific thanks for orcs, for example. each language should be separate. 
+
+In addition I'd like to add alot more custom greetings and sayings for each voice. and variants for each. including thanks and all of those. 
+
+redo the nicknames each class uses to be more role-playing friendly. a hunter shouldn't call an orc a tusk tracker. it doesn't make sense. 
+
+lastly, we need to make sure grammar is proper when making longer or compound sentences. 
+
+
