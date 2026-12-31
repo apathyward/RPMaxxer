@@ -128,7 +128,7 @@ ns.AddLexicon({
   { "please don't", "I beg you, do not" }, { "please do not", "I beg you, do not" },
   { "please dont", "I beg you, do not" }, { "can you please", "would you kindly" },
   { "could you please", "would you kindly" }, { "would you please", "would you kindly" },
-  { "dps is", "damage dealing is" }, { "dps are", "damage-dealers are" },
+  { "dps is", "damage is" }, { "dps are", "damage-dealers are" },
   { "congrats", "congratulations" }, { "my internet", "my connection to the ether" },
   { "the internet", "the ether" }, { "internet", "the ether" },
   { "texting", "sending word to", obj = true },
@@ -142,7 +142,7 @@ ns.AddLexicon({
   { "server", "realm" }, { "servers", "realms" }, { "online", "abroad" }, { "offline", "away" },
   { "expansion", "age" }, { "update", "turning of the age" }, { "patch notes", "heralds' proclamations" },
   { "patch", "change" }, { "hotfix", "hasty remedy" }, { "maintenance", "mending" },
-  { "game master", "warden" }, { "gm", "warden" }, { "developers", "the Titans" }, { "devs", "the Titans" },
+  { "game master", "god" }, { "gm", "god" }, { "developers", "the Titans" }, { "devs", "the Titans" },
   { "blizzard", "the Titans" }, { "blizz", "the Titans" },
 
   -- players and roles
@@ -150,7 +150,7 @@ ns.AddLexicon({
   { "character", "hero" }, { "characters", "heroes" },
   { "alts", "other heroes" }, { "alt", "other hero" }, { "noob", "greenhorn" }, { "noobs", "greenhorns" },
   { "newbie", "greenhorn" }, { "newbies", "greenhorns" }, { "scrub", "greenhorn" },
-  { "tank", "shield-bearer" }, { "tanks", "shield-bearers" }, { "tanking", "shield-bearing" },
+  { "tank", "front-line fighter" }, { "tanks", "front-line fighters" }, { "tanking", "holding the line" },
   -- "tank" as a verb ("I will tank it", "can tank") stays as is; only the role noun is renamed.
   { "will tank", "will tank" }, { "shall tank", "shall tank" }, { "can tank", "can tank" }, { "could tank", "could tank" },
   { "would tank", "would tank" }, { "to tank", "to tank" }, { "i tank", "I tank" }, { "we tank", "we tank" },
@@ -168,7 +168,7 @@ ns.AddLexicon({
   -- mechanics
   { "level up", "grow stronger" }, { "leveling", "growing stronger" }, { "leveled", "grown stronger" },
   { "level", "rank" }, { "levels", "ranks" }, { "lvl", "rank" }, { "xp", "experience" }, { "exp", "experience" },
-  { "grinding", "toiling" }, { "grind", "toil" }, { "farming", "gathering" }, { "farm", "gather" },
+  { "grinding", "slaying" }, { "grind", "slay" }, { "farming", "gathering" }, { "farm", "gather" },
   { "mobs", "creatures" }, { "mob", "creature" }, { "npc", "local" }, { "npcs", "locals" },
   { "boss", "champion" }, { "bosses", "champions" },
   { "respawn", "rise again" }, { "spawn", "appear" }, { "spawns", "appears" }, { "spawned", "appeared" },
@@ -176,8 +176,8 @@ ns.AddLexicon({
   { "buffed", "blessed" }, { "nerf", "weaken" }, { "nerfed", "weakened" }, { "op", "unfairly strong" },
   { "overpowered", "unfairly strong" },
   -- "Lag" and its forms all become one consistent, RP-friendly stand-in for connection trouble
-  -- (ley-line turbulence reads fine in any sentence shape: "the lag" -> "the turbulence").
-  { "lag", "turbulence" }, { "laggy", "turbulent" }, { "lagging", "turbulent" }, { "laggin", "turbulent" },
+  -- (ley-line turbulence reads fine in any sentence shape: "the lag" -> "the realm delay").
+  { "lag", "realm delay" }, { "laggy", "sluggish" }, { "lagging", "echoing" }, { "laggin", "echoing" },
   { "ping", "delay" },
   { "fps", "clarity" }, { "cooldown", "recovery" }, { "cooldowns", "recoveries" }, { "cd", "recovery" },
   { "cds", "recoveries" }, { "hp", "health" }, { "oom", "out of mana" },
@@ -205,7 +205,7 @@ ns.AddLexicon({
   { "reconnect", { "find my way back", "return to this place", "re-thread the connection" } },
   { "reconnecting", { "finding my way back", "returning to this place", "re-threading the connection" } },
   { "reconnected", { "found my way back", "returned to this place", "re-threaded the connection" } },
-  { "inv", "invitation" }, { "invite", "call" },
+  { "inv", "invitation" }, { "invite" },
   { "kite", "lead away" }, { "kiting", "leading away" }, { "stun", "daze" }, { "stunned", "dazed" },
 
   -- leaving and arriving: nobody in Azeroth "logs off"
@@ -222,5 +222,5 @@ ns.AddLexicon({
   { "logged in", { "returned from rest", "risen from my bedroll" } },
   { "log on", "return from my rest" }, { "logging on", "returning from my rest" },
   { "login", "return" }, { "logout", "retirement" },
-  { "rage quit", "storm off" }, { "ragequit", "storm off" },
+  { "rage quit", "storm off" }, { "give into anger", "storm off" },
 })
