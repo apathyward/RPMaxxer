@@ -1,46 +1,102 @@
--- Accent/quality check for accented voices (Orc, Troll, Dwarf, Undead, Gangster, Tauren, ...).
--- Runs a corpus of typical in-game chat through each voice at light and heavy, several times
--- (output is partly random), then scores each voice and ends with a recommendation.
+-- Guided quality loop for accented / themed voices (Orc, Troll, Dwarf, Undead, Gangster, Tauren,
+-- class voices, ...). It scores a voice against its THEME CHARTER, says what to change and where,
+-- and keeps a pass history so a run of edits cannot quietly drag a voice off-theme.
+--
+-- How to use it (one pass = run -> read -> at most 2 edits -> run again):
+--   1. Run:     lua5.1 tests/accentcheck.lua <key> [--show]
+--   2. Read the verdict (GREAT / GOOD / NEEDS WORK), score and the ACTIONS list.
+--   3. Fix broken outputs first (hard flags), then at most two soft notes, then re-run.
+--   4. NEEDS WORK = a PAUSE. Stop editing. Re-read the charter printed in the report and
+--      Voices/context.md ("Known engine pitfalls"), restate the goal, name the gap, pick the
+--      smallest change, predict which metric moves, and only then edit.
+--
+-- Guard rails (the script must never push a voice away from its design)
+--   * Targets come from the charter (PROFILE), not from the last output. Raising coverage is
+--     only credited through the voice's own markers, and one marker can't carry the score
+--     (diversity check), so "add 'da' everywhere" does not pay off.
+--   * off-theme  : forbidden words (other voices' signatures, banned slang) are a hard failure.
+--   * drift      : the first run records a baseline of the voice's own-marker share. A drop of
+--                  more than 15 points from that baseline is flagged as DRIFT; the fix is to
+--                  revert, not to compensate. Use --rebase only for a human-approved redesign.
+--   * regression : a pass scoring more than 4 points below the previous pass, or with more hard
+--                  flags, is a REGRESSION: revert the last change before trying anything else.
+--   * stall      : after 3 passes without reaching GOOD the run demands a goal re-evaluation
+--                  (and escalation to the user) instead of more tweaking.
+--   * bounded    : every action names the file and rule to use; never edit more than two
+--                  things per pass, and never change a voice's stated theme to please a metric.
+--   * unrated    : voices without a charter are capped at GOOD; add a PROFILE entry first.
 --
 -- Checks
 --   artefacts   doubled words, stacked articles, "for to", "too a", dangling prepositions,
---               stray spacing/punctuation, lowercase start (mixed-case voices), empty output
---   integrity   numbers and item links |H...|h..|h must survive unchanged
---   bloat       output more than 2.2x the input length (+20 chars) is flagged
---   coverage    share of outputs carrying an accent marker, per level
---   variety     a single added word appearing in over 30% of outputs reads as a tic
---   contrast    heavy should change outputs at least as often as light
--- Verdict per voice: GREAT / GOOD / NEEDS WORK with the concrete reasons, plus an overall
--- recommendation at the end.
+--               spacing/punctuation, lowercase start, empty output
+--   integrity   numbers and item links survive; size bloat
+--   meaning     negations ("not", "don't", "never", ...) and questions survive; no padding
+--               phrases; no sentence-count blow-up; swaps stay narrow (few content words lost)
+--   theme       forbidden (off-theme) markers, own-marker coverage per level, marker diversity,
+--               heavy is more intense than light, light leaves little untouched
+--   variety     a single added word in over 30% of outputs reads as a tic
 --
 -- Usage:   lua5.1 tests/accentcheck.lua [voicekey ...] [--show] [--runs=N] [--strict]
--- Example: lua5.1 tests/accentcheck.lua dwarf troll --show
--- No keys = the default accented set. --show prints every output. Exit code is 1 when any
--- artefact/integrity flag is raised; --strict also fails on soft (quality) notes.
+--                                       [--rebase] [--no-state] [--reset]
+-- No keys = the default accented set. --show prints every output. --no-state skips history,
+-- --reset deletes it. Exit code: 1 hard flag / off-theme / drift / regression (or any soft note
+-- with --strict), 2 NEEDS WORK only, 0 otherwise.
 
-local keys, show, runs, strict = {}, false, 3, false
+local keys, show, runs, strict, rebase, nostate, reset = {}, false, 3, false, false, false, false
 for _, a in ipairs(arg) do
   if a == "--show" then show = true
   elseif a == "--strict" then strict = true
+  elseif a == "--rebase" then rebase = true
+  elseif a == "--no-state" then nostate = true
+  elseif a == "--reset" then reset = true
   elseif a:match("^%-%-runs=%d+$") then runs = tonumber(a:match("%d+"))
   else keys[#keys + 1] = a end
 end
+
+local STATE_FILE = "tests/.accentcheck-state"
+if reset then os.remove(STATE_FILE) print("history cleared") os.exit(0) end
 
 local ACCENTED = { "orc", "troll", "dwarf", "undead", "gangster", "cutesy", "gnome", "tauren" }
 if #keys == 0 then keys = ACCENTED end
 
 local function wd(s) return "%f[%a]" .. s .. "%f[%A]" end
--- Accent markers per voice; any one in an output counts as "accented". Coverage targets are
--- the minimum share (percent) per level before the verdict asks for more flavour.
+
+-- THEME CHARTERS. theme = what the voice is; m = its own markers (any hit = accented);
+-- target = minimum marker coverage % per level; forbid = words that must never appear because
+-- they belong to another voice or to slang the user rejected.
 local PROFILE = {
-  orc = { target = { light = 40, heavy = 65 }, m = { wd"da", wd"dat", wd"dis", wd"dey", wd"dem", wd"ya", wd"me", "lok'tar", "zug", "throm" } },
-  troll = { target = { light = 50, heavy = 75 }, m = { wd"da", wd"dat", wd"dis", wd"dey", wd"ya", wd"mon", wd"be", wd"fa", "bwonsamdi", "juju" } },
-  dwarf = { target = { light = 30, heavy = 60 }, m = { wd"ye", wd"yer", wd"aye", wd"ah", wd"nae", wd"wee", "dinnae", "cannae", "aboot", "guid", "braw", wd"lad", wd"lass", wd"ken" } },
-  gangster = { target = { light = 25, heavy = 50 }, m = { wd"yo", wd"fam", wd"homie", wd"ya", "in'", "ain't", "wanna", "gotta", "no cap", "real talk", wd"facts", wd"da", "'em" } },
-  undead = { target = { light = 15, heavy = 50 }, m = { "tk", "grave", "bone", wd"living", "breather", "still standing", "m%-m", "w%-w", "dead", "rot", "%*" } },
-  cutesy = { target = { light = 25, heavy = 50 }, m = { "uwu", "~", "wittle", "teehee", "fink", "wun" } },
-  gnome = { target = { light = 10, heavy = 25 }, m = { "heads up", "calibrat", "sprocket", "spring", "gear", "technically", "precise", wd"uh", wd"um", "apparatus", "offload", "specimen", "hostile", "neutraliz", "assist", wd"unit", "prime", "engineer", "workshop", "tinker", "mender", "repair" } },
-  tauren = { target = { light = 10, heavy = 25 }, m = { "earth mother", wd"kin", "spirits", "hooves", "beneath", "elders", "herd", "earth", wd"sun", wd"moon", "ancestors", "mender", "foes", "chieftain", "hearth", "lodge", "folk", "hunt", "steady", "strength", "strike true", "watch over", "wind" } },
+  orc = { theme = "Warcraft orc (not Warhammer): gruff, Troll-like th-stopping (da/dat/dis), -in' at heavy, Zug zug / Lok'tar flavour, blunt warrior words.",
+    target = { light = 40, heavy = 65 },
+    m = { wd"da", wd"dat", wd"dis", wd"dey", wd"dem", wd"ya", wd"me", "lok'tar", "zug", "throm" },
+    forbid = { "waaagh", "zog", "krump", "boyz", "dakka", wd"git", "mon", "aye", "uwu", "fam" } },
+  troll = { theme = "Darkspear troll: Caribbean-style patois (mon, da, dis, be, fa), loa/juju flavour.",
+    target = { light = 50, heavy = 75 },
+    m = { wd"da", wd"dat", wd"dis", wd"dey", wd"ya", wd"mon", wd"be", wd"fa", "bwonsamdi", "juju" },
+    forbid = { "zug zug", "lok'tar", "waaagh", "aye", "uwu", "fam" } },
+  dwarf = { theme = "Ironforge dwarf: Scots burr (ye, aye, nae, wee, aboot), lad/lass, ale and stone.",
+    target = { light = 30, heavy = 60 },
+    m = { wd"ye", wd"yer", wd"aye", wd"ah", wd"nae", wd"wee", "dinnae", "cannae", "aboot", "guid", "braw", wd"lad", wd"lass", wd"ken" },
+    forbid = { wd"mon", wd"yo", wd"fam", "uwu", "zug", "lok'tar" } },
+  gangster = { theme = "Street/gangster slang: yo, fam, homie, g-dropping, gotta/wanna, real talk; the tone is streetwise, not fantasy.",
+    target = { light = 25, heavy = 50 },
+    m = { wd"yo", wd"fam", wd"homie", wd"ya", "in'", "ain't", "wanna", "gotta", "no cap", "real talk", wd"facts", wd"da", "'em" },
+    forbid = { wd"aye", wd"mon", "uwu", "lok'tar", "zug" } },
+  undead = { theme = "Forsaken: grave/bone/rot imagery, dry dark humour, light = locked-jaw click speech, heavy = Gutterspeak; never cute or slangy.",
+    target = { light = 15, heavy = 50 },
+    m = { "tk", "grave", "bone", wd"living", "breather", "still standing", "m%-m", "w%-w", "dead", "rot", "%*" },
+    forbid = { "uwu", wd"fam", wd"yo", "lok'tar", wd"mon", wd"aye" } },
+  cutesy = { theme = "Cutesy: baby-talk (wittle, fink, wun), uwu/teehee, tildes; harmless and sweet, never violent or grim.",
+    target = { light = 25, heavy = 50 },
+    m = { "uwu", "~", "wittle", "teehee", "fink", "wun" },
+    forbid = { "grave", "lok'tar", "zug", wd"aye", wd"mon", "bloodthirst" } },
+  gnome = { theme = "Gnomish engineer: precise, technical, gadget words (calibrate, sprocket, heads up), brisk and nerdy; no dialect spelling.",
+    target = { light = 10, heavy = 25 },
+    m = { "heads up", "calibrat", "sprocket", "spring", "gear", "technically", "precise", wd"uh", wd"um", "apparatus", "offload", "specimen", "hostile", "neutraliz", "assist", wd"unit", "prime", "engineer", "workshop", "tinker", "mender", "repair" },
+    forbid = { wd"aye", wd"mon", "uwu", "zug", wd"fam", wd"yo" } },
+  tauren = { theme = "Tauren: calm, spiritual, earth-mother/sun/herd imagery, steady and dignified; no dialect spelling, no slang.",
+    target = { light = 10, heavy = 25 },
+    m = { "earth mother", wd"kin", "spirits", "hooves", "beneath", "elders", "herd", "earth", wd"sun", wd"moon", "ancestors", "mender", "foes", "chieftain", "hearth", "lodge", "folk", "hunt", "steady", "strength", "strike true", "watch over", "wind" },
+    forbid = { wd"mon", wd"fam", wd"yo", wd"aye", "zug", "waaagh", "uwu" } },
 }
 
 local CORPUS = {
@@ -117,8 +173,20 @@ local E = ns.Loom
 if not (E and E.Speak) then print("FAIL: engine did not load") os.exit(1) end
 
 -- intentional reduplications (greetings, catchphrases, baby talk)
-local REDUP = { had = true, that = true, no = true, aye = true, hi = true, hai = true, bye = true, hello = true, zug = true, work = true, ha = true, yes = true, very = true, so = true, hey = true, sorry = true, welcome = true, bai = true }
+local REDUP = { had = true, that = true, no = true, aye = true, hi = true, yo = true, hai = true, bye = true, hello = true, zug = true, work = true, ha = true, yes = true, very = true, so = true, hey = true, sorry = true, welcome = true, bai = true }
 local PREPS = { "to", "of", "for", "with", "at", "by", "in", "from", "the", "a", "an", "and", "but", "or" }
+-- padding phrases the verb rule forbids (a voice verb is a synonym or short idiom, never padding)
+local PADDING = { "partake of", "come to know", "make use of", "bring about" }
+local NEG_IN = { "not", "n't", "never", "cannot", "nobody", "nothing", "without" }
+local NEG_OUT = { "not", "n't", "never", "nae", "nay", "naw", "nah", "nuttin", "nothin", "n'", "without", "none", "nobody", "nowhere", "cannot", "can't", "don't", "no " }
+local STOP = { that = true, this = true, with = true, have = true, from = true, they = true, will = true, your = true, what = true, were = true, been = true, just = true, there = true, them = true, ["then"] = true, than = true, into = true, some = true, when = true, here = true, about = true, would = true, could = true, should = true }
+
+local function has(str, list)
+  local low = str:lower()
+  for _, p in ipairs(list) do
+    if low:find(p, 1, true) then return p end
+  end
+end
 
 local function artefact(out, inp)
   if out:match("^%s*$") then return "empty output" end
@@ -155,6 +223,42 @@ local function integrity(inp, out)
   return nil
 end
 
+-- meaning must survive the accent
+local function meaning(inp, out)
+  local flat = inp:gsub("|H.-|h.-|h", ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+  if has(flat, NEG_IN) and not has(out, NEG_OUT) and not out:lower():find(wd"no") then return "negation lost" end
+  if inp:find("%?%s*$") and not out:find("%?") then return "question lost its '?'" end
+  local p = has(out, PADDING)
+  if p then return "padding phrase '" .. p .. "'" end
+  local _, so = out:gsub("[%.!%?]+", "")
+  local _, si = inp:gsub("[%.!%?]+", "")
+  if #inp >= 8 and so > si + 2 then return "sentence-count blow-up (" .. so .. " vs " .. si .. "): stacked flavour lines" end
+  return nil
+end
+
+local function offTheme(out, prof)
+  if not prof then return nil end
+  local low = out:lower()
+  for _, f in ipairs(prof.forbid or {}) do
+    -- plain alphabetic words match whole words only ("aye" must not hit "played")
+    local pat = f:match("^%a+$") and wd(f) or f
+    if low:find(pat) then return "off-theme word '" .. (f:gsub("%%f%[%%a%]", ""):gsub("%%f%[%%A%]", "")) .. "'" end
+  end
+end
+
+-- share of input content words that no longer appear: high means blanket swapping
+local function swapShare(inp, out)
+  local low = out:lower()
+  local total, lost = 0, 0
+  for w in inp:gsub("|H.-|h.-|h", ""):lower():gmatch("%a%a%a%a+") do
+    if not STOP[w] then
+      total = total + 1
+      if not low:find(w, 1, true) then lost = lost + 1 end
+    end
+  end
+  return total, lost
+end
+
 -- words added by the voice (not in the input) that recur across many outputs
 local function addedWords(inp, out, counts)
   local have, seen = {}, {}
@@ -167,14 +271,31 @@ local function addedWords(inp, out, counts)
   end
 end
 
-local hard_flags, soft_flags = 0, 0
+-- pass history: key|pass|score|hard|baseLight|baseHeavy
+local state = {}
+if not nostate then
+  local f = io.open(STATE_FILE, "r")
+  if f then
+    for l in f:lines() do
+      local k, p, sc, h, bl, bh = l:match("^(%S+)|(%d+)|(%-?%d+)|(%d+)|(%d+)|(%d+)$")
+      if k then state[k] = { pass = tonumber(p), score = tonumber(sc), hard = tonumber(h), bl = tonumber(bl), bh = tonumber(bh) } end
+    end
+    f:close()
+  end
+end
+
+local function titleCase(k) return (k:gsub("^%l", string.upper)) end
+
+local hard_flags, soft_flags, guard_trips = 0, 0, 0
 local summary = {}
 
 for _, key in ipairs(keys) do
   local prof = PROFILE[key]
   print("=== " .. key)
   local per = {}
-  local hard, added, totalOuts = 0, {}, 0
+  local hard, off, added, totalOuts = 0, 0, {}, 0
+  local hits, hitTotal, markerSum = {}, 0, { light = 0, heavy = 0 }
+  local swapT, swapL = 0, 0
   for _, level in ipairs({ "light", "heavy" }) do
     local s = { outs = 0, accented = 0, changed = 0 }
     per[level] = s
@@ -184,17 +305,28 @@ for _, key in ipairs(keys) do
         if ok and type(out) == "string" then
           s.outs, totalOuts = s.outs + 1, totalOuts + 1
           if out ~= sentence then s.changed = s.changed + 1 end
-          local why = artefact(out, sentence) or integrity(sentence, out)
+          local why = artefact(out, sentence) or integrity(sentence, out) or meaning(sentence, out)
+          local theme = offTheme(out, prof)
+          if theme then off = off + 1 end
           if prof then
-            local low = out:lower()
+            local low, any = out:lower(), false
             for _, m in ipairs(prof.m) do
-              if low:find(m) then s.accented = s.accented + 1 break end
+              if low:find(m) then
+                markerSum[level] = markerSum[level] + 1
+                if level == "heavy" then hits[m] = (hits[m] or 0) + 1 hitTotal = hitTotal + 1 end
+                any = true
+              end
             end
+            if any then s.accented = s.accented + 1 end
+          end
+          if level == "light" then
+            local t, l = swapShare(sentence, out)
+            swapT, swapL = swapT + t, swapL + l
           end
           addedWords(sentence, out, added)
-          if why then
-            hard = hard + 1
-            print(string.format("FLAG [%s/%s] %s\n      in:  %s\n      out: %s", key, level, why, sentence, out))
+          if why or theme then
+            if why then hard = hard + 1 end
+            print(string.format("FLAG [%s/%s] %s\n      in:  %s\n      out: %s", key, level, why or theme, sentence, out))
           elseif show then
             print(string.format("  [%s] %s", level, out))
           end
@@ -206,57 +338,154 @@ for _, key in ipairs(keys) do
     end
   end
 
-  -- soft findings (quality, not correctness)
+  local function pct(s) return s.outs > 0 and math.floor(s.accented * 100 / s.outs) or 0 end
+  local covL, covH = pct(per.light), pct(per.heavy)
+
+  -- soft findings: { text, penalty, action }
   local notes = {}
-  for _, level in ipairs({ "light", "heavy" }) do
-    local s = per[level]
-    if s.outs > 0 and prof then
-      local cov = math.floor(s.accented * 100 / s.outs)
-      if cov < prof.target[level] then
-        notes[#notes + 1] = string.format("%s accent coverage %d%% is below the %d%% target: add markers/phonology or raise flavour chance", level, cov, prof.target[level])
+  local function note(text, penalty, action) notes[#notes + 1] = { text = text, pen = penalty, act = action } end
+  local file = "Voices/" .. titleCase(key) .. ".lua"
+
+  if prof then
+    for _, level in ipairs({ "light", "heavy" }) do
+      local c = level == "light" and covL or covH
+      if per[level].outs > 0 and c < prof.target[level] then
+        note(string.format("%s accent coverage %d%% is below the %d%% target", level, c, prof.target[level]),
+          math.min(20, (prof.target[level] - c) * 0.8),
+          string.format("%s: add in-theme vocabulary/phonology rules (intent or phonology table) for %s; per-message rules move coverage, random flavour lines barely do", file, level))
       end
+    end
+    if hitTotal >= 12 then
+      local topM, topN = nil, 0
+      for m, n in pairs(hits) do if n > topN then topM, topN = m, n end end
+      if topN / hitTotal > 0.55 then
+        note(string.format("one marker ('%s') supplies %d%% of heavy accent hits", (topM:gsub("%%f%[%%a%]", ""):gsub("%%f%[%%A%]", "")), math.floor(topN * 100 / hitTotal)), 6,
+          file .. ": broaden the accent with other in-theme markers instead of leaning on one word")
+      end
+    end
+    if markerSum.light > 0 and markerSum.heavy / markerSum.light < 1.25 then
+      note(string.format("heavy is barely more intense than light (%.1f vs %.1f markers per output)", markerSum.heavy / math.max(1, per.heavy.outs), markerSum.light / math.max(1, per.light.outs)), 6,
+        file .. ": move stronger rules to minLevel = heavy, keep light to a mild sample of the theme")
     end
   end
   if per.light.outs > 0 and per.heavy.outs > 0 then
     if per.heavy.changed / per.heavy.outs + 0.02 < per.light.changed / per.light.outs then
-      notes[#notes + 1] = "heavy changes fewer outputs than light: levels are not escalating"
+      note("heavy changes fewer outputs than light: levels are not escalating", 8, file .. ": check minLevel/chance on heavy rules; heavy must be a superset of light")
     end
     if per.light.changed / per.light.outs < 0.5 then
-      notes[#notes + 1] = string.format("light leaves %d%% of outputs untouched: add vocabulary swaps", 100 - math.floor(per.light.changed * 100 / per.light.outs))
+      note(string.format("light leaves %d%% of outputs untouched", 100 - math.floor(per.light.changed * 100 / per.light.outs)), 6,
+        file .. ": add narrow, safe vocabulary swaps (Voices/context.md: keep swaps narrow)")
     end
+  end
+  if swapT > 0 and swapL / swapT > 0.45 then
+    note(string.format("light rewrites %d%% of content words: too much blanket swapping", math.floor(swapL * 100 / swapT)), 8,
+      file .. ": trim broad noun/verb swaps; prefer flavouring greetings/openers (Voices/context.md)")
   end
   local tics = {}
   for w, n in pairs(added) do
     if totalOuts > 0 and n > totalOuts * 0.30 then tics[#tics + 1] = string.format("'%s' (%d%%)", w, math.floor(n * 100 / totalOuts)) end
   end
   table.sort(tics)
-  if #tics > 0 then notes[#notes + 1] = "repetitive added words: " .. table.concat(tics, ", ") end
+  if #tics > 0 then
+    note("repetitive added words: " .. table.concat(tics, ", "), 6 * #tics,
+      file .. ": lower the chance/cooldown of the repeated word or give it alternates")
+  end
+  if not prof then
+    note("no theme charter: add a PROFILE entry (theme, markers, forbid) before this voice can be rated above GOOD", 10,
+      "tests/accentcheck.lua: write the charter from the voice's own file and docs, not from its current output")
+  end
+
+  local penalty = 0
+  for _, n in ipairs(notes) do penalty = penalty + n.pen end
+  if hard > 0 then penalty = penalty + math.min(50, 10 + hard * 3) end
+  if off > 0 then penalty = penalty + 15 end
+  local score = math.max(0, math.floor(100 - penalty))
+
+  -- guard rails against going off track
+  local guards = {}
+  local prev = state[key]
+  local pass = prev and prev.pass + 1 or 1
+  local baseL, baseH = covL, covH
+  if prev and not rebase then baseL, baseH = prev.bl, prev.bh end
+  if prof and prev and not rebase then
+    if baseL - covL > 15 or baseH - covH > 15 then
+      guards[#guards + 1] = string.format("DRIFT: own-marker coverage fell from baseline %d%%/%d%% to %d%%/%d%% (light/heavy). Revert the last change; do not compensate with new markers.", baseL, baseH, covL, covH)
+    end
+  end
+  if prev and not rebase then
+    if score < prev.score - 4 then
+      guards[#guards + 1] = string.format("REGRESSION: score fell %d -> %d. Revert the last change before anything else.", prev.score, score)
+    elseif hard > prev.hard then
+      guards[#guards + 1] = string.format("REGRESSION: hard flags rose %d -> %d. Revert the last change before anything else.", prev.hard, hard)
+    end
+  end
+  if off > 0 then guards[#guards + 1] = "OFF-THEME: " .. off .. " output(s) used forbidden words; the voice is bleeding into another identity." end
 
   local verdict
-  if hard > 0 or #notes >= 2 then verdict = "NEEDS WORK"
-  elseif #notes == 1 then verdict = "GOOD"
+  if hard > 0 or off > 0 or score < 70 then verdict = "NEEDS WORK"
+  elseif score < 90 or #notes > 0 then verdict = "GOOD"
   else verdict = "GREAT" end
-  local function pct(s) return s.outs > 0 and math.floor(s.accented * 100 / s.outs) or 0 end
-  print(string.format("%s: %d outputs, %d flagged%s", key, totalOuts, hard,
-    prof and string.format(", accent coverage light %d%% / heavy %d%%", pct(per.light), pct(per.heavy)) or ""))
-  hard_flags = hard_flags + hard
+  if not prof and verdict == "GREAT" then verdict = "GOOD" end
+  if pass >= 3 and verdict == "NEEDS WORK" then
+    guards[#guards + 1] = string.format("STALL: pass %d and still NEEDS WORK. Stop tweaking; re-read the charter, confirm the goal with the user, then try a different approach.", pass)
+  end
+
+  print(string.format("%s: %d outputs, %d flagged, score %d, verdict %s%s", key, totalOuts, hard, score, verdict,
+    prof and string.format(", accent coverage light %d%% / heavy %d%%", covL, covH) or ""))
+  hard_flags = hard_flags + hard + off
   soft_flags = soft_flags + #notes
-  summary[#summary + 1] = { key = key, verdict = verdict, hard = hard, notes = notes }
+  for _ in ipairs(guards) do guard_trips = guard_trips + 1 end
+  summary[#summary + 1] = { key = key, verdict = verdict, score = score, hard = hard, off = off, notes = notes, guards = guards, prof = prof, pass = pass, prevScore = prev and prev.score }
+
+  if not nostate then state[key] = { pass = pass, score = score, hard = hard, bl = baseL, bh = baseH } end
 end
 
 print("\n================ RECOMMENDATION ================")
 local bad = 0
 for _, r in ipairs(summary) do
-  print(string.format("%-9s %s", r.key, r.verdict))
-  if r.hard > 0 then print("          - " .. r.hard .. " broken output(s) above: fix these first") end
-  for _, n in ipairs(r.notes) do print("          - " .. n) end
-  if r.verdict == "NEEDS WORK" then bad = bad + 1 end
+  local trend = r.prevScore and string.format(" (pass %d, was %d)", r.pass, r.prevScore) or string.format(" (pass %d)", r.pass)
+  print(string.format("%-9s %-10s score %3d%s", r.key, r.verdict, r.score, trend))
+  for _, g in ipairs(r.guards) do print("          !! " .. g) end
+  if r.hard > 0 then print("          - " .. r.hard .. " broken output(s) above: fix these first (rule in Voices/context.md 'Known engine pitfalls')") end
+  for _, n in ipairs(r.notes) do print("          - " .. n.text) end
+  if r.verdict == "NEEDS WORK" then
+    bad = bad + 1
+    print("          ** PAUSE ** Stop editing this voice and reassess before the next pass:")
+    if r.prof then print("             goal: " .. r.prof.theme) end
+    print("             1. Restate the goal in one line from the charter above (not from the outputs).")
+    print("             2. Name the biggest gap (fix broken outputs, then off-theme, then the largest note).")
+    print("             3. Choose at most 2 edits that close it without touching the voice's identity.")
+    print("             4. Predict which numbers should move, edit, then re-run and compare.")
+    print("             If the score drops or drifts, revert first.")
+  end
+  if #r.notes > 0 then
+    print("          next actions (pick at most 2):")
+    for i, n in ipairs(r.notes) do if i <= 4 then print("            > " .. n.act) end end
+  end
 end
-if hard_flags == 0 and soft_flags == 0 then
+if hard_flags == 0 and soft_flags == 0 and guard_trips == 0 then
   print("\nOverall: all voices look great. No changes recommended.")
-elseif bad == 0 then
-  print("\nOverall: quality is good; the notes above are optional polish.")
+elseif bad == 0 and guard_trips == 0 then
+  print("\nOverall: quality is good; the notes above are optional polish. Re-run after any change.")
 else
-  print(string.format("\nOverall: %d voice(s) need work. Fix broken outputs first, then coverage and repetition notes.", bad))
+  print(string.format("\nOverall: %d voice(s) need work, %d guard-rail trip(s). Pause, reassess against each charter, make at most 2 changes per voice, then run again. Repeat until GOOD or better.", bad, guard_trips))
 end
-os.exit((hard_flags > 0 or (strict and soft_flags > 0)) and 1 or 0)
+
+if not nostate then
+  local f = io.open(STATE_FILE, "w")
+  if f then
+    local ks = {}
+    for k in pairs(state) do ks[#ks + 1] = k end
+    table.sort(ks)
+    for _, k in ipairs(ks) do
+      local s = state[k]
+      f:write(string.format("%s|%d|%d|%d|%d|%d\n", k, s.pass, s.score, s.hard, s.bl, s.bh))
+    end
+    f:close()
+  end
+end
+
+local code = 0
+if hard_flags > 0 or guard_trips > 0 or (strict and soft_flags > 0) then code = 1
+elseif bad > 0 then code = 2 end
+os.exit(code)
