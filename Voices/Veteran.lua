@@ -28,17 +28,16 @@ ns.RegisterVoiceV2({
 		verbs = {
 			-- movement ("going" stays so "going to <verb>" keeps reading right)
 			{ root = "go", to = "move out", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "moves out", ing = "going", ed = "moved out" } },
-			{ root = "wait", to = "hold the line", regular = true, forms = { s = "holds the line", ing = "holding the line", ed = "held the line" } },
 			{ root = "walk", to = "march", regular = true },
 			{ root = "travel", to = "march", regular = true },
 			{ root = "stop", to = "halt", regular = true },
 			{ root = "retreat", to = "fall back", regular = true, forms = { s = "falls back", ing = "falling back", ed = "fell back" } },
-			{ root = "hide", to = "dig in", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "digs in", ing = "digging in", ed = "dug in" } },
+			{ root = "hide", to = "take cover", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "takes cover", ing = "taking cover", ed = "took cover" } },
 			-- combat
 			{ root = "fight", to = "scrap", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "scraps", ing = "scrapping", ed = "scrapped" } },
 			{ root = "attack", to = "engage", regular = true },
 			{ root = "kill", to = "put {obj} down", obj = true, regular = true, forms = { s = "puts {obj} down", ing = "putting {obj} down", ed = "put {obj} down" } },
-			{ root = "die", to = { light = "fall", heavy = "buy it" }, regular = true, forms = { s = { light = "falls", heavy = "buys it" }, ing = { light = "falling", heavy = "buying it" }, ed = { light = "fell", heavy = "bought it" } } },
+			{ root = "die", to = "fall", regular = true, forms = { s = "falls", ing = "falling", ed = "fell" } },
 			{ root = "defend", to = "hold", regular = true },
 			{ root = "protect", to = "cover", regular = true },
 			{ root = "help", to = "back {obj} up", obj = true, regular = true, forms = { s = "backs {obj} up", ing = "backing {obj} up", ed = "backed {obj} up" } },
@@ -145,7 +144,7 @@ ns.RegisterVoiceV2({
 			{ "task", "mission" }, { "tasks", "missions" }, { "war band", "campaign" }, { "war bands", "campaigns" }, { "warband", "company" }, { "warbands", "companies" },
 			{ "companion", "battle buddy" }, { "companions", "battle buddies" },
 			{ "an mighty", "a damn fine" }, { "an simple", "a cushy" }, { "an wrathful", "a seething" },
-			{ "fall as one", "take heavy casualties" }, { "falls as one", "takes heavy casualties" }, { "fell as one", "took heavy casualties" }, { "falling as one", "taking heavy casualties" },
+			{ "fall as one", "fall together" }, { "falls as one", "falls together" }, { "fell as one", "fell together" }, { "falling as one", "falling together" },
 			{ "call forth", "muster" }, { "calls forth", "musters" }, { "called forth", "mustered" }, { "calling forth", "mustering" },
 			{ "plundered", "scavenged" }, { "plunders", "scavenges" }, { "plundering", "scavenging" },
 			-- more nouns
