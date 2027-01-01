@@ -431,3 +431,8 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a dungeon tonight, I want to plunder the chest!`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to fall in with my warband for the dungeon tonight?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `My mistake, I cannot make it, I have to march to toil. (brb)`
+
+##
+can you work on the outputs that create these? they need to be made much more natural. the whole concept is that only certain voices make things formal, but too many voices make things more formal and role-playlike. decide based on the voice. 
+
+extremely important: the lexicon filtering seems to be fragmented in its formation. 
