@@ -20,8 +20,8 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.30, randomFlavorChance = 0 },
-			heavy = { densityCap = 0.55, randomFlavorChance = 0.03 },
+			light = { densityCap = 0.22, randomFlavorChance = 0 },
+			heavy = { densityCap = 0.65, randomFlavorChance = 0.03 },
 		},
 	},
 
@@ -477,6 +477,11 @@ ns.RegisterVoiceV2({
 			{ "village", "hamlet" }, { "city", "city" }, { "castle", "keep" },
 			{ "problem", "trial" }, { "problems", "trials" }, { "danger", "peril" },
 			{ "mistake", "misstep" }, { "mistakes", "missteps" },
+			{ "tonight", { light = "tonight", heavy = "this evening" } },
+			{ "dangerous", { light = "dangerous", heavy = "perilous" } },
+			{ "risky", { light = "risky", heavy = "perilous" } },
+			{ "herbs", { light = "herbs", heavy = "healing herbs" } },
+			{ "plan", { light = "plan", heavy = "strategy" } },
 			{ "quest", { light = "quest", heavy = "holy errand" } },
 			{ "job", "duty" }, { "mission", "mission" },
 			{ "victory", "triumph" }, { "death", "death" },

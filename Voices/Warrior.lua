@@ -26,8 +26,8 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.30, randomFlavorChance = 0 },
-			heavy = { densityCap = 0.55, randomFlavorChance = 0.03 },
+			light = { densityCap = 0.22, randomFlavorChance = 0 },
+			heavy = { densityCap = 0.65, randomFlavorChance = 0.03 },
 		},
 	},
 
@@ -413,6 +413,12 @@ ns.RegisterVoiceV2({
 			{ "scared of", "wary of" },
 			{ "my apologies", "my mistake" },
 			-- nouns
+			{ "plan", { light = "plan", heavy = "battle plan" } },
+			{ "tonight", { light = "tonight", heavy = "before dawn" } },
+			{ "dangerous", { light = "dangerous", heavy = "deadly" } },
+			{ "risky", { light = "risky", heavy = "reckless" } },
+			{ "inn", { light = "inn", heavy = "barracks" } },
+			{ "herbs", { light = "herbs", heavy = "field herbs" } },
 			{ "sword", "blade" },
 			{ "swords", "blades" },
 			{ "armor", "plate" },

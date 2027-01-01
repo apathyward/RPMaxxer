@@ -33,8 +33,8 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.30, randomFlavorChance = 0 },
-			heavy = { densityCap = 0.55, randomFlavorChance = 0.02 },
+			light = { densityCap = 0.22, randomFlavorChance = 0 },
+			heavy = { densityCap = 0.65, randomFlavorChance = 0.02 },
 		},
 	},
 
@@ -368,6 +368,12 @@ ns.RegisterVoiceV2({
 			{ "everyone", "the whole camp" },
 			{ "people", "the camp" },
 			{ "money", "pelts and coin" },
+			{ "herbs", { light = "herbs", heavy = "forage" } },
+			{ "plan", { light = "plan", heavy = "hunting plan" } },
+			{ "inn", { light = "inn", heavy = "roadhouse" } },
+			{ "tonight", { light = "tonight", heavy = "when the moon's up" } },
+			{ "dangerous", { light = "dangerous", heavy = "thick with predators" } },
+			{ "risky", { light = "risky", heavy = "chancy" } },
 			{ "gold", "pelts and coin" },
 			{ "gold coins", "pelts and coin" },
 			{ "treasure", "good haul" },

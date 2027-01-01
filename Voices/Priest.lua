@@ -21,8 +21,8 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.30, randomFlavorChance = 0 },
-			heavy = { densityCap = 0.55, randomFlavorChance = 0.03 },
+			light = { densityCap = 0.22, randomFlavorChance = 0 },
+			heavy = { densityCap = 0.65, randomFlavorChance = 0.03 },
 		},
 	},
 
@@ -475,6 +475,11 @@ ns.RegisterVoiceV2({
 			{ "healer", { light = "healer", heavy = "mender" } },
 			{ "healers", { light = "healers", heavy = "menders" } },
 			{ "fall as one", "fall as one" }, { "falls as one", "falls as one" }, { "fell as one", "fell as one" }, { "falling as one", "falling as one" },
+			{ "tonight", { light = "tonight", heavy = "this evening" } },
+			{ "dangerous", { light = "dangerous", heavy = "perilous" } },
+			{ "risky", { light = "risky", heavy = "hazardous" } },
+			{ "inn", { light = "inn", heavy = "haven" } },
+			{ "herbs", { light = "herbs", heavy = "healing herbs" } },
 			{ "sword", "blade" }, { "swords", "blades" },
 			{ "armor", { light = "armor", heavy = "raiment" } },
 			{ "road", "path" }, { "roads", "paths" },

@@ -21,8 +21,8 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.30, randomFlavorChance = 0.05 },
-			heavy = { densityCap = 0.55, randomFlavorChance = 0.10 },
+			light = { densityCap = 0.22, randomFlavorChance = 0.05 },
+			heavy = { densityCap = 0.65, randomFlavorChance = 0.10 },
 		},
 	},
 
@@ -432,6 +432,10 @@ ns.RegisterVoiceV2({
 
 			-- added: nouns (the lexicon pre-renames steed/task/war-band forms; map from those)
 			{ "steed", "kodo" }, { "steeds", "kodos" },
+			{ "dangerous", { light = "dangerous", heavy = "perilous" } },
+			{ "risky", { light = "risky", heavy = "perilous" } },
+			{ "herbs", { light = "herbs", heavy = "earth herbs" } },
+			{ "plan", { light = "plan", heavy = "path" } },
 			{ "sword", "blade" }, { "swords", "blades" }, { "road", "trail" }, { "roads", "trails" },
 			{ "dungeon", "cavern" }, { "dungeons", "caverns" }, { "king", "high chieftain" }, { "kings", "high chieftains" },
 			{ "queen", "matriarch" }, { "today", "beneath this sun" }, { "tonight", "beneath the moon" },

@@ -22,8 +22,8 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.30, randomFlavorChance = 0 },
-			heavy = { densityCap = 0.55, randomFlavorChance = 0.02 },
+			light = { densityCap = 0.22, randomFlavorChance = 0 },
+			heavy = { densityCap = 0.65, randomFlavorChance = 0.02 },
 		},
 	},
 
@@ -511,6 +511,11 @@ ns.RegisterVoiceV2({
 			{ "warband", "outfit" }, { "warbands", "outfits" },
 			{ "mender", "sawbones" }, { "menders", "sawbones" },
 			{ "companion", "sidekick" }, { "companions", "sidekicks" },
+			{ "plan", { light = "plan", heavy = "scheme" } },
+			{ "risky", { light = "risky", heavy = "dicey" } },
+			{ "dangerous", { light = "dangerous", heavy = "dicey" } },
+			{ "tonight", { light = "tonight", heavy = "after dark" } },
+			{ "inn", { light = "inn", heavy = "dive" } },
 			{ "sword", "blade" }, { "swords", "blades" },
 			{ "armor", "kit" },
 			{ "city", "burg" }, { "cities", "burgs" },
