@@ -104,7 +104,7 @@ local MY_NAME = L(
 -- share one table; scourge and lich each have their own.
 ---------------------------------------------------------------------------
 local everyday = {
-	_tails = { ", living one", ", for what it is worth" },
+	_tails = { ", living one" },
 	yes = { "yes", "yesss", "it is so", "yeah", "that is right", "you are right", "true enough", "indeed" },
 	no = { "no", "never", "the dead say no", "nope", "not happening", "i do not think so", "no, and that is final" },
 	ok = { "okay", "all right", "fine by me", "sounds good", "if you say so", "that works", "deal", "fair enough" },
@@ -1053,7 +1053,12 @@ ns.RegisterVoiceV2({
 		{ pattern = "^[Dd]o you (.+)%?$", replace = only("heavy", "you %1?") },
 		{ pattern = "^[Aa]re you (.+)%?$", replace = only("heavy", "you %1?") },
 		{ pattern = "^[Ll]et us (.+)", replace = only("heavy", "tk, we %1"), chance = 0.3 },
-		{ pattern = "^(%u[^,]*)$", replace = only("heavy", "*tk* %1"), chance = 0.4 },
+		-- the bone click lands after a random word (never a fixed start/end spot)
+		{ pattern = "^(%u[^,]*)$", replace = only("heavy", "*tk* %1"), chance = 0.08, unless = "%*tk%*" },
+		{ pattern = "^(%S+) (%S+ .*)$", replace = only("heavy", "%1 *tk* %2"), chance = 0.1, unless = "%*tk%*" },
+		{ pattern = "^(%S+ %S+) (%S+ .*)$", replace = only("heavy", "%1 *tk* %2"), chance = 0.1, unless = "%*tk%*" },
+		{ pattern = "^(%S+ %S+ %S+) (%S+ .*)$", replace = only("heavy", "%1 *tk* %2"), chance = 0.1, unless = "%*tk%*" },
+		{ pattern = "^(%S+ %S+ %S+ %S+) (%S+ .*)$", replace = only("heavy", "%1 *tk* %2"), chance = 0.1, unless = "%*tk%*" },
 
 		-- Locked jaw: suggestions are floated plainly.
 		{ pattern = "^[Ll]et us (.+)", replace = only("light", "perhaps we %1"), chance = 0.06 },
