@@ -604,6 +604,10 @@ ns.RegisterVoiceV2({
 	-- SYNTAX -- clause / sentence-structure reshaping into the precise, clinical engineer idiom.
 	-- ===================================================================
 	syntax = {
+		{ pattern = "^Can you (.+)", replace = "C-can you %1", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^What (.+)", replace = "W-what %1", minLevel = "heavy", chance = 0.3 },
+		{ pattern = "^We should (.+)", replace = "We should, uh, %1", minLevel = "heavy", chance = 0.3 },
+		{ pattern = "^I am (.+)", replace = "I am, um, %1", minLevel = "heavy", chance = 0.2, unless = "^I am not" },
 		{ pattern = "^I am going to (.+)", replace = "I am preparing to %1", minLevel = "heavy" },
 		{ pattern = "^I am not (.+)", replace = "I am, by calculation, not %1", minLevel = "heavy", chance = 0.15 },
 		{ pattern = "^I will not (.+)", replace = "I will, with certainty, not %1", minLevel = "heavy", chance = 0.15 },
@@ -691,12 +695,12 @@ ns.RegisterVoiceV2({
 			greeting = {
 				mode = "replace",
 				triggers = { "hi", "hello", "hiya", "hi there", "hello there", "hey", "hey there", "yo", "howdy", "greetings", "hail", "ho", "sup", "what news", "how fare you", "wassup", "well met", "good morning", "morning", "good afternoon", "good evening", "evening", "hi all", "hi everyone", "hello everyone", "hey everyone" },
-				phrases = { "Hello, hello!", "Oh, hi there!", "Hey, hey! Perfect timing.", "Hello! Mind the sparks.", "Hi! Don't touch that, it's live.", "Oh good, company! Hello!", "Hello! Systems online, brain mostly online.", "Well hello there!", "Hi hi hi!", "Hello! Brain's warmed up, ask me anything.", "Hey! Come see what I built.", "Hello! Watch your step, things are loose." },
+				phrases = { "Hello, hello!", "Oh, oh, hi there!", "Oh, hi! Good to see a working face.", "Hey, hey! Perfect timing.", "Hello! Mind the sparks.", "Hi! Don't touch that, it's live.", "Oh good, company! Hello!", "Hello! Systems online, brain mostly online.", "Well hello there!", "Hi hi hi!", "Hello! Brain's warmed up, ask me anything.", "Hey! Come see what I built.", "Hello! Watch your step, things are loose." },
 			},
 			parting = {
 				mode = "replace",
 				triggers = { "bye", "goodbye", "farewell", "cya", "see you", "see you later", "until next time", "good night", "night", "gn", "see you soon", "see you tomorrow", "bye bye", "take care", "see ya", "later", "laters", "ttyl" },
-				phrases = { "Bye, bye!", "Off I go! See you!", "Catch you later!", "Keep your gears oiled!", "Goodnight! Don't let the bedbugs short-circuit.", "See you! I'll bring spare parts.", "Right, I'm off. Try not to blow anything up!", "Bye! Don't touch my workbench.", "Later! Ping me if anything explodes.", "Take care! And stay away from the red lever.", "Goodbye, goodbye!", "Night! I'll be up tinkering, as usual." },
+				phrases = { "Bye, bye!", "Off I go! See you!", "Catch you later!", "Keep your gears oiled!", "Sprocket and spring, see you!", "Goodnight! Don't let the bedbugs short-circuit.", "See you! I'll bring spare parts.", "Right, I'm off. Try not to blow anything up!", "Bye! Don't touch my workbench.", "Later! Ping me if anything explodes.", "Take care! And stay away from the red lever.", "Goodbye, goodbye!", "Night! I'll be up tinkering, as usual." },
 			},
 			agreement = {
 				mode = "replace",
@@ -838,7 +842,7 @@ ns.RegisterVoiceV2({
 			goodluck = {
 				mode = "replace",
 				triggers = { "good luck", "best of luck", "gl", "goodluck", "good luck everyone", "good luck all", "good luck guys", "good luck out there", "gl hf", "good fortune", "good fortune and good fighting", "break a leg", "fingers crossed", "all the best" },
-				phrases = { "Good luck!", "May your gears turn true.", "Best of luck! Bring it back in one piece.", "Good luck out there!", "You'll do great! Statistically.", "Fingers crossed!", "Good luck! Try not to explode.", "Go get 'em!", "All the best! I believe in you.", "Good luck! I packed spare parts, just in case." },
+				phrases = { "Good luck!", "Sprocket and spring, good luck!", "May your gears turn true.", "Best of luck! Bring it back in one piece.", "Good luck out there!", "You'll do great! Statistically.", "Fingers crossed!", "Good luck! Try not to explode.", "Go get 'em!", "All the best! I believe in you.", "Good luck! I packed spare parts, just in case." },
 			},
 			omw = {
 				mode = "replace",

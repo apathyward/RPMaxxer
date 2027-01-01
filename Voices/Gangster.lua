@@ -286,7 +286,7 @@ ns.RegisterVoiceV2({
 
 	phonology = {
 		rules = {
-			{ match = "^(%a*[aeiouyAEIOUY]%a-)ing$", replace = "%1in'", minLevel = "heavy", minWordLen = 5, chance = 0.7 },
+			{ match = "^(%a*[aeiouyAEIOUY]%a-)ing$", replace = "%1in'", minWordLen = 4, chance = 0.85 },
 		},
 		exclude = { "thing", "something", "anything", "nothing", "everything", "king", "bring", "ring", "sing", "wing", "spring", "string", "morning", "evening", "during", "sling", "swing" },
 	},

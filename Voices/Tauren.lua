@@ -332,7 +332,7 @@ ns.RegisterVoiceV2({
 			{ "an'she", "An'she" }, { "mu'sha", "Mu'sha" },
 			{ "you all", { "all of you", "my friends", "the herd" } },
 			{ "my friend", "friend" },
-			{ "friend", { "friend", "brother", "sister" } },
+			{ "friend", { "friend", "kin", "brother", "sister" } },
 			{ "friends", { "friends", "my herd" } },
 			{ "buddy", "friend" }, { "mate", "friend" },
 			{ "stranger", "wanderer" },
@@ -538,7 +538,7 @@ ns.RegisterVoiceV2({
 				mode = "replace",
 				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "howdy", "hello there", "hi there", "hey there", "well met", "good morning", "morning", "good evening", "good afternoon", "hello everyone", "hi all", "hello all", "hey everyone", "hi guys", "hey guys" },
 				phrases = {
-					"Hello, friend.", "Well met.", "Good to see you.", "Greetings, friend.", "Hello there.",
+					"Hello, friend.", "Greetings, kin.", "Peace, kin.", "Well met.", "Good to see you.", "Greetings, friend.", "Hello there.",
 					"Good sun to you.", "Hey there, friend.", "Hello, all of you.", "The Earth Mother smiles on this meeting.",
 					"Good to see a friendly face.", "Hello. It is a fine day for a walk.", "Ho there, friend.", "Hello and well met.",
 				},
@@ -547,7 +547,7 @@ ns.RegisterVoiceV2({
 				mode = "replace",
 				triggers = { "bye", "goodbye", "see you", "see ya", "cya", "later", "farewell", "night", "gn", "good night", "see you later", "until next time", "bye bye", "take care", "see you soon", "gotta go", "got to go", "i have to go", "i must go" },
 				phrases = {
-					"Walk with the Earth Mother.", "Safe travels, friend.", "We will meet again.", "Until next time, friend.",
+					"Walk with the Earth Mother.", "Steady hooves, kin.", "The spirits hear you.", "Safe travels, friend.", "We will meet again.", "Until next time, friend.",
 					"Go well.", "Good night, friend. Sleep well.", "May your hooves find steady ground.", "See you on the road.",
 					"Farewell for now.", "Until the herd gathers again.", "Take care out there.", "Good night. The moon watches over you.",
 				},
