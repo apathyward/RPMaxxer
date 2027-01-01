@@ -21,8 +21,8 @@ ns.AddLexicon({
   { "good luck have fun", "good fortune and good fighting" },
   { "gl", "good fortune" }, { "hf", "fight well" }, { "gg", "well fought" },
   { "wp", "well done" }, { "nt", "a fine try" }, { "ez", "easily done" }, { "gz", "congratulations" },
-  { "grats", "congratulations" }, { "gratz", "congratulations" }, { "congrats", "congratulations" },
-  { "gj", "good work" }, { "nice job", "fine work" }, { "nice one", "well struck" },
+  { "grats", "congratulations" }, { "gratz", "congratulations" }, 
+  { "gj", "good work" }, { "nice one", "well struck" },
   { "np", "no trouble" }, { "yw", "you are welcome" }, { "wb", "welcome back" },
   { "ty", "thanks" }, { "thx", "thanks" }, { "tyvm", "thanks" }, { "tysm", "thanks" },
 
