@@ -256,16 +256,16 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `Who wants to join my group for the dungeon tonight?` -> `Who wishes to fall in with my company for the catacomb this evening?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `One regrets the inconvenience; it will not recur, I cannot make it, I have to repair to work. (brb)`
 ## orc
-- `Can you heal me? I'm almost dead.` -> `Can you fix me up? Me almost slain!`
+- `Can you heal me? I'm almost dead.` -> `Can ya fix me up? Me almost slain!`
 - `I will tank the boss, wait for me at the gate.` -> `Me tank warlord, wait for me at gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `Strong help, thanks, me no know what me would do without you.`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Strong help, thanks, me no know wot me would do without ya.`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Meet me at 5pm in inn, haul 100 coin.`
-- `We should go now, they are coming and I am not ready!` -> `Us must go now, they coming and me no ready!`
-- `Hello friend, how are you today?` -> `Good to see you, Horde, how you this day?`
-- `gg that was a good fight, see you later` -> `A worthy fight, that strong fight, stay strong, warrior`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us run dungeon this night, me want spoils chest!`
-- `Who wants to join my group for the dungeon tonight?` -> `Who wants to join me war band for dungeon this night?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry, me not do it again, me no can make it, me must go to work. (brb)`
+- `We should go now, they are coming and I am not ready!` -> `Us must go now, dey comin' and me no ready!`
+- `Hello friend, how are you today?` -> `Good to see you, Horde, how ya dis day?`
+- `gg that was a good fight, see you later` -> `A worthy fight, dat strong fight, walk with the ancestors`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us run dungeon dis night, me want loot chest!`
+- `Who wants to join my group for the dungeon tonight?` -> `Who wants to join me war band for dungeon dis night?`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `Me will do better, me no can make it, must go to work. (brb)`
 ## paladin
 - `Can you heal me? I'm almost dead.` -> `Can you heal me? I am almost fallen.`
 - `I will tank the boss, wait for me at the gate.` -> `I shall hold the line against the dread foe, wait for me at the gate.`
@@ -368,14 +368,14 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 ## undead
 - `Can you heal me? I'm almost dead.` -> `Can you mendk me? Me almostk dead.`
 - `I will tank the boss, wait for me at the gate.` -> `Me tank boss, waitk for me at gete.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `Tkanks for help, me do notk know whatk me would do withoutk you.`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks a lot for help, me do notk know whatk me would do withuut you.`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Meetk me at 5pm in inn, bring 100 cuin.`
 - `We should go now, they are coming and I am not ready!` -> `We should go now, tkey cuming and me notk ready!`
 - `Hello friend, how are you today?` -> `Tk, visitor, no worse today?`
-- `gg that was a good fight, see you later` -> `Well fought tkatk goodk fightk, tk, take care`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Letk us run dkungeon tonight, me want loot chest.`
-- `Who wants to join my group for the dungeon tonight?` -> `Who wants join me band for dkungeon tonight?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry. It will notk happen again, living one, me no can make it, me heve go wurk. (brb)`
+- `gg that was a good fight, see you later` -> `That was a good one, living one, tkatk goodk fightk, until next time, tk`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Letk us run dungeon tkonightk, me want loot chest.`
+- `Who wants to join my group for the dungeon tonight?` -> `Who wants juin me band for dungeon tonight?`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `That one is on me, for what it is worth, me no can meke it, me have go wurk. (brb)`
 ## veteran
 - `Can you heal me? I'm almost dead.` -> `Can you patch me up? I am almost dead.`
 - `I will tank the boss, wait for me at the gate.` -> `I will hold the line against the big one, wait for me at the gate.`
