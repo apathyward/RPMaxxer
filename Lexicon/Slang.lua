@@ -42,7 +42,7 @@ ns.AddLexicon({
   { "pls", "please" }, { "plz", "please" }, { "wtf", "what in the Nether" }, { "wth", "what in the world" },
   { "omg", { "by the ancestors", "great spirits" } }, { "lol", "ha" }, { "lmao", "ha" }, { "rofl", "ha" },
   { "haha", "ha" }, { "hehe", "heh" }, { "xd", "ha" },
-  { "gtfo", "begone" }, { "stfu", "silence" }, { "rip", "may they rest" },
+  { "gtfo", "begone" }, { "stfu", "be quiet" }, { "rip", "may they rest" },
   { "ooc", "outside the tale" }, { "rp", "tale" }, { "roleplay", "tale-telling" },
   { "u", "you" }, { "ur", "your" }, { "r", "are" }, { "k", "very well" }, { "kk", "very well" },
   { "yeah", "yes" }, { "yep", "yes" }, { "yup", "yes" }, { "nope", "no" }, { "nah", "no" },

@@ -41,7 +41,7 @@ ns.AddLexicon({
   { "weekend", "rest days" }, { "job", "duty" }, { "jobs", "duties" }, { "meeting", "council" },
   { "boss man", "overseer" }, { "salary", "wages" }, { "paycheck", "wages" }, { "dollars", "gold" },
   { "dollar", "gold piece" }, { "bucks", "gold" }, { "cash", "coin" }, { "money", "coin" },
-  { "credit card", "bank note" }, { "bank account", "vault" }, { "monday", "the first day" },
-  { "friday", "the last work day" }, { "mom", "mother" }, { "dad", "father" },
+  { "credit card", "bank note" }, { "bank account", "vault" },
+  { "mom", "mother" }, { "dad", "father" },
   { "mum", "mother" }, { "mommy", "mother" }, { "daddy", "father" },
 })

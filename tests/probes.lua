@@ -10,6 +10,7 @@
 --   group     dungeon/raid chat: LFM, pull, wipe, afk, loot rolls, regrouping
 --   world     quests, professions, trade, gear, travel, PvP, guild
 --   edge      punctuation, links, numbers, ALL CAPS, very short and very long lines
+local GREET_DOUBLE = { hey = true, hi = true, hello = true, yo = true, aye = true, night = true, wakey = true, hai = true, welcome = true, well = true }
 -- Auto-flags: doubled words, dangling trailing preposition, "a <vowel>", double punctuation,
 -- known-bad fragments (steed my, the gather, astride his, glade the, ...), and runtime errors.
 -- Unchanged output is NOT a defect (light levels are intentionally sparse); it is counted so a
@@ -668,7 +669,8 @@ local function flags(out, line)
     if lw >= 4 and ow * 3 < lw and not line:lower():match("^%s*(%a+)[%s%p]+%1[%s%p]+%1") then f[#f + 1] = "output far shorter than input (" .. ow .. " vs " .. lw .. " words) - content dropped?" end
   end
   for a, b in lower:gmatch("(%a+)%s+(%a+)") do
-    if a == b and #a > 1 and not (line and line:lower():find("(%a+)%s+%1")) then f[#f + 1] = "doubled word '" .. a .. "'" end
+    -- "hey hey", "night night~", "wakey wakey" are deliberate doubled greetings in voice phrases
+    if a == b and #a > 1 and not GREET_DOUBLE[a] and not (line and line:lower():find("(%a+)%s+%1")) then f[#f + 1] = "doubled word '" .. a .. "'" end
   end
   local last = lower:match("(%a+)[%.%!%?]*[\"']?%s*$")
   local inLast = line and line:lower():match("(%a+)[%.%!%?]*[\"']?%s*$")

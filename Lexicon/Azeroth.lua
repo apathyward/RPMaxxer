@@ -97,8 +97,6 @@ do
     rules[#rules + 1] = { "inv " .. who, "take " .. who .. " into the company" }
   end
   rules[#rules + 1] = { "pst", "send word" }
-  rules[#rules + 1] = { "ks'd", "poached the prey of" }
-  rules[#rules + 1] = { "ksed", "poached the prey of" }
   for _, o in ipairs({ "the", "us", "them", "him", "her", "everyone", "everybody", "our", "my", "your", "his", "their" }) do
     rules[#rules + 1] = { "wiped " .. o, "doomed " .. o }
   end
@@ -140,7 +138,7 @@ ns.AddLexicon({
   { "game", "contest" }, { "games", "contests" },
   { "in real life", "beyond the Veil" }, { "irl", "beyond the Veil" }, { "real life", "the world beyond" },
   { "server", "realm" }, { "servers", "realms" }, { "online", "abroad" }, { "offline", "away" },
-  { "expansion", "age" }, { "update", "turning of the age" }, { "patch notes", "heralds' proclamations" },
+  { "expansion", "age" }, { "patch notes", "heralds' proclamations" },
   { "patch", "change" }, { "hotfix", "hasty remedy" }, { "maintenance", "mending" },
   { "game master", "god" }, { "gm", "god" }, { "developers", "the Titans" }, { "devs", "the Titans" },
   { "blizzard", "the Titans" }, { "blizz", "the Titans" },
@@ -150,7 +148,7 @@ ns.AddLexicon({
   { "character", "hero" }, { "characters", "heroes" },
   { "alts", "other heroes" }, { "alt", "other hero" }, { "noob", "greenhorn" }, { "noobs", "greenhorns" },
   { "newbie", "greenhorn" }, { "newbies", "greenhorns" }, { "scrub", "greenhorn" },
-  { "tank", "front-line fighter" }, { "tanks", "front-line fighters" }, { "tanking", "holding the line" },
+  { "tank", "front-line fighter" }, { "tanks", "front-line fighters" },
   -- "tank" as a verb ("I will tank it", "can tank") stays as is; only the role noun is renamed.
   { "will tank", "will tank" }, { "shall tank", "shall tank" }, { "can tank", "can tank" }, { "could tank", "could tank" },
   { "would tank", "would tank" }, { "to tank", "to tank" }, { "i tank", "I tank" }, { "we tank", "we tank" },
@@ -159,8 +157,8 @@ ns.AddLexicon({
   { "dps", "damage dealers" }, { "dd", "damage dealer" }, { "caster", "spell-slinger" },
   { "pet", "companion" }, { "pets", "companions" },
   { "guild", "warband" }, { "guildies", "warband" }, { "guildmates", "warband-mates" },
-  { "raid", "war party" }, { "raiding", "marching to war" },
-  { "group", "band" }, { "lfg", "seeking a band" },
+  
+  { "raid", "war party" }, { "group", "band" }, { "lfg", "seeking a band" },
   { "lfm", "seeking more hands" }, { "pug", "stranger band" }, { "pugs", "stranger bands" },
   { "pvp", "honor combat" }, { "pve", "hunting beasts" }, { "bg", "battleground" }, { "bgs", "battlegrounds" },
   { "arena", "pit" }, { "faction", "banner" },
@@ -183,7 +181,6 @@ ns.AddLexicon({
   { "cds", "recoveries" }, { "hp", "health" }, { "oom", "out of mana" },
   { "aoe", "area" }, { "dot", "lingering wound" }, { "dots", "lingering wounds" }, { "cc", "binding" },
   { "crowd control", "binding" }, { "aggro", "attention" },
-  { "wipe", "fall as one" }, { "wiped", "fell as one" }, { "wiping", "falling as one" },
   { "rez", "resurrection" }, { "ress", "resurrection" },
   { "loot", "spoils" }, { "looted", "plundered" },
   { "gear", "arms and armor" }, { "gearing", "arming" }, { "epic", "legendary" }, { "epics", "legendaries" },

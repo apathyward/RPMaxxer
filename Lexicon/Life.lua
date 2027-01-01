@@ -22,7 +22,7 @@ ns.AddLexicon({
   { "payday", "wage day" }, { "promotion", "advancement" },
   { "resume", "record of deeds", chance = 0 }, { "interview", "audience" }, { "employee", "hireling" },
   { "employees", "hirelings" }, { "manager", "overseer" }, { "client", "patron" }, { "customer", "patron" },
-  { "customers", "patrons" }, { "shift", "watch" }, { "overtime", "extra watch" }, { "retired", "put out to pasture" },
+  { "customers", "patrons" }, { "shift", "watch" }, { "overtime", "extra watch" },
   { "class", "lesson", chance = 0 }, { "teacher", "tutor" }, { "teachers", "tutors" },
   { "student", "pupil" }, { "students", "pupils" }, { "exam", "trial" },
   { "exams", "trials" }, { "test", "trial", chance = 0 }, { "degree", "scholarship" },

@@ -12,7 +12,7 @@ Your race is detected automatically, so there's nothing to set up — just talk.
 2. Unzip it into `_forever_/Interface/AddOns/`. The zip already contains a single `RPMaxxer/` folder, so you don't need to rename anything.
 3. Make sure the file ends up at `_forever_/Interface/AddOns/RPMaxxer/RPMaxxer.toc`, then restart the game.
 
-> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `RPMaxxer-2.1.0`) to exactly `RPMaxxer` — the folder name has to match the `.toc` file's name or WoW won't load it.
+> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `RPMaxxer-2.2.0`) to exactly `RPMaxxer` — the folder name has to match the `.toc` file's name or WoW won't load it.
 
 > **Upgrading from an older install?** Delete the old `HordeICOnly` folder first. WoW stores saved settings under the addon folder's name, so moving to RPMaxxer means settings start from defaults — re-pick your voices once. (If you'd rather keep them, rename `WTF/Account/<account>/SavedVariables/HordeICOnly.lua` and each `WTF/Account/<account>/<realm>/<character>/SavedVariables/HordeICOnly.lua` to `RPMaxxer.lua` before launching, and the addon adopts them.)
 
@@ -99,6 +99,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **2.2.0:** Greetings, thanks, apologies and goodbyes at the start or end of a longer message ("Thanks, that was great") now use the voice's own phrases too. Removed Lexicon rewrites that changed meaning (wipe, interrupt, update, weekdays).
 - **2.1.0:** Every voice has many more greetings, thanks, apologies, welcomes, congrats, good-luck and agree/disagree replies, with formal voices kept formal. Plain English verbs replace invented or padded ones across the Lexicon and voices (about 200 rules). Compound sentences keep "wait until" and "help me kill" intact. Class voices no longer invent race nicknames. Duplicate Lexicon rules removed; modern item links send correctly; Orc says "me".
 - **2.0.0:** First 2.x release (the engine overhaul since 1.20.1). Everything in 1.20.2 below, plus: sentences after the first are now translated instead of being skipped as "names", "this gear" becomes "these arms and mail", repeated phrases like "my mistake, my mistake" are collapsed, and a few Orc and typo fixes.
 - **1.20.2:** Better sentence structure: voices now reshape later clauses, not just the start of a sentence ("we go now and me rest"), nouns like "a cheap shot" are no longer treated as verbs, and verbs with particles read naturally ("gather him up"). A safety check falls back to a lighter level or plain text if a translation comes out broken. Hundreds more protected names (spells, bosses, zones), personalities no longer layer onto races or classes, and Hype is always uppercase.

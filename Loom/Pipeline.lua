@@ -466,6 +466,71 @@ local function stageNicknames(job)
 end
 E.RegisterStage(45, "nicknames", stageNicknames)
 
+-- Social remarks that may open or close a longer message ("Thanks, that was great", "see you
+-- later, thanks a lot"): the edge clause is swapped for one of the voice's own phrases and stashed
+-- so later stages leave it alone, while the rest of the message is translated normally.
+local EDGE_INTENTS = {
+  greeting = true, morning = true, evening = true, nighttime = true, goodnight = true, parting = true,
+  thanks = true, thanksformal = true, thankscasual = true, apology = true, welcome = true, yw = true,
+  congrats = true, goodluck = true, wp = true, wb = true,
+}
+local EDGE_FILLER = { " a lot", " so much", " very much", " again", " everyone", " everybody", " guys", " all", " mate", " friend", " friends" }
+
+local function edgeMatch(clause, intents)
+  -- a lone apostrophe word ("Lok'tar") is a racial saying the player typed, not plain English
+  if not clause:find("%s") and clause:find("'") then return nil end
+  local bare = clause:gsub("^%s+", ""):gsub("%s+$", ""):lower()
+  for _ = 1, 2 do
+    for name, intent in pairs(intents) do
+      if EDGE_INTENTS[name:lower()] and (intent.mode == "replace" or intent.mode == nil) then
+        for _, trig in ipairs(intent.triggers or {}) do
+          if bare == trig:lower() then return intent end
+        end
+      end
+    end
+    local stripped
+    for _, f in ipairs(EDGE_FILLER) do
+      if bare:sub(-#f) == f then stripped = bare:sub(1, -#f - 1) break end
+    end
+    if not stripped then return nil end
+    bare = stripped
+  end
+end
+
+local function stageEdgeRemarks(job, intents)
+  local saved = job.ctx and job.ctx.saved
+  if not saved then return end
+  local lower = ns.voices and ns.voices[job.voiceKey] and ns.voices[job.voiceKey].allLower
+  local function stash(intent, midSentence)
+    local phrase = pickPhrase(intent, job.level, job.levelIds)
+    if type(phrase) ~= "string" or phrase == "" then return nil end
+    phrase = phrase:gsub("[%.!?]+$", "")
+    if midSentence then
+      if not phrase:find("^I[%s']") then phrase = E.LowerFirst(phrase) end
+    elseif not lower then
+      phrase = phrase:gsub("^%l", string.upper)
+    end
+    saved[#saved + 1] = lower and phrase:lower() or phrase
+    return "\1" .. #saved .. "\2"
+  end
+  local head, sep, rest = job.text:match("^([^,%.!?;]+)([,%.!?;]+)%s+(.+)$")
+  if head then
+    local intent = edgeMatch(head, intents)
+    if intent then
+      local tok = stash(intent, false)
+      if tok then job.text = tok .. sep .. " " .. rest end
+    end
+  end
+  local front, sep2, tail, stop = job.text:match("^(.+[,;%.!?])(%s+)([^,%.!?;\1\2]+)([%.!?]*)$")
+  if front then
+    local intent = edgeMatch(tail, intents)
+    if intent then
+      local tok = stash(intent, front:sub(-1) == "," or front:sub(-1) == ";")
+      if tok then job.text = front .. sep2 .. tok .. stop end
+    end
+  end
+end
+
 ---------------------------------------------------------------------------
 -- Stage 30 - Pragmatics (whole remark): short-circuits the rest of the pipeline when the
 -- entire message is one of the voice's intent triggers (standalone "brb", "ty", "hi"...).
@@ -479,7 +544,9 @@ local function stagePragmaticsWhole(job)
     if phrase and job.text:find("%?%s*$") and not phrase:find("[%.!?%*]%s*$") then phrase = phrase .. "?" end
     job.text = phrase or job.text
     job.shortCircuit = true
+    return
   end
+  stageEdgeRemarks(job, intents)
 end
 E.RegisterStage(30, "pragmatics-whole", stagePragmaticsWhole)
 

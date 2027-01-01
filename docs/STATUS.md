@@ -4,7 +4,7 @@ Living checklist for the V1 -> V2 voice migration. Spec: `update.md`. Working ru
 Tools: `docs/TOOLS.md`. New voices still to build: `docs/PERSONALITIES.md`.
 Engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
 
-**Release version: 2.1.0** (2.1.0 = 2.0.0 plus: expanded per-voice sayings for all 34 voices, plain-verb audit, `keep`/`keepInf` compound-sentence guards, no class-voice nicknames. 2.0.0 = 2.0.0 = 1.20.2 plus: later sentences are no longer mistaken for names, "these arms and mail" agreement, duplicate-clause collapse, Orc and "dont no" fixes. 1.20.2 added clause-level rewriting on 34 "v3" voices, a noun-context check, verb argument data, a runtime sanity fallback, more protected names and an always-uppercase Hype; 1.20.1 added protected names, MMO shorthand and the "5k" and nickname fixes) (`RPMaxxer.toc`, README changelog and the download note all match; to be published as release v1.20.0 after the in-game test; the previous release is v1.19.0).
+**Release version: 2.2.0** (2.2.0 = 2.1.0 plus: social openers/closers inside longer messages, more plain-verb Lexicon cleanup. 2.1.0 = 2.1.0 = 2.0.0 plus: expanded per-voice sayings for all 34 voices, plain-verb audit, `keep`/`keepInf` compound-sentence guards, no class-voice nicknames. 2.0.0 = 2.0.0 = 1.20.2 plus: later sentences are no longer mistaken for names, "these arms and mail" agreement, duplicate-clause collapse, Orc and "dont no" fixes. 1.20.2 added clause-level rewriting on 34 "v3" voices, a noun-context check, verb argument data, a runtime sanity fallback, more protected names and an always-uppercase Hype; 1.20.1 added protected names, MMO shorthand and the "5k" and nickname fixes) (`RPMaxxer.toc`, README changelog and the download note all match; to be published as release v1.20.0 after the in-game test; the previous release is v1.19.0).
 
 ## Status (V1 dictionary/translate() -> V2 `ns.RegisterVoiceV2` Loom Pipeline)
 
@@ -98,7 +98,11 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
 
 ## Round 3 (2.1.0)
 - Done: compound-sentence guards (`keep`/`keepInf` on verb rules; `E.VerbKeep`, `E.BareVerbs`); irregular past no longer "sayed"; plain Lexicon verbs; 34 voices got 8-14 phrases per greeting/parting/thanks/apology/welcome/congrats/good-luck/agree/disagree intent with formality audited; ~200 padded verb rules removed; class voices have no nicknames.
-- Still open: whole-remark intents only fire on exact matches (mixed lines like "Thanks a lot for the help." use the word-level swaps); Lexicon rewrites such as home->workshop; in-game test of the voice picker.
+- Still open: see Round 4.
+
+## Round 4 (2.2.0)
+- Done: edge remarks (`stageEdgeRemarks` in `Loom/Pipeline.lua`): a leading or trailing clause that is a greeting/thanks/apology/welcome/congrats/good-luck/parting trigger ("Thanks, that was great", "..., thanks a lot") is swapped for a voice phrase and stashed; the rest is translated normally. Lexicon rules that changed meaning were removed (wipe, tanking, update, interrupt, weekday names, retired, ks'd); stfu is "be quiet". Unused `OBJDET` removed from Chaotic. "stay alive" no longer reproduces as "stay still standing". Light-level greetings audited and fine. Deliberate doubled greetings ("hey hey", "night night~") are exempt in `tests/samples.lua` and `tests/probes.lua`.
+- Still open: in-game test of the voice picker; a mixed line whose edge clause has a tail ("Thanks for the help") still uses word-level swaps.
 
 ## Handoff notes for a fresh session
 - Verify any uncommitted agent work with loadfile, shapecheck, selftest, probes, `tests/run.lua`,
