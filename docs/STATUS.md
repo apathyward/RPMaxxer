@@ -4,7 +4,7 @@ Living checklist for the V1 -> V2 voice migration. Spec: `update.md`. Working ru
 Tools: `docs/TOOLS.md`. New voices still to build: `docs/PERSONALITIES.md`.
 Engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
 
-**Release version: 2.2.0** (2.2.0 = 2.1.0 plus: social openers/closers inside longer messages, more plain-verb Lexicon cleanup. 2.1.0 = 2.1.0 = 2.0.0 plus: expanded per-voice sayings for all 34 voices, plain-verb audit, `keep`/`keepInf` compound-sentence guards, no class-voice nicknames. 2.0.0 = 2.0.0 = 1.20.2 plus: later sentences are no longer mistaken for names, "these arms and mail" agreement, duplicate-clause collapse, Orc and "dont no" fixes. 1.20.2 added clause-level rewriting on 34 "v3" voices, a noun-context check, verb argument data, a runtime sanity fallback, more protected names and an always-uppercase Hype; 1.20.1 added protected names, MMO shorthand and the "5k" and nickname fixes) (`RPMaxxer.toc`, README changelog and the download note all match; to be published as release v1.20.0 after the in-game test; the previous release is v1.19.0).
+**Release version: 2.2.0** (2.2.0 = 2.1.0 plus: social openers/closers inside longer messages, more plain-verb Lexicon cleanup. 2.1.0 = 2.0.0 plus: expanded per-voice sayings for all 34 voices, plain-verb audit, `keep`/`keepInf` compound-sentence guards, no class-voice nicknames. 2.0.0 = 2.0.0 = 1.20.2 plus: later sentences are no longer mistaken for names, "these arms and mail" agreement, duplicate-clause collapse, Orc and "dont no" fixes. 1.20.2 added clause-level rewriting on 34 "v3" voices, a noun-context check, verb argument data, a runtime sanity fallback, more protected names and an always-uppercase Hype; 1.20.1 added protected names, MMO shorthand and the "5k" and nickname fixes) (`RPMaxxer.toc`, README changelog and the download note all match; to be published as release v1.20.0 after the in-game test; the previous release is v1.19.0).
 
 ## Status (V1 dictionary/translate() -> V2 `ns.RegisterVoiceV2` Loom Pipeline)
 
@@ -69,9 +69,8 @@ voice, in the theme from `docs/VOICE_THEMES.md`; each verified with 0 probe flag
 indeed"; "afk for a sec" doubles "for a moment"; Prophet/Veteran `go`/`wait` + pronoun shapecheck notes.
 
 **Order of remaining work (current):**
-1. **In-game test (user, DEFERRED - user cannot test right now).** Install in WoW, test the radio-button
-   voice picker and voices live; wait for their feedback before calling the project finished. Do not
-   block other work on it.
+1. **In-game test (user, partly done).** Basic voice picker and translation confirmed working. Still untested in
+   game: item links in chat at the start/middle/end, export, other small features, each individual voice.
 2. Fix whatever the in-game test finds.
 3. DONE: engine fixes, shared-Lexicon cleanup and the known-unfixed grammar list (see "Open-issue sweep" and
    "Moderate pass" above).
