@@ -49,6 +49,9 @@ changelog, `docs/STATUS.md` and `update.md` in step. Run permission-gated comman
   worse); a voice must never drop a negation ("dont"), turn a question into a statement, or alter links,
   numbers, times, `(..)`/`//` out-of-character text or `<tags>` (the engine protects those; don't rewrite
   around it in the voice); one voice file per agent; never edit `Lexicon/`, `Loom/` or `tests/`, report instead.
+- **Verb rule, include in every agent prompt:** a voice verb may become a synonym of the same meaning or a
+  short idiom that fits the voice. It may never become a phrase that changes what is said or pads it
+  ("wait" -> "hold the line", "learn" -> "come to know", "eat" -> "partake of"). When unsure, leave the plain verb.
 - When agent behavior needs tightening, update this file.
 
 ## Voice-writing conventions
