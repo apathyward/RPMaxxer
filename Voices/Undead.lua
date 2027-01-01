@@ -5,8 +5,8 @@ local E = ns.Loom
 -- Five ways of speaking (level ids are the engine's; see levelNotes at the bottom):
 --   light       - locked jaw: a stiff, rasping voice where some longer words come out squeezed
 --                 ("Thenks for the help. Nngh."): a->e, o->u, ou->uu, igh->ey, the odd stammer.
---   heavy       - Gutterspeak: no tongue to shape a sound, so t and d hit bone and click
---                 (t -> tk, d -> dk). Short, clipped, readable: articles and linking verbs drop.
+--   heavy       - Gutterspeak: no tongue to shape a sound.
+--                 Short, clipped, readable: articles and linking verbs drop, bone-dry words replace living ones.
 --   apothecary  - Royal Apothecary Society: precise, courteous, faintly sinister; the s hisses.
 --   scourge     - thrall-speech: the hive-mind "we/our/us", cold commands, no sound-shifts.
 --   lich        - haughty overlord: singular, proud "I", condescending toward mortals, no sound-shifts.
@@ -497,45 +497,45 @@ local PHRASES = {
 	{ "champion", L("boss", "bone lord", "abomination", "abomination", "abomination") },
 	{ "shield-bearers", L("tanks", "tanks", "bulwarks", "bulwarks", "bulwarks") },
 	{ "shield-bearer", L("tank", "tank", "bulwark", "bulwark", "bulwark") },
-	{ "weapons", L("weapons", "weapons", "instruments", "weapons", "blades") },
-	{ "weapon", L("weapon", "weapon", "instrument", "weapon", "blade") },
+	{ "weapons", L("weapons", "bone weapons", "instruments", "weapons", "blades") },
+	{ "weapon", L("weapon", "bone weapon", "instrument", "weapon", "blade") },
 	{ "group", L("group", "group", "cohort", "host", "court") },
-	{ "money", L("money", "money", "funds", "tribute", "tribute") },
-	{ "town", L("town", "town", "hamlet", "settlement", "township") },
+	{ "money", L("money", "bone coin", "funds", "tribute", "tribute") },
+	{ "town", L("town", "ruined town", "hamlet", "settlement", "township") },
 	{ "spoils", L("spoils", "spoils", "spoils", "plunder", "tribute") },
-	{ "friends", L({ "friends", "kinsmen" }, "friends", "colleagues", "vessels", "mortals") },
-	{ "friend", L({ "friend", "kinsman" }, "friend", "colleague", "vessel", "mortal") },
+	{ "friends", L({ "friends", "kinsmen" }, "kinsmen", "colleagues", "vessels", "mortals") },
+	{ "friend", L({ "friend", "kinsman" }, "kinsman", "colleague", "vessel", "mortal") },
 	{ "tomorrow", L("tomorrow, if the grave allows", "tomorrow", "tomorrow, barring expiry", "tomorrow", "tomorrow") },
 	{ "tired", L("bone-tired", "bone-tired", "fatigued", "spent", "weary") },
 	{ "forever", L("beyond the grave", "beyond the grave", "indefinitely", "for eternity", "for all eternity") },
 	{ "hurry up", L("hurry, the grave is patient", "hurry", "make haste", "move, flesh", "hasten") },
-	{ "life", L("life", "life", "vital function", "mortal life", "fleeting life") },
+	{ "life", L("life", "breath", "vital function", "mortal life", "fleeting life") },
 	{ "secret", L("buried truth", "secret", "classified finding", "secret", "secret") },
 	{ "rumor", L("whisper from the grave", "rumor", "rumor", "rumor", "rumor") },
 	{ "idea", L("idea", "idea", "hypothesis", "notion", "idea") },
-	{ "corpse", L("corpse", "corpse", "specimen", "corpse", "husk") },
-	{ "corpses", L("corpses", "corpses", "specimens", "corpses", "husks") },
-	{ "medicine", L("medicine", "medicine", "remedy", "medicine", "medicine") },
-	{ "disease", L("disease", "disease", "affliction", "disease", "disease") },
-	{ "plague", L("plague", "plague", "blight", "plague", "plague") },
+	{ "corpse", L("corpse", "rotting corpse", "specimen", "corpse", "husk") },
+	{ "corpses", L("corpses", "rotting corpses", "specimens", "corpses", "husks") },
+	{ "medicine", L("medicine", "grave tonic", "remedy", "medicine", "medicine") },
+	{ "disease", L("disease", "rot", "affliction", "disease", "disease") },
+	{ "plague", L("plague", "blight", "blight", "plague", "plague") },
 	{ "humans", L("humans", "humans", "humans", "flesh", "mortals") },
 	{ "human", L("human", "human", "human", "flesh", "mortal") },
-	{ "people", L("people", "people", { "people", "subjects" }, "vessels", "mortals") },
-	{ "everyone", L("everyone", "everyone", "everyone", "all vessels", "all mortals") },
+	{ "people", L("people", "breathers", { "people", "subjects" }, "vessels", "mortals") },
+	{ "everyone", L("everyone", "every breather", "everyone", "all vessels", "all mortals") },
 	{ "king", L("king", "king", "king", "king", "king") },
-	{ "herbs", L("grave moss", "grave moss", "grave moss", "grave moss", "grave moss") },
+	{ "herbs", L("moss", "moss", "moss", "moss", "moss") },
 	{ "chest", L("coffin", "coffin", "chest", "chest", "chest") },
 	{ "nobody", L("nobody", "no living soul", "nobody", "nobody", "nobody") },
 	{ "risky", L("risky", "deadly", "risky", "risky", "risky") },
 	{ "weak", L("weak", "bone-frail", "weak", "weak", "weak") },
-	{ "city", L("city", "city", "city", "city", "domain") },
+	{ "city", L("city", "dead city", "city", "city", "domain") },
 	{ "inn", L("inn", "inn", "inn", "inn", "inn") },
 	{ "mender", L("apothecary", "mender", "physician", "mender", "mender") },
 	{ "healers", L("healers", "healers", "physicians", "menders", "healers") },
 	{ "tavern", L("tavern", "tavern", "tavern", "tavern", "tavern") },
-	{ "food", L("food", "food", "sustenance", "sustenance", "offerings") },
-	{ "ale", L("ale", "ale", "tonic", "ale", "wine") },
-	{ "gold", L("gold", "gold", "coin", "coin", "tribute") },
+	{ "food", L("food", "carrion", "sustenance", "sustenance", "offerings") },
+	{ "ale", L("ale", "rotgut", "tonic", "ale", "wine") },
+	{ "gold", L("gold", "bone coin", "coin", "coin", "tribute") },
 	{ "yes", L("yes", "yes", "yesss", "yes", "indeed") },
 	{ "no", L("no", "no", "I think not", "no", "I think not"), whole = true },
 	{ "ha ha", L("heh heh", "heh", "a delighted cackle", "ha", "ha ha") },
@@ -557,15 +557,15 @@ local PHRASES = {
 	{ "dungeon", L("crypt", "crypt", "catacomb", "crypt", "tomb") },
 	{ "guilds", L("guilds", "guilds", "societies", "hosts", "orders") },
 	{ "guild", L("guild", "guild", "society", "host", "order") },
-	{ "leaders", L("leaders", "leaders", "directors", "overseers", "masters") },
-	{ "leader", L("leader", "leader", "director", "overseer", "master") },
-	{ "players", L("players", "players", "patients", "vessels", "mortals") },
-	{ "player", L("player", "player", "patient", "vessel", "mortal") },
+	{ "leaders", L("leaders", "bone chiefs", "directors", "overseers", "masters") },
+	{ "leader", L("leader", "bone chief", "director", "overseer", "master") },
+	{ "players", L("players", "breathers", "patients", "vessels", "mortals") },
+	{ "player", L("player", "breather", "patient", "vessel", "mortal") },
 	{ "pets", L("pets", "pets", "companions", "thralls", "minions") },
 	{ "pet", L("pet", "pet", "companion", "thrall", "minion") },
 	{ "swords", L("swords", "bone blades", "blades", "blades", "blades") },
 	{ "sword", L("sword", "bone blade", "blade", "blade", "blade") },
-	{ "armor", L("armor", "armor", "protective garb", "plating", "plate") },
+	{ "armor", L("armor", "bone plate", "protective garb", "plating", "plate") },
 	{ "huts", L("crypts", "crypts", "dwellings", "hovels", "keeps") },
 	{ "hut", L("crypt", "crypt", "dwelling", "hovel", "keep") },
 	{ "kids", L("kids", "kids", "juveniles", "fledglings", "younglings") },
@@ -676,7 +676,7 @@ ns.RegisterVoiceV2({
 		modals = {},
 		negatives = {
 			["never"] = L("never", "never", "never", "never", "never"),
-			["not"] = L("not", "notk", "not", "not", "not"),
+			["not"] = L("not", "not", "not", "not", "not"),
 			["nothing"] = L("nothing", "naught", "nothing", "nothing", "nothing"),
 		},
 		articles = {
@@ -1053,6 +1053,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^[Dd]o you (.+)%?$", replace = only("heavy", "you %1?") },
 		{ pattern = "^[Aa]re you (.+)%?$", replace = only("heavy", "you %1?") },
 		{ pattern = "^[Ll]et us (.+)", replace = only("heavy", "tk, we %1"), chance = 0.3 },
+		{ pattern = "^(%u[^,]*)$", replace = only("heavy", "*tk* %1"), chance = 0.4 },
 
 		-- Locked jaw: suggestions are floated plainly.
 		{ pattern = "^[Ll]et us (.+)", replace = only("light", "perhaps we %1"), chance = 0.06 },
@@ -1111,18 +1112,11 @@ ns.RegisterVoiceV2({
 
 	-- ===================================================================
 	-- PHONOLOGY -- per-word sound shifts, first matching rule wins per word. Light and heavy
-	-- squeeze vowels; heavy also clicks t/d against bone; apothecary hisses; scourge and lich
+	-- squeeze vowels; heavy squeezes harder; apothecary hisses; scourge and lich
 	-- keep plain words (their voice is word choice, not sound).
 	-- ===================================================================
 	phonology = {
 		rules = {
-			-- Gutterspeak: t/d strike bone. Both ends of a word first, then either end alone.
-			{ match = "^[Tt][Hh](%a+)([TtDd])$", replace = only("heavy", "tk%1%2k"), minWordLen = 4, chance = 0.5 },
-			{ match = "^[Tt][Hh](%a+)$", replace = only("heavy", "tk%1"), minWordLen = 3, chance = 0.6 },
-			{ match = "^([TtDd])(%a+)([TtDd])$", replace = only("heavy", "%1k%2%3k"), minWordLen = 4, chance = 0.35 },
-			{ match = "^([TtDd])(%a+)$", replace = only("heavy", "%1k%2"), minWordLen = 3, chance = 0.4 },
-			{ match = "^(%a+)([TtDd])$", replace = only("heavy", "%1%2k"), minWordLen = 3, chance = 0.35 },
-
 			-- Locked jaw (also flattens some heavy words the clicks missed): a->e, o->u, ou->uu, igh->ey.
 			{ match = "[iI][gG][hH]", replace = L("%0", "ey", "%0", "%0", "%0"), minWordLen = 4, chance = 0.3 },
 			{ match = "[oO][uU]", replace = L("%0", "uu", "%0", "%0", "%0"), minWordLen = 4, chance = 0.3 },
@@ -1139,7 +1133,7 @@ ns.RegisterVoiceV2({
 			-- words the vowel squeeze would turn into a different real word, or that must stay legible
 			"you", "your", "yours", "would", "could", "should", "four", "hour", "hours",
 			"undead", "head", "read", "lead", "heal", "heals", "healed", "healer", "healers", "healing",
-			"fall", "falls", "mount", "mounted", "mounts", "loot", "park", "farm", "tk", "notk", "naught", "band", "bands",
+			"fall", "falls", "mount", "mounted", "mounts", "loot", "park", "farm", "naught", "band", "bands",
 			"nobody", "nowhere", "none", "know", "tank", "tanks", "tanking", "boss", "bosses", "gold", "home",
 		},
 	},
