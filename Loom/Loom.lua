@@ -266,7 +266,7 @@ function E.Compile(list)
   for idx, r in ipairs(list) do
     local words = {}
     for w in r[1]:lower():gmatch("[%a']+") do words[#words + 1] = w end
-    local rule = { words = words, n = #words, to = r[2], chance = r.chance or 1, idx = idx, whole = r.whole, obj = r.obj, verb = r.verb }
+    local rule = { words = words, n = #words, to = r[2], chance = r.chance or 1, idx = idx, whole = r.whole, obj = r.obj, verb = r.verb, keep = r.keep, keepInf = r.keepInf }
     local bucket = c.by[words[1]]
     if not bucket then bucket = {}; c.by[words[1]] = bucket end
     bucket[#bucket + 1] = rule
@@ -420,6 +420,17 @@ function E.Apply(text, compiled, saved, budget)
         -- `whole` rules stand in for a complete remark ("sure" -> "Obviously"), so they only
         -- fire when the phrase is a whole clause: nothing but punctuation on either side.
         if ok and r.verb and nounContext(toks, i) then ok = false end
+        -- Some verbs only mean the same thing in their own company: "wait until", "help me kill".
+        -- `keep` lists the words after which the plain verb stays; `keepInf` keeps it when an object
+        -- pronoun and then a bare verb follow ("help me kill", not "stand with me slay").
+        if ok and r.keep then
+          local nx = toks[j + 2]
+          if nx and nx.w and r.keep[nx.t:lower()] then ok = false end
+        end
+        if ok and r.keepInf then
+          local o, v = toks[j + 2], toks[j + 4]
+          if o and o.w and OBJECT_PRONOUNS[o.t:lower()] and v and v.w and E.BareVerbs[v.t:lower()] then ok = false end
+        end
         if ok and r.whole then
           local before, after = toks[i - 1], toks[j + 1]
           if before and (before.w or not before.t:find("[,%.!%?;:%-]")) then ok = false end

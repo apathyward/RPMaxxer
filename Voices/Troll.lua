@@ -141,21 +141,9 @@ ns.RegisterVoiceV2({
 			{ root = "climb", to = "climb", regular = true },
 			{ root = "jump", to = "jump", regular = true },
 			{ root = "move", to = "move", regular = true },
-			{ root = "follow", to = { light = "follow", heavy = "trail" }, regular = true, forms = {
-				s = { light = "follows", heavy = "trails" },
-				ing = { light = "following", heavy = "trailin'" },
-				ed = { light = "followed", heavy = "trailed" },
-			} },
-			{ root = "wait", to = { light = "wait", heavy = "linger" }, regular = true, forms = {
-				s = { light = "waits", heavy = "lingers" },
-				ing = { light = "waiting", heavy = "lingerin'" },
-				ed = { light = "waited", heavy = "lingered" },
-			} },
-			{ root = "stay", to = { light = "stay", heavy = "bide" }, regular = true, forms = {
-				s = { light = "stays", heavy = "bides" },
-				ing = { light = "staying", heavy = "bidin'" },
-				ed = { light = "stayed", heavy = "bided" },
-			} },
+			{ root = "follow", to = "follow", regular = true },
+			{ root = "wait", to = "wait", regular = true },
+			{ root = "stay", to = "stay", regular = true },
 			{ root = "walk", to = { light = "walk", heavy = "stride" }, regular = true, forms = {
 				s = { light = "walks", heavy = "strides" },
 				ing = { light = "walkin'", heavy = "stridin'" },
@@ -166,11 +154,7 @@ ns.RegisterVoiceV2({
 				ing = { light = "traveling", heavy = "trekkin'" },
 				ed = { light = "traveled", heavy = "trekked" },
 			} },
-			{ root = "hurry", to = { light = "hurry", heavy = "hasten" }, regular = true, forms = {
-				s = { light = "hurries", heavy = "hastens" },
-				ing = { light = "hurrying", heavy = "hastenin'" },
-				ed = { light = "hurried", heavy = "hastened" },
-			} },
+			{ root = "hurry", to = "hurry", regular = true },
 			{ root = "stop", to = "stop", regular = true },
 			{ root = "leave", to = "leave", regular = true },
 			{ root = "arrive", to = "arrive", regular = true },
@@ -201,11 +185,7 @@ ns.RegisterVoiceV2({
 			{ root = "parry", to = "parry", regular = true },
 			{ root = "charge", to = "charge", regular = true },
 			{ root = "retreat", to = "retreat", regular = true },
-			{ root = "defend", to = { light = "defend", heavy = "stand guard for" }, obj = true, regular = true, forms = {
-				s = { light = "defends", heavy = "stands guard for" },
-				ing = { light = "defending", heavy = "standin' guard for" },
-				ed = { light = "defended", heavy = "stood guard for" },
-			} },
+			{ root = "defend", to = "defend", regular = true },
 			{ root = "destroy", to = { light = "destroy", heavy = "wreck" }, regular = true, forms = {
 				s = { light = "destroys", heavy = "wrecks" },
 				ing = { light = "destroying", heavy = "wreckin'" },
@@ -254,33 +234,13 @@ ns.RegisterVoiceV2({
 				ing = { light = "healing", heavy = "working juju on" },
 				ed = { light = "healed", heavy = "worked juju on" },
 			} },
-			{ root = "cure", to = { light = "cure", heavy = "clear da sickness out of" }, obj = true, regular = true, forms = {
-				s = { light = "cures", heavy = "clears da sickness out of" },
-				ing = { light = "curing", heavy = "clearing da sickness out of" },
-				ed = { light = "cured", heavy = "cleared da sickness out of" },
-			} },
-			{ root = "bandage", to = { light = "bandage", heavy = "layer juju leaves on" }, obj = true, regular = true, forms = {
-				s = { light = "bandages", heavy = "layers juju leaves on" },
-				ing = { light = "bandaging", heavy = "layering juju leaves on" },
-				ed = { light = "bandaged", heavy = "layered juju leaves on" },
-			} },
-			{ root = "protect", to = { light = "protect", heavy = "throw up juju wards for" }, obj = true, regular = true, forms = {
-				s = { light = "protects", heavy = "throws up juju wards for" },
-				ing = { light = "protecting", heavy = "throwing up juju wards for" },
-				ed = { light = "protected", heavy = "threw up juju wards for" },
-			} },
+			{ root = "cure", to = "cure", regular = true },
+			{ root = "bandage", to = "bandage", regular = true },
+			{ root = "protect", to = "protect", regular = true },
 			{ root = "rescue", to = "rescue", regular = true },
 			{ root = "save", to = "save", regular = true },
-			{ root = "comfort", to = { light = "comfort", heavy = "offer a soothing chant to" }, obj = true, regular = true, forms = {
-				s = { light = "comforts", heavy = "offers a soothing chant to" },
-				ing = { light = "comforting", heavy = "offering a soothing chant to" },
-				ed = { light = "comforted", heavy = "offered a soothing chant to" },
-			} },
-			{ root = "calm", to = { light = "calm", heavy = "sing a hush upon" }, obj = true, regular = true, forms = {
-				s = { light = "calms", heavy = "sings a hush upon" },
-				ing = { light = "calming", heavy = "singing a hush upon" },
-				ed = { light = "calmed", heavy = "sang a hush upon" },
-			} },
+			{ root = "comfort", to = "comfort", regular = true },
+			{ root = "calm", to = "calm", regular = true },
 			{ root = "rest", to = "rest", regular = true },
 
 			-- social
@@ -333,11 +293,7 @@ ns.RegisterVoiceV2({
 			{ root = "forget", to = "forget", sourceForms = { s = "forgets", ing = "forgetting", ed = "forgot" }, forms = { ed = "forgot" } },
 
 			-- trade / crafting
-			{ root = "buy", to = { light = "buy", heavy = "barter for" }, obj = true, sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = {
-				s = { light = "buys", heavy = "barters for" },
-				ing = { light = "buying", heavy = "barterin' for" },
-				ed = { light = "bought", heavy = "bartered for" },
-			} },
+			{ root = "buy", to = "buy", obj = true, sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { ed = "bought" } },
 			{ root = "sell", to = { light = "sell", heavy = "peddle" }, sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = {
 				s = { light = "sells", heavy = "peddles" },
 				ing = { light = "selling", heavy = "peddlin'" },
@@ -373,7 +329,7 @@ ns.RegisterVoiceV2({
 			-- miscellaneous useful ("like"/"run"/"drop"/"check"/"need"/"invite" are guard words)
 			{ root = "think", to = { light = "think", heavy = "tink" }, regular = true },
 			{ root = "know", to = "know", sourceForms = { s = "knows", ing = "knowing", ed = "knew" }, forms = { ed = "knew" } },
-			{ root = "believe", to = "trust", regular = true },
+			{ root = "believe", to = "believe", regular = true },
 			{ root = "understand", to = "understand", sourceForms = { s = "understands", ing = "understanding", ed = "understood" }, forms = { ed = "understood" } },
 			{ root = "learn", to = "learn", regular = true },
 			{ root = "teach", to = "teach", sourceForms = { s = "teaches", ing = "teaching", ed = "taught" }, forms = { ed = "taught" } },
@@ -389,15 +345,11 @@ ns.RegisterVoiceV2({
 				ing = { light = "drinking", heavy = "guzzlin'" },
 				ed = { light = "drank", heavy = "guzzled" },
 			} },
-			{ root = "eat", to = { light = "eat", heavy = "feast on" }, obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = {
-				s = { light = "eats", heavy = "feasts on" },
-				ing = { light = "eating", heavy = "feastin' on" },
-				ed = { light = "ate", heavy = "feasted on" },
-			} },
+			{ root = "eat", to = "eat", obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { ed = "ate" } },
 			{ root = "pray", to = "chant", regular = true },
-			{ root = "sing", to = "chant", sourceForms = { s = "sings", ing = "singing", ed = "sang" }, forms = { ed = "chanted" } },
+			{ root = "sing", to = "sing", sourceForms = { s = "sings", ing = "singing", ed = "sang" }, forms = { ed = "sang" } },
 			{ root = "dance", to = "dance", regular = true },
-			{ root = "sleep", to = "rest", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { ed = "rested" } },
+			{ root = "sleep", to = "sleep", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { ed = "slept" } },
 			{ root = "wake", to = "wake", sourceForms = { s = "wakes", ing = "waking", ed = "woke" }, forms = { ed = "woke" } },
 			{ root = "see", to = "see", sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, forms = { ed = "saw" } },
 			{ root = "look", to = "look", regular = true },
@@ -443,7 +395,7 @@ ns.RegisterVoiceV2({
 			{ root = "curse", to = { light = "curse", heavy = "hex" }, regular = true },
 			{ root = "scout", to = "scout", regular = true },
 			{ root = "march", to = "march", regular = true },
-			{ root = "celebrate", to = "feast", regular = true },
+			{ root = "celebrate", to = "celebrate", regular = true },
 			{ root = "visit", to = "visit", regular = true },
 			{ root = "negotiate", to = "negotiate", regular = true },
 			{ root = "camp", to = "camp", regular = true },
@@ -934,37 +886,72 @@ ns.RegisterVoiceV2({
 				mode = "replace",
 				-- "hi"/"hello"/"hiya"/"howdy" normalize to "greetings" upstream, "hey" to "ho",
 				-- "yo" to "hail" (see Lexicon/Texting.lua and Lexicon/Slang.lua) -- all listed.
-				triggers = { "hi", "hello", "hiya", "hey", "yo", "howdy", "greetings", "hail", "ho", "well met" },
-				phrases = { "Hey mon", "Ey mon", "Wha' gwan, mon", "Greetin's, mon", "Irie, mon", "Dere ya are, mon", "Good ta see ya, mon" },
+				triggers = { "hi", "hello", "hiya", "hey", "yo", "howdy", "greetings", "hail", "ho", "well met", "hello there", "hi there", "hey there", "hello everyone", "hi all", "hey guys", "hello all" },
+				phrases = { "Hey mon", "Ey mon", "Wha' gwan, mon", "Irie, mon", "Dere ya are, mon", "Good ta see ya, mon", "Hey dere, mon", "Hello, mon, how ya be", "Ey, ya made it, mon", "Wha' happenin', mon", "Yo mon, good ta see ya", "Hey, friend, come sit, mon", "Hey, mon, ya lookin' well" },
+			},
+			morningGreeting = {
+				mode = "replace",
+				triggers = { "good morning", "good day", "morning", "gm", "good morning everyone" },
+				phrases = { "Mornin', mon", "Good mornin', mon, da sun be up", "Mornin', ya sleep well, mon?", "Irie mornin', mon", "Good mornin', time ta get movin'", "Mornin' ta ya, mon", "Up early, mon, good mornin'", "Good mornin', da day be young" },
+			},
+			eveningGreeting = {
+				mode = "replace",
+				triggers = { "good evening", "good afternoon", "evening", "afternoon" },
+				phrases = { "Evenin', mon", "Good evenin', mon", "Good afternoon, mon", "Irie evenin' ta ya, mon", "Afternoon, mon, how ya be?", "Good evenin', come sit by da fire", "Evenin', mon, ya had a good day?" },
+			},
+			nightGreeting = {
+				mode = "replace",
+				triggers = { "good night", "night", "gn", "goodnight", "night all", "sleep well", "nighty night", "nite", "night night" },
+				phrases = { "Good night, mon", "Night, mon, sleep well", "Sleep easy, mon", "Good night, da loa watch ya", "Rest up, mon, see ya tomorrow", "Night, mon, don' let da bugs bite", "Sleep well, mon, we go again tomorrow", "Good night, stay irie" },
 			},
 			parting = {
 				mode = "replace",
 				-- "bye"/"cya" normalize to "farewell", "ttyl" to "until we speak again".
-				triggers = { "bye", "goodbye", "see you", "see ya", "cya", "later", "farewell", "night", "gn", "good night", "ttyl", "until we speak again" },
-				phrases = { "Later, mon", "Stay irie", "Walk wit' da loa", "Catch ya later", "Da jungle calls" },
+				triggers = { "bye", "goodbye", "see you", "see ya", "cya", "later", "farewell", "ttyl", "until we speak again", "see you later", "bye bye", "see you soon", "see you tomorrow", "take care", "see you later, bye", "catch you later", "talk later", "see you around" },
+				phrases = { "Later, mon", "Stay irie", "Walk wit' da loa", "Catch ya later", "Take care, mon", "See ya round, mon", "Bye, mon, stay safe", "Mind yaself out dere, mon", "Till next time, mon", "Go easy, mon", "See ya soon, mon", "Stay safe, mon", "Da loa go wit' ya" },
 			},
 			agreement = {
 				mode = "replace",
 				-- "yeah"/"yep"/"yup" normalize to "yes"/"aye", "ok"/"okay"/"alright" to "very well".
-				triggers = { "yes", "yeah", "yep", "yup", "sure", "ok", "okay", "alright", "all right", "aye", "indeed", "agreed", "very well" },
-				phrases = { "Ya mon", "Yeah mon", "Dat be so, mon", "Same here, mon", "Dat be true, mon" },
+				triggers = { "yes", "yeah", "yep", "yup", "sure", "ok", "okay", "alright", "all right", "aye", "indeed", "agreed", "very well", "i agree", "me too", "same", "same here", "exactly", "true", "right", "sounds good", "fair enough" },
+				phrases = { "Ya mon", "Yeah mon", "Dat be so, mon", "Same here, mon", "Dat be true, mon", "Me agree, mon", "Me too, mon", "Dat's right, mon", "Irie, mon, sounds good", "Fair enough, mon", "Exactly, mon", "Ya, me tink so too", "No problem, mon" },
 			},
 			disagreement = {
 				mode = "replace",
-				triggers = { "no", "nope", "nah", "never", "no way" },
-				phrases = { "Nah mon", "No mon", "Not dis time", "No way mon", "Nah, never mon" },
+				triggers = { "no", "nope", "nah", "never", "no way", "i disagree", "disagree", "not really", "i don't think so", "i do not think so", "don't think so", "wrong", "not so" },
+				phrases = { "Nah mon", "No mon", "Not dis time", "No way mon", "Nah, never mon", "Me don' tink so, mon", "Dat ain't right, mon", "Me see it different, mon", "Me disagree, mon", "Dat be wrong, mon", "No, mon, not so", "Me don' agree, mon" },
 			},
 			thanks = {
 				mode = "replace",
 				-- "thx"/"ty"/"tysm" normalize to "thanks" upstream; "tyvm" to "thank you very much".
-				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm", "tyvm", "thank you very much" },
-				phrases = { "No bother, tank ya too.", "Any time, mon, tanks be mutual.", "Tank ya back, mon." },
+				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm", "tyvm", "thank you very much", "thanks a lot", "thank you so much", "thanks so much", "thanks for the help", "thanks for your help", "thank you for the help", "thank you for your help", "thanks everyone", "thanks all", "thanks a bunch", "much appreciated", "thank you all", "many thanks", "thanks a lot for the help" },
+				phrases = { "Tank ya, mon", "Tanks, mon", "Tank ya plenty, mon", "Me owe ya one, mon, tanks", "Dat was a big help, tanks", "Tanks, mon, me won't forget it", "Tank ya, ya a good friend", "Tanks a lot, mon", "Irie, tank ya, mon", "Tanks for da help, mon", "Tank ya, mon, me appreciate it", "Tank ya kindly, mon" },
 			},
 			apology = {
 				mode = "replace",
 				-- "sry" normalizes to "my apologies"; "sorry"/"my bad" also normalize upstream.
-				triggers = { "sorry", "my apologies", "apologies", "my bad", "my fault", "sry" },
-				phrases = { "Sorry mon.", "Me bad, mon." },
+				triggers = { "sorry", "my apologies", "apologies", "my bad", "my fault", "sry", "i'm sorry", "i am sorry", "so sorry", "sorry about that", "oops", "whoops", "sorry, my bad", "excuse me", "pardon, mon" },
+				phrases = { "Sorry, mon", "Me bad, mon", "Me sorry, mon", "Dat was me fault, mon", "Me messed up, mon, sorry", "Sorry 'bout dat, mon", "Me made a mistake, mon", "Me wrong, mon, sorry", "Won't happen again, mon", "Me sorry, mon, me didn' mean it", "My bad, mon, me slip" },
+			},
+			welcome = {
+				mode = "replace",
+				triggers = { "welcome", "welcome everyone", "welcome all", "welcome aboard" },
+				phrases = { "Welcome, mon", "Welcome, come sit by da fire", "Glad ya here, mon", "Welcome ta da jungle, mon", "Irie, welcome, mon", "Good ta have ya, mon", "Welcome, make yaself at home", "Welcome, mon, ya among friends" },
+			},
+			welcomeBack = {
+				mode = "replace",
+				triggers = { "welcome back", "wb" },
+				phrases = { "Welcome back, mon", "Ya back, mon, good ta see ya", "Dere ya are, welcome back", "We missed ya, mon", "Glad ya back, mon", "Welcome back, mon, tell me everyting", "Ya back, irie" },
+			},
+			yourWelcome = {
+				mode = "replace",
+				triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries", "yw", "np", "anytime", "any time", "my pleasure", "don't mention it", "happy to help" },
+				phrases = { "No problem, mon", "Any time, mon", "Anytime, friend", "Me glad ta help, mon", "No bother, mon", "Don' mention it, mon", "Me got ya, mon", "Is nothin', mon", "Dat's what friends do, mon", "No trouble at all, mon" },
+			},
+			goodluck = {
+				mode = "replace",
+				triggers = { "good luck", "good fortune", "gl", "gl hf", "good luck everyone", "good luck all", "best of luck", "good luck out there", "good luck to you", "good fortune and good fighting", "good fortune, and may your blades stay keen", "good fortune, and may your blades remain keen" },
+				phrases = { "Good luck, mon, may da juju be strong", "Good luck, mon, ya gonna do fine, da juju be wit' ya", "Da loa and good juju be wit' ya, mon", "Best of luck, mon, good juju ta ya", "Good luck out dere, mon, strong juju", "May da loa smile on ya, mon, good juju", "Go get 'em, mon, good luck and good juju", "Good luck, mon, watch ya back, good juju", "Luck and juju be wit' ya, mon", "Good luck, mon, come back safe, juju be wit' ya" },
 			},
 			warning = {
 				mode = "replace",
@@ -1032,8 +1019,8 @@ ns.RegisterVoiceV2({
 			congrats = {
 				mode = "replace",
 				-- "grats"/"gratz"/"gz" normalize to "well earned"; "congrats" to "congratulations".
-				triggers = { "congrats", "congratulations", "nice job", "well done", "grats", "gratz", "gz", "well earned" },
-				phrases = { "Nice one, mon!", "Dat be well earned, mon!", "Good on ya, mon!" },
+				triggers = { "congrats", "congratulations", "nice job", "well done", "grats", "gratz", "gz", "well earned", "well deserved", "congrats on the win", "congratulations on the win", "gz on the win", "nice one" },
+				phrases = { "Nice one, mon!", "Dat be well earned, mon!", "Good on ya, mon!", "Congratulations, mon!", "Ya earned it, mon!", "Well done, mon, ya did it!", "Dat be a fine win, mon!", "Proud of ya, mon!", "Congrats, mon, ya deserve it!", "Ya did good, mon, congrats!", "Big congrats, mon!", "Ya made it happen, mon!" },
 			},
 			cheers = {
 				mode = "replace",

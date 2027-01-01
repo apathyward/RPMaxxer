@@ -57,7 +57,6 @@ ns.RegisterVoiceV2({
 		verbs = {
 			-- movement
 			{ root = "go", to = "go", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "goes", ing = "going", ed = "went" } }, -- plain: "go ahead"/"going to"/"where did he go" must survive; flavored senses are phrased below
-			{ root = "walk", to = "walk quiet", forms = { s = "walks quiet", ing = "walking quiet", ed = "walked quiet" } },
 			{ root = "run", to = "run" }, -- plain movement sense only; the ambiguous sense is handled by guards
 			{ root = "climb", to = "climb" },
 			{ root = "jump", to = "vault", forms = { s = "vaults", ing = "vaulting", ed = "vaulted" } },
@@ -70,16 +69,11 @@ ns.RegisterVoiceV2({
 			{ root = "hurry", to = "hustle", forms = { s = "hustles", ing = "hustling", ed = "hustled" } },
 			{ root = "arrive", to = "arrive" },
 			{ root = "return", to = "circle back", forms = { s = "circles back", ing = "circling back", ed = "circled back" } },
-			{ root = "enter", to = "slip in", forms = { s = "slips in", ing = "slipping in", ed = "slipped in" } },
-			{ root = "hide", to = "vanish", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "vanishes", ing = "vanishing", ed = "vanished" } },
 			{ root = "sneak", to = "sneak" },
 			{ root = "mount", to = "saddle up", forms = { s = "saddles up", ing = "saddling up", ed = "saddled up" } },
 			{ root = "dismount", to = "dismount" },
 			{ root = "swim", to = "swim" },
-			{ root = "fly", to = "take wing", sourceForms = { s = "flies", ing = "flying", ed = "flew" }, forms = { s = "takes wing", ing = "taking wing", ed = "took wing" } },
-			{ root = "fall", to = "stumble", sourceForms = { s = "falls", ing = "falling", ed = "fell" }, forms = { s = "stumbles", ing = "stumbling", ed = "stumbled" } },
 			{ root = "turn", to = "turn" },
-			{ root = "lead", to = "lead the way for", obj = true, sourceForms = { s = "leads", ing = "leading", ed = "led" }, forms = { s = "leads the way for", ing = "leading the way for", ed = "led the way for" } },
 
 			-- combat
 			{ root = "fight", to = "scrap", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "scraps", ing = "scrapping", ed = "scrapped" } },
@@ -92,7 +86,6 @@ ns.RegisterVoiceV2({
 			{ root = "charge", to = "rush", forms = { s = "rushes", ing = "rushing", ed = "rushed" } },
 			{ root = "retreat", to = "fall back", forms = { s = "falls back", ing = "falling back", ed = "fell back" } },
 			{ root = "defend", to = "stand up for", obj = true, forms = { s = "stands up for", ing = "standing up for", ed = "stood up for" } },
-			{ root = "guard", to = "keep an eye on", obj = true, forms = { s = "keeps an eye on", ing = "keeping an eye on", ed = "kept an eye on" } },
 			{ root = "shoot", to = "put a bolt in", sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "puts a bolt in", ing = "putting a bolt in", ed = "put a bolt in" } },
 			{ root = "throw", to = "fling", sourceForms = { s = "throws", ing = "throwing", ed = "threw" }, forms = { s = "flings", ing = "flinging", ed = "flung" } },
 			{ root = "hit", to = "lay into", obj = true, sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, forms = { s = "lays into", ing = "laying into", ed = "laid into" } },
@@ -106,29 +99,20 @@ ns.RegisterVoiceV2({
 			{ root = "silence", to = "shut {obj} up", obj = true, forms = { s = "shuts {obj} up", ing = "shutting {obj} up", ed = "shut {obj} up" } }, -- shared Lexicon normalizes interrupt -> silence upstream
 			{ root = "provoke", to = "needle", forms = { s = "needles", ing = "needling", ed = "needled" } }, -- shared Lexicon normalizes taunt -> provoke upstream
 			{ root = "weaken", to = "weaken" },
-			{ root = "revive", to = "wake", sourceForms = { s = "revives", ing = "reviving", ed = "revived" }, forms = { s = "wakes", ing = "waking", ed = "woke" } }, -- shared Lexicon normalizes rez/resurrect -> revive upstream
-			{ root = "explode", to = "blow", sourceForms = { s = "explodes", ing = "exploding", ed = "exploded" }, forms = { s = "blows", ing = "blowing", ed = "blew" } },
 			{ root = "ambush", to = "ambush" },
 			{ root = "surrender", to = "tap out", forms = { s = "taps out", ing = "tapping out", ed = "tapped out" } },
-			{ root = "win", to = "come out ahead of {obj}", obj = true, sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "comes out ahead of {obj}", ing = "coming out ahead of {obj}", ed = "came out ahead of {obj}" } },
 			{ root = "lose", to = "lose", sourceForms = { s = "loses", ing = "losing", ed = "lost" }, forms = { s = "loses", ing = "losing", ed = "lost" } }, -- kept plain: "lose someone" (losing a person) and "lose" (losing a fight) are different senses a single phrase can't safely cover
 			{ root = "judge", to = "size {obj} up", obj = true, forms = { s = "sizes {obj} up", ing = "sizing {obj} up", ed = "sized {obj} up" } },
-			{ root = "punish", to = "settle the score with", obj = true, forms = { s = "settles the score with", ing = "settling the score with", ed = "settled the score with" } },
 
 			-- healing / support
 			{ root = "heal", to = "patch {obj} up", obj = true, forms = { s = "patches {obj} up", ing = "patching {obj} up", ed = "patched {obj} up" } },
 			{ root = "cure", to = "doctor {obj} up", obj = true, forms = { s = "doctors {obj} up", ing = "doctoring {obj} up", ed = "doctored {obj} up" } },
 			{ root = "bandage", to = "wrap {obj} up", obj = true, forms = { s = "wraps {obj} up", ing = "wrapping {obj} up", ed = "wrapped {obj} up" } },
 			{ root = "protect", to = "watch over", forms = { s = "watches over", ing = "watching over", ed = "watched over" } },
-			{ root = "rescue", to = "look out for", obj = true, forms = { s = "looks out for", ing = "looking out for", ed = "looked out for" } },
 			{ root = "save", to = "save" },
 			{ root = "comfort", to = "ease", forms = { s = "eases", ing = "easing", ed = "eased" } },
 			{ root = "calm", to = "settle {obj} down", obj = true, forms = { s = "settles {obj} down", ing = "settling {obj} down", ed = "settled {obj} down" } },
-			{ root = "rest", to = "catch my breath", forms = { s = "catches my breath", ing = "catching my breath", ed = "caught my breath" } },
-			{ root = "bless", to = "wish luck on", obj = true, forms = { s = "wishes luck on", ing = "wishing luck on", ed = "wished luck on" } },
 			{ root = "pray", to = "pray", sourceForms = { s = "prays", ing = "praying", ed = "prayed" } }, -- kept plain: archaic "I pray you" (= "please") doesn't fit a phrasal idiom safely
-			{ root = "cleanse", to = "scrub the rot off {obj}", obj = true, forms = { s = "scrubs the rot off {obj}", ing = "scrubbing the rot off {obj}", ed = "scrubbed the rot off {obj}" } },
-			{ root = "purify", to = "polish {obj} up", obj = true, forms = { s = "polishes {obj} up", ing = "polishing {obj} up", ed = "polished {obj} up" } },
 			{ root = "atone", to = "make it right", forms = { s = "makes it right", ing = "making it right", ed = "made it right" } },
 			{ root = "forgive", to = "pardon", sourceForms = { s = "forgives", ing = "forgiving", ed = "forgave" }, forms = { s = "pardons", ing = "pardoning", ed = "pardoned" } },
 
@@ -140,25 +124,19 @@ ns.RegisterVoiceV2({
 			{ root = "ask", to = "ask" },
 			{ root = "shout", to = "holler", forms = { s = "hollers", ing = "hollering", ed = "hollered" } },
 			{ root = "whisper", to = "murmur", forms = { s = "murmurs", ing = "murmuring", ed = "murmured" } },
-			{ root = "laugh", to = "smirk", forms = { s = "smirks", ing = "smirking", ed = "smirked" } },
-			{ root = "cry", to = "well up", forms = { s = "wells up", ing = "welling up", ed = "welled up" } },
 			{ root = "smile", to = "grin", forms = { s = "grins", ing = "grinning", ed = "grinned" } },
 			{ root = "greet", to = "greet" },
 			{ root = "thank", to = "thank" },
-			{ root = "apologize", to = "own up", forms = { s = "owns up", ing = "owning up", ed = "owned up" } },
 			{ root = "warn", to = "give a heads up to", obj = true, forms = { s = "gives a heads up to", ing = "giving a heads up to", ed = "gave a heads up to" } },
 			{ root = "agree", to = "agree" },
-			{ root = "disagree", to = "see it differently", forms = { s = "sees it differently", ing = "seeing it differently", ed = "saw it differently" } },
 			{ root = "argue", to = "argue" },
 			{ root = "joke", to = "jest", forms = { s = "jests", ing = "jesting", ed = "jested" } },
 			{ root = "trust", to = "trust" },
-			{ root = "promise", to = "give my word to", obj = true, forms = { s = "gives my word to", ing = "giving my word to", ed = "gave my word to" } },
 			{ root = "lie", to = "fib", sourceForms = { s = "lies", ing = "lying", ed = "lied" }, forms = { s = "fibs", ing = "fibbing", ed = "fibbed" } },
 			{ root = "boast", to = "brag", forms = { s = "brags", ing = "bragging", ed = "bragged" } },
 			{ root = "complain", to = "grumble", forms = { s = "grumbles", ing = "grumbling", ed = "grumbled" } },
 			{ root = "invite", to = "bring {obj} along", obj = true, forms = { s = "brings {obj} along", ing = "bringing {obj} along", ed = "brought {obj} along" } },
 			{ root = "welcome", to = "welcome" },
-			{ root = "hug", to = "embrace", forms = { s = "embraces", ing = "embracing", ed = "embraced" } },
 			{ root = "kiss", to = "kiss" },
 			{ root = "wave", to = "wave" },
 			{ root = "remember", to = "remember" },
@@ -166,7 +144,6 @@ ns.RegisterVoiceV2({
 
 			-- trade / crafting
 			{ root = "buy", to = "buy", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "buys", ing = "buying", ed = "bought" } },
-			{ root = "sell", to = "fence", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "fences", ing = "fencing", ed = "fenced" } },
 			{ root = "trade", to = "trade" },
 			{ root = "barter", to = "haggle", forms = { s = "haggles", ing = "haggling", ed = "haggled" } },
 			{ root = "mine", to = "mine" },
@@ -195,9 +172,7 @@ ns.RegisterVoiceV2({
 			{ root = "roll", to = "roll" },
 			{ root = "queue", to = "line {obj} up", obj = true, forms = { s = "lines {obj} up", ing = "lining {obj} up", ed = "lined {obj} up" } },
 			{ root = "watch", to = "keep watch over", forms = { s = "keeps watch over", ing = "keeping watch over", ed = "kept watch over" } },
-			{ root = "interrupt", to = "shut {obj} down", obj = true, forms = { s = "shuts {obj} down", ing = "shutting {obj} down", ed = "shut {obj} down" } },
 			{ root = "count", to = "count" },
-			{ root = "signal", to = "flash the sign to {obj}", obj = true, forms = { s = "flashes the sign to {obj}", ing = "flashing the sign to {obj}", ed = "flashed the sign to {obj}" } },
 			{ root = "check", to = "check" },
 
 			-- miscellaneous useful / cognition
@@ -218,17 +193,14 @@ ns.RegisterVoiceV2({
 			{ root = "work", to = "work" },
 			{ root = "drink", to = "drink", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, forms = { s = "drinks", ing = "drinking", ed = "drank" } },
 			{ root = "eat", to = "eat", sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "eats", ing = "eating", ed = "ate" } },
-			{ root = "sing", to = "hum", sourceForms = { s = "sings", ing = "singing", ed = "sang" }, forms = { s = "hums", ing = "humming", ed = "hummed" } },
 			{ root = "dance", to = "dance" },
 			{ root = "sleep", to = "sleep", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "sleeps", ing = "sleeping", ed = "slept" } },
-			{ root = "wake", to = "rouse", sourceForms = { s = "wakes", ing = "waking", ed = "woke" }, forms = { s = "rouses", ing = "rousing", ed = "roused" } },
 			{ root = "see", to = "see", sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, forms = { s = "sees", ing = "seeing", ed = "saw" } }, -- plain: "see if"/"let's see"/"see you" aren't noticing; sighting phrases below
 			{ root = "find", to = "find", sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "finds", ing = "finding", ed = "found" } },
 			{ root = "start", to = "start", forms = { s = "starts", ing = "starting", ed = "started" } }, -- plain: "start to"/"start running" are not kicking something off; "start the" is phrased below
 			{ root = "finish", to = "wrap {obj} up", obj = true, forms = { s = "wraps {obj} up", ing = "wrapping {obj} up", ed = "wrapped {obj} up" } },
 			{ root = "worry", to = "fret", forms = { s = "frets", ing = "fretting", ed = "fretted" } },
 			{ root = "decide", to = "decide" },
-			{ root = "plan", to = "scheme", forms = { s = "schemes", ing = "scheming", ed = "schemed" } },
 			{ root = "change", to = "change" },
 			{ root = "break", to = "crack", forms = { s = "cracks", ing = "cracking", ed = "cracked" } },
 			{ root = "fix", to = "patch", forms = { s = "patches", ing = "patching", ed = "patched" } },
@@ -245,7 +217,6 @@ ns.RegisterVoiceV2({
 			{ root = "listen", to = "lend an ear", forms = { s = "lends an ear", ing = "lending an ear", ed = "lent an ear" } },
 			{ root = "read", to = "read" },
 			{ root = "write", to = "write", sourceForms = { s = "writes", ing = "writing", ed = "wrote" }, forms = { s = "writes", ing = "writing", ed = "wrote" } },
-			{ root = "measure", to = "weigh", forms = { s = "weighs", ing = "weighing", ed = "weighed" } },
 			{ root = "guess", to = "take a stab at", obj = true, forms = { s = "takes a stab at", ing = "taking a stab at", ed = "took a stab at" } },
 			{ root = "explain", to = "unpack", forms = { s = "unpacks", ing = "unpacking", ed = "unpacked" } },
 			{ root = "suggest", to = "float", forms = { s = "floats", ing = "floating", ed = "floated" } },
@@ -446,8 +417,7 @@ ns.RegisterVoiceV2({
 			{ "nice try", "nice try, really" },
 			{ "my pleasure", "happy to" },
 			{ "no worries", "don't sweat it" },
-			{ "take your time", "take what time you need" },
-			{ "hang in there", "hold fast" },
+			{ "hang in there", "hang tough" },
 			{ "keep it up", "keep at it" },
 			{ "never mind", "forget it" },
 			{ "long time no see", "been a while" },
@@ -534,9 +504,6 @@ ns.RegisterVoiceV2({
 			{ "the help", "the hand" }, { "your help", "your hand" }, { "my help", "my hand" },
 			{ "my home", "my hideout" }, { "your home", "your hideout" }, { "our home", "our hideout" },
 			{ "in town", "about the streets" }, { "the town", "the burg" },
-			{ "thanks for", "much obliged for" }, { "thank you for", "much obliged for" },
-			{ "see you later", "catch you later" }, { "see you soon", "catch you soon" },
-			{ "well fought", "well played" }, { "a fine fight", "a fine bit of work" },
 			{ "give up", "fold" }, { "gave up", "folded" }, { "giving up", "folding" }, { "gives up", "folds" },
 
 			-- more nouns (Lexicon pre-renames: group -> band, pet -> companion, healer -> mender, guild -> warband, child -> youngling)
@@ -565,18 +532,12 @@ ns.RegisterVoiceV2({
 			{ "go ahead", "go on ahead" },
 			{ "go to", "head to" }, { "goes to", "heads to" }, { "went to", "headed to" }, { "going to the", "heading to the" }, { "going to a", "heading to a" },
 			{ "go home", "head home" }, { "went home", "headed home" }, { "going home", "heading home" },
-			{ "wait for", "hang back for" }, { "waits for", "hangs back for" }, { "waited for", "hung back for" }, { "waiting for", "hanging back for" },
-			{ "wait here", "hang back here" }, { "waiting here", "hanging back here" }, { "wait until", "hang back until" }, { "wait outside", "hang back outside" },
-			{ "have to leave", "have to slip away" }, { "has to leave", "has to slip away" }, { "need to leave", "need to slip away" },
-			{ "must leave", "must slip away" }, { "want to leave", "want to slip away" }, { "time to leave", "time to slip away" },
-			{ "leave now", "slip away now" }, { "leaving now", "slipping away now" }, { "left already", "slipped away already" },
 			{ "leave me alone", "leave me be" }, { "leave him alone", "leave him be" }, { "leave her alone", "leave her be" }, { "leave them alone", "leave them be" },
 			{ "come here", "slip over here" }, { "come in", "slip in" }, { "come out", "slip out" }, { "come back", "circle back" }, { "came back", "circled back" },
 			{ "come with", "tag along with" }, { "come along", "tag along" },
 			{ "get out", "slip out" }, { "get away", "slip away" }, { "get in", "slip in" }, { "get back", "slip back" },
 			{ "got away", "slipped away" }, { "got out", "slipped out" }, { "got in", "slipped in" },
 			{ "get going", "get moving" }, { "got it", "noted" },
-			{ "stay here", "lie low here" }, { "stay behind", "hang back behind" }, { "stay close", "keep close" },
 			{ "stay quiet", "keep quiet" }, { "stay alive", "keep breathing" }, { "stay with me", "stick with me" },
 			{ "stop it", "knock it off" }, { "stop that", "knock that off" }, { "stop here", "hold up here" },
 			{ "hurry up", "make it quick" }, { "make sure", "be sure" },
@@ -608,7 +569,7 @@ ns.RegisterVoiceV2({
 
 			-- smalltalk / sloppy texting (post-Lexicon forms)
 			{ "my fault", "my mistake" }, { "my apologies", "my mistake" }, { "very well", "fine" },
-			{ "thanks a lot", "much obliged" }, { "thanks", "cheers" }, { "maybe", "perhaps" },
+			{ "thanks a lot", "thanks a lot" }, { "thanks", "thanks" },
 		},
 
 		-- ===================================================================
@@ -672,13 +633,13 @@ ns.RegisterVoiceV2({
 		{ pattern = "^do you want (.+)%?$", replace = "you after %1?", sentenceType = "question", chance = 0.6 },
 		{ pattern = "^would you like (.+)%?$", replace = "fancy %1?", sentenceType = "question", chance = 0.6 },
 		{ pattern = "^can you (.+)%?$", replace = "can you %1, quietly?", sentenceType = "question", chance = 0.08 },
-		{ pattern = "^could you (.+)%?$", replace = "could you manage to %1?", sentenceType = "question", chance = 0.25 },
+		{ pattern = "^could you (.+)%?$", replace = "could you %1?", sentenceType = "question", chance = 0.25 },
 		{ pattern = "^why don't we (.+)%?$", replace = "why not %1?", minLevel = "heavy", sentenceType = "question" },
 		{ pattern = "^why don't you (.+)%?$", replace = "why not %1?", minLevel = "heavy", sentenceType = "question" },
 		{ pattern = "^what do you think about (.+)%?$", replace = "what's your read on %1?", sentenceType = "question" },
 		{ pattern = "^how about (.+)%?$", replace = "what about %1?", sentenceType = "suggestive" },
 		{ pattern = "^maybe we should (.+)", replace = "we could %1", sentenceType = "suggestive", chance = 0.3 },
-		{ pattern = "^we should (.+)", replace = "we ought to %1", sentenceType = "suggestive", chance = 0.5 },
+		{ pattern = "^we should (.+)", replace = "we'd best %1", sentenceType = "suggestive", chance = 0.5 },
 		{ pattern = "^you should (.+)", replace = "you'd best %1", sentenceType = "suggestive", chance = 0.5 },
 		{ pattern = "^can you please (.+)%?$", replace = "would you %1?", sentenceType = "question", chance = 0.3 },
 		{ pattern = "^go (.+)!$", replace = "move, and %1!", sentenceType = "imperative", minLevel = "heavy", chance = 0.5 },
@@ -741,28 +702,28 @@ ns.RegisterVoiceV2({
 		intents = {
 			greeting = {
 				mode = "replace",
-				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "howdy", "hail", "well met" },
-				phrases = { "Evening", "Didn't see me, did you", "Hush. Hello", "Psst", "Quiet now, hello", "Didn't hear me coming, did you" },
+				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "howdy", "hail", "well met", "hello there", "hi there", "hey there", "heya", "hullo", "hi all", "hi everyone", "hello everyone", "hey everyone", "hey guys" },
+				phrases = { "Evening", "Didn't see me, did you", "Hey. Keep it down", "Psst. Hey", "Hey, you", "Well, look who's here", "Oh, it's you", "Didn't hear me coming, did you", "Yo", "Hey there. Don't turn around too fast", "Hello. Don't mind me", "Quiet now, hello" },
 			},
 			parting = {
 				mode = "replace",
-				triggers = { "bye", "goodbye", "see you", "see ya", "see you later", "cya", "later", "farewell", "until next time" },
-				phrases = { "Gone", "You never saw me", "Later. Watch your pockets", "Keep to the shadows", "Gone before you blink" },
+				triggers = { "bye", "goodbye", "see you", "see ya", "see you later", "see you around", "see you soon", "cya", "later", "laters", "farewell", "until next time", "take care", "so long", "catch you later", "bye bye", "bye, see you later", "see you later, bye" },
+				phrases = { "Gone", "You never saw me", "Later. Watch your pockets", "Keep to the shadows", "Gone before you blink", "Catch you later", "Watch your back out there", "Stay out of sight", "Don't get caught", "See you in the dark", "Forget you saw me", "Take care. Lock your door" },
 			},
 			greetingMorning = {
 				mode = "replace",
-				triggers = { "good morning", "good day" },
-				phrases = { "Morning. Too bright for my liking", "Morning. Already miss the dark" },
+				triggers = { "good morning", "good day", "morning", "gm", "mornin" },
+				phrases = { "Morning. Too bright for my liking", "Morning. Already miss the dark", "Morning. Too early for honest work", "Morning. Sun's up, so I'm not", "Morning. Didn't sleep, did you", "Morning. Keep it down, my head hurts", "Morning. Mind the light", "Good morning. Hope you slept better than I did" },
 			},
 			greetingEvening = {
 				mode = "replace",
-				triggers = { "good evening", "good afternoon" },
-				phrases = { "Evening. My hour", "Dusk. Time to work" },
+				triggers = { "good evening", "good afternoon", "evening", "afternoon" },
+				phrases = { "Evening. My hour", "Dusk. Time to work", "Evening. Shadows are getting long", "Evening. Watch the alleys", "Afternoon. Too bright, too many eyes", "Good evening. Keep your purse tight", "Evening. Right on time", "Afternoon. Nothing worth lifting yet" },
 			},
 			greetingNight = {
 				mode = "replace",
-				triggers = { "good night", "night", "gn" },
-				phrases = { "Night. Sleep light, lock your door", "Night's mine now. Sleep well", "Lock your door, for safety" },
+				triggers = { "good night", "night", "gn", "nighty night", "sleep well", "sweet dreams" },
+				phrases = { "Night. Sleep light, lock your door", "Night's mine now. Sleep well", "Lock your door, for safety", "Night. Sleep with one eye open", "Good night. Don't wait up", "Night. See you in the dark", "Sleep well. I'll be out", "Night. Keep a blade under the pillow" },
 			},
 			whatNews = {
 				mode = "replace",
@@ -784,28 +745,33 @@ ns.RegisterVoiceV2({
 			},
 			agreement = {
 				mode = "replace",
-				triggers = { "yes", "yeah", "yep", "yup", "aye", "ok", "okay", "alright", "all right", "very well", "indeed", "sure" },
-				phrases = { "Aye, quietly", "Yeah", "Sure", "Mm-hm" },
+				triggers = { "yes", "yeah", "yep", "yup", "aye", "ok", "okay", "alright", "all right", "very well", "indeed", "sure", "ya", "yea", "k", "sounds good", "will do", "fine by me", "got it" },
+				phrases = { "Yeah", "Sure", "Mm-hm", "Fine by me", "Works", "You bet", "Deal", "Got it", "Sure thing", "Yep, I'm in", "Right", "Done" },
 			},
 			ofcourse = {
 				mode = "replace",
 				triggers = { "of course" },
 				phrases = { "Of course", "Obviously" },
 			},
+			agree = {
+				mode = "replace",
+				triggers = { "agreed", "agree", "same", "i agree", "exactly", "true", "good point", "fair enough", "me too", "i think so too" },
+				phrases = { "Agreed", "Same here", "Exactly", "Can't argue with that", "Fair enough", "Couldn't say it better", "You're not wrong", "That's how I see it", "Sounds right to me", "True enough", "Yep, same" },
+			},
 			disagreement = {
 				mode = "replace",
-				triggers = { "no", "nope", "nah", "never", "no way" },
-				phrases = { "Not a chance", "No", "Not happening" },
+				triggers = { "no", "nope", "nah", "never", "no way", "not happening", "i disagree", "disagree", "i dont think so", "i don't think so", "absolutely not", "hard pass" },
+				phrases = { "Not a chance", "No", "Not happening", "Nope. Don't like it", "Doesn't add up", "I don't buy it", "Wrong angle", "Doesn't smell right", "I'll pass", "No way", "Not how I see it" },
 			},
 			thanks = {
 				mode = "replace",
-				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm" },
-				phrases = { "Much appreciated", "Owe you one", "Noted, quietly" },
+				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm", "tyvm", "thanks a lot", "thank you so much", "thanks so much", "many thanks", "thanks a ton", "cheers", "thank you very much", "thanks everyone", "thanks all", "thanks for the help", "thanks a lot for the help", "appreciate it", "much appreciated" },
+				phrases = { "Thanks", "Owe you one", "Much appreciated", "Cheers", "Appreciate it", "I owe you for that", "Thanks. I'll remember that", "Good of you. Thanks", "Nice one, thanks", "Thanks. Drinks are on me", "Thanks. Keep it quiet though", "Thanks, that's a favor I won't forget" },
 			},
 			apology = {
 				mode = "replace",
-				triggers = { "sorry", "my bad", "my fault", "apologies", "my apologies" },
-				phrases = { "My mistake, won't happen again", "Sorry", "Oops" },
+				triggers = { "sorry", "my bad", "my fault", "apologies", "my apologies", "sry", "mb", "sorry about that", "my mistake", "i'm sorry", "im sorry", "i am sorry", "so sorry", "sorry guys", "sorry everyone", "oops", "whoops", "sorry, my bad" },
+				phrases = { "My mistake, won't happen again", "Sorry", "Oops", "That one's on me", "My bad", "Sorry, that was sloppy", "Sorry about that", "I messed up. Sorry", "Sorry, didn't mean for that", "My fault, I'll fix it", "Sorry. Lost my footing", "Sorry. Won't happen twice" },
 			},
 			warning = {
 				mode = "replace",
@@ -819,8 +785,8 @@ ns.RegisterVoiceV2({
 			},
 			victory = {
 				mode = "replace",
-				triggers = { "we won", "victory", "gg", "good game", "well played", "good fight", "well fought", "a fine fight" },
-				phrases = { "Clean work", "Nicely done", "Smooth" },
+				triggers = { "we won", "victory", "gg", "good game", "well played", "wp", "good fight", "well fought", "a fine fight" },
+				phrases = { "Clean work", "Nicely done", "Smooth", "That went well", "Easy money", "That's how it's done", "Not bad, crew", "Quiet and clean", "Good fight", "Sweet", "Nobody saw a thing", "Couldn't have gone smoother" },
 			},
 			waiting = {
 				mode = "replace",
@@ -868,18 +834,18 @@ ns.RegisterVoiceV2({
 			},
 			maybe = {
 				mode = "replace",
-				triggers = { "maybe", "perhaps", "mayhap" },
-				phrases = { "Could be", "Perhaps", "Maybe, maybe not" },
+				triggers = { "maybe", "perhaps", "mayhap", "could be" },
+				phrases = { "Could be", "Maybe", "Maybe, maybe not" },
 			},
 			please = {
 				mode = "replace",
 				triggers = { "please", "pls", "plz", "if you would" },
-				phrases = { "If you would", "Quietly, if you would" },
+				phrases = { "Please", "Quietly, please", "Do me a favor", "Be a pal", "Just this once, please" },
 			},
 			congrats = {
 				mode = "replace",
-				triggers = { "congrats", "congratulations", "nice job", "well done" },
-				phrases = { "Nice", "Slick", "Clean", "Not bad at all" },
+				triggers = { "gz", "gratz", "grats", "congrats", "congratz", "congratulations", "congratulations on the win", "gz on the win", "nice job", "well done", "nice one", "well earned" },
+				phrases = { "Nice", "Slick", "Clean", "Not bad at all", "Congrats", "Nice one, congrats", "Gz. Well earned", "Congratulations", "Slick work. Congrats", "Good for you. Congrats", "Hey, congrats. Drinks are on you", "Congrats. Don't let it go to your head", "Gz, you earned it" },
 			},
 			help = {
 				mode = "replace",
@@ -899,12 +865,17 @@ ns.RegisterVoiceV2({
 			welcomeBack = {
 				mode = "replace",
 				triggers = { "wb", "welcome back" },
-				phrases = { "Welcome back", "Back already?" },
+				phrases = { "Welcome back", "Back already?", "There you are", "Took you long enough", "Look who's back" },
+			},
+			welcome = {
+				mode = "replace",
+				triggers = { "welcome", "np", "no problem", "no trouble", "you are welcome", "you're welcome", "youre welcome", "yw", "anytime", "any time", "my pleasure", "dont mention it", "don't mention it", "no worries", "glad to help", "happy to help" },
+				phrases = { "Don't mention it", "Anytime", "No problem", "Sure thing", "Don't sweat it", "Happy to", "You're welcome", "It was nothing", "Don't worry about it", "Just keep it quiet", "Anytime. You know where to find me", "Any time" },
 			},
 			goodluck = {
 				mode = "replace",
-				triggers = { "good luck", "gl", "best of luck" },
-				phrases = { "Don't get caught", "Stay sharp" },
+				triggers = { "good luck", "goodluck", "good fortune", "gl", "gl hf", "best of luck", "good luck everyone", "good luck all", "good luck guys", "good luck to you", "good luck out there" },
+				phrases = { "Don't get caught", "Stay sharp", "Good luck", "Watch your back out there", "Keep your head down", "Good luck. Try not to get noticed", "Go quiet, come back rich", "Luck to you. You'll want it", "Stay in the shadows and good luck", "Good luck. Don't do anything I wouldn't" },
 			},
 			mustGo = {
 				mode = "replace",

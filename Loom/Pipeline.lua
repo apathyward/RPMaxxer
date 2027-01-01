@@ -126,6 +126,20 @@ for w in ([[absolve accuse admire advise aid allow analyze annoy anoint arrest a
   E.TransitiveVerbs[w] = true
 end
 
+-- Words after which a verb must stay as typed, because the voice's replacement no longer fits
+-- ("wait until" must not become "hold until"). See `keep` in E.Apply.
+E.VerbKeep = {
+  wait = { "until", "till", "for", "here", "there", "on", "at", "in", "with", "while", "and", "then", "so", "but", "my", "your",
+    "the", "a", "an", "me", "us", "him", "her", "them", "you", "it", "up", "out", "outside", "inside", "now", "by", "around", "behind", "nearby" },
+}
+-- Bare verbs that follow an object pronoun after "help" ("help me kill the boss").
+E.BareVerbs = {}
+for w in ([[kill slay find get carry clear do fight move build make beat defeat take reach run farm gather collect win
+  survive escape push pull open fix see look learn understand stop save rescue fend hold defend carry clean craft cook
+  search solve finish complete prepare pack load haul lift repair heal reach climb cross follow track hunt]]):gmatch("%a+") do
+  E.BareVerbs[w] = true
+end
+
 -- One verb entry -> up to 4 compiled-rule tuples (base/-s/-ing/-ed), source and target forms
 -- each computed with the same heuristics unless the entry overrides them (irregular verbs).
 local function verbRules(entry, level, levelIds)
@@ -135,6 +149,15 @@ local function verbRules(entry, level, levelIds)
   local to = resolveLevel(entry.to, level, levelIds)
   local src = entry.sourceForms or { s = formS(root), ing = formING(root), ed = formED(root) }
   local dst = entry.forms or {}
+  -- A voice that keeps the word itself ("say" -> "say") must keep its irregular forms too, or
+  -- "said" comes out "sayed".
+  if not entry.forms and type(to) == "string" and to == root then dst = src end
+  local keep
+  if E.VerbKeep[root] then
+    keep = {}
+    for _, w in ipairs(E.VerbKeep[root]) do keep[w] = true end
+  end
+  local keepInf = root == "help" or nil
   local function target(kind, fallbackFn)
     if dst[kind] then return resolveLevel(dst[kind], level, levelIds) end
     if type(to) == "string" then return fallbackFn(to) end
@@ -142,10 +165,10 @@ local function verbRules(entry, level, levelIds)
   end
   local past = target("ed", formED) or target("past", formED)
   local rules = {
-    { root, to, chance = entry.chance, obj = obj, verb = true },
-    { src.s, target("s", formS), chance = entry.chance, obj = obj, verb = true },
-    { src.ing, target("ing", formING), chance = entry.chance, obj = obj, verb = true },
-    { src.ed, past, chance = entry.chance, obj = obj, verb = true },
+    { root, to, chance = entry.chance, obj = obj, verb = true, keep = keep, keepInf = keepInf },
+    { src.s, target("s", formS), chance = entry.chance, obj = obj, verb = true, keep = keep, keepInf = keepInf },
+    { src.ing, target("ing", formING), chance = entry.chance, obj = obj, verb = true, keep = keep, keepInf = keepInf },
+    { src.ed, past, chance = entry.chance, obj = obj, verb = true, keep = keep, keepInf = keepInf },
   }
   -- Verbs whose past equals the present ("hit", "cast", "put"): the bare word always matches the
   -- present rule, so when the voice gives an explicit `forms.ed`, a clear past context gets its own rule ("he hit me" -> past, not "he strike me").

@@ -43,8 +43,8 @@ ns.AddLexicon({
   { "post", "proclaim", chance = 0 }, { "tweet", "proclamation" }, { "blog", "chronicle" },
   { "stream", "recital" }, { "youtuber", "bard" },
   { "influencer", "silver-tongued peddler" }, { "subscribe", "pledge to follow" },
-  { "binge", "devour" }, { "binging", "devouring" }, { "scroll", "peruse" }, { "scrolling", "perusing" },
-  { "googling", "seeking out" },
-  { "texted", "sent word to", obj = true }, 
+  
+  { "googling", "looking up" },
+  { "texted", "messaged", obj = true }, 
   { "emailed", "sent a letter to", obj = true }, 
 })

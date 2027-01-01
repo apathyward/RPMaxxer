@@ -70,7 +70,6 @@ ns.RegisterVoiceV2({
 			{ root = "wait", to = "tarry", regular = true },
 			{ root = "stop", to = "cease", regular = true },
 			{ root = "leave", to = "depart", sourceForms = { s = "leaves", ing = "leaving", ed = "left" }, regular = true },
-			{ root = "arrive", to = "appear", regular = true },
 			{ root = "enter", to = "venture into", forms = { s = "ventures into", ing = "venturing into", ed = "ventured into" }, regular = true, obj = true },
 			{ root = "exit", to = "withdraw", forms = { s = "withdraws", ing = "withdrawing", ed = "withdrew" }, regular = true },
 			{ root = "hide", to = "conceal", regular = true },
@@ -100,7 +99,6 @@ ns.RegisterVoiceV2({
 			{ root = "surrender", to = "yield", regular = true },
 			{ root = "hunt", to = "pursue", regular = true },
 			{ root = "aim", to = "take aim", forms = { s = "takes aim", ing = "taking aim", ed = "took aim" }, regular = true },
-			{ root = "shoot", to = "loose an arrow at", forms = { s = "looses an arrow at", ing = "loosing an arrow at", ed = "loosed an arrow at" }, regular = true, obj = true },
 			{ root = "duel", to = "duel", regular = true },
 			{ root = "ambush", to = "waylay", forms = { s = "waylays", ing = "waylaying", ed = "waylaid" }, regular = true },
 			{ root = "slay", to = "fell", forms = { s = "fells", ing = "felling", ed = "felled" }, regular = true },
@@ -122,7 +120,6 @@ ns.RegisterVoiceV2({
 			{ root = "laugh", to = "chuckle", regular = true },
 			{ root = "cry", to = "weep", sourceForms = { s = "cries", ing = "crying", ed = "cried" }, forms = { s = "weeps", ing = "weeping", ed = "wept" }, regular = true },
 			{ root = "smile", to = "beam", regular = true },
-			{ root = "greet", to = "welcome", regular = true },
 			{ root = "promise", to = "vow", regular = true },
 			{ root = "warn", to = "caution", regular = true },
 			{ root = "demand", to = "require", regular = true },
@@ -134,7 +131,6 @@ ns.RegisterVoiceV2({
 			{ root = "insult", to = "slight", regular = true },
 			{ root = "praise", to = "extol", regular = true },
 			{ root = "mock", to = "deride", regular = true },
-			{ root = "gossip", to = "whisper tales", forms = { s = "whispers tales", ing = "whispering tales", ed = "whispered tales" }, regular = true },
 			{ root = "whisper", to = "murmur", forms = { s = "murmurs", ing = "murmuring", ed = "murmured" }, regular = true },
 			{ root = "shout", to = "proclaim", regular = true },
 			{ root = "call", to = "summon", forms = { s = "summons", ing = "summoning", ed = "summoned" }, regular = true },
@@ -198,7 +194,6 @@ ns.RegisterVoiceV2({
 			{ root = "fasten", to = "fasten", forms = { s = "fastens", ing = "fastening", ed = "fastened" }, regular = true },
 
 			-- daily
-			{ root = "sit", to = "be seated", forms = { s = "is seated", ing = "sitting", ed = "sat" }, regular = true },
 			{ root = "eat", to = "dine", sourceForms = { s = "eats", ing = "eating", ed = "ate" }, regular = true },
 			{ root = "drink", to = "imbibe", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, regular = true },
 			{ root = "sleep", to = "slumber", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, regular = true },
@@ -221,7 +216,6 @@ ns.RegisterVoiceV2({
 			-- perception
 			{ root = "watch", to = "observe", regular = true },
 			{ root = "see", to = "behold", sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, regular = true },
-			{ root = "hear", to = "heed", sourceForms = { s = "hears", ing = "hearing", ed = "heard" }, regular = true },
 			{ root = "listen", to = "heed", regular = true },
 			{ root = "taste", to = "savor", regular = true },
 			{ root = "smell", to = "scent", regular = true },
@@ -243,7 +237,6 @@ ns.RegisterVoiceV2({
 			{ root = "push", to = "press", regular = true },
 			{ root = "give", to = "bestow", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, regular = true },
 			{ root = "stay", to = "remain", regular = true },
-			{ root = "join", to = "muster with", forms = { s = "musters with", ing = "mustering with", ed = "mustered with" }, regular = true, obj = true },
 			{ root = "help", to = "assist", regular = true },
 			{ root = "send", to = "dispatch", regular = true },
 			{ root = "write", to = "inscribe", regular = true },
@@ -975,41 +968,109 @@ ns.RegisterVoiceV2({
 		intents = {
 			greeting = {
 				mode = "replace",
-				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "howdy" },
+				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "howdy", "hello there", "hi there", "hey there", "well met" },
 				phrases = {
 					"Greetings, friend of Quel'Thalas.", "Anu belore dela'na.", "Bal'a dash, malanore.",
-					"Well met.", "Selama ashal'anore.", "The wind favors our meeting.",
-					"Well met beneath open sky.", "May the wind find you well.",
+					"Well met.", "Selama ashal'anore.", "Greetings, friend.", "Good to see you.",
+					"Well met beneath open sky.", "May the wind find you well.", "A pleasure to see you.",
+					"Welcome, friend.", "Greetings to you.",
+				},
+			},
+			greetingMorning = {
+				mode = "replace",
+				triggers = { "good morning", "gm", "morning", "good day" },
+				phrases = {
+					"Good morning.", "Good morning, friend.", "A fair morning to you.", "Good morning to you.",
+					"A pleasant morning, friend.", "Good day to you.", "The dawn greets you, friend.",
+					"Good morning, and well met.", "A bright morning to you.",
+				},
+			},
+			greetingEvening = {
+				mode = "replace",
+				triggers = { "good evening", "good afternoon" },
+				phrases = {
+					"Good evening.", "Good evening, friend.", "A fair evening to you.", "Good evening to you.",
+					"Good afternoon, friend.", "A pleasant evening, friend.", "Good evening, and well met.",
+					"May the evening find you well.",
+				},
+			},
+			goodnight = {
+				mode = "replace",
+				triggers = { "good night", "gn", "night", "nighty night" },
+				phrases = {
+					"Good night.", "Good night, friend.", "Rest well.", "Sleep well, friend.",
+					"May the stars watch over you.", "Good night, and rest well.", "A peaceful night to you.",
+					"Rest well beneath the stars.",
 				},
 			},
 			parting = {
 				mode = "replace",
-				triggers = { "bye", "goodbye", "see you", "see ya", "cya", "later", "farewell", "night", "gn" },
+				triggers = { "bye", "goodbye", "see you", "see ya", "cya", "later", "farewell", "see you later", "until next time" },
 				phrases = {
 					"Anar'alah belore.", "Al diel shala.", "Until we meet again.", "Shorel'aran.",
-					"May the wind carry you safely.", "Until the sky brings us together again.",
-					"May the open sky keep you.", "Until the wind brings us together again.",
+					"Farewell, friend.", "Farewell for now.", "Safe travels, friend.", "Goodbye, friend.",
+					"May the wind carry you safely.", "Until next time.", "May the open sky keep you.",
+					"I look forward to our next meeting.",
 				},
 			},
 			agreement = {
 				mode = "replace",
 				triggers = { "yes", "yeah", "yep", "yup", "sure", "ok", "okay", "alright", "aye", "indeed", "agreed" },
-				phrases = { "Indeed.", "Quite so.", "Just so.", "Certainly, that is true." },
+				phrases = {
+					"Indeed.", "Quite so.", "Just so.", "Agreed.", "I agree.", "Certainly.", "Of course.",
+					"Very well.", "Certainly, that is true.", "You are quite right.", "I quite agree.", "Without doubt.",
+				},
 			},
 			disagreement = {
 				mode = "replace",
 				triggers = { "no", "nope", "nah", "never", "no way" },
-				phrases = { "I think not.", "Certainly not.", "That, I cannot agree to." },
+				phrases = {
+					"No.", "I think not.", "Certainly not.", "I disagree.", "I cannot agree.",
+					"I am afraid not.", "I do not think so.", "Surely not.", "That, I cannot agree to.",
+					"I must disagree.", "I see it otherwise.",
+				},
 			},
 			thanks = {
 				mode = "replace",
 				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm" },
-				phrases = { "My thanks.", "I am obliged.", "You have my gratitude." },
+				phrases = {
+					"My thanks.", "Thank you.", "Thank you, friend.", "Many thanks.", "I am obliged.",
+					"You have my gratitude.", "I am grateful.", "I thank you.", "You have my thanks.",
+					"That is kind of you.", "I am in your debt.",
+				},
+			},
+			youreWelcome = {
+				mode = "replace",
+				triggers = { "yw", "you are welcome", "you're welcome", "np", "no problem", "no trouble", "no worries" },
+				phrases = {
+					"You are welcome.", "You are most welcome.", "It was no trouble.", "Think nothing of it.",
+					"My pleasure.", "Happy to help.", "Gladly done.", "Of course, friend.", "It was my pleasure.",
+					"Not at all.", "Anytime, friend.",
+				},
+			},
+			welcome = {
+				mode = "replace",
+				triggers = { "welcome" },
+				phrases = { "Welcome.", "Welcome, friend.", "You are most welcome here.", "Be welcome.", "Welcome, and well met.", "Welcome here." },
 			},
 			apology = {
 				mode = "replace",
 				triggers = { "sorry", "my bad", "apologies", "my apologies", "my fault" },
-				phrases = { "My apologies.", "Forgive me.", "Pardon me, truly." },
+				phrases = {
+					"My apologies.", "Forgive me.", "I am sorry.", "I apologize.", "Pardon me.",
+					"Pardon me, truly.", "Please forgive me.", "I beg your pardon.", "The fault is mine.",
+					"My sincere apologies.", "I am sorry, friend.",
+				},
+			},
+			goodluck = {
+				mode = "replace",
+				-- the shared lexicon rewrites gl/glhf into these variants before this voice sees them
+				triggers = { "good luck", "gl", "glhf", "good fortune", "good fortune and good fighting", "good fortune, and may your blades stay sharp" },
+				phrases = {
+					"Good luck.", "Good luck, friend.", "Good fortune.", "Fair winds to you.", "Fair winds, friend.",
+					"May the wind be at your back.", "Fight well, friend.", "May your blades stay sharp.",
+					"I wish you good fortune.", "May fortune favor you.", "Good fortune, and fight well.",
+				},
 			},
 			warning = {
 				mode = "replace",
@@ -1070,8 +1131,12 @@ ns.RegisterVoiceV2({
 			},
 			congrats = {
 				mode = "replace",
-				triggers = { "congrats", "congratulations", "nice job", "well done", "well earned" },
-				phrases = { "Splendidly done.", "Most impressive.", "Well earned, indeed." },
+				triggers = { "congrats", "congratulations", "grats", "gratz", "gz", "nice job", "well done", "well earned", "good job" },
+				phrases = {
+					"Congratulations.", "Congratulations, friend.", "Well done.", "Splendidly done.", "Most impressive.",
+					"Well earned, indeed.", "A fine achievement.", "I am glad for you.", "My congratulations.",
+					"Truly well done.", "You have earned it.",
+				},
 			},
 			cheers = {
 				mode = "replace",

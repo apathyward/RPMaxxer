@@ -35,16 +35,16 @@ end
 -- Greetings and partings per level.
 ---------------------------------------------------------------------------
 local HELLO = L(
-	{ "ah, hello", "greetings, still-breathing one", "hello, hello", "well, well. hello", "ah, a visitor. how nice" },
-	{ "tk, hello", "hello, tk", "tk. you", "nngh, hello", "tk, visitor" },
-	{ "ah, welcome", "ah, a visitor", "welcome, colleague", "do come in", "ah, a fresh specimen approaches" },
-	{ "you stand before the will", "another vessel presents itself", "we see you, flesh", "approach. you are seen", "the will acknowledges you" },
+	{ "ah, hello", "greetings, still-breathing one", "hello, hello", "well, well. hello", "ah, a visitor. how nice", "hello, friend", "hey there, breather", "good to see you", "well met", "hello again", "hello. do not mind the smell", "hey, you made it" },
+	{ "tk, hello", "hello, tk", "tk. you", "nngh, hello", "tk, visitor", "tk, hey", "hello, friend", "tk, good to see you", "hey, breather", "nngh, well met", "hello again, tk" },
+	{ "ah, welcome", "ah, a visitor", "welcome, colleague", "ah, a fresh specimen approaches", "good day, colleague", "a pleasure to see you", "ah, hello. mind the vials" },
+	{ "you stand before the will", "another vessel presents itself", "we see you, flesh", "approach. you are seen", "the will acknowledges you", "hello. state your purpose", "the will greets you" },
 	{ "ah, a mortal approaches my domain", "rise. I permit this audience", "you stand before the deathless. how quaint", "well. someone still draws breath to greet me", "kneel not. I merely indulge your presence today" })
 local BYE = L(
-	{ "farewell, for now", "until we meet again... if you live", "do not die before I return", "farewell", "go on, then, before you rot here" },
-	{ "farewell, tk", "tk, gone", "do not die, tk", "tk, go" },
-	{ "do try not to expire before we meet again", "until our next consultation", "do mind the fumes on your way out", "do write if you survive the week" },
-	{ "return to your place", "the will releases you for now", "go. the will may call again", "until the will calls again", "depart. you remain claimed" },
+	{ "farewell, for now", "until we meet again... if you live", "do not die before I return", "farewell", "go on, then, before you rot here", "see you around", "bye for now", "take care, try not to die", "until next time", "see you later", "good night, sleep well", "go safely, breather" },
+	{ "farewell, tk", "tk, gone", "do not die, tk", "tk, go", "bye, tk", "see you, tk", "tk, take care", "later, breather", "until next time, tk", "tk, good night" },
+	{ "do try not to expire before we meet again", "until our next consultation", "do mind the fumes on your way out", "do write if you survive the week", "goodbye, colleague", "take care, colleague", "good night, and do rest", "until we meet again, colleague" },
+	{ "return to your place", "the will releases you for now", "go. the will may call again", "until the will calls again", "depart. you remain claimed", "you are dismissed", "go. we will meet again" },
 	{ "go. immortality does not wait on farewells", "flee back to your short little life", "until I will it otherwise, you are dismissed", "run along. eternity has no patience for goodbyes", "depart. I have conquered more pressing matters" })
 local MORNING = L(
 	{ "morning. not that it matters to the dead", "good morning, such as it is" },
@@ -105,9 +105,9 @@ local MY_NAME = L(
 ---------------------------------------------------------------------------
 local everyday = {
 	_tails = { ", living one", ", for what it is worth" },
-	yes = { "yes", "yesss", "it is so" },
-	no = { "no", "never", "the dead say no" },
-	ok = { "very well", "as you wish", "so be it" },
+	yes = { "yes", "yesss", "it is so", "yeah", "that is right", "you are right", "true enough", "aye" },
+	no = { "no", "never", "the dead say no", "nope", "not happening", "i do not think so", "no, and that is final" },
+	ok = { "okay", "all right", "fine by me", "sounds good", "if you say so", "that works", "deal", "fair enough" },
 	nice = { "how delightful", "splendid, in a rotting sort of way", "most pleasing", "good, good" },
 	laugh = { "heh heh", "*rattling laugh*", "hah, how droll" },
 	careful = { "mind yourself, breather", "careful, the dead are watching", "watch your step" },
@@ -117,10 +117,10 @@ local everyday = {
 	back = { "i have returned", "back from the grave, again" },
 	brb = { "back shortly, do not rot while i am gone", "a moment, the grave calls" },
 	afk = { "stepping away, do not touch my bones", "away a moment" },
-	wp = { "well done, for the living", "well fought", "you did not die, impressive", "adequate" },
-	yw = { "think nothing of it", "the dead ask nothing" },
+	wp = { "well done, for the living", "well fought", "you did not die, impressive", "nice work, breather", "good fight", "not bad at all", "that was a good one", "we did well", "solid work", "that was clean" },
+	yw = { "think nothing of it", "the dead ask nothing", "you are welcome", "any time", "no problem", "glad to help", "do not mention it", "it was nothing", "happy to help", "that is what the dead are for", "no trouble at all" },
 	idk = { "i do not know", "the grave tells me nothing" },
-	agree = { "agreed", "the dead concur", "as do i" },
+	agree = { "agreed", "the dead concur", "as do i", "i agree", "you are right", "same here", "that is fair", "exactly", "no argument from me", "true enough" },
 	maybe = { "perhaps", "who can say" },
 	ofcourse = { "of course", "naturally" },
 	noway = { "never", "not in this unlife" },
@@ -135,7 +135,7 @@ local everyday = {
 	whatever = { "it matters little to the dead", "as you like" },
 	friend = { "friend", "breather", "kinsman", "kinswoman" },
 	friends = { "everyone", "the living and the dead" },
-	please = { "please", "if you would be so kind" },
+	please = { "please", "if you can", "would you", "please, living one" },
 	wait = { "wait", "patience, the dead have time", "a moment" },
 	help = { "aid me", "help, if you have a heart" },
 	ready = { "ready", "the dead are ready", "i am prepared" },
@@ -143,18 +143,32 @@ local everyday = {
 	follow = { "follow me, if you dare", "this way" },
 	omw = { "i am coming", "shambling your way" },
 	inc = { "they come", "incoming, breathers" },
-	sorry = { "forgive me", "my apologies, such as they are" },
-	wb = { "welcome back to the land of the dead", "you return" },
-	welcome = { "welcome, breather", "welcome to the forsaken" },
-	goodluck = { "may the shadow keep you", "good fortune, you will need it" },
+	sorry = { "sorry", "sorry about that", "my bad", "that was my mistake", "i am sorry, breather", "my fault, sorry", "i messed up, sorry", "sorry, i am falling apart a bit today", "that one is on me", "i did not mean to, sorry", "sorry. it will not happen again" },
+	wb = { "welcome back to the land of the dead", "you return", "welcome back", "good to have you back", "there you are" },
+	welcome = { "welcome, breather", "welcome to the forsaken", "welcome", "glad you are here", "good to see you", "come in, sit, do not mind the smell" },
+	goodluck = { "good luck", "good luck, you will need it", "may the shadow keep you", "good luck out there", "you can do it", "stay alive, if you can", "knock them dead, or us", "go get them", "watch your back", "good luck, try not to join us yet" },
 	gtg = { "i must go", "the dark lady calls" },
 	fight = { "to battle", "let us fight" },
-	why = { "why?", "why indeed?", "and why would that be?" },
+	why = { "why?", "why is that?", "and why would that be?" },
 	what = { "what?", "what now?", "what is it, living one?" },
 	howlong = { "how long?", "how long? i have all eternity, but still" },
 	who = { "who is that?", "who disturbs me?" },
 	anyone = { "anyone there?", "is anyone there, living or otherwise?" },
-	thanks = { "my thanks", "you have my gratitude" },
+	thanks = { "thanks", "thank you", "thanks a lot", "thank you, friend", "i appreciate it", "that was kind of you", "thanks, that helped", "i owe you one", "thanks, truly", "cheers", "thank you. the dead remember favors", "much appreciated" },
+}
+-- Apothecary keeps the polished bedside manner for the lines where courtesy is the whole point.
+local everydayApothecary = {
+	yes = { "yes", "quite so", "correct", "precisely", "yes, that is right" },
+	no = { "no", "I am afraid not", "certainly not", "no, I do not think so" },
+	ok = { "very well", "that will do", "an acceptable arrangement", "agreed" },
+	please = { "please", "if you would", "if you would be so kind" },
+	sorry = { "my apologies", "I do apologize", "forgive me, an oversight on my part", "sorry, colleague, that was careless of me", "my mistake, and I do not make many" },
+	welcome = { "welcome, colleague", "do come in", "a pleasure to have you", "welcome to the laboratory", "welcome. mind the vials" },
+	goodluck = { "good luck, colleague", "may your experiments succeed", "do take care out there", "good luck. try to keep your samples intact", "I wish you every success" },
+	wp = { "well done, colleague", "an excellent result", "splendid work", "a fine result indeed", "most satisfactory work" },
+	yw = { "you are welcome", "not at all", "a pleasure", "happy to be of service", "think nothing of it, colleague" },
+	agree = { "I agree", "quite right", "my findings agree", "I concur", "precisely my conclusion" },
+	thanks = { "thank you, colleague", "my thanks", "I am grateful", "thank you, that was most helpful", "much obliged" },
 }
 local everydayScourge = {
 	yes = { "it is so", "the will agrees", "yes. it is decided" },
@@ -169,8 +183,8 @@ local everydayScourge = {
 	back = { "we have returned", "the body returns" },
 	brb = { "a pause. the will does not end", "we withdraw briefly" },
 	afk = { "this vessel steps away", "the vessel will be unattended briefly" },
-	wp = { "acceptable work", "the flesh performed adequately", "well executed" },
-	yw = { "it required nothing", "service needs no thanks" },
+	wp = { "acceptable work", "the flesh performed adequately", "well executed", "the task is done well", "satisfactory. continue", "the will is pleased" },
+	yw = { "it required nothing", "service needs no thanks", "it was our duty", "no thanks are required", "the will provides" },
 	idk = { "it is not known to us", "the answer is not yet claimed" },
 	agree = { "the will agrees", "so it is", "agreed" },
 	maybe = { "perhaps. the will has not decided", "uncertain" },
@@ -195,10 +209,10 @@ local everydayScourge = {
 	follow = { "follow. we lead", "come" },
 	omw = { "we approach", "the body moves toward you" },
 	inc = { "they come. prepare", "incoming, flesh" },
-	sorry = { "an error is noted", "the fault is acknowledged" },
-	wb = { "the vessel returns", "welcome back to service" },
-	welcome = { "welcome to the fold", "you are received" },
-	goodluck = { "the will does not deal in luck. proceed", "fortune changes nothing. proceed" },
+	sorry = { "an error is noted", "the fault is acknowledged", "this vessel erred", "the mistake is mine", "correction will follow", "the error is regretted" },
+	wb = { "the vessel returns", "welcome back to service", "you have returned to the fold", "the will notes your return" },
+	welcome = { "welcome to the fold", "you are received", "you are welcome here", "enter. you are expected", "the will welcomes you" },
+	goodluck = { "the will does not deal in luck. proceed", "fortune changes nothing. proceed", "go. succeed for the will", "the will watches your steps", "return with the task done", "do not fall. the will dislikes waste" },
 	gtg = { "we are called elsewhere", "this vessel is needed elsewhere" },
 	fight = { "to battle", "fight, and be of use" },
 	why = { "why is asked", "state the reason" },
@@ -206,7 +220,7 @@ local everydayScourge = {
 	howlong = { "how long is required", "state how long this will take" },
 	who = { "identify the one in question", "state the name" },
 	anyone = { "is anyone present", "who remains" },
-	thanks = { "your service is acknowledged", "we acknowledge your aid" },
+	thanks = { "your service is acknowledged", "we acknowledge your aid", "the aid is noted", "your help is recorded", "the will notes your aid", "gratitude is registered" },
 }
 local everydayLich = {
 	yes = { "indeed", "obviously, yes", "it is as I say" },
@@ -221,10 +235,10 @@ local everydayLich = {
 	back = { "I have returned, as I always do", "behold, I am back" },
 	brb = { "I shall return. I always do", "a brief absence. do not grow comfortable" },
 	afk = { "I am stepping away. Mortal matters can wait", "attend yourselves a moment. I shall return" },
-	wp = { "adequately done", "well fought, for a mortal", "passable, truly" },
-	yw = { "you are welcome, as expected", "of course I helped. I am magnificent" },
+	wp = { "adequately done", "well fought, for a mortal", "passable, truly", "impressive, for your kind", "that pleased me, briefly", "not entirely disappointing" },
+	yw = { "you are welcome, as expected", "of course I helped. I am magnificent", "do not thank me. simply be grateful", "it was trivial", "you are welcome. remember who helped you" },
 	idk = { "even I do not trouble myself with that", "a trivial question, and I have no answer" },
-	agree = { "naturally, I agree", "as I already knew", "correct, as ever" },
+	agree = { "naturally, I agree", "as I already knew", "correct, as ever", "you are right, for once", "I concur, as I usually do" },
 	maybe = { "perhaps, if it amuses me", "I shall decide in time" },
 	ofcourse = { "as I would expect", "naturally, as always" },
 	noway = { "never. I forbid it", "absolutely not" },
@@ -247,10 +261,10 @@ local everydayLich = {
 	follow = { "follow, if you can keep pace", "walk behind me" },
 	omw = { "I am coming. Patience, mortal", "I approach, as befits royalty" },
 	inc = { "they come. how exciting", "incoming. finally, some entertainment" },
-	sorry = { "I rarely apologize, but very well", "an oversight, nothing more" },
-	wb = { "welcome back to my presence", "ah, you return" },
-	welcome = { "welcome to my domain, mortal", "enter. I allow it" },
-	goodluck = { "may fortune favor you, mortal", "I wish you the fortune you require" },
+	sorry = { "I rarely apologize, but very well", "an oversight, nothing more", "my error. it will not recur", "a regrettable lapse, briefly", "I concede the mistake, once", "the fault was mine. do not repeat that" },
+	wb = { "welcome back to my presence", "ah, you return", "you have returned. I noticed your absence", "back already, mortal" },
+	welcome = { "welcome to my domain, mortal", "enter. I allow it", "you may approach", "you are permitted to stay", "welcome. do not waste my time" },
+	goodluck = { "may fortune favor you, mortal", "I wish you the fortune you require", "go, and do not disappoint me", "you will need luck. I need none", "succeed, for my amusement", "go. I expect results" },
 	gtg = { "I am needed elsewhere, as always", "duties call, even for the deathless" },
 	fight = { "to battle. I shall enjoy this", "fight. I will be watching closely" },
 	why = { "why indeed", "a fair question, for a mortal" },
@@ -258,7 +272,7 @@ local everydayLich = {
 	howlong = { "how long must I wait", "how much longer must I wait, mortal" },
 	who = { "who is the one in question", "name the one in question" },
 	anyone = { "is anyone else present", "who else dares approach" },
-	thanks = { "you have earned my regard", "a rare acknowledgment from me", "you have my rare gratitude" },
+	thanks = { "you have earned my regard", "a rare acknowledgment from me", "you have my rare gratitude", "that was useful. thank you", "I do not say this often: thank you", "I am pleased with your service" },
 }
 
 -- Plain replies pick up the voice's own tag-ons (", living one"), emotes and finished lines do not.
@@ -281,7 +295,8 @@ local function levelReplies(key)
 		return r
 	end
 	local jaw = pick(everyday, everyday._tails)
-	return L(jaw, jaw, jaw, pick(everydayScourge), pick(everydayLich))
+	local apo = everydayApothecary[key] or jaw
+	return L(jaw, jaw, apo, pick(everydayScourge), pick(everydayLich))
 end
 
 ---------------------------------------------------------------------------
@@ -306,8 +321,14 @@ end
 clause("whoAreYou", { "who are you" }, L(everyday.who, everyday.who, everyday.who, everydayScourge.who, { "who stands before me", "give me your name" }))
 clause("areWeReady", { "are we ready" }, L({ "are the dead ready?", "are we prepared?" }, { "ready?", "we ready?" }, { "are we prepared?", "is everything in order?" }, { "are we prepared?" }, { "are you prepared to proceed?", "is everything prepared?" }))
 
-clause("greeting", { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, HELLO)
-clause("parting", { "goodbye", "bye", "farewell", "see you later", "see you", "see ya", "until next time", "until we speak again", "cya", "ttyl" }, BYE)
+clause("greeting", { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met", "hello everyone", "hi all", "hello all", "hey everyone", "hi guys", "hey guys" }, HELLO)
+clause("parting", { "goodbye", "bye", "farewell", "see you later", "see you", "see ya", "until next time", "until we speak again", "cya", "ttyl", "bye bye", "take care", "see you soon", "see you tomorrow", "gotta go", "got to go" }, BYE)
+clause("congrats", { "gz", "grats", "gratz", "congrats", "congratulations", "gj", "nice one" }, L(
+	{ "congratulations, breather", "well done", "nice one, friend", "grats, that was well earned", "good work", "you earned that", "i am happy for you, in my way", "congratulations. the dead approve", "nicely done", "that was a good one", "congrats, living one", "well earned" },
+	{ "tk, well done", "congrats, tk", "nice, breather", "tk, good work", "you earned it", "nngh, well done", "congratulations, tk", "tk, nicely done" },
+	{ "congratulations, colleague", "splendid result, well done", "an excellent outcome", "my congratulations", "well deserved, colleague", "a fine achievement" },
+	{ "achievement is noted", "the vessel performed well", "the will is pleased", "acceptable result, well done", "you are commended" },
+	{ "congratulations. I permit you pride", "well done, for a mortal", "an achievement. I noticed", "you have pleased me", "a worthy result, mortal" }))
 clause("morning", { "good morning", "good day" }, MORNING)
 clause("evening", { "good evening", "good afternoon" }, EVENING)
 clause("night", { "good night" }, NIGHT)
@@ -463,7 +484,7 @@ local PHRASES = {
 	{ "good luck", L("may the shadow keep you", "good luck", "good fortune", "good luck", "good fortune") },
 	{ "dear friend", L("dear kinsman", "friend", "dear colleague", "dear vessel", "loyal mortal") },
 	{ "excuse me", L("pardon the intrusion", "pardon", "pardon me", "pardon", "pardon me") },
-	{ "very well", L("very well", "very well", "very well", "so it shall be", "so be it") },
+	{ "very well", L("okay", "okay", "very well", "so it shall be", "so be it") },
 	{ "for example", L("for example", "for example", "for instance", "for example", "for example") },
 	{ "watch out", L("watch out", "watch out", "mind yourself", "watch out", "mind yourself") },
 	{ "an idea", L("an idea", "an idea", "a hypothesis", "a notion", "an idea") },
@@ -1108,7 +1129,7 @@ ns.RegisterVoiceV2({
 			-- words the vowel squeeze would turn into a different real word, or that must stay legible
 			"you", "your", "yours", "would", "could", "should", "four", "hour", "hours",
 			"undead", "head", "read", "lead", "heal", "heals", "healed", "healer", "healers", "healing",
-			"fall", "falls", "mount", "mounted", "mounts", "loot", "park", "farm", "tk", "notk", "band", "bands",
+			"fall", "falls", "mount", "mounted", "mounts", "loot", "park", "farm", "tk", "notk", "naught", "band", "bands",
 			"nobody", "nowhere", "none", "know", "tank", "tanks", "tanking", "boss", "bosses", "gold", "home",
 		},
 	},

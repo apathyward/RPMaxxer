@@ -62,24 +62,12 @@ local bp = {
 			{ root = "protect", to = "guard", regular = true },
 			{ root = "die", to = "drop dead", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "drops dead", ing = "dropping dead", ed = "dropped dead" } },
 			{ root = "eat", to = "devour", sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "devours", ing = "devouring", ed = "devoured" } },
-			{ root = "come", to = "storm", sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = "storms", ing = "storming", ed = "stormed" } },
 
-			-- trade and travel
-			{ root = "buy", to = "pay for", obj = true, sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "pays for", ing = "paying for", ed = "paid for" } },
-			{ root = "sell", to = "dump", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "dumps", ing = "dumping", ed = "dumped" } },
-			{ root = "join", to = "throw in with", obj = true, regular = true, forms = { s = "throws in with", ing = "throwing in with", ed = "threw in with" } },
-			-- the fake "-ing" source keeps the adjective "the following" untouched
-			{ root = "defend", to = "hold the line for", obj = true, regular = true, forms = { s = "holds the line for", ing = "holding the line for", ed = "held the line for" } },
-
-			-- healing / support
+			-- give / take / find / bring
 			{ root = "heal", to = "stitch {obj} up", obj = true, regular = true, forms = { s = "stitches {obj} up", ing = "stitching {obj} up", ed = "stitched {obj} up" } },
 			{ root = "bandage", to = "stitch {obj} up", obj = true, regular = true, forms = { s = "stitches {obj} up", ing = "stitching {obj} up", ed = "stitched {obj} up" } },
 
 			-- give / take / find / bring
-			{ root = "give", to = "hand", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "hands", ing = "handing", ed = "handed" } },
-			{ root = "take", to = "grab", sourceForms = { s = "takes", ing = "taking", ed = "took" }, forms = { s = "grabs", ing = "grabbing", ed = "grabbed" } },
-			{ root = "find", to = "track down", obj = true, sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "tracks down", ing = "tracking down", ed = "tracked down" } },
-			{ root = "bring", to = "fetch", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "fetches", ing = "fetching", ed = "fetched" } },
 		},
 
 		modifiers = {
@@ -283,27 +271,27 @@ local bp = {
 		cooldownMessages = 12,
 		cooldownSeconds = 240,
 		intents = {
-			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "yeah", "what do you want", "what", "yeah, what" } },
-			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya", "later", "laters", "gn", "ttyl", "bb", "l8r", "bai", "adios", "so long" }, phrases = { "get lost then", "whatever, I'm out", "later" } },
-			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "morning. don't talk to me yet" } },
-			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "evening. what" } },
-			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "night. finally", "go to bed already" } },
+			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "yeah", "what do you want", "what", "yeah, what", "oh, it's you", "yeah, hi", "you again", "hey. make it quick", "yeah, yeah, hi", "what's the problem", "well? what", "hey, keep up", "what now", "hi. what" } },
+			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya", "later", "laters", "gn", "ttyl", "bb", "l8r", "bai", "adios", "so long" }, phrases = { "get lost then", "whatever, I'm out", "later", "finally, I'm leaving", "see you, if you keep up", "I'm out", "don't call me", "move it, I'm gone", "yeah, bye", "bye. try not to screw up", "out of my way, I'm gone", "later, don't mess it up", "done here, bye" } },
+			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "morning. don't talk to me yet", "morning. I need coffee", "it's early, what", "morning, try to keep up", "yeah, morning", "morning. what's the plan", "you're up early, morning", "morning. let's get moving", "morning, don't slow me down", "yeah, yeah, morning", "morning. make it a good one" } },
+			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "evening. what", "evening, make it quick", "yeah, evening", "afternoon. what now", "good evening, I guess", "evening. about time you showed", "afternoon. keep up", "evening, what's the plan", "yeah, afternoon", "evening. don't waste it", "afternoon, make it count" } },
+			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "night. finally", "go to bed already", "night, don't wake me", "yeah, night", "get some sleep, you need it", "night. be ready tomorrow", "sleep. we move at dawn", "night, don't be late tomorrow", "yeah, night. get lost", "good night, try not to snore", "night. I'm done for today" } },
 			-- "what news"/"how fare you" get pre-rewritten by the shared lexicon to "what tidings"
 			-- before this voice ever sees them, and "sup"/"wassup" to "how fare you" - list every
 			-- raw and post-lexicon form so the intent actually fires.
 			whatsup = { mode = "replace", triggers = { "what news", "how fare you", "what tidings", "what's up", "what is up", "sup", "wassup", "whassup", "wazzup" }, phrases = { "what do you want", "what now", "what is it this time", "what's it to you", "what do you need" } },
 			nicetomeet = { mode = "replace", triggers = { "nice to meet you", "pleased to meet you" }, phrases = { "don't waste my time", "we'll see if you're worth it", "hmph, fine", "try not to disappoint me", "good, now prove it" } },
 			smalltalk = { mode = "replace", triggers = { "how are you", "how are you today", "how are you doing", "how's it going", "hows it going" }, phrases = { "why do you care", "what's it to you", "how do I look, pal", "does it matter", "why are you asking" } },
-			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye", "indeed", "yea", "ya", "yas", "yessir", "affirmative", "correct", "exactly" }, phrases = { "obviously" } },
+			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye", "indeed", "yea", "ya", "yas", "yessir", "affirmative", "correct", "exactly" }, phrases = { "obviously", "yeah, obviously", "yes. finally", "damn right", "yeah, duh", "you bet", "yep, and?", "no kidding", "that's right", "correct, for once", "yeah, yeah", "yes, now move" } },
 			ok = { mode = "replace", triggers = { "ok", "okay", "very well", "alright", "all right", "k", "kk", "okey", "okie", "oki", "okey dokey", "fine" }, phrases = { "fine, whatever" } },
 			sure = { mode = "replace", triggers = { "sure", "certainly" }, phrases = { "fine" } },
-			disagreement = { mode = "replace", triggers = { "no", "nope", "nah", "nay" }, phrases = { "no, end of discussion" } },
-			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks" }, phrases = { "yeah, whatever, thanks", "yeah, thanks" } },
-			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm" }, phrases = { "yeah, thanks" } },
+			disagreement = { mode = "replace", triggers = { "no", "nope", "nah", "nay" }, phrases = { "no, end of discussion", "no way", "not happening", "wrong", "nope, drop it", "absolutely not", "forget it", "no, and stop asking", "are you deaf? no", "no. next", "not a chance", "you're wrong" } },
+			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks", "thank you so much", "thank you very much", "thanks a lot", "thanks so much", "thanks very much" }, phrases = { "yeah, whatever, thanks", "yeah, thanks", "fine, thank you", "thanks. don't make it weird", "thanks. I owe you one", "thanks, that helped", "okay, thanks", "not bad. thanks", "thanks, I guess", "thanks, I mean it. don't tell anyone" } },
+			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm" }, phrases = { "yeah, thanks", "thanks, I guess", "fine, thanks", "thx, now move", "yeah, cheers", "thanks. got it", "alright, thanks", "thanks, you did okay", "thanks, about time", "thanks, don't get used to it" } },
 			-- raw "sorry"/"my bad" are always pre-rewritten by the shared lexicon to "my
 			-- apologies"/"my fault" before this voice ever sees them.
-			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault", "sry", "soz", "sorry about that", "pardon me", "forgive me" }, phrases = { "tch, my bad" } },
-			goodluck = { mode = "replace", triggers = { "good luck", "good fortune", "gl", "gl hf", "glhf", "good hunting", "fortune favor you" }, phrases = { "don't screw it up" } },
+			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault", "sry", "soz", "sorry about that", "pardon me", "forgive me" }, phrases = { "tch, my bad", "fine, my fault", "yeah, I messed up", "sorry. happy now", "my bad, drop it", "ugh, sorry", "okay, okay, sorry", "sorry, it won't happen again", "my mistake, moving on", "yeah, sorry, whatever", "I screwed up, sorry" } },
+			goodluck = { mode = "replace", triggers = { "good luck", "good fortune", "gl", "gl hf", "glhf", "gl and hf", "gl, hf", "good fortune and good fighting", "good fortune, and may your blades stay sharp", "decent fortune and decent fighting", "not garbage fortune and not garbage fighting", "decent fortune, and may your blades stay sharp", "not garbage fortune, and may your blades stay sharp", "good hunting", "fortune favor you", "good luck have fun" }, phrases = { "don't screw it up", "go win it", "don't blow it", "you'll need it. go", "go crush them", "win, or don't come back", "make it count", "try not to die", "show them what you've got", "go get them", "luck. not that you need it", "get it done" } },
 			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "by the ancestors", "omfg", "oh my god", "oh my gosh", "holy crap", "holy cow" }, phrases = { "huh" } },
 			-- raw "damn"/"dammit"/"ugh"/"crap" are always pre-rewritten by the shared lexicon to
 			-- "curse it"/"bah"/"dung" before this voice ever sees them.
@@ -322,9 +310,9 @@ local bp = {
 			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "wait", "hold on", "hang on, damn it" } },
 			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post", "afk", "away from keyboard", "afk a sec", "afk brb" }, phrases = { "stepping away, don't touch anything", "away a sec" } },
 			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "good. finally", "about damn time", "not bad" } },
-			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries", "np", "np at all", "anytime" }, phrases = { "yeah, yeah", "don't mention it. ever" } },
+			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries", "np", "np at all", "anytime" }, phrases = { "yeah, yeah", "don't mention it. ever", "yeah, whatever", "don't make it weird", "sure, no big deal", "you owe me", "relax, it's nothing", "yeah, don't mention it", "whatever, forget it", "no sweat", "fine. anytime", "you're welcome, now move" } },
 			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure", "idk", "dunno", "i dunno", "no clue", "who knows" }, phrases = { "how should I know", "no idea, figure it out" } },
-			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "obviously", "yeah, same", "for once, agreed" } },
+			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "obviously", "yeah, same", "for once, agreed", "damn right", "exactly", "finally, someone gets it", "yeah, me too", "you got that right", "no argument here", "same, I'm with you", "agreed. now move", "can't argue with that" } },
 			maybe = { mode = "replace", triggers = { "maybe", "perhaps" }, phrases = { "maybe", "doubt it" } },
 			ofcourse = { mode = "replace", triggers = { "of course" }, phrases = { "of course", "obviously" } },
 			noway = { mode = "replace", triggers = { "no way" }, phrases = { "no way", "not a chance in hell" } },
@@ -344,11 +332,11 @@ local bp = {
 			omw = { mode = "replace", triggers = { "on my way", "on the way" }, phrases = { "on my way", "coming, hold on" } },
 			-- raw "incoming" is always pre-rewritten by the shared lexicon to "they approach".
 			inc = { mode = "replace", triggers = { "incoming", "they approach" }, phrases = { "incoming", "here they come" } },
-			wb = { mode = "replace", triggers = { "welcome back" }, phrases = { "back already?", "about time you're back" } },
+			wb = { mode = "replace", triggers = { "welcome back" }, phrases = { "back already?", "about time you're back", "you're back. good", "finally, welcome back", "took you long enough", "back. don't wander off again", "welcome back, keep up", "yeah, welcome back", "oh, you're back", "welcome back. now move" } },
 			wtf = { mode = "replace", triggers = { "wtf", "what the hell", "what the heck", "what in the world", "what the" }, phrases = { "what the hell is this", "what is this garbage", "are you kidding me" } },
 			gg = { mode = "replace", triggers = { "gg", "good game", "gg wp", "ggwp", "gj" }, phrases = { "good. barely", "about time that was over", "not bad, for you lot" } },
-			congrats = { mode = "replace", triggers = { "congrats", "congratulations", "grats", "gz", "well met friend" }, phrases = { "about time", "good. don't get cocky" } },
-			welcome = { mode = "replace", triggers = { "welcome" }, phrases = { "welcome, don't slow us down", "welcome" } },
+			congrats = { mode = "replace", triggers = { "congrats", "congratulations", "grats", "gz", "well met friend" }, phrases = { "about time", "good. don't get cocky", "nice. finally", "not bad", "about damn time", "congrats. now keep going", "yeah, good job", "don't let it go to your head", "you earned it", "fine, congrats", "well, that's something", "impressive. for you" } },
+			welcome = { mode = "replace", triggers = { "welcome" }, phrases = { "welcome, don't slow us down", "welcome", "yeah, welcome", "welcome. keep up", "welcome, try not to screw up", "you're here, good", "finally, welcome", "welcome, now get to work", "glad you showed", "welcome, stay out of the way" } },
 			-- raw "gotta go" is always pre-rewritten by the shared lexicon to "got to go".
 			gtg = { mode = "replace", triggers = { "i must be off", "i have to go", "gotta go", "got to go", "i must go" }, phrases = { "gotta go", "I'm out" } },
 			-- "let's fight" gets uncontracted to "let us fight" before this voice ever sees it

@@ -39,46 +39,35 @@ ns.RegisterVoiceV2({
 	semantics = {
 		verbs = {
 			-- movement
-			{ root = "run", to = { light = "dash", heavy = "slink" }, sourceForms = { s = "runs", ing = "running", ed = "ran" }, forms = { s = { light = "dashes", heavy = "slinks" }, ing = { light = "dashing", heavy = "slinking" }, ed = { light = "dashed", heavy = "slunk" } } },
-			{ root = "wait", to = { light = "wait", heavy = "linger" }, regular = true, forms = { s = { light = "waits", heavy = "lingers" }, ing = { light = "waiting", heavy = "lingering" }, ed = { light = "waited", heavy = "lingered" } } },
+			{ root = "run", to = "dash", sourceForms = { s = "runs", ing = "running", ed = "ran" }, forms = { s = "dashes", ing = "dashing", ed = "dashed" } },
 			{ root = "walk", to = { light = "stroll", heavy = "saunter" }, regular = true },
 			{ root = "dance", to = "sway", regular = true },
 			{ root = "stay", to = { light = "stay", heavy = "linger" }, regular = true, forms = { s = { light = "stays", heavy = "lingers" }, ing = { light = "staying", heavy = "lingering" }, ed = { light = "stayed", heavy = "lingered" } } },
 
 			-- combat
-			{ root = "fight", to = { light = "tussle", heavy = "dance" }, sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = { light = "tussles", heavy = "dances" }, ing = { light = "tussling", heavy = "dancing" }, ed = { light = "tussled", heavy = "danced" } } },
-			{ root = "kill", to = { light = "undo", heavy = "overwhelm" }, regular = true, forms = { s = { light = "undoes", heavy = "overwhelms" }, ing = { light = "undoing", heavy = "overwhelming" }, ed = { light = "undid", heavy = "overwhelmed" } } },
+			{ root = "fight", to = "tussle", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "tussles", ing = "tussling", ed = "tussled" } },
 			{ root = "attack", to = "pounce on", obj = true, regular = true, forms = { s = "pounces on", ing = "pouncing on", ed = "pounced on" } },
-			{ root = "die", to = { light = "die", heavy = "swoon" }, regular = true, forms = { s = { light = "dies", heavy = "swoons" }, ing = { light = "dying", heavy = "swooning" }, ed = { light = "died", heavy = "swooned" } } },
 			{ root = "defend", to = { light = "guard", heavy = "shield" }, regular = true, forms = { s = { light = "guards", heavy = "shields" }, ing = { light = "guarding", heavy = "shielding" }, ed = { light = "guarded", heavy = "shielded" } } },
 			{ root = "protect", to = { light = "protect", heavy = "shelter" }, regular = true },
 
 			-- support
-			{ root = "heal", to = { light = "mend", heavy = "tenderly mend" }, regular = true },
+			{ root = "heal", to = "mend", regular = true },
 			{ root = "find", to = { light = "find", heavy = "uncover" }, sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = { light = "finds", heavy = "uncovers" }, ing = { light = "finding", heavy = "uncovering" }, ed = { light = "found", heavy = "uncovered" } } },
 			{ root = "bring", to = { light = "bring", heavy = "fetch" }, sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = { light = "brings", heavy = "fetches" }, ing = { light = "bringing", heavy = "fetching" }, ed = { light = "brought", heavy = "fetched" } } },
 			{ root = "drink", to = "sip", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, forms = { s = "sips", ing = "sipping", ed = "sipped" } },
 			{ root = "want", to = { light = "desire", heavy = "crave" }, regular = true },
-			{ root = "need", to = { light = "need", heavy = "crave" }, regular = true },
 
 			-- giving, taking, trading (objects stay after the verb; "give/buy me|you|us" are phrases)
 			{ root = "give", to = "offer", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "offers", ing = "offering", ed = "offered" } },
-			{ root = "buy", to = "splurge on", obj = true, sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "splurges on", ing = "splurging on", ed = "splurged on" } },
 			{ root = "sell", to = "part with", obj = true, sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "parts with", ing = "parting with", ed = "parted with" } },
 
 			-- speech
-			{ root = "say", to = { light = "murmur", heavy = "purr" }, sourceForms = { s = "says", ing = "saying", ed = "said" }, forms = { s = { light = "murmurs", heavy = "purrs" }, ing = { light = "murmuring", heavy = "purring" }, ed = { light = "murmured", heavy = "purred" } } },
-			{ root = "tell", to = "whisper to", obj = true, sourceForms = { s = "tells", ing = "telling", ed = "told" }, forms = { s = "whispers to", ing = "whispering to", ed = "whispered to" } },
 
 			-- coming and going
-			{ root = "leave", to = "slip out of", obj = true, sourceForms = { s = "leaves", ing = "leaving", ed = "leavedx" }, forms = { s = "slips out of", ing = "slipping out of", ed = "slipped out of" } },
 			{ root = "follow", to = "tag along with", obj = true, regular = true, forms = { s = "tags along with", ing = "tagging along with", ed = "tagged along with" } },
 			{ root = "join", to = { light = "join", heavy = "slip in with" }, obj = true, regular = true, forms = { s = { light = "joins", heavy = "slips in with" }, ing = { light = "joining", heavy = "slipping in with" }, ed = { light = "joined", heavy = "slipped in with" } } },
-			{ root = "stop", to = "pause", regular = true, forms = { s = "pauses", ing = "pausing", ed = "paused" } },
 
 			-- appetites and rest
-			{ root = "eat", to = "feast on", obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "feasts on", ing = "feasting on", ed = "feasted on" } },
-			{ root = "sleep", to = "curl up", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "curls up", ing = "curling up", ed = "curled up" } },
 
 			-- magic (past == present, so "casted" is the only separate source form)
 			{ root = "cast", to = "weave", sourceForms = { s = "casts", ing = "casting", ed = "casted" }, forms = { s = "weaves", ing = "weaving", ed = "wove" } },
@@ -319,22 +308,23 @@ ns.RegisterVoiceV2({
 		cooldownMessages = 8,
 		cooldownSeconds = 90,
 		intents = {
-			greeting = { mode = "replace", triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "sup", "howdy", "hello there", "hi there", "hey there", "well met" }, phrases = { "well hello", "well hello there", "hey there", "hey there, gorgeous" } },
-			parting = { mode = "replace", triggers = { "bye", "goodbye", "see you", "see ya", "cya", "later", "farewell", "night", "gn", "see you later", "until next time" }, phrases = { "until next time, darling", "until we meet again, gorgeous", "bye for now, cutie" } },
-			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "good morning, sunshine", "morning, gorgeous" } },
-			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "good evening, darling" } },
-			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "good night, sweet thing", "sweet dreams, cutie" } },
+			greeting = { mode = "replace", triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "sup", "howdy", "hello there", "hi there", "hey there", "well met" }, phrases = { "well hello", "well hello there", "hey there", "hey there, gorgeous", "well, hello, handsome", "hello, darling", "hey, you", "look who's here", "hi there, cutie", "well, well, hello", "hey, sweetheart", "hello, beautiful" } },
+			parting = { mode = "replace", triggers = { "bye", "goodbye", "see you", "see ya", "cya", "later", "farewell", "night", "gn", "see you later", "until next time" }, phrases = { "until next time, darling", "until we meet again, gorgeous", "bye for now, cutie", "don't be a stranger", "see you soon, handsome", "leaving so soon? bye, darling", "parting is such sweet sorrow", "catch you later, gorgeous", "take care, sweetheart", "miss me while I'm gone", "bye, beautiful", "until then, darling" } },
+			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "good morning, sunshine", "morning, gorgeous", "good morning, handsome", "rise and shine, darling", "good morning, beautiful", "morning, cutie", "what a lovely morning, now that you're here", "good morning, sweetheart", "top of the morning, gorgeous", "good morning, you", "a fine morning to see you" } },
+			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "good evening, darling", "good afternoon, gorgeous", "evening, handsome", "good evening, beautiful", "a lovely evening, now that you're here", "good afternoon, cutie", "good evening, sweetheart", "well, good evening", "afternoon, darling", "good afternoon, handsome" } },
+			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "good night, sweet thing", "sweet dreams, cutie", "good night, gorgeous", "dream of me, darling", "sleep well, handsome", "good night, sweetheart", "sweet dreams, beautiful", "good night, darling", "goodnight, you", "sweet dreams, gorgeous" } },
 			smalltalk = { mode = "replace", triggers = { "how are you", "how are you today", "how are you doing", "how's it going", "hows it going" }, phrases = { "all the better now that you're here", "feeling quite charming, thanks for asking", "wonderful, especially now", "delightful, and you", "simply smitten today" } },
 			whatsup = { mode = "replace", triggers = { "what news", "how fare you", "what's up", "whats up", "what is up", "sup" }, phrases = { "just thinking about you", "nothing much, just admiring the view", "oh, just being irresistible", "what's on your mind, handsome", "just here looking fabulous" } },
 			nicetomeet = { mode = "replace", triggers = { "nice to meet you", "pleased to meet you" }, phrases = { "the pleasure is all mine, darling", "what a sight you are", "charmed, truly", "what a delight you are", "finally, someone worth meeting" } },
-			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye", "indeed" }, phrases = { "of course, darling" } },
-			ok = { mode = "replace", triggers = { "ok", "okay", "alright", "very well" }, phrases = { "anything for you" } },
-			sure = { mode = "replace", triggers = { "sure", "certainly" }, phrases = { "for you? always" } },
-			disagreement = { mode = "replace", triggers = { "no", "nope", "nah" }, phrases = { "not today, sorry darling" } },
-			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks", "thank you so much", "thank you very much", "thanks a lot", "thanks so much", "thanks very much" }, phrases = { "you flatter me" } },
-			thanksCasual = { mode = "replace", triggers = { "thanks" }, phrases = { "much obliged, sweetheart", "oh, you're too kind", "such a charmer" } },
-			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies" }, phrases = { "forgive me, darling" } },
-			goodluck = { mode = "replace", triggers = { "good luck", "good fortune" }, phrases = { "go get 'em, gorgeous" } },
+			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye", "indeed" }, phrases = { "of course, darling", "yes, gorgeous", "mm, yes", "absolutely, handsome", "you bet, sweetheart", "yes, and gladly", "of course, cutie", "mm-hm, darling", "you know it", "yes, for you" } },
+			ok = { mode = "replace", triggers = { "ok", "okay", "alright", "very well" }, phrases = { "anything for you", "okay, darling", "sounds good, gorgeous", "alright, handsome", "if you insist", "as you wish, darling", "fine by me, cutie", "you've got it", "okay, sweetheart", "whatever you like" } },
+			sure = { mode = "replace", triggers = { "sure", "certainly" }, phrases = { "for you? always", "sure, darling", "certainly, gorgeous", "of course, handsome", "sure thing, sweetheart", "anything you like", "you got it, cutie", "happily", "with pleasure" } },
+			disagreement = { mode = "replace", triggers = { "no", "nope", "nah", "i disagree", "not really" }, phrases = { "not today, sorry darling", "no, sweetheart", "sorry, handsome, no", "I'll have to say no, darling", "afraid not, gorgeous", "I don't think so, cutie", "I see it differently, darling", "no, but nicely asked", "nope, sorry gorgeous", "I disagree, sweetheart", "not this time, darling" } },
+			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks", "thank you so much", "thank you very much", "thanks a lot", "thanks so much", "thanks very much" }, phrases = { "you flatter me", "thank you, darling", "thank you so much, gorgeous", "you're too kind, thank you", "thank you, handsome", "I'm truly grateful, sweetheart", "thank you, you're a dear", "many thanks, darling", "I owe you one, gorgeous", "you're wonderful, thank you" } },
+			thanksCasual = { mode = "replace", triggers = { "thanks" }, phrases = { "much obliged, sweetheart", "oh, you're too kind", "such a charmer", "thanks, gorgeous", "thanks, darling", "you're a doll, thanks", "thanks, handsome", "you're sweet, thanks", "thanks, cutie", "I appreciate it, darling" } },
+			congrats = { mode = "replace", triggers = { "congratulations", "congrats", "gz", "grats", "gratz" }, phrases = { "congratulations, gorgeous", "congrats, handsome", "well deserved, darling", "so proud of you, sweetheart", "congratulations, you star", "bravo, darling", "congrats, cutie", "impressive, and congratulations", "congratulations, you've earned it", "you did it, gorgeous", "congratulations, beautiful" } },
+			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies" }, phrases = { "forgive me, darling", "sorry, gorgeous", "I'm so sorry, handsome", "my apologies, sweetheart", "forgive me, cutie", "oops, sorry darling", "I'm sorry, can you forgive me", "sorry, I'll make it up to you", "my bad, gorgeous", "pardon me, darling" } },
+			goodluck = { mode = "replace", triggers = { "good luck", "good fortune", "good fortune and good fighting", "good fortune, and may your blades stay sharp", "best of luck", "break a leg" }, phrases = { "go get 'em, gorgeous", "good luck, handsome", "good luck, darling", "you'll be great, gorgeous", "best of luck, sweetheart", "knock 'em dead, cutie", "good luck, I'm rooting for you", "luck is on your side, darling", "good luck, you've got this", "go show them, handsome", "good luck, beautiful" } },
 			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "by the ancestors", "great spirits", "what in the nether" }, phrases = { "my, my" } },
 			laugh = { mode = "replace", triggers = { "lol", "haha", "ha", "hehe", "lmao", "ha ha", "hah", "heh" }, phrases = { "heh, you're charming" } },
 			nice = { mode = "replace", triggers = { "nice", "cool", "awesome", "great", "amazing", "sweet", "neat" }, phrases = { "ooh, I like that", "gorgeous", "now that's attractive", "mm, lovely" } },
@@ -345,8 +335,8 @@ ns.RegisterVoiceV2({
 			back = { mode = "replace", triggers = { "i'm back", "i am back", "back now" }, phrases = { "miss me? I'm back", "back, darling" } },
 			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly", "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "don't go anywhere, back soon", "back in a moment, gorgeous" } },
 			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post" }, phrases = { "stepping away, think of me", "away a moment, darling" } },
-			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "well done, handsome", "impressive, darling", "mm, nicely done" } },
-			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "any time, gorgeous", "for you? always" } },
+			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "well done, handsome", "impressive, darling", "mm, nicely done", "nicely done, gorgeous", "you make it look easy", "well played, cutie", "good job, handsome", "bravo, darling", "I'm impressed, gorgeous", "that was hot, well done" } },
+			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "any time, gorgeous", "for you? always", "you're welcome, darling", "my pleasure, handsome", "anything for you", "happy to, sweetheart", "no trouble at all, cutie", "you're very welcome, gorgeous", "the pleasure was mine", "always, darling", "you're welcome, beautiful" } },
 			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure" }, phrases = { "no idea, darling", "couldn't say, cutie" } },
 			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "mm, agreed", "same, darling", "you read my mind" } },
 			maybe = { mode = "replace", triggers = { "maybe", "perhaps" }, phrases = { "maybe, if you ask nicely", "perhaps, darling" } },
