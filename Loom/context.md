@@ -101,3 +101,5 @@ no extra fields needed:
   -> "farewell", yes -> "aye", sorry -> "my apologies", okay/ok -> "very well" ...) - list both the
   raw and the post-lexicon canonical form as triggers, the same defensive convention already used
   in `Voices/Dwarf.lua`/`Voices/Troll.lua`.
+
+- Edge remarks: after the whole-remark check, `stageEdgeRemarks` (Pipeline.lua) swaps a leading/trailing clause that matches a social intent (greeting/thanks/apology/welcome/congrats/goodluck/parting, `EDGE_INTENTS`) for a stashed voice phrase; the rest of the message is translated normally.

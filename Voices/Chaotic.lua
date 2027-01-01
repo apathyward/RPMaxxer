@@ -176,7 +176,6 @@ nounkeep("thought", "second", "first", "last", "random"); same({ "thoughts", "my
 add("thought of", "thought of")
 
 -- "make" and "get" only when an object noun phrase follows (they have too many other senses)
-local OBJDET = { "a", "an", "the", "some", "more", "any", "another", "enough", "my", "your", "our", "his", "her", "their", "this", "that", "these", "those", "no" }
 keep("have,has,had", "got")
 
 -- "look", "watch", "call" and "meet" only in clear senses

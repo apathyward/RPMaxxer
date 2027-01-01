@@ -50,7 +50,7 @@ ns.AddLexicon({
   { "wtb", "seeking to buy" }, { "wtt", "seeking to trade" }, 
   { "incoming", "they approach" }, { "oh no", "alas" },
   { "focus", "strike" , chance = 0 }, { "stunlock", "endless daze" },
-  { "interrupt", "silence" }, { "interrupted", "silenced" }, { "kick", "break the spell", chance = 0 },
+  { "kick", "break the spell", chance = 0 },
   { "taunt", "provoke" }, { "taunting", "provoking" }, { "enrage", "frenzy" }, { "enraged", "frenzied" },
   { "ns", "a fine stroke" }, 
   { "pwn", "crush" }, { "git gud", "grow stronger" },
