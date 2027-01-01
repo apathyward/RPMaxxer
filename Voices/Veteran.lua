@@ -107,7 +107,7 @@ ns.RegisterVoiceV2({
 			-- feelings
 			{ "scared of", "rattled by" }, { "afraid of", "rattled by" }, { "scared", "rattled" },
 			-- places (the lexicon turns dungeon into "deep delve", house into "hut" and bar/pub into "tavern")
-			{ "dungeon", "trench push" }, { "dungeons", "trench pushes" }, { "deep delve", "trench push" }, { "deep delves", "trench pushes" },
+			{ "dungeon", "trench" }, { "dungeons", "trenches" }, { "deep delve", "deep trench" }, { "deep delves", "deep trenches" },
 			{ "raid", "campaign" }, { "raids", "campaigns" }, { "quest", "mission" }, { "quests", "missions" },
 			{ "go home", "head for the barracks" }, { "goes home", "heads for the barracks" }, { "going home", "heading for the barracks" }, { "went home", "headed for the barracks" },
 			{ "get home", "reach the barracks" }, { "got home", "reached the barracks" }, { "come home", "report to the barracks" }, { "back home", "back at the barracks" },

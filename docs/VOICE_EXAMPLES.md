@@ -384,8 +384,8 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `We should move out now, they are coming and I am not ready!`
 - `Hello friend, how are you today?` -> `Hey. Keep it quiet, how are you today?`
 - `gg that was a good fight, see you later` -> `Well fought. Seen worse, that was a solid fight, stay in one piece`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us sprint a trench push tonight, I aim to loot the chest.`
-- `Who wants to join my group for the dungeon tonight?` -> `Who aims to fall in with my squad for the trench push tonight?`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us sprint a trench tonight, I aim to loot the chest.`
+- `Who wants to join my group for the dungeon tonight?` -> `Who aims to fall in with my squad for the trench tonight?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry, soldier. My call, I cannot make it, I have to go to work. (brb)`
 ## walrus
 - `Can you heal me? I'm almost dead.` -> `can you bluubber-mend me? i am almost belly-up.`

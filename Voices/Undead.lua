@@ -36,7 +36,7 @@ end
 ---------------------------------------------------------------------------
 local HELLO = L(
 	{ "ah, hello", "greetings, still-breathing one", "hello, hello", "well, well. hello", "ah, a visitor. how nice", "hello, friend", "hey there, breather", "good to see you", "well met", "hello again", "hello. do not mind the smell", "hey, you made it" },
-	{ "tk, hello", "hello, tk", "tk. you", "nngh, hello", "tk, visitor", "tk, hey", "hello, friend", "tk, good to see you", "hey, breather", "nngh, well met", "hello again, tk" },
+	{ "tk, hello", "hello, tk", "tk, you", "nngh, hello", "tk, visitor", "tk, hey", "hello, friend", "tk, good to see you", "hey, breather", "nngh, well met", "hello again, tk" },
 	{ "ah, welcome", "ah, a visitor", "welcome, colleague", "ah, a fresh specimen approaches", "good day, colleague", "a pleasure to see you", "ah, hello. mind the vials" },
 	{ "you stand before the will", "another vessel presents itself", "we see you, flesh", "approach. you are seen", "the will acknowledges you", "hello. state your purpose", "the will greets you" },
 	{ "ah, a mortal approaches my domain", "rise. I permit this audience", "you stand before the deathless. how quaint", "well. someone still draws breath to greet me", "kneel not. I merely indulge your presence today" })
