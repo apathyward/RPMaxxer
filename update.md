@@ -251,3 +251,5 @@ unavailable), then engine/Lexicon cleanup and the final regression. See `docs/ST
   isn't followed by anything of the kind) — found and fixed in Gnome's "glade"/"park" collision
   guard this session.
 
+##
+there seems to be a limitation in allowing sending of chat messages that jave been translated when they contain an item link at the beginning of a chest message. I linked the item kn chat then wrote after it. clicking enter translated the text, but didn't send it. only when I moved the item link elsewhere at the end, was I able to send the message to live chat. it should also work anywhere in the sentence. 
