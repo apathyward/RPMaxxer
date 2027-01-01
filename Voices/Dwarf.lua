@@ -796,6 +796,15 @@ ns.RegisterVoiceV2({
 		rules = {
 			{ match = "ing$", replace = "in'", minLevel = "heavy", minWordLen = 5 },
 			{ match = "^of$", replace = "o'", minLevel = "heavy" },
+			{ match = "^about$", replace = "aboot" },
+			{ match = "^out$", replace = "oot" },
+			{ match = "^now$", replace = "noo", minLevel = "heavy" },
+			{ match = "^house$", replace = "hoose" },
+			{ match = "^town$", replace = "toon" },
+			{ match = "^my$", replace = "ma", minLevel = "heavy", chance = 0.8 },
+			{ match = "^to$", replace = "tae", minLevel = "heavy", chance = 0.6 },
+			{ match = "^yourself$", replace = "yersel" },
+			{ match = "^your$", replace = "yer" },
 		},
 		exclude = {
 			"king", "thing", "something", "anything", "everything", "nothing",

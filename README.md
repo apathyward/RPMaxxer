@@ -12,7 +12,7 @@ Your race is detected automatically, so there's nothing to set up — just talk.
 2. Unzip it into `_forever_/Interface/AddOns/`. The zip already contains a single `RPMaxxer/` folder, so you don't need to rename anything.
 3. Make sure the file ends up at `_forever_/Interface/AddOns/RPMaxxer/RPMaxxer.toc`, then restart the game.
 
-> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `RPMaxxer-2.6.0`) to exactly `RPMaxxer` — the folder name has to match the `.toc` file's name or WoW won't load it.
+> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `RPMaxxer-2.6.1`) to exactly `RPMaxxer` — the folder name has to match the `.toc` file's name or WoW won't load it.
 
 > **Upgrading from an older install?** Delete the old `HordeICOnly` folder first. WoW stores saved settings under the addon folder's name, so moving to RPMaxxer means settings start from defaults — re-pick your voices once. (If you'd rather keep them, rename `WTF/Account/<account>/SavedVariables/HordeICOnly.lua` and each `WTF/Account/<account>/<realm>/<character>/SavedVariables/HordeICOnly.lua` to `RPMaxxer.lua` before launching, and the addon adopts them.)
 
@@ -99,6 +99,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **2.6.1:** Dwarf gets more Scots sounds (aboot, oot, noo, hoose, yer), Gangster drops -g at both levels, Tauren adds "kin" phrasing, Gnome gets occasional stutter starts.
 - **2.6.0:** Orc gets a clipped accent (da/dat/dis/dem/dey, plus wot/wif/ya/yer and dropped -g at heavy) and a few more Warcraft catchphrases; "loot" no longer becomes "spoils" mid-sentence.
 - **2.5.2:** Undead now handles edge remarks (opening/closing greetings, thanks, sorry, good night swapped for its own phrases).
 - **2.5.1:** Veteran says "trench" instead of "trench push", Warrior greeting and Undead "tk. you" phrasing polished, Gangster gets plain "good luck" phrases so "good luck with the boss" keeps its tail.
