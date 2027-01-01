@@ -593,7 +593,7 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	syntax = {
 		{ pattern = "^I am not (.+)", replace = "I am not, by earth and sky, %1", minLevel = "heavy" },
-		{ pattern = "^I am (.+)", replace = "I am, by earth and sky, %1", minLevel = "heavy" },
+		{ pattern = "^I am (.+)", replace = "I am, by earth and sky, %1", unless = "^I am not", minLevel = "heavy" },
 		{ pattern = "^I think (.+)", replace = "the ancestors tell me %1", chance = 0.7 },
 		{ pattern = "^I guess (.+)", replace = "I sense %1", chance = 0.6 },
 		{ pattern = "^I suppose (.+)", replace = "I believe %1", chance = 0.5 },

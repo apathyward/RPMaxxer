@@ -646,7 +646,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^(.-)[Ii] am so my apologies(.*)", replace = "%1my fault%2" },
 		{ pattern = "^I am going to (.+)", replace = "Me go %1", minLevel = "heavy", sentenceType = "statement" },
 		{ pattern = "^I am not (.+)", replace = "Me no %1", minLevel = "heavy" },
-		{ pattern = "^I am (.+)", replace = "Me %1", minLevel = "heavy" },
+		{ pattern = "^I am (.+)", replace = "Me %1", unless = "^I am not", minLevel = "heavy" },
 		{ pattern = "^I will mine (.+)", replace = "Me dig %1", minLevel = "heavy" },
 		{ pattern = "^I will not (.+)", replace = "Me no %1", minLevel = "heavy" },
 		{ pattern = "^I will (.+)", replace = "Me %1", minLevel = "heavy" },

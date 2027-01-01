@@ -619,7 +619,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^I am going to track (.+)", replace = "I'm on the trail of %1", sentenceType = "statement" },
 		{ pattern = "^I am going to (.+)", replace = "I'm set to %1", minLevel = "heavy", sentenceType = "statement" },
 		{ pattern = "^I am not (.+)", replace = "Not %1", minLevel = "heavy" },
-		{ pattern = "^I am (.+)", replace = "%1", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^I am (.+)", replace = "%1", unless = "^I am not", minLevel = "heavy", chance = 0.5 },
 		{ pattern = "^I will not (.+)", replace = "Will not %1", minLevel = "heavy" },
 		{ pattern = "^I will (.+)", replace = "Will %1", minLevel = "heavy" },
 		{ pattern = "^I would (.+)", replace = "Would %1", minLevel = "heavy" },

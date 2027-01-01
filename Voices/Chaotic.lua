@@ -77,6 +77,8 @@ add("gold", { "shiny beans", "pocket moons" }); add("coin", { "shiny beans", "po
 add("gold coins", { "shiny beans", "pocket moons" }); add("a coin", { "a shiny bean", "a pocket moon" })
 add("money", { "jingle-beans", "squirrel bucks" })
 add("spoils", { "shiny haul", "pile of trinkets" }); add("loot", { "shiny haul", "pile of trinkets" })
+for _, w in ipairs({ "to", "will", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "let's", "please" }) do add(w .. " loot", w .. " snaffle") end
+for _, w in ipairs({ "the", "a", "that", "this", "these", "those", "all", "my", "your", "it", "them", "everything" }) do add("loot " .. w, "snaffle " .. w) end
 add("home", { "cozy burrow", "snuggle nest" }); add("hut", { "mushroom cottage", "pickle barrel" })
 add("tavern", { "snack den", "jug palace" }); add("inn", { "snooze-barn", "soup palace" }); add("an inn", { "a snooze-barn", "a soup palace" })
 add("town", { "pickle town", "muffin town" })
@@ -338,6 +340,7 @@ ns.RegisterVoiceV2({
 			{ word = "shield-bearer", to = "be the wobbly shield", after = { "will", "to", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "let's", "please" }, notBefore = { "it", "this", "them", "the", "that", "these", "champion", "boss", "a", "an", "all", "his", "her", "their", "its", "our", "your", "my" } },
 			-- the Lexicon turns the verb "loot" into "spoils" too
 			{ word = "spoils", to = "snaffle", after = { "will", "to", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "let's", "please" } },
+			{ word = "loot", to = "snaffle", after = { "will", "to", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "let's", "please" } },
 			-- noun uses of "fight"
 			{ word = "fight", to = "snack-fight", after = { "the", "that", "this", "good", "great", "big", "hard", "epic", "fine", "another", "one", "our", "your", "my", "their", "his", "her" } },
 			-- "home" stays put as an adverb after movement verbs

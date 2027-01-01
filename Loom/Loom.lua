@@ -266,7 +266,7 @@ function E.Compile(list)
   for idx, r in ipairs(list) do
     local words = {}
     for w in r[1]:lower():gmatch("[%a']+") do words[#words + 1] = w end
-    local rule = { words = words, n = #words, to = r[2], chance = r.chance or 1, idx = idx, whole = r.whole, obj = r.obj, verb = r.verb, keep = r.keep, keepInf = r.keepInf }
+    local rule = { words = words, n = #words, to = r[2], chance = r.chance or 1, idx = idx, whole = r.whole, obj = r.obj, verb = r.verb, keep = r.keep, keepInf = r.keepInf, keepTo = r.keepTo }
     local bucket = c.by[words[1]]
     if not bucket then bucket = {}; c.by[words[1]] = bucket end
     bucket[#bucket + 1] = rule
@@ -428,6 +428,10 @@ function E.Apply(text, compiled, saved, budget)
         if ok and r.keep then
           local nx = toks[j + 2]
           if nx and nx.w and r.keep[nx.t:lower()] then ok = false end
+        end
+        if ok and r.keepTo then
+          local t, d = toks[j + 2], toks[j + 4]
+          if t and t.w and t.t:lower() == "to" and d and d.w and E.KeepGoTo[d.t:lower()] then ok = false end
         end
         if ok and r.keepInf then
           local o, v = toks[j + 2], toks[j + 4]
@@ -869,7 +873,7 @@ function ns.Azerothize(text, voiceKey)
   if not plainCompiled or plainCompiled.n ~= #lexiconRules then
     local list = {}
     for _, r in ipairs(lexiconRules) do
-      local grand = type(r[2]) == "string" and (r[2]:find("plunder", 1, true) or r[2]:find("delve", 1, true))
+      local grand = type(r[2]) == "string" and (r[2]:find("plunder", 1, true) or r[2]:find("delve", 1, true) or (r[1] == "loot" and r[2] == "spoils"))
       if not grand and (type(r[1]) ~= "string" or not FORMAL_ONLY[r[1]:lower()]) then list[#list + 1] = r end
     end
     list[#list + 1] = { "please don't", "do not" }

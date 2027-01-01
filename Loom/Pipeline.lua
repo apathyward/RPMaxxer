@@ -129,9 +129,13 @@ end
 -- Words after which a verb must stay as typed, because the voice's replacement no longer fits
 -- ("wait until" must not become "hold until"). See `keep` in E.Apply.
 E.VerbKeep = {
+  make = { "it" },
   wait = { "until", "till", "for", "here", "there", "on", "at", "in", "with", "while", "and", "then", "so", "but", "my", "your",
     "the", "a", "an", "me", "us", "him", "her", "them", "you", "it", "up", "out", "outside", "inside", "now", "by", "around", "behind", "nearby" },
 }
+-- "go to work" is an errand, not a march: the verb stays before these destinations.
+E.KeepGoTo = {}
+for w in ("work school bed sleep class church town lunch dinner breakfast"):gmatch("%a+") do E.KeepGoTo[w] = true end
 -- Bare verbs that follow an object pronoun after "help" ("help me kill the boss").
 E.BareVerbs = {}
 for w in ([[kill slay find get carry clear do fight move build make beat defeat take reach run farm gather collect win
@@ -158,6 +162,7 @@ local function verbRules(entry, level, levelIds)
     for _, w in ipairs(E.VerbKeep[root]) do keep[w] = true end
   end
   local keepInf = root == "help" or nil
+  local keepTo = (root == "go" or root == "head") or nil
   local function target(kind, fallbackFn)
     if dst[kind] then return resolveLevel(dst[kind], level, levelIds) end
     if type(to) == "string" then return fallbackFn(to) end
@@ -165,10 +170,10 @@ local function verbRules(entry, level, levelIds)
   end
   local past = target("ed", formED) or target("past", formED)
   local rules = {
-    { root, to, chance = entry.chance, obj = obj, verb = true, keep = keep, keepInf = keepInf },
-    { src.s, target("s", formS), chance = entry.chance, obj = obj, verb = true, keep = keep, keepInf = keepInf },
-    { src.ing, target("ing", formING), chance = entry.chance, obj = obj, verb = true, keep = keep, keepInf = keepInf },
-    { src.ed, past, chance = entry.chance, obj = obj, verb = true, keep = keep, keepInf = keepInf },
+    { root, to, chance = entry.chance, obj = obj, verb = true, keep = keep, keepInf = keepInf, keepTo = keepTo },
+    { src.s, target("s", formS), chance = entry.chance, obj = obj, verb = true, keep = keep, keepInf = keepInf, keepTo = keepTo },
+    { src.ing, target("ing", formING), chance = entry.chance, obj = obj, verb = true, keep = keep, keepInf = keepInf, keepTo = keepTo },
+    { src.ed, past, chance = entry.chance, obj = obj, verb = true, keep = keep, keepInf = keepInf, keepTo = keepTo },
   }
   -- Verbs whose past equals the present ("hit", "cast", "put"): the bare word always matches the
   -- present rule, so when the voice gives an explicit `forms.ed`, a clear past context gets its own rule ("he hit me" -> past, not "he strike me").
@@ -239,7 +244,7 @@ local function compileLevel(bp, level)
   for _, r in ipairs(bp.syntax or {}) do
     out.syntax[#out.syntax + 1] = {
       pattern = r.pattern, replace = resolveLevel(r.replace, level, levelIds),
-      minLevel = r.minLevel, sentenceType = r.sentenceType, chance = r.chance,
+      minLevel = r.minLevel, sentenceType = r.sentenceType, chance = r.chance, unless = r.unless,
     }
   end
   out.phonology = {}
@@ -472,10 +477,13 @@ E.RegisterStage(45, "nicknames", stageNicknames)
 local EDGE_INTENTS = {
   greeting = true, morning = true, evening = true, nighttime = true, goodnight = true, parting = true,
   thanks = true, thanksformal = true, thankscasual = true, apology = true, welcome = true, yw = true,
-  congrats = true, goodluck = true, wp = true, wb = true,
+  congrats = true, goodluck = true, wp = true, wb = true, victory = true, welcomeback = true,
+  yourewelcome = true, yourwelcome = true, greetingmorning = true, greetingevening = true, greetingnight = true,
+  nightgreeting = true, morninggreeting = true, eveninggreeting = true, nicemeet = true,
 }
 local EDGE_OPENERS = { gg = true, wp = true, ty = true, thx = true, gz = true, grats = true, gratz = true, gl = true, gn = true, gm = true, np = true, hello = true, hi = true, hey = true, howdy = true, sorry = true, thanks = true, congrats = true }
-local EDGE_FILLER = { " a lot", " so much", " very much", " again", " everyone", " everybody", " guys", " all", " mate", " friend", " friends" }
+local EDGE_LINKERS = { on = true, ["for"] = true, to = true, with = true, about = true, at = true, ["in"] = true, of = true, from = true, ["and"] = true, but = true, ["or"] = true, ["not"] = true, no = true, ["if"] = true }
+local EDGE_FILLER = { " a lot", " so much", " very much", " again", " everyone", " everybody", " guys", " all", " mate", " friend", " friends", " buddy", " pal", " bro", " dude", " fam", " team", " folks", " boss", " chief" }
 
 local function edgeMatch(clause, intents, thanksOnly)
   -- a lone apostrophe word ("Lok'tar") is a racial saying the player typed, not plain English
@@ -534,18 +542,37 @@ local function stageEdgeRemarks(job, intents)
       end
     end
   end
+  -- "Good luck with the boss": keep a plain luck/fortune phrase so the "with ..." tail still reads
+  local gl, glPost = job.text:match("^(%a+ %a+) with (.+)$")
+  if gl and (gl:lower() == "good luck" or gl:lower() == "good fortune") then
+    local intent = edgeMatch(gl, intents)
+    local pool = intent and resolveLevel(intent.phrases, job.level, job.levelIds)
+    if type(pool) == "table" then
+      local plain = {}
+      for _, ph in ipairs(pool) do
+        local lb = type(ph) == "string" and ph:gsub("[%.!?]+$", ""):lower() or ""
+        if (lb:find("luck") or lb:find("fortune")) and #lb <= 24 and not lb:find("[,;]") and not lb:find("%f[%a]with%f[%A]") then plain[#plain + 1] = ph end
+      end
+      if #plain > 0 then
+        local tok = stash({ phrases = plain, triggers = {} }, false)
+        if tok then job.text = tok .. " with " .. glPost; return end
+      end
+    end
+  end
   local head, sep, rest = job.text:match("^([^,%.!?;]+)([,%.!?;]+)%s+(.+)$")
+  if head and not edgeMatch(head, intents) then head = nil end
   if not head then
     -- a bare opener word with no punctuation ("gg that was close", "hello how are you")
     local word, after = job.text:match("^(%a+)%s+([^,%.!?;].*)$")
-    if word and EDGE_OPENERS[word:lower()] and not after:lower():match("^[onft][no]r?%f[%A]") then head, sep, rest = word, ",", after end
+    if word and EDGE_OPENERS[word:lower()] and not EDGE_LINKERS[after:lower():match("^%a+")] then head, sep, rest = word, ",", after end
     if not head then
-      -- "well fought that was close": a praise phrase of up to three words also opens a remark
+      -- "well fought that was close", "thank you that was great": a social phrase of up to three words also opens a remark
       for n = 3, 2, -1 do
         local pre, tail = job.text:match("^(" .. string.rep("%a+%s+", n - 1) .. "%a+)%s+([^,%.!?;].*)$")
         if pre then
           local intent, name = edgeMatch(pre, intents)
-          if intent and (name:lower() == "wp" or name:lower() == "congrats") then head, sep, rest = pre, ",", tail break end
+          local n = name and name:lower()
+          if intent and n ~= "goodluck" and n ~= "parting" and not EDGE_LINKERS[tail:lower():match("^%a+")] then head, sep, rest = pre, ",", tail break end
         end
       end
     end
@@ -596,7 +623,8 @@ local function runSyntaxRules(job, text, anchoredOnly)
     local typeOk = not r.sentenceType or r.sentenceType == job.sentenceType
     local chanceOk = not r.chance or math.random() <= r.chance
     local anchorOk = not anchoredOnly or r.pattern:sub(1, 1) == "^"
-    if anchorOk and levelOk and typeOk and chanceOk then
+    local unlessOk = not r.unless or not text:find(r.unless)
+    if anchorOk and levelOk and typeOk and chanceOk and unlessOk then
       local new = text:gsub(r.pattern, r.replace)
       if new ~= text then text = new end
     end

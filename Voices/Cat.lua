@@ -187,7 +187,7 @@ local rules = E.Everyday(everyday, {
   { "stop", { light = "stop", heavy = "hsss, stop" } },
   { "come here", { light = "come here", heavy = "come hither" } },
   { "give me", { light = "give me", heavy = "bring me" } },
-  { "i want", { light = "i want", heavy = "i demand" } }, { "i need", { light = "i need", heavy = "i demand" } },
+  { "i want", { light = "i want", heavy = "i desire" } }, { "i need", { light = "i need", heavy = "i require" } },
   { "cuddle", { light = "cuddle", heavy = "knead" } }, { "hug", { light = "hug", heavy = "knead" } },
   { "annoying", { light = "annoying", heavy = "hsss-worthy" } },
   { "i don't want to", { light = "i don't want to", heavy = "it is beneath me to" } },
