@@ -7,7 +7,7 @@ Always allowed for agents (plain single commands, no pipes/redirects):
 | `lua5.1 -e "local f,e=loadfile('Voices/X.lua') print(f and 'OK' or e)"` | syntax/load check |
 | `lua5.1 tests/run.lua` | full regression (expect `All tests passed`) |
 | `lua5.1 tests/samples.lua` | golden corpus over every voice/level (expect 0 problems) |
-| `lua5.1 tests/selftest.lua <key> ["sentence" ...]` | quick checks; extra sentences probe verb shapes (light/heavy only) |
+| `lua5.1 tests/selftest.lua <key> ["sentence" ...]` | quick checks; extra sentences probe verb shapes; also runs the quality gate (charter check + accentcheck; `--no-quality` skips; forms exempt) |
 
 `tests/ControlVoice.lua` is a test-only plain-English voice (`control`): it changes nothing itself, so its output shows what the shared engine (Normalize, Lexicon, protected names) does alone. It is loaded by `selftest.lua` and `probes.lua` only, is not in `RPMaxxer.toc` and is not in the release zip: `lua5.1 tests/selftest.lua control "sentence"`.
 | `lua5.1 tests/shapecheck.lua <key> [--flag-only] [--level light\|heavy]` | introspects a voice's verb roots and runs each through bare/pronoun/full-NP shapes at every level; flags dangling prepositions, missing connectors, doubled words. Some flags on intransitive idioms are expected false positives — use judgment |

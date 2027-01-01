@@ -14,6 +14,17 @@ changelog, `docs/STATUS.md` and `update.md` in step. Run permission-gated comman
   selftest plus manual bare/pronoun/NP sentences, probes, full `tests/run.lua` + `tests/samples.lua`)
   rather than trusting the agent's report; this has repeatedly caught missed bugs.
 - Resolve flagged issues immediately, before the next batch.
+
+## Voice quality workflow (every voice change and every version upgrade)
+Standard, in this order; do not hand-pick markers or lower a target to make a voice pass.
+1. **Charter exists and is valid.** `lua5.1 tests/charter.lua check <key>` (missing? `charter.lua draft <key> --write`, then
+   a human prunes markers against `docs/VOICE_THEMES.md` and keeps `draft = true`). Forms are exempt.
+2. **Edit the voice** (never the charter) toward the charter and theme; only the verb rule and theme rules apply.
+3. **`lua5.1 tests/selftest.lua <key> [sentences]`** runs shape checks plus the quality gate (charter check, then
+   accentcheck, 2 runs). A missing/invalid charter or a NEEDS WORK verdict counts as a problem. `--no-quality` skips it.
+4. **`lua5.1 tests/accentcheck.lua <key>`** for the full guided loop (at most 2 changes per pass, pause and reassess on NEEDS WORK).
+5. **Regression:** `tests/run.lua`, `tests/samples.lua`, probes, shapecheck; then `accentcheck --all` to confirm no other voice dropped.
+6. A human removes `draft = true` only after reading the theme, markers and forbid list. Upgrading a voice version re-runs steps 1-5.
 - Commits: path-scoped, message via temp file + `git commit -F`, with the
   `Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>` trailer.
 

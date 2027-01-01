@@ -13,11 +13,19 @@
 --      catch lexicon/verb entries that blindly swap an ambiguous noun
 --      (see Lexicon/Gaming.lua's camp/level/focus/kick precedent).
 --   3. Any extra sentences passed as CLI args, at both light and heavy.
+--   4. Quality gate (skip with --no-quality): `charter.lua check <key>` must pass (a voice with no
+--      charter is a problem: run `charter.lua draft <key>`), then `accentcheck.lua <key>` must not
+--      be NEEDS WORK. Forms have no charter and are skipped. This is the standard step after
+--      any voice change or version upgrade; see docs/TOOLS.md "Charter tool".
 -- Loads whatever .toc files currently exist on disk, silently skipping any
 -- that are missing (useful mid-migration, when sibling agents' files may
 -- not exist yet in a shared worktree).
 
 local key = arg[1]
+local skipQuality = false
+for i = #arg, 2, -1 do
+  if arg[i] == "--no-quality" then skipQuality = true table.remove(arg, i) end
+end
 if not key then
   print("usage: lua5.1 tests/selftest.lua <voicekey> [extra sentence] ...")
   os.exit(1)
@@ -97,6 +105,41 @@ for i = 2, #arg do
     else
       print(string.format("ERROR  [%s] extra: %s", level, tostring(out)))
       problems = problems + 1
+    end
+  end
+end
+
+-- quality gate: charter validity, then the guided accent score
+local kind = ns.voices and ns.voices[key] and ns.voices[key].kind
+if skipQuality then
+  print("\nquality gate skipped (--no-quality)")
+elseif kind == "form" then
+  print("\nquality gate: forms have no charter (meaning/artefact checks above only)")
+else
+  local function run(cmd)
+    -- Lua 5.1's close() hides the exit status, so echo it
+    local h = io.popen(cmd .. " 2>&1; echo EXIT=$?")
+    local out = h:read("*a")
+    h:close()
+    local code = out:match("EXIT=(%d+)%s*$")
+    return (out:gsub("EXIT=%d+%s*$", "")), code == "0"
+  end
+  local out, ok = run("lua5.1 tests/charter.lua check " .. key)
+  print("\n-- charter check --")
+  print((out:gsub("\n+$", "")))
+  if not ok then
+    problems = problems + 1
+    print("CHARTER PROBLEM: fix the ERRORs above (no charter yet? run: lua5.1 tests/charter.lua draft " .. key .. " --write)")
+  else
+    local aout = run("lua5.1 tests/accentcheck.lua " .. key .. " --runs=2 --no-state")
+    local verdict = aout:match("\n" .. key .. "%s+(%u[%u ]-)%s+score")
+    print("-- accent quality --")
+    print(aout:match("[^\n]*outputs, [^\n]*") or aout)
+    if verdict == "NEEDS WORK" then
+      problems = problems + 1
+      print("QUALITY PROBLEM: NEEDS WORK. Run: lua5.1 tests/accentcheck.lua " .. key .. " and follow its recommendation (improve the voice, not the charter).")
+    elseif verdict ~= "GREAT" then
+      print("quality: " .. tostring(verdict) .. " (not GREAT yet; see accentcheck recommendation)")
     end
   end
 end

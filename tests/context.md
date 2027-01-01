@@ -26,3 +26,5 @@ in `RPMaxxer.toc`, **except** anything under `Interface\` (those need real UI te
 Prefer `run.lua` for anything with a precise expected condition (a specific bug fix, a specific
 helper's return value). Use `samples.lua`'s corpus only for broad "does this still look right
 across every voice" coverage, not for one specific assertion.
+
+`selftest.lua <key>` ends with a quality gate (charter check, then accentcheck). No charter or NEEDS WORK counts as a problem. Workflow: `docs/PROCESS.md` "Voice quality workflow".
