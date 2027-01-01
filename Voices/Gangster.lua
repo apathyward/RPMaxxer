@@ -134,6 +134,9 @@ ns.RegisterVoiceV2({
 		},
 
 		phrases = {
+			{ "chest", { light = "chest", heavy = "stash" } },
+			{ "herbs", { light = "herbs", heavy = "greens" } },
+			{ "cave", { light = "cave", heavy = "hideout" } },
 			{ "you all", { "the whole crew", "all y'all" } }, -- yall / y'all / you guys arrive here as "you all"
 			{ "my name is", { "they call me", "the name's", "you can call me" } },
 

@@ -328,6 +328,15 @@ ns.RegisterVoiceV2({
 		-- PHRASES -- idioms and multi-word (or standout noun) swaps.
 		-- ===================================================================
 		phrases = {
+			{ "nobody", { light = "nobody", heavy = "not one soul" } },
+			{ "ready", { light = "ready", heavy = "steady" } },
+			{ "damage", { light = "damage", heavy = "harm" } },
+			{ "day", { light = "day", heavy = "sunlit day" } },
+			{ "blade", { light = "blade", heavy = "horn blade" } },
+			{ "healer", { light = "healer", heavy = "earth mender" } },
+			{ "cave", { light = "cave", heavy = "sacred hollow" } },
+			{ "chest", { light = "chest", heavy = "herd chest" } },
+			{ "inn", { light = "inn", heavy = "hearth tent" } },
 			{ "earth mother", "Earth Mother" },
 			{ "an'she", "An'she" }, { "mu'sha", "Mu'sha" },
 			{ "you all", { "all of you", "my friends", "the herd" } },

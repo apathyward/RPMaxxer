@@ -338,6 +338,15 @@ ns.RegisterVoiceV2({
 		-- PHRASES -- idioms, standout nouns, and gnome-flavored world nouns.
 		-- ===================================================================
 		phrases = {
+			{ "good", { light = "good", heavy = "optimal" } },
+			{ "want", { light = "want", heavy = "require" } },
+			{ "nobody", { light = "nobody", heavy = "not one technician" } },
+			{ "another", { light = "another", heavy = "a further" } },
+			{ "healer", { light = "healer", heavy = "repair tech" } },
+			{ "dungeon", { light = "dungeon", heavy = "test facility" } },
+			{ "cave", { light = "cave", heavy = "tunnel" } },
+			{ "chest", { light = "chest", heavy = "toolbox" } },
+			{ "inn", { light = "inn", heavy = "workshop lodge" } },
 			{ "gnomeregan", "Gnomeregan" },
 			{ "my friend", "my colleague" },
 			{ "friends", { light = "friends", heavy = "fellow tinkers" } },
@@ -745,7 +754,7 @@ ns.RegisterVoiceV2({
 			victory = {
 				mode = "replace",
 				triggers = { "we won", "victory", "gg", "well fought", "a fine fight", "good fight", "well played", "wp", "good game", "ggwp" },
-				phrases = { "Excellent work, everyone!", "That went exactly to plan! Mostly.", "Ha! We did it!", "Good game, good game!", "Brilliant teamwork!", "We won! Nobody touch anything, it's perfect.", "Great fight! Taking notes." },
+				phrases = { "Excellent work, everyone!", "That went exactly to plan! Mostly.", "Ha! We did it!", "Good game, good game!", "Brilliant teamwork!", "We won! It's perfect.", "Great fight! Taking notes." },
 			},
 			waiting = {
 				mode = "replace",

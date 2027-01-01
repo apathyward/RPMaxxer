@@ -486,6 +486,12 @@ ns.RegisterVoiceV2({
 			{ "need sleep", "need rest" }, { "some sleep", "some rest" }, { "more sleep", "more rest" },
 			{ "no sleep", "no rest" }, { "enough sleep", "sufficient rest" },
 			-- everyday nouns
+			{ "dungeon", { light = "dungeon", heavy = "labyrinth" } },
+			{ "cave", { light = "cave", heavy = "grotto" } },
+			{ "chest", { light = "chest", heavy = "coffer" } },
+			{ "healer", { light = "healer", heavy = "restorer" } },
+			{ "inn", { light = "inn", heavy = "hostelry" } },
+			{ "herbs", { light = "herbs", heavy = "reagents" } },
 			{ "sword", { light = "blade", heavy = "enchanted blade" } }, { "swords", { light = "blades", heavy = "enchanted blades" } },
 			{ "armor", "vestments" }, { "gear", "regalia" }, { "armour", "vestments" },
 			{ "my home", "my sanctum" }, { "your home", "your sanctum" }, { "our home", "our sanctum" },

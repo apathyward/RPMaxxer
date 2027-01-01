@@ -69,12 +69,13 @@ voice, in the theme from `docs/VOICE_THEMES.md`; each verified with 0 probe flag
 indeed"; "afk for a sec" doubles "for a moment"; Prophet/Veteran `go`/`wait` + pronoun shapecheck notes.
 
 **Voice quality loop (handoff, after 2.7.0):** `tests/accentcheck.lua` is a guided loop for the 8 accent and 9 class
-voices (charters = my own guesses from the themes; sanity-check them). Current scores: all GOOD/GREAT except Cutesy
-(GOOD 76-82, heavy coverage ~36% vs 50% target, heavy barely stronger than light) and Hunter (GOOD ~85, heavy coverage ~28%).
-Branch `round14` (unreleased, user said no release for now) holds the Gnome victory-phrase bloat fix; uncommitted on top:
-Cutesy heavy-only word pairs, extra Cutesy charter markers. Lowering Cutesy's light `densityCap` changed nothing, so
-the lever is more heavy-only word rules, not caps. Known random flags: Dwarf "Dream on", Rogue "I'm in", one probe
-flag per run, Tauren "pron", and the occasional `tests/run.lua` "trailing thanks" flake (passes on rerun).
+voices (charters = my own guesses from the themes; sanity-check them). On branch `round14` (unreleased, user said no
+release for now) all 17 voices score GREAT (`--runs=4 --no-state`). How: heavy-only `{ light, heavy }` noun/adjective
+pairs (boss/dungeon/cave/chest/healer/herbs/inn...) per voice, each new heavy word also added to that voice's charter
+`m` markers, Cutesy's strongest light rules moved to heavy, shorter Gnome victory phrases. Lowering `densityCap` alone
+does nothing. Known random flags: Dwarf "Dream on", Rogue "I'm in", one probe flag per run, Warrior "walk the line you"
+shapecheck suspect (pre-existing `patrol` rule), and the occasional `tests/run.lua` "trailing thanks" flake. Open
+smell: Gnome can stack a victory phrase with a parting phrase after a multi-clause message.
 
 **Order of remaining work (current):**
 1. **In-game test (user, partly done).** Basic voice picker and translation confirmed working. Still untested in
