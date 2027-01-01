@@ -3,7 +3,7 @@ local _, ns = ...
 
 ns.AddLexicon({
   -- technology
-  { "the internet", "the speaking stones" }, { "internet", "speaking stones" }, { "wifi", "ley lines" },
+  { "wifi", "ley lines" },
   { "discord", "the speaking stones" }, { "teamspeak", "the speaking stones" }, { "voice chat", "speaking stones" },
   { "phone", "speaking stone" }, { "phones", "speaking stones" }, { "cellphone", "speaking stone" },
   { "smartphone", "speaking stone" }, { "computer", "arcane device" }, { "computers", "arcane devices" },
@@ -17,7 +17,7 @@ ns.AddLexicon({
   { "youtube", "the scrying glass" }, { "streamer", "bard" }, { "video", "vision" },
   { "movie", "play" }, { "movies", "plays" }, { "netflix", "the playhouse" }, { "podcast", "tale-telling" },
   { "battery", "charge" }, { "charger", "charging stone" }, { "electricity", "lightning-lore" },
-  { "wifi", "ley lines" }, { "bluetooth", "linked runes" }, { "headset", "listening stones" },
+  { "bluetooth", "linked runes" }, { "headset", "listening stones" },
 
   -- transport and places
   { "car", "wagon" }, { "cars", "wagons" }, { "truck", "wagon" }, { "bus", "wagon" }, { "uber", "wagon for hire" },
