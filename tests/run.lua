@@ -911,6 +911,23 @@ do
   end
 end
 
+-- Item links survive at the start, middle and end of a message in every voice and level.
+do
+  local links = { "|cnIQ4:|Hitem:19019::::::::60:::::|h[Thunderfury]|h|r", "|cffa335ee|Hitem:19019::::::::60|h[Thunderfury, Blessed Blade]|h|r", "|cff0070dd|Hquest:123:60|h[The Hunt]|h|r" }
+  local bad = {}
+  for _, key in ipairs(ns.voiceOrder) do
+    for _, lvl in ipairs({ "light", "heavy" }) do
+      for _, L in ipairs(links) do
+        for _, text in ipairs({ L .. " can you give me this", "look at " .. L .. " please", "thanks, I want " .. L, "hello, " .. L .. " is mine. thanks!" }) do
+          local out = E.Speak(key, lvl, text, 255, { ic = true })
+          if not out:find(L, 1, true) then bad[#bad + 1] = key .. "/" .. lvl .. ": " .. text .. " -> " .. out end
+        end
+      end
+    end
+  end
+  check("item links intact in every voice (start/mid/end)", #bad == 0, bad[1] and (#bad .. " bad, first: " .. bad[1]))
+end
+
 -- Compound sentences: a verb only changes when its replacement keeps the meaning.
 do
   for _, v in ipairs({ "orc", "dwarf", "hunter", "troll" }) do

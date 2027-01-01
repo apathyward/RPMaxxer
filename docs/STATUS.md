@@ -102,7 +102,7 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
 
 ## Round 4 (2.2.0)
 - Done: edge remarks (`stageEdgeRemarks` in `Loom/Pipeline.lua`): a leading or trailing clause that is a greeting/thanks/apology/welcome/congrats/good-luck/parting trigger ("Thanks, that was great", "..., thanks a lot") is swapped for a voice phrase and stashed; the rest is translated normally. Lexicon rules that changed meaning were removed (wipe, tanking, update, interrupt, weekday names, retired, ks'd); stfu is "be quiet". Unused `OBJDET` removed from Chaotic. "stay alive" no longer reproduces as "stay still standing". Light-level greetings audited and fine. Deliberate doubled greetings ("hey hey", "night night~") are exempt in `tests/samples.lua` and `tests/probes.lua`.
-- In-game test (user): basic functionality of the voice picker and translation works. Not yet tested in game: item links mid-sentence or before a sentence, export, other small features, and each individual voice.
+- In-game test (user): basic functionality of the voice picker and translation works. Item links at the start, middle and end of a message are covered by an all-voice automated test (`tests/run.lua`); not yet tested in game: the same positions in chat, export, other small features, and each individual voice.
 - Still open: a mixed line whose edge clause has a tail ("Thanks for the help") still uses word-level swaps.
 
 ## Handoff notes for a fresh session
