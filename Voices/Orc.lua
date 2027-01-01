@@ -34,8 +34,8 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.30, randomFlavorChance = 0 },
-			heavy = { densityCap = 0.55, randomFlavorChance = 0.03 },
+			light = { densityCap = 0.45, randomFlavorChance = 0 },
+			heavy = { densityCap = 0.80, randomFlavorChance = 0.03 },
 		},
 	},
 
@@ -480,7 +480,7 @@ ns.RegisterVoiceV2({
 			{ "team", "war band" }, { "army", "horde" }, { "meeting", "war council" }, { "plan", "battle plan" },
 			{ "strategy", "battle plan" }, { "village", "clanhold" }, { "town", "clanhold" }, { "city", "stronghold" },
 			{ "castle", "fortress" }, { "road", "trail" }, { "weapon", "blade" }, { "gift", "tribute" },
-			{ "reward", "spoils" }, { "loot", "spoils" }, { "steal", "plunder" },
+			{ "reward", "spoils" }, { "steal", "plunder" },
 			{ "message", "word" }, { "secret", "hidden truth" },
 			{ "spy", "hidden watcher" }, { "mistake", "error" }, { "journey", "march" },
 			{ "alliance", "Alliance" }, { "peace", "quiet" },
@@ -709,8 +709,23 @@ ns.RegisterVoiceV2({
 	-- no systematic phonology rules (none required by the schema).
 	-- ===================================================================
 	phonology = {
-		rules = {},
-		exclude = {},
+		rules = {
+			{ match = "^[tT]he$", replace = "da" },
+			{ match = "^[tT]hat$", replace = "dat" },
+			{ match = "^[tT]his$", replace = "dis" },
+			{ match = "^[tT]hem$", replace = "dem" },
+			{ match = "^[tT]hey$", replace = "dey" },
+			{ match = "^[tT]hese$", replace = "dese" },
+			{ match = "^[tT]hose$", replace = "dose" },
+			{ match = "^[tT]here$", replace = "dere" },
+			{ match = "^[tT]hen$", replace = "den" },
+			{ match = "^[wW]hat$", replace = "wot", minLevel = "heavy" },
+			{ match = "^[wW]ith$", replace = "wif", minLevel = "heavy" },
+			{ match = "^[yY]ou$", replace = "ya", minLevel = "heavy" },
+			{ match = "^[yY]our$", replace = "yer", minLevel = "heavy" },
+			{ match = "^(%a*[aeiouyAEIOUY]%a-)ing$", replace = "%1in'", minLevel = "heavy", minWordLen = 6 },
+		},
+		exclude = { "Throm-ka", "Lok'tar", "Zug" },
 	},
 
 	-- ===================================================================
@@ -753,7 +768,7 @@ ns.RegisterVoiceV2({
 			parting = {
 				mode = "replace",
 				triggers = { "bye", "goodbye", "see you", "see ya", "cya", "later", "farewell", "until next time", "see you later", "bye bye", "see you soon", "see you tomorrow", "take care", "see you later, bye", "catch you later", "talk later", "ttyl", "lok'tar" },
-				phrases = { "Lok'tar ogar", "Lok'tar", "Strength and honor", "Aka'Magosh", "May your axe stay sharp", "Until battle calls again", "See you later, warrior", "Later, warrior", "Walk with the ancestors", "Stay strong, warrior", "Watch your back out there", "Till next time, Horde", "Go well, warrior", "Lok'tar, see you soon" },
+				phrases = { "Lok'tar ogar", "Lok'tar", "Strength and honor", "Aka'Magosh", "Zug zug, later", "May your axe stay sharp", "Until battle calls again", "See you later, warrior", "Later, warrior", "Walk with the ancestors", "Stay strong, warrior", "Watch your back out there", "Till next time, Horde", "Go well, warrior", "Lok'tar, see you soon" },
 			},
 			nightGreeting = {
 				mode = "replace",
@@ -763,7 +778,7 @@ ns.RegisterVoiceV2({
 			agreement = {
 				mode = "replace",
 				triggers = { "yes", "yeah", "yep", "yup", "sure", "ok", "okay", "alright", "aye", "indeed", "agreed", "very well", "i agree", "me too", "same", "same here", "exactly", "true", "right", "dabu", "sounds good", "fair enough" },
-				phrases = { "Aye", "Lok'tar, aye", "Dabu", "Yes", "Me too", "Same here", "That is true", "Me agree", "Right you are", "Sounds good to me", "Aye, that is so", "True words, warrior", "Zug zug" },
+				phrases = { "Aye", "Lok'tar, aye", "Dabu", "Yes", "Me too", "Same here", "That is true", "Me agree", "Zug zug, aye", "Right you are", "Sounds good to me", "Aye, that is so", "True words, warrior", "Zug zug" },
 			},
 			disagreement = {
 				mode = "replace",
@@ -815,7 +830,7 @@ ns.RegisterVoiceV2({
 			readyCheck = {
 				mode = "replace",
 				triggers = { "ready", "im ready", "i am ready", "ready check", "are we ready", "are you ready" },
-				phrases = { "My axe is ready", "Ready for battle", "Lok'tar, ready" },
+				phrases = { "My axe is ready", "Ready for battle", "Lok'tar, ready", "Me ready, work work" },
 			},
 			notReady = {
 				mode = "replace",
