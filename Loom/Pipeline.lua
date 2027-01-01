@@ -130,12 +130,17 @@ end
 -- ("wait until" must not become "hold until"). See `keep` in E.Apply.
 E.VerbKeep = {
   make = { "it" },
+  run = { "low", "out", "dry", "short" },
+  show = { "up" },
   wait = { "until", "till", "for", "here", "there", "on", "at", "in", "with", "while", "and", "then", "so", "but", "my", "your",
     "the", "a", "an", "me", "us", "him", "her", "them", "you", "it", "up", "out", "outside", "inside", "now", "by", "around", "behind", "nearby" },
 }
 -- "go to work" is an errand, not a march: the verb stays before these destinations.
 E.KeepGoTo = {}
 for w in ("work school bed sleep class church town lunch dinner breakfast"):gmatch("%a+") do E.KeepGoTo[w] = true end
+-- Words that put "work"/"school"/... in the place sense ("go to work", "back to work", "at work").
+E.PlaceLead = {}
+for w in ("go goes went going gone back get gets got getting head heads heading off late come comes came coming at from after before"):gmatch("%a+") do E.PlaceLead[w] = true end
 -- Bare verbs that follow an object pronoun after "help" ("help me kill the boss").
 E.BareVerbs = {}
 for w in ([[kill slay find get carry clear do fight move build make beat defeat take reach run farm gather collect win

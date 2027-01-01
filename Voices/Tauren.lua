@@ -21,8 +21,8 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.30, randomFlavorChance = 0 },
-			heavy = { densityCap = 0.55, randomFlavorChance = 0.03 },
+			light = { densityCap = 0.22, randomFlavorChance = 0.05 },
+			heavy = { densityCap = 0.65, randomFlavorChance = 0.10 },
 		},
 	},
 
@@ -213,10 +213,10 @@ ns.RegisterVoiceV2({
 		-- ===================================================================
 		modifiers = {
 			little = { light = "little", heavy = "small" },
-			small = "small",
+			small = { light = "small", heavy = "humble" },
 			tiny = "small",
 			old = { light = "old", heavy = "venerable" },
-			great = { light = "great", heavy = "mighty" },
+			great = "great",
 			good = { light = "good", heavy = "fine" },
 			cool = "fine",
 			nice = "good",
@@ -224,7 +224,7 @@ ns.RegisterVoiceV2({
 			pretty = "lovely",
 			strong = { light = "strong", heavy = "stout" },
 			tough = "hardy",
-			weak = "weak",
+			weak = { light = "weak", heavy = "frail" },
 			crazy = "wild",
 			tired = "weary",
 			cold = "cold",
@@ -333,6 +333,7 @@ ns.RegisterVoiceV2({
 			{ "you all", { "all of you", "my friends", "the herd" } },
 			{ "my friend", "friend" },
 			{ "friend", { "friend", "kin", "brother", "sister" } },
+			{ "everyone", { "everyone", "all kin", "the whole herd" } }, { "tomorrow", "when the sun rises again" }, { "quickly", "with swift hooves" },
 			{ "friends", { "friends", "my herd" } },
 			{ "buddy", "friend" }, { "mate", "friend" },
 			{ "stranger", "wanderer" },
@@ -431,6 +432,10 @@ ns.RegisterVoiceV2({
 
 			-- added: nouns (the lexicon pre-renames steed/task/war-band forms; map from those)
 			{ "steed", "kodo" }, { "steeds", "kodos" },
+			{ "dangerous", { light = "dangerous", heavy = "perilous" } },
+			{ "risky", { light = "risky", heavy = "perilous" } },
+			{ "herbs", { light = "herbs", heavy = "earth herbs" } },
+			{ "plan", { light = "plan", heavy = "path" } },
 			{ "sword", "blade" }, { "swords", "blades" }, { "road", "trail" }, { "roads", "trails" },
 			{ "dungeon", "cavern" }, { "dungeons", "caverns" }, { "king", "high chieftain" }, { "kings", "high chieftains" },
 			{ "queen", "matriarch" }, { "today", "beneath this sun" }, { "tonight", "beneath the moon" },
@@ -681,6 +686,12 @@ ns.RegisterVoiceV2({
 				mode = "prefix",
 				triggers = { "ugh", "argh", "grr" },
 				phrases = { "Bah, ", "Hmm, " },
+			},
+			-- Rare calm closer on plain statements (cooldown-gated like every flavour line).
+			earthTail = {
+				mode = "suffix",
+				sentenceTypes = { statement = true },
+				phrases = { "The Earth Mother watches.", "So say the elders.", "The earth remembers.", "May your hooves stay steady.", "The spirits walk with us." },
 			},
 			-- Battle cry, only on exclamations that mention a fight; no stock openers or leads.
 			exclaimTail = {

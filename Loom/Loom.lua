@@ -422,6 +422,11 @@ function E.Apply(text, compiled, saved, budget)
         -- `whole` rules stand in for a complete remark ("sure" -> "Obviously"), so they only
         -- fire when the phrase is a whole clause: nothing but punctuation on either side.
         if ok and r.verb and nounContext(toks, i) then ok = false end
+        -- "go to work", "back to work", "at work": the place, not the verb, so it stays as typed.
+        if ok and r.verb and E.KeepGoTo[toks[i].t:lower()] then
+          local p, pp = toks[i - 2], toks[i - 4]
+          if p and p.w and (E.PlaceLead[p.t:lower()] or (p.t:lower() == "to" and pp and pp.w and E.PlaceLead[pp.t:lower()])) then ok = false end
+        end
         -- Some verbs only mean the same thing in their own company: "wait until", "help me kill".
         -- `keep` lists the words after which the plain verb stays; `keepInf` keeps it when an object
         -- pronoun and then a bare verb follow ("help me kill", not "stand with me slay").
@@ -583,6 +588,9 @@ end
 local vocatives = {}
 for w in ("friend friends cub cubs mon bruddah bruddahs brother brothers clanmate clanmates packmate packmates pod-mate pod-mates flockmate flockmates colleague colleagues"):gmatch("%S+") do vocatives[w] = true end
 
+local GROUP_NOUNS = {}
+for w in ("band party company crew circle coven warband group squad team outfit congregation tribe pack herd clan cabal fellowship"):gmatch("%a+") do GROUP_NOUNS[w] = true end
+
 function E.Tidy(s)
   for _, pat in ipairs(introPats) do
     s = s:gsub(pat, function(phrase, sp, nxt)
@@ -596,6 +604,18 @@ function E.Tidy(s)
   end)
   -- "I'm sorry" said by a voice that says "me" and turns "my fault" into "me fault"
   s = s:gsub("%f[%a]([Mm])e [Mm]e fault", "%1e sorry")
+  s = s:gsub("%f[%a]([Ww]ar) [Ww]ar%f[%A]", "%1")
+  -- an opener ("Bah, ") leaves the next clause lowercase
+  s = s:gsub("^(%u%a+), (%u)(%l)", function(w, c, r)
+    if w == "Bah" or w == "Blast" or w == "Hmph" or w == "Ugh" or w == "Argh" then return w .. ", " .. c:lower() .. r end
+  end)
+  -- "join my band for the war band": group and raid both got renamed to the same noun
+  s = s:gsub("%f[%a]([%a%-]+) (for the) war ([%a%-]+)", function(w1, mid, w2)
+    if GROUP_NOUNS[w1:lower()] and GROUP_NOUNS[w2:lower()] then return w1 .. " " .. mid .. " raid" end
+  end)
+  s = s:gsub("%f[%a]([%a%-]+) (for) war ([%a%-]+)", function(w1, mid, w2)
+    if GROUP_NOUNS[w1:lower()] and GROUP_NOUNS[w2:lower()] then return w1 .. " " .. mid .. " raid" end
+  end)
   -- "this gear" becomes the plural phrase "arms and armor", so its demonstrative has to follow
   s = s:gsub("%f[%a]([Tt])his (arms and)", function(t, rest) return (t == "T" and "These " or "these ") .. rest end)
   s = s:gsub("%f[%a]([Tt])hat (arms and)", function(t, rest) return (t == "T" and "Those " or "those ") .. rest end)

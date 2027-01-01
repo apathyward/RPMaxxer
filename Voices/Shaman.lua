@@ -23,8 +23,8 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.30, randomFlavorChance = 0 },
-			heavy = { densityCap = 0.55, randomFlavorChance = 0.04 },
+			light = { densityCap = 0.22, randomFlavorChance = 0 },
+			heavy = { densityCap = 0.65, randomFlavorChance = 0.04 },
 		},
 	},
 
@@ -232,7 +232,7 @@ ns.RegisterVoiceV2({
 			-- "still" } as a transitive verb, and a duplicate modifier value here (that isn't
 			-- the same word, unlike Priest's identity "calm" = "calm") would collide with it in
 			-- the same lexicon bucket and silently win over the verb swap.
-			happy = { light = "glad", heavy = "light of spirit" },
+			happy = "glad",
 			joyful = "joyous",
 			sad = { light = "sad", heavy = "heavy-hearted" },
 			tired = "spirit-worn",
@@ -538,7 +538,7 @@ ns.RegisterVoiceV2({
 		-- ===================================================================
 		guards = {
 			{ word = "right", to = "true", after = { "is", "are", "that's", "thats", "you're", "youre" } },
-			{ word = "right", to = "proper", notAfter = { "is", "are", "that's", "thats", "you're", "youre" }, notBefore = { "turn", "take", "go" } },
+			{ word = "right", to = "proper", notAfter = { "is", "are", "that's", "thats", "you're", "youre", "turn", "go", "take", "bear", "keep", "stay", "head", "veer", "hang", "went", "turned" }, notBefore = { "turn", "take", "go", "back", "now", "here", "there", "away", "behind", "next" } },
 			{ word = "well", to = "truly", atStart = true },
 			{ word = "well", to = "whole", after = { "doing", "feeling", "looking" } },
 			{ word = "well", to = "well", notAfter = { "doing", "feeling", "looking" } },
@@ -552,6 +552,8 @@ ns.RegisterVoiceV2({
 			{ word = "run", to = "race", notBefore = { "the", "this", "that" } },
 			{ word = "pull", to = "draw their ire toward", before = { "the", "it", "them" } },
 			{ word = "pull", to = "haul", notBefore = { "the", "it", "them" } },
+			{ word = "tank", to = "stand firm", atEnd = true },
+			{ word = "tank", to = "stand firm", before = { "you", "we", "they", "and", "while", "so", "then", "but", "i", "tonight", "today", "now", "later", "again" } },
 			{ word = "tank", to = "endure", before = { "it", "this", "them" } },
 			{ word = "tank", to = "bear the weight of", notBefore = { "it", "this", "them" } },
 			{ word = "roll", to = "cast the bones", after = { "i'll", "we'll", "just" } },
@@ -569,7 +571,7 @@ ns.RegisterVoiceV2({
 			{ word = "mark", to = "mark", before = { "it", "them", "the" } },
 			{ word = "mark", to = "heed", notBefore = { "it", "them", "the" } },
 			{ word = "check", to = "check", before = { "it", "this", "that" } },
-			{ word = "check", to = "mind", notBefore = { "it", "this", "that" } },
+			{ word = "check", to = "mind", notBefore = { "it", "this", "that", "out", "in", "on" } },
 			{ word = "need", to = "need", before = { "to" } },
 			{ word = "need", to = "claim need on", before = { "it", "that", "this" } },
 			{ word = "need", to = "require", notBefore = { "it", "that", "this", "to" } },

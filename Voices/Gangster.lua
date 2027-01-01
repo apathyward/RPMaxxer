@@ -286,6 +286,13 @@ ns.RegisterVoiceV2({
 
 	phonology = {
 		rules = {
+			{ match = "^them$", replace = "'em", chance = 0.6 },
+			{ match = "^about$", replace = "'bout", minLevel = "heavy", chance = 0.6 },
+			{ match = "^with$", replace = "wit", minLevel = "heavy", chance = 0.5 },
+			{ match = "^you$", replace = "ya", minLevel = "heavy", chance = 0.4 },
+			{ match = "^nothing$", replace = "nuttin'", minLevel = "heavy" },
+			{ match = "^something$", replace = "somethin'", minLevel = "heavy" },
+			{ match = "^the$", replace = "da", minLevel = "heavy", chance = 0.2 },
 			{ match = "^(%a*[aeiouyAEIOUY]%a-)ing$", replace = "%1in'", minWordLen = 4, chance = 0.85 },
 		},
 		exclude = { "thing", "something", "anything", "nothing", "everything", "king", "bring", "ring", "sing", "wing", "spring", "string", "morning", "evening", "during", "sling", "swing" },
@@ -374,6 +381,7 @@ ns.RegisterVoiceV2({
 
 			-- Rare, context-triggered tags only (no stock openers/closers); the pattern may be tested
 			-- against the source or the translated text, so each trigger lists both wordings.
+			realTalk = { mode = "suffix", sentenceTypes = { statement = true }, phrases = { "Real talk.", "No cap.", "Facts.", "On my life.", "Word." } },
 			fightTail = { mode = "suffix", sentenceTypes = { exclamation = true }, requiresCombatVerb = true, combatPattern = "fight", phrases = { "that's how we roll!", "that's a clean job!" } },
 			fightTail2 = { mode = "suffix", sentenceTypes = { exclamation = true }, requiresCombatVerb = true, combatPattern = "throw", phrases = { "that's how we roll!", "that's a clean job!" } },
 			moneyTail = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "gold", phrases = { "ya feel me", "know what I'm sayin" } },

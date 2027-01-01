@@ -145,7 +145,7 @@ ns.RegisterVoiceV2({
 			{ "need help", "need a wittle hand" }, { "needs help", "needs a wittle hand" },
 			{ "some help", "some wittle help" }, { "your help", "your wittle help" }, { "my help", "my wittle help" },
 			{ "the help", "the wittle help" }, { "for help", "for a wittle hand" }, { "any help", "any wittle help" },
-			{ "help me", "lend me a wittle hand" }, { "help us", "lend us a wittle hand" },
+			{ "help me", "help me" }, { "help us", "help us" },
 			{ "thanks for", "thankies for" }, { "thank you for", "thankies for" }, { "thanks", "thankies" },
 			{ "thank you", "thankies" }, { "thanks a lot", "thankies so much" }, { "thank you so much", "thankies so much" },
 			{ "if you would", "pwease" }, { "please", "pwease" }, { "would you kindly", "would you pwease" },

@@ -683,7 +683,7 @@ ns.RegisterVoiceV2({
 			{ word = "want", to = "want", before = { "to" } },
 			{ word = "want", to = "fancy", notBefore = { "to" } },
 			{ word = "right", to = "aye", after = { "is", "are", "that's", "thats", "you're", "youre" } },
-			{ word = "right", to = "richt", notAfter = { "is", "are", "that's", "thats", "you're", "youre" }, notBefore = { "turn", "take", "go" } },
+			{ word = "right", to = "richt", notAfter = { "is", "are", "that's", "thats", "you're", "youre", "turn", "go", "take", "bear", "keep", "stay", "head", "veer", "hang", "went", "turned" }, notBefore = { "turn", "take", "go", "back", "now", "here", "there", "away", "behind", "next" } },
 			{ word = "well", to = "aye", atStart = true },
 			{ word = "well", to = "braw", after = { "doing", "feeling", "looking" } },
 			{ word = "well", to = "fine", notAfter = { "doing", "feeling", "looking" } },

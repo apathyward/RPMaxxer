@@ -105,7 +105,7 @@ local MY_NAME = L(
 ---------------------------------------------------------------------------
 local everyday = {
 	_tails = { ", living one", ", for what it is worth" },
-	yes = { "yes", "yesss", "it is so", "yeah", "that is right", "you are right", "true enough", "aye" },
+	yes = { "yes", "yesss", "it is so", "yeah", "that is right", "you are right", "true enough", "indeed" },
 	no = { "no", "never", "the dead say no", "nope", "not happening", "i do not think so", "no, and that is final" },
 	ok = { "okay", "all right", "fine by me", "sounds good", "if you say so", "that works", "deal", "fair enough" },
 	nice = { "how delightful", "splendid, in a rotting sort of way", "most pleasing", "good, good" },
@@ -505,6 +505,11 @@ local PHRASES = {
 	{ "spoils", L("spoils", "spoils", "spoils", "plunder", "tribute") },
 	{ "friends", L({ "friends", "kinsmen" }, "friends", "colleagues", "vessels", "mortals") },
 	{ "friend", L({ "friend", "kinsman" }, "friend", "colleague", "vessel", "mortal") },
+	{ "tomorrow", L("tomorrow, if the grave allows", "tomorrow", "tomorrow, barring expiry", "tomorrow", "tomorrow") },
+	{ "tired", L("bone-tired", "bone-tired", "fatigued", "spent", "weary") },
+	{ "forever", L("beyond the grave", "beyond the grave", "indefinitely", "for eternity", "for all eternity") },
+	{ "hurry up", L("hurry, the grave is patient", "hurry", "make haste", "move, flesh", "hasten") },
+	{ "life", L("life", "life", "vital function", "mortal life", "fleeting life") },
 	{ "secret", L("buried truth", "secret", "classified finding", "secret", "secret") },
 	{ "rumor", L("whisper from the grave", "rumor", "rumor", "rumor", "rumor") },
 	{ "idea", L("idea", "idea", "hypothesis", "notion", "idea") },
@@ -633,8 +638,8 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.60, randomFlavorChance = 0.01 },
-			heavy = { densityCap = 0.65, randomFlavorChance = 0.02 },
+			light = { densityCap = 0.60, randomFlavorChance = 0.10 },
+			heavy = { densityCap = 0.65, randomFlavorChance = 0.05 },
 			apothecary = { densityCap = 0.55, randomFlavorChance = 0.02 },
 			scourge = { densityCap = 1.0, randomFlavorChance = 0.015 },
 			lich = { densityCap = 0.55, randomFlavorChance = 0.02 },
@@ -1107,17 +1112,17 @@ ns.RegisterVoiceV2({
 	phonology = {
 		rules = {
 			-- Gutterspeak: t/d strike bone. Both ends of a word first, then either end alone.
-			{ match = "^[Tt][Hh](%a+)([TtDd])$", replace = only("heavy", "tk%1%2k"), minWordLen = 4, chance = 0.8 },
-			{ match = "^[Tt][Hh](%a+)$", replace = only("heavy", "tk%1"), minWordLen = 3, chance = 0.8 },
-			{ match = "^([TtDd])(%a+)([TtDd])$", replace = only("heavy", "%1k%2%3k"), minWordLen = 4, chance = 0.8 },
-			{ match = "^([TtDd])(%a+)$", replace = only("heavy", "%1k%2"), minWordLen = 3, chance = 0.8 },
-			{ match = "^(%a+)([TtDd])$", replace = only("heavy", "%1%2k"), minWordLen = 3, chance = 0.8 },
+			{ match = "^[Tt][Hh](%a+)([TtDd])$", replace = only("heavy", "tk%1%2k"), minWordLen = 4, chance = 0.5 },
+			{ match = "^[Tt][Hh](%a+)$", replace = only("heavy", "tk%1"), minWordLen = 3, chance = 0.6 },
+			{ match = "^([TtDd])(%a+)([TtDd])$", replace = only("heavy", "%1k%2%3k"), minWordLen = 4, chance = 0.35 },
+			{ match = "^([TtDd])(%a+)$", replace = only("heavy", "%1k%2"), minWordLen = 3, chance = 0.4 },
+			{ match = "^(%a+)([TtDd])$", replace = only("heavy", "%1%2k"), minWordLen = 3, chance = 0.35 },
 
 			-- Locked jaw (also flattens some heavy words the clicks missed): a->e, o->u, ou->uu, igh->ey.
-			{ match = "[iI][gG][hH]", replace = L("ey", "ey", "%0", "%0", "%0"), minWordLen = 4, chance = 0.3 },
-			{ match = "[oO][uU]", replace = L("uu", "uu", "%0", "%0", "%0"), minWordLen = 4, chance = 0.3 },
-			{ match = "[aA]", replace = L("e", "e", "%0", "%0", "%0"), minWordLen = 4, chance = 0.25 },
-			{ match = "[oO]", replace = L("u", "u", "%0", "%0", "%0"), minWordLen = 4, chance = 0.22 },
+			{ match = "[iI][gG][hH]", replace = L("%0", "ey", "%0", "%0", "%0"), minWordLen = 4, chance = 0.3 },
+			{ match = "[oO][uU]", replace = L("%0", "uu", "%0", "%0", "%0"), minWordLen = 4, chance = 0.3 },
+			{ match = "[aA]", replace = L("%0", "e", "%0", "%0", "%0"), minWordLen = 4, chance = 0.25 },
+			{ match = "[oO]", replace = L("%0", "u", "%0", "%0", "%0"), minWordLen = 4, chance = 0.22 },
 
 			-- Locked jaw: the odd stammer on a longer lowercase word.
 			{ match = "^([b-df-hj-np-tv-z])(%a%a%a+)$", replace = only("light", "%1-%1%2"), minWordLen = 4, chance = 0.05 },
