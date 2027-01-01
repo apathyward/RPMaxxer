@@ -900,6 +900,8 @@ do
     check(v .. ": make it stays plain", E.Speak(v, "heavy", "I cannot make it", 255, { ic = false }):lower():find("make it") ~= nil)
     check(v .. ": loot stays a verb", not E.Speak(v, "heavy", "I want to loot the chest", 255, { ic = false }):lower():find("to spoils"))
   end
+  local ug = E.Speak("undead", "heavy", "gg that was a good fight, see you later", 255, { ic = true })
+  check("undead edge remark swaps the opener", not ug:find("Well foughtk"), ug)
   check("mage does not double 'I am not'", not E.Speak("mage", "heavy", "I am not ready", 255, { ic = false }):find("demonstrate.*demonstrate"))
   check("a spelled-out name mid-message stays", E.Speak("human", "light", "Nice. Thrall is here.", 255, { ic = false }):find("Thrall"))
   check("mb, my bad is not said twice", not E.Speak("human", "light", "mb, my bad", 255, { ic = false }):lower():find("mistake.*mistake"))
