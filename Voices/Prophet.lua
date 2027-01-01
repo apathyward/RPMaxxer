@@ -111,7 +111,6 @@ ns.RegisterVoiceV2({
 			-- guarding, eating, drinking
 			{ root = "defend", to = "shield", regular = true, forms = { s = "shields", ing = "shielding", ed = "shielded" } },
 			{ root = "protect", to = "ward", regular = true, forms = { s = "wards", ing = "warding", ed = "warded" } },
-			{ root = "eat", to = "partake of", obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "partakes of", ing = "partaking of", ed = "partook of" } },
 			{ root = "drink", to = "quaff", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, forms = { s = "quaffs", ing = "quaffing", ed = "quaffed" } },
 		},
 

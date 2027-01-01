@@ -39,10 +39,8 @@ ns.RegisterVoiceV2({
 	semantics = {
 		verbs = {
 			-- movement
-			{ root = "go", to = "slip away", sourceForms = { s = "goes", ing = "goingx", ed = "went" }, forms = { s = "slips away", ing = "slipping away", ed = "slipped away" } },
 			{ root = "run", to = { light = "dash", heavy = "slink" }, sourceForms = { s = "runs", ing = "running", ed = "ran" }, forms = { s = { light = "dashes", heavy = "slinks" }, ing = { light = "dashing", heavy = "slinking" }, ed = { light = "dashed", heavy = "slunk" } } },
 			{ root = "wait", to = { light = "wait", heavy = "linger" }, regular = true, forms = { s = { light = "waits", heavy = "lingers" }, ing = { light = "waiting", heavy = "lingering" }, ed = { light = "waited", heavy = "lingered" } } },
-			{ root = "sit", to = "get comfortable", sourceForms = { s = "sits", ing = "sitting", ed = "sat" }, forms = { s = "gets comfortable", ing = "getting comfortable", ed = "got comfortable" } },
 			{ root = "walk", to = { light = "stroll", heavy = "saunter" }, regular = true },
 			{ root = "dance", to = "sway", regular = true },
 			{ root = "stay", to = { light = "stay", heavy = "linger" }, regular = true, forms = { s = { light = "stays", heavy = "lingers" }, ing = { light = "staying", heavy = "lingering" }, ed = { light = "stayed", heavy = "lingered" } } },

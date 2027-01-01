@@ -244,7 +244,6 @@ ns.RegisterVoiceV2({
 			{ root = "give", to = "bestow", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, regular = true },
 			{ root = "stay", to = "remain", regular = true },
 			{ root = "join", to = "muster with", forms = { s = "musters with", ing = "mustering with", ed = "mustered with" }, regular = true, obj = true },
-			{ root = "win", to = "prevail in", sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "prevails in", ing = "prevailing in", ed = "prevailed in" }, regular = true, obj = true },
 			{ root = "help", to = "assist", regular = true },
 			{ root = "send", to = "dispatch", regular = true },
 			{ root = "write", to = "inscribe", regular = true },
