@@ -551,7 +551,7 @@ local function stageEdgeRemarks(job, intents)
       local plain = {}
       for _, ph in ipairs(pool) do
         local lb = type(ph) == "string" and ph:gsub("[%.!?]+$", ""):lower() or ""
-        if (lb:find("luck") or lb:find("fortune")) and #lb <= 24 and not lb:find("[,;]") and not lb:find("%f[%a]with%f[%A]") then plain[#plain + 1] = ph end
+        if (lb:find("luck") or lb:find("fortune")) and #lb <= 24 and not lb:find("[,;%.]") and not lb:find("%f[%a]with%f[%A]") then plain[#plain + 1] = ph end
       end
       if #plain > 0 then
         local tok = stash({ phrases = plain, triggers = {} }, false)

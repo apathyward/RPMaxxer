@@ -806,7 +806,7 @@ ns.RegisterVoiceV2({
 			greeting = {
 				mode = "replace",
 				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "howdy", "hail", "well met", "hello there", "hi there", "hey there", "heya", "hullo", "hi all", "hi everyone", "hello everyone", "hey everyone", "hey guys" },
-				phrases = { "Well met.", "Hey there, soldier.", "Hail, warrior.", "Good to see you.", "Hello. Glad you made it.", "Hey. Fall in.", "Look who showed up.", "Hello, soldier.", "Steel and glory to you.", "Good to see a friendly face.", "Hey. Ready when you are.", "Scars and all, well met." },
+				phrases = { "Well met.", "Hey there, soldier.", "Hail, warrior.", "Good to see you.", "Hello. Glad you made it.", "Hey. Fall in, soldier.", "Look who showed up.", "Hello, soldier.", "Steel and glory to you.", "Good to see a friendly face.", "Hey. Ready when you are.", "Scars and all, well met." },
 			},
 			parting = {
 				mode = "replace",
