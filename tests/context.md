@@ -19,7 +19,7 @@ in `RPMaxxer.toc`, **except** anything under `Interface\` (those need real UI te
 - `accentcheck.lua` - guided quality loop for accent and class voices: per-voice charters (theme, markers, coverage
   targets, forbid words), GREAT/GOOD/NEEDS WORK verdicts, meaning/off-theme/intensity checks, and DRIFT/REGRESSION/
   STALL guards via the gitignored `tests/.accentcheck-state` (`--rebase`, `--no-state`, `--reset`). Exit 1 = hard
-  flag or guard trip, 2 = NEEDS WORK only. Full usage in `docs/TOOLS.md`. Also run `probes.lua` and `shapecheck.lua`
+  flag or guard trip, 2 = NEEDS WORK only. Charters are data in `charters.lua` (corpus in `corpus.lua`); create and vet them with `charter.lua` (`list`/`draft`/`check`). Full usage in `docs/TOOLS.md`. Also run `probes.lua` and `shapecheck.lua`
   (standalone, not covered by `run.lua`).
 
 ## When adding a test

@@ -75,6 +75,7 @@ pairs (boss/dungeon/cave/chest/healer/herbs/inn...) per voice, each new heavy wo
 `m` markers, Cutesy's strongest light rules moved to heavy, shorter Gnome victory phrases. Lowering `densityCap` alone
 does nothing. Known random flags: Dwarf "Dream on", Rogue "I'm in", one probe flag per run, Warrior "walk the line you"
 shapecheck suspect (pre-existing `patrol` rule), and the occasional `tests/run.lua` "trailing thanks" flake. Open
+NEXT: 22 voices still have no charter (3 races, 14 personalities, 5 forms; Undead apothecary/scourge/lich are unscored). Use `tests/charter.lua` (docs/TOOLS.md). First findings: `charter.lua check` already flags weak theme backing and never-firing markers in several existing class charters, and the Warm/Noble drafts show those voices use few of their own theme words. Open
 smell: Gnome can stack a victory phrase with a parting phrase after a multi-clause message.
 
 **Order of remaining work (current):**

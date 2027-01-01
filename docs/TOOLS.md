@@ -29,3 +29,20 @@ Orchestrator-only: `git status --short`. Expected clean baseline: `All tests pas
 
 ## Accent check
 `lua5.1 tests/accentcheck.lua [voicekey ...] [--show] [--runs=N] [--strict] [--rebase] [--no-state] [--reset]` is a guided quality loop. It runs ~50 in-game sentences through each voice at light and heavy and scores it against the voice's theme charter (`PROFILE` in the script: theme, own markers, coverage targets, forbidden words). Checks: grammar artefacts, integrity (numbers, item links, bloat), meaning (negations and "?" survive, no padding phrases, no stacked flavour lines, narrow swaps), theme (off-theme words, coverage, marker diversity, heavy more intense than light) and repetition. Output: score, verdict (GREAT / GOOD / NEEDS WORK), and at most a few file-specific next actions. NEEDS WORK triggers a PAUSE: re-read the charter, restate the goal, make at most 2 edits, re-run. Guard rails keep a voice on-theme: pass history in `tests/.accentcheck-state` (gitignored) flags DRIFT (own-marker coverage down >15 points vs first-run baseline), REGRESSION (score down >4 or more hard flags; revert first) and STALL (3 passes still NEEDS WORK; re-confirm the goal). `--rebase` resets the baseline only for a human-approved redesign. Voices without a charter (class voices) are capped at GOOD until one is added. Exit 1 = hard flag/off-theme/guard trip, 2 = NEEDS WORK only.
+
+## Charter tool (creating and vetting theme charters)
+Charters (theme, markers, coverage targets, forbid words) live in `tests/charters.lua`; the shared sentences live in
+`tests/corpus.lua`. `accentcheck.lua` reads both (`--all` = every voice with a charter). A charter must come from the
+THEME in `docs/VOICE_THEMES.md`, not from what the voice currently outputs, or the voice would always pass its own test.
+
+- `lua5.1 tests/charter.lua list`: every voice with kind, levels and charter status (rated / DRAFT / MISSING).
+- `lua5.1 tests/charter.lua draft <key> [--write]`: proposes markers that occur in BOTH the voice's output and its theme
+  section (output-only words are listed as REVIEW, never added), kind-default targets, and a forbid list. `--write`
+  appends it to `tests/charters.lua` with `draft = true`.
+- `lua5.1 tests/charter.lua check [key ...]`: validates charters (too few markers, invalid patterns, markers shared with
+  other charters, markers never hit by the voice, weak theme backing, coverage below target, forbid words the theme uses
+  or the voice's own markers match). Exit 1 on any ERROR.
+
+Workflow: `list` -> `draft` -> human edit (prune generic markers, add theme words the voice SHOULD use) -> `check` ->
+`accentcheck` and improve the VOICE until GREAT -> a human removes `draft = true`. Draft charters cap at GOOD. If
+coverage is below target, fix the voice; never lower a target to match the output.

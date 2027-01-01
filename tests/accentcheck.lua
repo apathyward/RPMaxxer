@@ -38,17 +38,18 @@
 --
 -- Usage:   lua5.1 tests/accentcheck.lua [voicekey ...] [--show] [--runs=N] [--strict]
 --                                       [--rebase] [--no-state] [--reset]
--- No keys = the default accented set. --show prints every output. --no-state skips history,
+-- No keys = the default accented set; --all = every voice that has a charter (tests/charters.lua). --show prints every output. --no-state skips history,
 -- --reset deletes it. Exit code: 1 hard flag / off-theme / drift / regression (or any soft note
 -- with --strict), 2 NEEDS WORK only, 0 otherwise.
 
-local keys, show, runs, strict, rebase, nostate, reset = {}, false, 3, false, false, false, false
+local keys, show, runs, strict, rebase, nostate, reset, all = {}, false, 3, false, false, false, false, false
 for _, a in ipairs(arg) do
   if a == "--show" then show = true
   elseif a == "--strict" then strict = true
   elseif a == "--rebase" then rebase = true
   elseif a == "--no-state" then nostate = true
   elseif a == "--reset" then reset = true
+  elseif a == "--all" then all = true
   elseif a:match("^%-%-runs=%d+$") then runs = tonumber(a:match("%d+"))
   else keys[#keys + 1] = a end
 end
@@ -57,139 +58,21 @@ local STATE_FILE = "tests/.accentcheck-state"
 if reset then os.remove(STATE_FILE) print("history cleared") os.exit(0) end
 
 local ACCENTED = { "orc", "troll", "dwarf", "undead", "gangster", "cutesy", "gnome", "tauren" }
-if #keys == 0 then keys = ACCENTED end
 
 local function wd(s) return "%f[%a]" .. s .. "%f[%A]" end
 
 -- THEME CHARTERS. theme = what the voice is; m = its own markers (any hit = accented);
 -- target = minimum marker coverage % per level; forbid = words that must never appear because
 -- they belong to another voice or to slang the user rejected.
-local PROFILE = {
-  orc = { theme = "Warcraft orc (not Warhammer): gruff, Troll-like th-stopping (da/dat/dis), -in' at heavy, Zug zug / Lok'tar flavour, blunt warrior words.",
-    target = { light = 40, heavy = 65 },
-    m = { wd"da", wd"dat", wd"dis", wd"dey", wd"dem", wd"ya", wd"me", "lok'tar", "zug", "throm" },
-    forbid = { "waaagh", "zog", "krump", "boyz", "dakka", wd"git", "mon", "aye", "uwu", "fam" } },
-  troll = { theme = "Darkspear troll: Caribbean-style patois (mon, da, dis, be, fa), loa/juju flavour.",
-    target = { light = 50, heavy = 75 },
-    m = { wd"da", wd"dat", wd"dis", wd"dey", wd"ya", wd"mon", wd"be", wd"fa", "bwonsamdi", "juju" },
-    forbid = { "zug zug", "lok'tar", "waaagh", "aye", "uwu", "fam" } },
-  dwarf = { theme = "Ironforge dwarf: Scots burr (ye, aye, nae, wee, aboot), lad/lass, ale and stone.",
-    target = { light = 30, heavy = 60 },
-    m = { wd"ye", wd"yer", wd"aye", wd"ah", wd"nae", wd"wee", "dinnae", "cannae", "aboot", "guid", "braw", wd"lad", wd"lass", wd"ken" },
-    forbid = { wd"mon", wd"yo", wd"fam", "uwu", "zug", "lok'tar" } },
-  gangster = { theme = "Street/gangster slang: yo, fam, homie, g-dropping, gotta/wanna, real talk; the tone is streetwise, not fantasy.",
-    target = { light = 25, heavy = 50 },
-    m = { "stash","greens","hideout","hood", wd"yo", wd"fam", wd"homie", wd"ya", "in'", "ain't", "wanna", "gotta", "no cap", "real talk", wd"facts", wd"da", "'em" },
-    forbid = { wd"aye", wd"mon", "uwu", "lok'tar", "zug" } },
-  undead = { theme = "Forsaken: grave/bone/rot imagery, dry dark humour, light = locked-jaw click speech, heavy = Gutterspeak; never cute or slangy.",
-    target = { light = 15, heavy = 50 },
-    m = { "tk", "grave", "bone", wd"living", "breather", "crypt", "coffin", "apothecary", "still standing", "m%-m", "w%-w", "dead", "rot", "%*" },
-    forbid = { "uwu", wd"fam", wd"yo", "lok'tar", wd"mon", wd"aye" } },
-  cutesy = { theme = "Cutesy: baby-talk (wittle, fink, wun), uwu/teehee, tildes; harmless and sweet, never violent or grim.",
-    target = { light = 25, heavy = 50 },
-    m = { "weawwy","vewy","sowwy","wuv", "weady","anuvver","gud","shoud", "heal%-buddy","treasure box","yummy","owwies","cozy", "uwu", "~", "wittle", "teehee", "fink", "wun", "meanie", "owwie", "zoomy", "sweepy", "oopsie", "easy%-peasy", "yummies", "sippy", "pwease", "thankies", "hewwo", "nighty" },
-    forbid = { "grave", "lok'tar", "zug", wd"aye", wd"mon", "bloodthirst" } },
-  gnome = { theme = "Gnomish engineer: precise, technical, gadget words (calibrate, sprocket, heads up), brisk and nerdy; no dialect spelling.",
-    target = { light = 10, heavy = 25 },
-    m = { "optimal","require","not one technician","a further", "repair tech","test facility","tunnel","toolbox","workshop lodge", "heads up", "calibrat", "sprocket", "spring", "gear", "technically", "precise", wd"uh", wd"um", "apparatus", "offload", "specimen", "hostile", "neutraliz", "assist", wd"unit", "prime", "engineer", "workshop", "tinker", "mender", "repair" },
-    forbid = { wd"aye", wd"mon", "uwu", "zug", wd"fam", wd"yo" } },
-  tauren = { theme = "Tauren: calm, spiritual, earth-mother/sun/herd imagery, steady and dignified; no dialect spelling, no slang.",
-    target = { light = 10, heavy = 25 },
-    m = { "not one soul","steady","harm","sunlit day","horn blade", "sacred hollow","herd chest","hearth tent","earth herbs", "perilous", "earth herbs", "path", "frail", "humble", "earth mother", wd"kin", "spirits", "hooves", "beneath", "elders", "herd", "earth", wd"sun", wd"moon", "ancestors", "mender", "foes", "chieftain", "hearth", "lodge", "folk", "hunt", "steady", "strength", "strike true", "watch over", "wind" },
-    forbid = { wd"mon", wd"fam", wd"yo", wd"aye", "zug", "waaagh", "uwu" } },
-  -- class voices: word-choice voices (little or no dialect spelling), so markers are vocabulary
-  paladin = { theme = "Holy knight: honor, the Light, valour, righteous and formal wording; never slangy or grim.",
-    target = { light = 15, heavy = 40 },
-    m = { "dread foe","crypt","grotto","reliquary","hallowed inn", "strategy", "perilous", "unyielding", "fearless", "resplendent", "abominable", "this evening", "honor", "the light", "valor", "vanquish", "righteous", "glorious", "arduous", "behold", "foe", "company", "coin", "mine to", "blessed" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven", "hex" } },
-  priest = { theme = "Priest: gentle, pious, devout; blessings, grace, peace, mercy; never aggressive or slangy.",
-    target = { light = 15, heavy = 40 },
-    m = { "this evening", "haven", "perilous", "healing herbs", "hazardous", "unshakable", "fearful", "smite", "cast down", "grace", "blessed", "bless", "peace", "mercy", "light", "forgive", "divine", "faith", "congregation", "prayer", "behold", "arduous", "mender", "duty" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven", "vanquish", "slay" } },
-  mage = { theme = "Arcane scholar: precise, learned, a little smug; calculations, hypothesis, logic, data.",
-    target = { light = 15, heavy = 40 },
-    m = { "formidable","labyrinth","grotto","coffer","restorer","hostelry","reagents", "calculation", "hypothes", "logical", "data", "arcane", "scholar", "remarkable", "observe", "formidable", "adversary", "evening", "intellect", "theor", "precise", "fascinating", "indeed" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh" } },
-  warrior = { theme = "Blunt veteran soldier: warband, mighty, strike, blood and steel; short, hard sentences.",
-    target = { light = 15, heavy = 40 },
-    m = { "warlord","deathtrap","cavern","war chest","battle medic", "battle plan", "barracks", "deadly", "reckless", "bone%-weary", "iron%-willed", "battle%-hardened", "vile", "warband", "warlord", "mighty", "glory", "steel", "toil", "cut down", "fall in", "bah", "battle", "blade", "war", "slay", "coin", "mission" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "blessed", "prayer" } },
-  rogue = { theme = "Sly rogue: crew, marks, jobs and payouts, street-smart and tight-lipped.",
-    target = { light = 15, heavy = 40 },
-    m = { "primed","backstreets","clean work", "hideout","stash","medic","nightfall", "scheme", "dicey", "after dark", "dive", "rock%-solid", "spooked", "paper%-thin", "crew", "mark", "job", "payout", "take out", "prime", "outfit", "score", "cut", "shadow", "slip", "quiet", "back up", "coin", "head to", "sure thing" },
-    forbid = { wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "blessed", "prayer", "holy" } },
-  hunter = { theme = "Wilderness hunter: beasts, trail, hunting party, practical and outdoorsy.",
-    target = { light = 15, heavy = 40 },
-    m = { "primed","settlement","well hunted","sunup","not a soul", "apex beast","deep den","den","cache","field medic", "forage", "roadhouse", "predators", "moon", "bear%-strong", "wolf%-hearted", "spooked", "riled", "beast", "hunting party", "trail", "wild", "track", "prey", "quarry", "companion", "bring down", "fall in", "pack", "friend", "the hunt", "glad" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven", "prayer" } },
-  shaman = { theme = "Shaman: elements, spirits and ancestors; by earth and sky; calm, grounded, reverent.",
-    target = { light = 15, heavy = 40 },
-    m = { "earthen hollow","spirit chest","mender","spirit herbs","hearth house", "ancestors", "spirit", "earth", "sky", "element", "totem", "circle", "storm", "sacred", "lay low", "wind", "flame", "tide", "glad" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven" } },
-  warlock = { theme = "Warlock: dark pacts, conjuring, covens, tribute and overlords; sinister but courteous, never cute.",
-    target = { light = 15, heavy = 40 },
-    m = { "lesser fiends","bleak","dagger", "prepared","dark city","minion", "abyss","cursed coffer","mender of flesh","grim herbs","shadowed inn", "conjure", "coven", "tribute", "overlord", "consume", "delighted", "curse", "dark", "soul", "pact", "shadow", "demon", "arduous", "behold", "grand" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "blessed", "prayer" } },
-  druidclass = { theme = "Druid out of form: nature and balance, the wilds, moon and circle; calm and wise.",
-    target = { light = 15, heavy = 40 },
-    m = { "lesser beasts","thorn","spring water", "prepared","stone city","well grown","sunlit", "grotto","cache","mender","wild herbs","wayside inn", "wilds", "balance", "moon", "circle", "grove", "nature", "elder", "fell", "grand", "seasons", "root", "wild", "beast", "glad" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven" } },
-}
+local PROFILE = dofile("tests/charters.lua")
+if all then
+  keys = {}
+  for k in pairs(PROFILE) do keys[#keys + 1] = k end
+  table.sort(keys)
+end
+if #keys == 0 then keys = ACCENTED end
 
-local CORPUS = {
-  -- combat / groups
-  "Can anyone help me kill the boss in the cave?",
-  "Watch out, there are three enemies behind you!",
-  "Did you see that? He is running away with our gold!",
-  "Please don't pull the next pack until I drink.",
-  "Focus the healer first, then the mage.",
-  "We wiped because nobody was watching the adds.",
-  "I will tank, you heal, and the rest of you just keep the damage up.",
-  "I need a healer for the dungeon tonight, we leave in ten minutes.",
-  "Who wants to join my group for the raid tonight?",
-  "Let's run a dungeon, I want to loot the chest.",
-  "Roll on the sword, I already have a better one.",
-  "Summon me please, I am at the inn.",
-  -- social
-  "Hello friend, how are you today?",
-  "Good morning everyone, ready for another day?",
-  "gg that was a good fight, see you later",
-  "Thanks for the help, I really appreciate it.",
-  "Sorry, I can't make it, I have to go to work.",
-  "Good luck with the boss, you are going to do great.",
-  "Wait for me at the gate, I will be right back.",
-  "Congrats on the new mount, you earned it!",
-  "Welcome back, we missed you.",
-  "No problem, happy to help anytime.",
-  -- trade / world
-  "Where is the auction house? I want to sell this sword.",
-  "Do you want to trade? I have a lot of herbs and gold.",
-  "I am running low on mana, can we rest for a minute?",
-  "That quest was too hard but the reward was great.",
-  "How do I get to the city from here?",
-  "I found a rare drop but the vendor only paid me five silver.",
-  "The road to the next town is dangerous at night.",
-  "Meet me at the inn at 5pm, bring 100 gold.",
-  -- reasoning / opinions
-  "I don't know what to do, can you show me the way?",
-  "I think we should look for another group, this one is not working.",
-  "We should go now, they are coming and I am not ready!",
-  "Honestly I do not like this plan, it is too risky.",
-  "What are you doing with that thing?",
-  "You are the best healer I have ever played with.",
-  "I have been waiting for an hour and nobody showed up.",
-  "Can you repeat that? I did not understand.",
-  -- edge / short
-  "lol",
-  "brb",
-  "ty",
-  "Yes.",
-  "No way!",
-  "Is anyone here?",
-  -- integrity (numbers / links)
-  "The price is 1500 gold for 20 herbs, deal?",
-  "Check out |cff0070dd|Hitem:19019::::::::60:::::::|h[Thunderfury, Blessed Blade of the Windseeker]|h|r before you sell it.",
-}
+local CORPUS = dofile("tests/corpus.lua")
 
 local ns = {}
 local frame = { RegisterEvent = function() end, SetScript = function() end }
@@ -472,7 +355,7 @@ for _, key in ipairs(keys) do
   if hard > 0 or off > 0 or score < 70 then verdict = "NEEDS WORK"
   elseif score < 90 or #notes > 0 then verdict = "GOOD"
   else verdict = "GREAT" end
-  if not prof and verdict == "GREAT" then verdict = "GOOD" end
+  if (not prof or prof.draft) and verdict == "GREAT" then verdict = "GOOD" end
   if pass >= 3 and verdict == "NEEDS WORK" then
     guards[#guards + 1] = string.format("STALL: pass %d and still NEEDS WORK. Stop tweaking; re-read the charter, confirm the goal with the user, then try a different approach.", pass)
   end
