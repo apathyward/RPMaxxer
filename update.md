@@ -253,3 +253,6 @@ unavailable), then engine/Lexicon cleanup and the final regression. See `docs/ST
 
 ##
 there seems to be a limitation in allowing sending of chat messages that jave been translated when they contain an item link at the beginning of a chest message. I linked the item kn chat then wrote after it. clicking enter translated the text, but didn't send it. only when I moved the item link elsewhere at the end, was I able to send the message to live chat. it should also work anywhere in the sentence. 
+
+##
+lots of translation in the lexicon that dont flow well. they use a verb substitute formation like "making use of" or "making fun"  these examples are okay. but some voices abstract this to substitute and create verbs. I'd prefer just using a standard English verb instead. 
