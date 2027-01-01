@@ -44,7 +44,6 @@ local def = {
 			{ root = "come", to = "report", sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = "reports", ing = "reporting", ed = "reported" } },
 			{ root = "stay", to = "remain", regular = true, forms = { s = "remains", ing = "remaining", ed = "remained" } },
 			{ root = "escape", to = "exit", regular = true, forms = { s = "exits", ing = "exiting", ed = "exited" } },
-			{ root = "follow", to = "align with", obj = true, regular = true, forms = { s = "aligns with", ing = "aligning with", ed = "aligned with" } },
 			{ root = "join", to = "partner with", obj = true, regular = true, forms = { s = "partners with", ing = "partnering with", ed = "partnered with" } },
 			{ root = "send", to = "dispatch", sourceForms = { s = "sends", ing = "sending", ed = "sent" }, forms = { s = "dispatches", ing = "dispatching", ed = "dispatched" } },
 			{ root = "carry", to = "shoulder", sourceForms = { s = "carries", ing = "carrying", ed = "carried" }, forms = { s = "shoulders", ing = "shouldering", ed = "shouldered" } },

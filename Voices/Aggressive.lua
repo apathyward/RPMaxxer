@@ -50,7 +50,6 @@ local bp = {
 			-- movement
 			{ root = "go", to = "move", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "moves", ing = "moving", ed = "moved" } },
 			{ root = "walk", to = "march", regular = true },
-			{ root = "wait", to = "hold it", sourceForms = { s = "waits", ing = "waiting", ed = "waited" }, forms = { s = "stands around", ing = "standing around", ed = "stood around" } },
 
 			-- combat
 			{ root = "kill", to = "crush", regular = true },
@@ -70,7 +69,6 @@ local bp = {
 			{ root = "sell", to = "dump", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "dumps", ing = "dumping", ed = "dumped" } },
 			{ root = "join", to = "throw in with", obj = true, regular = true, forms = { s = "throws in with", ing = "throwing in with", ed = "threw in with" } },
 			-- the fake "-ing" source keeps the adjective "the following" untouched
-			{ root = "follow", to = "keep up with", obj = true, sourceForms = { s = "follows", ing = "followin", ed = "followed" }, forms = { s = "keeps up with", ing = "keeping up with", ed = "kept up with" } },
 			{ root = "defend", to = "hold the line for", obj = true, regular = true, forms = { s = "holds the line for", ing = "holding the line for", ed = "held the line for" } },
 
 			-- healing / support

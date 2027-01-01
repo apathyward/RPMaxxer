@@ -67,7 +67,6 @@ ns.RegisterVoiceV2({
 			{ root = "climb", to = "scale", regular = true },
 			{ root = "jump", to = "leap", sourceForms = { s = "jumps", ing = "jumping", ed = "jumped" }, forms = { s = "leaps", ing = "leaping", ed = "leapt" } },
 			{ root = "move", to = "shift", regular = true },
-			{ root = "follow", to = "stay on the tracks of", regular = true, obj = true, forms = { s = "stays on the tracks of", ing = "staying on the tracks of", ed = "stayed on the tracks of" } },
 			{ root = "wait", to = "hold up", regular = true, forms = { s = "holds up", ing = "holding up", ed = "held up" } },
 			{ root = "stop", to = "halt", regular = true },
 			{ root = "leave", to = "break camp", sourceForms = { s = "leaves", ing = "leaving", ed = "left" }, forms = { s = "breaks camp", ing = "breaking camp", ed = "broke camp" } },
@@ -75,13 +74,10 @@ ns.RegisterVoiceV2({
 			-- "return" removed: transitive too ("return the sword"), and "back" phrasals get rewritten by the "back" guard.
 			{ root = "enter", to = "slip into camp", regular = true, forms = { s = "slips into camp", ing = "slipping into camp", ed = "slipped into camp" } },
 			{ root = "hide", to = "go to ground", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "goes to ground", ing = "going to ground", ed = "went to ground" } },
-			{ root = "sneak", to = "move quiet as a stalking cat", regular = true, forms = { s = "moves quiet as a stalking cat", ing = "moving quiet as a stalking cat", ed = "moved quiet as a stalking cat" } },
 			{ root = "mount", to = "saddle up", regular = true, forms = { s = "saddles up", ing = "saddling up", ed = "saddled up" } },
 			{ root = "dismount", to = "swing down", regular = true, forms = { s = "swings down", ing = "swinging down", ed = "swung down" } },
-			{ root = "swim", to = "ford the water", sourceForms = { s = "swims", ing = "swimming", ed = "swam" }, forms = { s = "fords the water", ing = "fording the water", ed = "forded the water" } },
 			{ root = "fly", to = "take wing", sourceForms = { s = "flies", ing = "flying", ed = "flew" }, forms = { s = "takes wing", ing = "taking wing", ed = "took wing" } },
 			{ root = "fall", to = "go down", sourceForms = { s = "falls", ing = "falling", ed = "fell" }, forms = { s = "goes down", ing = "going down", ed = "went down" } },
-			{ root = "turn", to = "cut across", regular = true, forms = { s = "cuts across", ing = "cutting across", ed = "cut across" } },
 			{ root = "lead", to = "take point for", obj = true, sourceForms = { s = "leads", ing = "leading", ed = "led" }, forms = { s = "takes point for", ing = "taking point for", ed = "took point for" } },
 			{ root = "scout", to = "scout ahead", regular = true, forms = { s = "scouts ahead", ing = "scouting ahead", ed = "scouted ahead" } },
 			{ root = "explore", to = "range", regular = true },
@@ -95,7 +91,6 @@ ns.RegisterVoiceV2({
 			{ root = "attack", to = "strike", regular = true },
 			{ root = "kill", to = "bring {obj} down", obj = true, regular = true, forms = { s = "brings {obj} down", ing = "bringing {obj} down", ed = "brought {obj} down" } },
 			{ root = "die", to = "fall", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "falls", ing = "falling", ed = "fell" } },
-			{ root = "block", to = "turn the blow for", regular = true, obj = true, forms = { s = "turns the blow for", ing = "turning the blow for", ed = "turned the blow for" } },
 			{ root = "dodge", to = "sidestep", regular = true },
 			{ root = "parry", to = "turn it aside for", regular = true, obj = true, forms = { s = "turns it aside for", ing = "turning it aside for", ed = "turned it aside for" } },
 			{ root = "charge", to = "close the distance on", regular = true, obj = true, forms = { s = "closes the distance on", ing = "closing the distance on", ed = "closed the distance on" } },
@@ -139,12 +134,10 @@ ns.RegisterVoiceV2({
 			{ root = "know", to = "know", sourceForms = { s = "knows", ing = "knowing", ed = "knew" }, forms = { ed = "knew" } },
 			{ root = "understand", to = "grasp", sourceForms = { s = "understands", ing = "understanding", ed = "understood" }, forms = { s = "grasps", ing = "grasping", ed = "grasped" } },
 			{ root = "remember", to = "recall", regular = true },
-			{ root = "forget", to = "lose the trail of", obj = true, sourceForms = { s = "forgets", ing = "forgetting", ed = "forgot" }, forms = { s = "loses the trail of", ing = "losing the trail of", ed = "lost the trail of" } },
 			{ root = "see", to = "see", sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, forms = { ed = "saw" } },
 			-- "look" removed: "look at/good/like" broke under a bare "eye" swap; see phrases.
 			{ root = "watch", to = "keep an eye on", regular = true, obj = true, forms = { s = "keeps an eye on", ing = "keeping an eye on", ed = "kept an eye on" } },
 			{ root = "hear", to = "catch", sourceForms = { s = "hears", ing = "hearing", ed = "heard" }, forms = { s = "catches", ing = "catching", ed = "caught" } },
-			{ root = "listen", to = "listen for sign", regular = true, forms = { s = "listens for sign", ing = "listening for sign", ed = "listened for sign" } },
 			{ root = "speak", to = "call out", sourceForms = { s = "speaks", ing = "speaking", ed = "spoke" }, forms = { s = "calls out", ing = "calling out", ed = "called out" } },
 			{ root = "shout", to = "call out", regular = true, forms = { s = "calls out", ing = "calling out", ed = "called out" } },
 			{ root = "whisper", to = "speak low", regular = true, forms = { s = "speaks low", ing = "speaking low", ed = "spoke low" } },
@@ -168,7 +161,6 @@ ns.RegisterVoiceV2({
 			{ root = "disagree", to = "see it otherwise", regular = true, forms = { s = "sees it otherwise", ing = "seeing it otherwise", ed = "saw it otherwise" } },
 			{ root = "joke", to = "jest", regular = true },
 			{ root = "complain", to = "grumble", regular = true },
-			{ root = "invite", to = "bring along", regular = true, forms = { s = "brings along", ing = "bringing along", ed = "brought along" } },
 			{ root = "welcome", to = "welcome", regular = true },
 			{ root = "wave", to = "wave", regular = true },
 			{ root = "warn", to = "forewarn", regular = true },
@@ -184,7 +176,6 @@ ns.RegisterVoiceV2({
 			{ root = "give", to = "hand", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "hands", ing = "handing", ed = "handed" } },
 			{ root = "carry", to = "tote", regular = true },
 			{ root = "find", to = "track", sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "tracks", ing = "tracking", ed = "tracked" } },
-			{ root = "search", to = "hunt for sign around", regular = true, obj = true, forms = { s = "hunts for sign around", ing = "hunting for sign around", ed = "hunted for sign around" } },
 			{ root = "steal", to = "poach", sourceForms = { s = "steals", ing = "stealing", ed = "stole" }, regular = true },
 			{ root = "craft", to = "fashion", regular = true }, -- was "work up": that particle broke on a trailing object ("work up you"); "fashion" is a plain
 			-- single-word swap (shaping arrows/traps/tools), no particle to displace the words that already follow it.
@@ -198,20 +189,15 @@ ns.RegisterVoiceV2({
 			-- naturally used with a personal object in English, unlike fail/finish/kill, so no {obj}/trailing-preposition
 			-- rework is needed here -- see Loom/context.md's object-attachment note, which only applies to verbs that
 			-- are genuinely transitive in ordinary English).
-			{ root = "start", to = "set out", regular = true, forms = { s = "sets out", ing = "setting out", ed = "set out" } },
 			{ root = "finish", to = "finish {obj} off", obj = true, regular = true, forms = { s = "finishes {obj} off", ing = "finishing {obj} off", ed = "finished {obj} off" } },
 			{ root = "continue", to = "press on", regular = true, forms = { s = "presses on", ing = "pressing on", ed = "pressed on" } },
 			{ root = "practice", to = "drill", regular = true },
 			{ root = "learn", to = "pick {obj} up", obj = true, sourceForms = { s = "learns", ing = "learning", ed = "learned" }, forms = { s = "picks {obj} up", ing = "picking {obj} up", ed = "picked {obj} up" } },
 			{ root = "teach", to = "show the ropes to", obj = true, sourceForms = { s = "teaches", ing = "teaching", ed = "taught" }, forms = { s = "shows the ropes to", ing = "showing the ropes to", ed = "showed the ropes to" } },
-			{ root = "fail", to = "miss the shot for", obj = true, regular = true, forms = { s = "misses the shot for", ing = "missing the shot for", ed = "missed the shot for" } },
-			{ root = "succeed", to = "land the shot for", obj = true, regular = true, forms = { s = "lands the shot for", ing = "landing the shot for", ed = "landed the shot for" } },
-			{ root = "begin", to = "set out", sourceForms = { s = "begins", ing = "beginning", ed = "began" }, forms = { s = "sets out", ing = "setting out", ed = "set out" } },
 
 			-- everyday verbs
 			{ root = "bring", to = "fetch", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "fetches", ing = "fetching", ed = "fetched" } },
 			{ root = "stay", to = "hold", regular = true, forms = { s = "holds", ing = "holding", ed = "held" } },
-			{ root = "eat", to = "dine on", obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "dines on", ing = "dining on", ed = "dined on" } },
 			{ root = "hurry", to = "make haste", sourceForms = { s = "hurries", ing = "hurrying", ed = "hurried" }, forms = { s = "makes haste", ing = "making haste", ed = "made haste" } },
 			{ root = "build", to = "raise", sourceForms = { s = "builds", ing = "building", ed = "built" }, forms = { s = "raises", ing = "raising", ed = "raised" } },
 			{ root = "burn", to = "scorch", regular = true },

@@ -239,7 +239,6 @@ ns.RegisterVoiceV2({
 			{ root = "suppose", to = "suppose", regular = true },
 			{ root = "mean", to = "mean", sourceForms = { s = "means", ing = "meaning", ed = "meant" } },
 			{ root = "matter", to = "matter", regular = true },
-			{ root = "deserve", to = "have earned", regular = true, forms = { s = "has earned", ing = "earning", ed = "earned" } },
 			{ root = "stand", to = "rise", sourceForms = { s = "stands", ing = "standing", ed = "stood" }, forms = { s = "rises", ing = "rising", ed = "rose" } },
 			{ root = "sort", to = "sort", regular = true },
 			{ root = "search", to = "seek", regular = true },

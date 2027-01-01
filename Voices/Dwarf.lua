@@ -274,7 +274,6 @@ ns.RegisterVoiceV2({
 			{ root = "suppose", to = "reckon", regular = true },
 			{ root = "mean", to = "mean", sourceForms = { s = "means", ing = "meaning", ed = "meant" } },
 			{ root = "matter", to = "matter", regular = true },
-			{ root = "deserve", to = "have earned", regular = true, forms = { s = "has earned", ing = "earnin'", ed = "earned" } },
 			{ root = "respect", to = "honour", regular = true },
 			{ root = "insult", to = "badmouth", regular = true },
 			{ root = "forgive", to = "forgie", sourceForms = { s = "forgives", ing = "forgiving", ed = "forgave" }, forms = { s = "forgies", ing = "forgiein'", ed = "forgave" } },

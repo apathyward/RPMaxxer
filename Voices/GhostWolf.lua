@@ -199,7 +199,6 @@ ns.RegisterVoiceV2({
       { root = "sell", to = "barter {obj} away", obj = true, sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "barters {obj} away", ing = "bartering {obj} away", ed = "bartered {obj} away" } },
       { root = "die", to = "fall", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "falls", ing = "falling", ed = "fell" } },
       { root = "win", to = "triumph at", obj = true, sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "triumphs at", ing = "triumphing at", ed = "triumphed at" } },
-      { root = "lose", to = "lose the scent of", obj = true, sourceForms = { s = "loses", ing = "losing", ed = "lost" }, forms = { s = "loses the scent of", ing = "losing the scent of", ed = "lost the scent of" } },
       { root = "defend", to = "guard", regular = true },
       { root = "protect", to = "shelter", regular = true },
       { root = "drink", to = "lap", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, forms = { s = "laps", ing = "lapping", ed = "lapped" } },

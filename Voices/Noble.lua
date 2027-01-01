@@ -183,7 +183,6 @@ local voice = {
 			{ root = "buy", to = "purchase", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "purchases", ing = "purchasing", ed = "purchased" } },
 			{ root = "sell", to = "dispose of", obj = true, sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "disposes of", ing = "disposing of", ed = "disposed of" } },
 			{ root = "steal", to = "pilfer", regular = true, sourceForms = { s = "steals", ing = "stealing", ed = "stole" } },
-			{ root = "eat", to = "dine upon", obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "dines upon", ing = "dining upon", ed = "dined upon" } },
 			{ root = "drink", to = "imbibe", regular = true },
 			{ root = "want", to = "desire", regular = true },
 			{ root = "gather", to = "assemble", regular = true },

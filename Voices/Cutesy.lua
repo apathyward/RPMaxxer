@@ -79,7 +79,6 @@ ns.RegisterVoiceV2({
 			{ root = "join", to = "hop in with", obj = true, regular = true, forms = { s = "hops in with", ing = "hopping in with", ed = "hopped in with" } },
 
 			-- "dieing" is never typed, so the adjective "dying" is left alone
-			{ root = "die", to = "get knocked out", sourceForms = { s = "dies", ing = "dieing", ed = "died" }, forms = { s = "gets knocked out", ing = "getting knocked out", ed = "got knocked out" } },
 			{ root = "bring", to = "fetch", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "fetches", ing = "fetching", ed = "fetched" } },
 		},
 
