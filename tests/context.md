@@ -16,6 +16,11 @@ in `RPMaxxer.toc`, **except** anything under `Interface\` (those need real UI te
   article, broken color/hyperlink codes, text over 255 bytes, missing capitalization) or a
   modern/slang word that should have been translated but wasn't. Pass `show` to print five example
   lines per voice/level — useful for eyeballing a new voice or lexicon rule's actual output.
+- `accentcheck.lua` - guided quality loop for accent and class voices: per-voice charters (theme, markers, coverage
+  targets, forbid words), GREAT/GOOD/NEEDS WORK verdicts, meaning/off-theme/intensity checks, and DRIFT/REGRESSION/
+  STALL guards via the gitignored `tests/.accentcheck-state` (`--rebase`, `--no-state`, `--reset`). Exit 1 = hard
+  flag or guard trip, 2 = NEEDS WORK only. Full usage in `docs/TOOLS.md`. Also run `probes.lua` and `shapecheck.lua`
+  (standalone, not covered by `run.lua`).
 
 ## When adding a test
 Prefer `run.lua` for anything with a precise expected condition (a specific bug fix, a specific

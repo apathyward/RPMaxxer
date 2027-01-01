@@ -78,6 +78,17 @@ arrays, wired into the voice's `translate` function via an `elseif level == "...
   elsewhere - add new reply variety to the *existing* rule's array instead, or add an explicit
   override ahead of the generated rule in the table passed to `E.Everyday`.
 
+- **Heavy vs light contrast:** put stronger words in `{ light = "x", heavy = "y" }` pairs (phrases, modifiers) and
+  keep light a mild sample; `levels` caps alone barely move contrast. Check with `lua5.1 tests/accentcheck.lua <key>`.
+  Every new heavy word must also be listed in that voice's charter `m` markers in `tests/accentcheck.lua`, or it
+  won't count as coverage. Use adjectives for adjective slots (not "a poor bet" after "too").
+- **Intransitive/place-sense words:** "tank", "work", "run", "show" need `before`/`after` guards or `E.VerbKeep`/
+  `E.PlaceLead` entries (Loom/Pipeline.lua) so "go to work" or "run low" stay intact. `atEnd` only means no word
+  follows; a comma does not stop the lookahead, so use a `before = {...}` list.
+- **Replace-mode intents next to leftover clauses** ("gg that was a good fight, see you later") can stack: keep canned
+  replies short and standalone (Gnome victory bloat fix).
+- **Do not give a voice words its charter forbids** (Orc/Undead "aye", Gnome dialect spelling); fix the voice, or
+  relax the charter deliberately (Rogue "yo").
 
 ## Voice types and testing (current)
 A user picks exactly ONE voice type (race, class or personality), plus an optional druid-form/Ghost Wolf

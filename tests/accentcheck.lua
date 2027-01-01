@@ -87,7 +87,7 @@ local PROFILE = {
     forbid = { "uwu", wd"fam", wd"yo", "lok'tar", wd"mon", wd"aye" } },
   cutesy = { theme = "Cutesy: baby-talk (wittle, fink, wun), uwu/teehee, tildes; harmless and sweet, never violent or grim.",
     target = { light = 25, heavy = 50 },
-    m = { "uwu", "~", "wittle", "teehee", "fink", "wun" },
+    m = { "uwu", "~", "wittle", "teehee", "fink", "wun", "meanie", "owwie", "zoomy", "sweepy", "oopsie", "easy%-peasy", "yummies", "sippy", "pwease", "thankies", "hewwo", "nighty" },
     forbid = { "grave", "lok'tar", "zug", wd"aye", wd"mon", "bloodthirst" } },
   gnome = { theme = "Gnomish engineer: precise, technical, gadget words (calibrate, sprocket, heads up), brisk and nerdy; no dialect spelling.",
     target = { light = 10, heavy = 25 },

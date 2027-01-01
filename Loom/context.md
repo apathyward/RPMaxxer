@@ -73,6 +73,13 @@ calls, which is what makes it runnable under plain `lua5.1` outside the game (se
   longer one it's a prefix of ("Lok'tar ogar"). Applied in `E.Speak` after `E.Restore`, at every
   return point.
 
+## Guards added in 2.7.0 (Loom.lua / Pipeline.lua)
+- Place-sense: "work/school/..." is left as typed after `E.PlaceLead` words or "to" + a lead verb ("go to work").
+- `E.VerbKeep` extended (`run`: low/out/dry/short, `show`: up) so those verb phrases are not re-voiced.
+- `E.Tidy`: collapses "my <group noun> for the war <group noun>" (`GROUP_NOUNS`) and "war war"; lowercases the clause
+  after an opener (Bah/Blast/Hmph/Ugh/Argh, "Bah, There" -> "Bah, there").
+- Lexicon `summon me/us/you/...` -> "call X forth" (Lexicon/Gaming.lua).
+
 ## Editing guidance
 Changes here affect every voice at once — prefer putting voice-specific wording in `Voices/` and
 only touch `Loom.lua` for genuinely shared mechanics (as with the `E.LowerFirst` helper, added once
