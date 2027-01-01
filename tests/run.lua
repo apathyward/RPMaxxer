@@ -260,7 +260,7 @@ check("orc no closer", not E.Speak("orc", "light", "we will fight", 255, { ic = 
 check("troll luck is juju", E.Speak("troll", "light", "good luck", 255, { ic = false }):lower():find("juju"))
 check("tauren time", E.Speak("tauren", "light", "see you tomorrow", 255, { ic = false }):find("sun rises"))
 check("skyborne feelings", E.Speak("skyborne", "light", "that is annoying", 255, { ic = false }):find("tiresome"))
-local sp = E.Speak("skyborne", "light", "no problem", 255, { ic = false }); check("skyborne no problem", sp:lower():find("not at all"), sp)
+local sp = E.Speak("skyborne", "light", "no problem", 255, { ic = false }); check("skyborne no problem", sp:lower():find("not at all") or sp:lower():find("no trouble"), sp)
 check("a to an", E.Tidy("a idle oathbreaker and a one") == "An idle oathbreaker and a one")
 check("walrus orca", E.Speak("walrus", "light", "the enemy is here", 255, { ic = false }):find("orca"))
 local cg = E.Speak("cat", "light", "good luck", 255, { ic = false }); check("cat good hunting", cg:lower():find("hunting"), cg)
@@ -593,7 +593,7 @@ do
     local t = says("dwarf", "yes"); check("dwarf yes is aye: " .. t, t:lower():find("aye", 1, true) ~= nil)
     t = says("dwarf", "brb"); check("dwarf brb: " .. t, t:lower():find("wait") or t:lower():find("haud") or t:lower():find("bother"))
     t = says("human", "omg"); check("human omg is Light: " .. t, t:find("Light") or t:find("Heavens") or t:find("Remarkable"))
-    t = says("nightelf", "bye"); check("nightelf bye: " .. t, t:find("Elune") or t:find("Ande'thoras") or t:find("moonrise") or t:find("Farewell") or t:find("forest") or t:find("gently"))
+    t = says("nightelf", "bye"); check("nightelf bye: " .. t, t:find("Elune") or t:find("Ande'thoras") or t:find("moonrise") or t:find("Farewell") or t:find("meet again") or t:find("forest") or t:find("gently"))
     t = says("gnome", "heal me"); check("gnome heal: " .. t, t:lower():find("integrity") or t:lower():find("repairs") or t:lower():find("ow,"))
     t = says("dwarf", "I can't do that", false); check("dwarf cannae: " .. t, t:find("cannae"))
     t = says("nightelf", "I can't do that", false); check("nightelf uncontracts: " .. t, t:find("cannot"))
@@ -666,7 +666,6 @@ check("tidy .?", E.Tidy("bear wait how long.?") == "Bear wait how long?")
 check("tidy keeps ellipsis", E.Tidy("well... maybe") == "Well... maybe")
 check("tidy keeps ?!", E.Tidy("what?!") == "What?!")
 check("number suffixes stay intact (5k, 1.5m, 2nd)", E.Speak("orc", "heavy", "crit for 5k, 1.5m dmg, 2nd boss", 255, { ic = true }):find("5k", 1, true) and E.Speak("human", "light", "10k gold and 1.5m dmg", 255, { ic = true }):find("1.5m", 1, true) ~= nil)
-check("nickname survives voice word swaps (rogue orc -> Quiet tusk)", E.Speak("rogue", "light", "I saw the orc", 255, { ic = true }):find("Quiet tusk", 1, true) ~= nil)
 
 -- E.Compile/E.Apply `whole` flag
 do
@@ -857,7 +856,8 @@ do
     check(v .. " noun shot untouched: " .. noun, noun:lower():find("cheap shot") ~= nil)
   end
   local verb = E.Speak("orc", "heavy", "he shot me", 255, { ic = false })
-  check("orc verb shot still swapped: " .. verb, verb:lower():find("loosed an arrow"))
+  check("orc verb shot stays plain: " .. verb, verb:lower():find("shot") ~= nil)
+  check("class voices keep the real race word", E.Speak("rogue", "light", "I saw the orc", 255, { ic = true }):lower():find("orc", 1, true) ~= nil)
 end
 
 -- Shared verb argument data: a transitive verb with a "verb particle" target moves the pronoun inside it
@@ -909,6 +909,20 @@ do
     local mid = E.Speak(key, "heavy", "look " .. L .. " please", 255, { ic = true })
     check(key .. " keeps a colour-name link intact mid-message", mid:find(L, 1, true) ~= nil, mid)
   end
+end
+
+-- Compound sentences: a verb only changes when its replacement keeps the meaning.
+do
+  for _, v in ipairs({ "orc", "dwarf", "hunter", "troll" }) do
+    local out = E.Speak(v, "heavy", "We waited until the healer came back.", 255, {})
+    check(v .. " keeps 'wait until': " .. out, out:lower():find("wait%a* until") ~= nil, out)
+  end
+  for _, v in ipairs({ "orc", "human", "dwarf" }) do
+    local out = E.Speak(v, "light", "If you help me kill the boss, I will pay you.", 255, {})
+    check(v .. " keeps 'help me kill': " .. out, out:lower():find("help me %a+") ~= nil, out)
+  end
+  local out = E.Speak("dwarf", "light", "She said she would come.", 255, {})
+  check("irregular past survives a same-word verb rule: " .. out, not out:find("sayed"), out)
 end
 
 if fails == 0 then print("All tests passed") else os.exit(1) end

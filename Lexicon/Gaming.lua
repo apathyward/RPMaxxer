@@ -15,8 +15,8 @@ ns.AddLexicon({
   { "raider", "war-bander" }, { "guildie", "company-mate" },
   { "guildmate", "company-mate" }, 
   { "twink", "gifted youth" },
-  { "newb", "greenhorn" }, { "carry", "bear the burden for", obj = true },
-  { "carried", "bore the burden" }, { "carried the", "carried the" }, { "carried my", "carried my" }, { "carried his", "carried his" }, { "carried her", "carried her" }, { "carried him", "carried him" }, { "carried them", "carried them" }, { "carried a", "carried a" }, 
+  { "newb", "greenhorn" },
+  { "carried the", "carried the" }, { "carried my", "carried my" }, { "carried his", "carried his" }, { "carried her", "carried her" }, { "carried him", "carried him" }, { "carried them", "carried them" }, { "carried a", "carried a" }, 
   -- lag/laggy/lagging/laggin are handled once, consistently, in Lexicon/Azeroth.lua.
   { "glitch", "mishap" }, { "glitched", "went awry" }, { "bug", "mishap" }, { "bugged", "gone awry" },
   { "bugs", "mishaps" }, { "exploit", "cheat" }, { "exploiting", "cheating" }, { "hacker", "cheat" },

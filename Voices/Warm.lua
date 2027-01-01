@@ -263,13 +263,10 @@ local VOICE = {
 			{ "this day", "this lovely day" }, { "every day", "every single day" }, { "all day", "all day long" }, { "this night", "this quiet night" },
 		},
 		verbs = {
-			{ root = "hate", to = "dislike", regular = true },
-			{ root = "sleep", to = "rest", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "rests", ing = "resting", ed = "rested" } },
 			{ root = "hug", to = "cuddle", regular = true, sourceForms = { s = "hugs", ing = "hugging", ed = "hugged" }, forms = { s = "cuddles", ing = "cuddling", ed = "cuddled" } },
 			{ root = "annoy", to = "trouble", regular = true, forms = { s = "troubles", ing = "troubling", ed = "troubled" } },
 			{ root = "laugh", to = "chuckle", regular = true, forms = { s = "chuckles", ing = "chuckling", ed = "chuckled" } },
 			{ root = "revive", to = "bring {obj} back", obj = true, sourceForms = { s = "revives", ing = "reviving", ed = "revived" }, forms = { s = "brings {obj} back", ing = "bringing {obj} back", ed = "brought {obj} back" } },
-			{ root = "slay", to = "deal with", obj = true, sourceForms = { s = "slays", ing = "slaying", ed = "slew" }, forms = { s = "deals with", ing = "dealing with", ed = "dealt with" } },
 		},
 		modifiers = {
 			-- adjectives
@@ -322,11 +319,11 @@ local VOICE = {
 		intents = {
 			-- raw "hello"/"hi"/"hey"/"yo" are pre-rewritten by the shared lexicon to "greetings"/"ho",
 			-- so both forms are listed.
-			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "ho", "hail", "well met" }, phrases = { "hello there", "oh hello", "lovely to see you", "hello there", "well hello" } },
-			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "cya" }, phrases = { "take care, friend", "goodbye, be well", "safe travels, dear", "until next time, take care", "go gently" } },
-			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "good morning, sunshine" } },
-			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "good evening" } },
-			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "sleep well" } },
+			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "ho", "hail", "well met" }, phrases = { "hello there", "oh hello", "lovely to see you", "well hello", "hello, dear", "hi there, friend", "so good to see you", "hello, you", "oh, there you are", "hello, it's lovely to see you", "hello, friend" } },
+			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "cya", "see you later", "see you", "see you soon", "see you tomorrow", "see ya", "later", "take care", "until next time" }, phrases = { "take care, friend", "goodbye, be well", "safe travels, dear", "until next time, take care", "go gently", "see you soon, dear", "bye for now, stay safe", "it was lovely, take care", "be well, friend", "look after yourself", "off you go, safe travels" } },
+			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "good morning, sunshine", "good morning, dear", "morning, friend, how did you sleep", "a lovely morning to you", "good morning, I hope you slept well", "rise and shine, dear", "good morning, lovely to see you", "morning, dear, have a wonderful day" } },
+			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "good evening", "good evening, dear", "good afternoon, friend", "lovely evening to you", "good evening, I hope your day was kind", "afternoon, dear, how are you", "good evening, come sit a while", "a peaceful evening to you" } },
+			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "sleep well", "good night, dear", "sweet dreams, friend", "good night, rest easy", "sleep well, and stay warm", "night night, be well", "good night, see you in the morning", "rest well, dear" } },
 			-- "what news" is pre-rewritten by the shared lexicon to "what tidings".
 			news = { mode = "replace", triggers = { "what news", "what tidings" }, phrases = { "What's on your mind?" } },
 			-- "sup"/"wassup" are pre-rewritten to "how fare you" (or "what's up"/"what news").
@@ -335,15 +332,16 @@ local VOICE = {
 			nicetomeet = { mode = "replace", triggers = { "nice to meet you", "pleased to meet you" }, phrases = { "so lovely to meet you", "a pleasure, truly", "wonderful to meet you", "I'm so glad to meet you", "welcome, friend" } },
 			smalltalk = { mode = "replace", triggers = { "how are you", "how are you today", "how are you doing", "how's it going", "hows it going" }, phrases = { "how are you, dear", "I'm well, thank you for asking. And you", "I'm lovely, and you", "all the better for seeing you", "well, and yourself" } },
 			-- raw yes/yep/yup/sure/ok/okay are pre-rewritten to "aye"/"indeed"/"very well".
-			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye", "indeed" }, phrases = { "Of course, gladly", "Yes, happily", "Yes, of course", "Gladly" } },
+			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye", "indeed" }, phrases = { "Of course, gladly", "Yes, happily", "Yes, of course", "Gladly", "Yes, absolutely", "Of course, dear", "Yes, that sounds right", "Yes, please", "Certainly, friend" } },
 			ok = { mode = "replace", triggers = { "ok", "okay", "very well", "alright", "all right" }, phrases = { "Of course", "That sounds lovely", "Whatever you need", "All right, happily" } },
 			sure = { mode = "replace", triggers = { "sure", "certainly" }, phrases = { "Of course, gladly", "Yes, happily", "Gladly" } },
-			disagreement = { mode = "replace", triggers = { "no", "nope", "nah", "nay" }, phrases = { "I'm afraid not, I'm sorry", "Not this time, but soon", "No, but thank you for asking" } },
-			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks", "thank you very much" }, phrases = { "Thank you so much", "That's so kind, thank you", "Thank you, truly" } },
-			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm", "tyvm" }, phrases = { "Thank you so much", "That's so kind, thank you", "Thank you, truly" } },
+			disagreement = { mode = "replace", triggers = { "no", "nope", "nah", "nay" }, phrases = { "I'm afraid not, I'm sorry", "Not this time, but soon", "No, but thank you for asking", "Oh, I'm afraid I can't", "No, I'm sorry, dear", "I don't think so, but thank you", "Not just now, I'm sorry", "I'd rather not, if that's all right", "Sorry, friend, that's a no" } },
+			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks", "thank you very much" }, phrases = { "Thank you so much", "That's so kind, thank you", "Thank you, truly", "Thank you, dear, that means a lot", "Bless you, thank you", "You're so thoughtful, thank you", "I can't thank you enough", "Thank you, I really appreciate it" } },
+			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm", "tyvm", "thanks a lot", "thanks again", "thanks so much", "thanks very much", "thank you so much" }, phrases = { "Thanks so much, friend", "Thank you, that's so kind", "Thanks, dear, truly", "Oh, thank you", "Thanks, you're a treasure", "That's so sweet, thanks", "Thank you kindly", "Many thanks, friend" } },
 			-- raw "sorry"/"my bad" are always pre-rewritten to "my apologies"/"my fault".
-			apology = { mode = "replace", triggers = { "sorry", "sry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault" }, phrases = { "I'm so sorry, truly", "Forgive me, I didn't mean to", "Oh, I'm sorry" } },
-			goodluck = { mode = "replace", triggers = { "good luck", "good fortune", "gl" }, phrases = { "Good luck, you've got this", "Take care out there", "Luck be with you, friend" } },
+			apology = { mode = "replace", triggers = { "sorry", "sry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault", "sorry about that", "my apologies about that", "sorry for that" }, phrases = { "I'm so sorry, truly", "Forgive me, I didn't mean to", "Oh, I'm sorry", "I'm so sorry, dear", "Oh, that was my mistake, sorry", "Please forgive me", "I'm sorry, I'll do better", "Oh dear, I'm sorry about that", "Sorry, friend, that's on me" } },
+			goodluck = { mode = "replace", triggers = { "good luck", "good fortune", "gl", "good fortune and good fighting", "good fortune, and may your blades stay sharp" }, phrases = { "Good luck, you've got this", "Take care out there", "Luck be with you, friend", "Best of luck, dear", "I'm rooting for you", "You'll do wonderfully, good luck", "Good luck, and stay safe", "Fingers crossed for you", "Go well, friend, good luck" } },
+			congrats = { mode = "replace", triggers = { "congratulations", "congrats" }, phrases = { "Congratulations, I'm so happy for you", "Oh, congratulations, dear", "How wonderful, congratulations", "Well done, congratulations", "I'm so proud of you", "Congratulations, you deserve it", "That's wonderful news, congratulations", "Congratulations, friend, you earned it" } },
 			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "by the ancestors", "great spirits" }, phrases = { "Oh my", "Goodness", "Oh, how wonderful", "My word" } },
 			-- raw "damn"/"dammit"/"ugh"/"crap" are pre-rewritten to "curse it"/"bah"/"dung".
 			damn = { mode = "replace", triggers = { "damn", "dammit", "ugh", "crap", "curse it", "bah", "dung" }, phrases = { "Oh dear", "Oh, bother", "Well, that's a shame" } },
@@ -364,9 +362,9 @@ local VOICE = {
 			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post", "afk" }, phrases = { "Stepping away a moment, be well", "Away briefly, back soon" } },
 			-- raw "gg"/"wp" are pre-rewritten to "good fight"/"well fought"/"a fine fight"/"well done".
 			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight", "gg", "wp" }, phrases = { "Beautifully done", "I'm so proud of you", "You were wonderful", "Well done, truly" } },
-			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "Any time at all", "It was my pleasure", "Of course, always" } },
+			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "Any time at all", "It was my pleasure", "Of course, always", "You're so welcome, dear", "Happy to help", "Anything for a friend", "Oh, it was nothing", "My pleasure, truly", "Think nothing of it" } },
 			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure" }, phrases = { "I'm not certain, I'm sorry", "I wish I knew", "I'm not sure, but we'll find out together" } },
-			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "I feel the same", "Yes, exactly", "I agree wholeheartedly" } },
+			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "I feel the same", "Yes, exactly", "I agree wholeheartedly", "You're quite right", "I couldn't agree more", "That's just what I was thinking", "Yes, I think so too", "I'm with you, friend" } },
 			maybe = { mode = "replace", triggers = { "maybe", "perhaps" }, phrases = { "Perhaps, we'll see", "Maybe so", "It might be" } },
 			ofcourse = { mode = "replace", triggers = { "of course" }, phrases = { "Of course", "Naturally, gladly", "Yes, absolutely" } },
 			noway = { mode = "replace", triggers = { "no way" }, phrases = { "Oh, I don't think so", "Surely not" } },

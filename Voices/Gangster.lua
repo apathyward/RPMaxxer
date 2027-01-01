@@ -65,7 +65,6 @@ ns.RegisterVoiceV2({
 			{ root = "attack", to = "hit", regular = true },
 			{ root = "hit", to = "clap", sourceForms = { s = "hits", ing = "hitting", ed = "hit" }, forms = { s = "claps", ing = "clapping", ed = "clapped" } },
 			{ root = "ambush", to = "jump", regular = true },
-			{ root = "die", to = "get smoked", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "gets smoked", ing = "getting smoked", ed = "got smoked" } },
 			{ root = "shoot", to = "pop", obj = true, sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "pops", ing = "popping", ed = "popped" } },
 			{ root = "surrender", to = "fold", regular = true },
 			{ root = "protect", to = "cover", regular = true },
@@ -86,7 +85,6 @@ ns.RegisterVoiceV2({
 			{ root = "scam", to = "hustle", regular = true },
 			{ root = "pay", to = "pay", sourceForms = { s = "pays", ing = "paying", ed = "paid" }, forms = { ed = "paid" } },
 			{ root = "loot", to = "score", regular = true },
-			{ root = "raid", to = "hit", regular = true },
 
 			-- social / misc
 			{ root = "talk", to = { light = "talk", heavy = "rap" }, regular = true, forms = { s = { light = "talks", heavy = "raps" }, ing = { light = "talking", heavy = "rappin'" }, ed = { light = "talked", heavy = "rapped" } } },
@@ -109,7 +107,6 @@ ns.RegisterVoiceV2({
 			{ root = "annoy", to = "bug", regular = true, forms = { s = "bugs", ing = "bugging", ed = "bugged" } },
 			{ root = "bother", to = "bug", regular = true, forms = { s = "bugs", ing = "bugging", ed = "bugged" } },
 			{ root = "scare", to = "spook", regular = true },
-			{ root = "trick", to = "play", regular = true },
 			{ root = "rob", to = "jack", regular = true, forms = { s = "jacks", ing = "jacking", ed = "jacked" } },
 			{ root = "bribe", to = "grease", regular = true },
 			{ root = "capture", to = "snatch", regular = true },
@@ -216,7 +213,7 @@ ns.RegisterVoiceV2({
 			{ "very well", "aight" },
 			{ "almost dead", "almost done for" }, { "a lot", "a ton" },
 			{ "no way", "no way" },
-			{ "good luck", "go get that bag" }, { "congratulations", "respect" }, { "congrats", "respect" },
+			{ "good luck", "go get that bag" },
 
 			-- more people (the Lexicon renders bro/dude/fam/noob as brother/friend/kin/greenhorn)
 			{ "brother", "bro" }, { "brothers", "bros" }, { "sister", "sis" }, { "sisters", "sis" },
@@ -306,27 +303,28 @@ ns.RegisterVoiceV2({
 		cooldownMessages = 15,
 		cooldownSeconds = 300,
 		intents = {
-			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "yo, what's good", "what's good, fam", "look who's here, my guy", "yo yo, the squad's here" } },
-			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "peace out, fam", "catch you on the flip", "stay stacked, homie", "I'm out, respect" } },
-			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "morning, fam, time to get that bread", "rise and grind, homie" } },
-			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "evening, fam, still living large", "good one, homie, keep it smooth" } },
-			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "night, fam, dream of stacks", "rest up, homie, we run it tomorrow" } },
+			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "yo, what's good", "what's good, fam", "look who's here, my guy", "yo yo, the squad's here", "ayy, what's poppin'", "what's happenin', homie", "yo, my guy", "ayy, fam, good to see you", "what's up, big dawg", "yo, look who pulled up" } },
+			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "peace out, fam", "catch you on the flip", "stay stacked, homie", "I'm out, respect", "later, fam", "holla at me, homie", "I'm bouncing, stay up", "catch you later, big dawg", "keep it real, I'm out", "handle your business, see you around" } },
+			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "morning, fam, time to get that bread", "rise and grind, homie", "mornin', fam, let's get it", "top of the mornin', big dawg", "wake up, squad, money don't sleep", "morning, homie, stay fresh" } },
+			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "evening, fam, still living large", "good one, homie, keep it smooth", "evenin', fam, what's the move", "good evening, big dawg, stay smooth", "evening, squad, the night's young", "ayy, evening, homie" } },
+			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "night, fam, dream of stacks", "rest up, homie, we run it tomorrow", "night, big dawg, sleep easy", "good night, fam, stay safe out there", "catch you in the morning, homie", "lights out, squad, see you tomorrow" } },
 			-- "what news"/"how fare you" get pre-rewritten by the shared lexicon to "what tidings"
 			-- before this voice sees them, and "sup"/"wassup" to "how fare you" - list every raw
 			-- and post-lexicon form so the intent actually fires.
 			whatsup = { mode = "replace", triggers = { "what news", "how fare you", "what tidings", "what's up", "what is up", "sup", "wassup", "whassup", "wazzup" }, phrases = { "livin' large, what about you", "just flexing, what's good", "same old, running the town, you", "chillin' with the squad, you", "all gravy, flexing daily, you" } },
 			nicetomeet = { mode = "replace", triggers = { "nice to meet you", "pleased to meet you" }, phrases = { "respect, fam, glad we linked up", "good to meet you, homie, stick with the squad", "pleasure's mine, you picked the right crew", "respect, fam, now you're with the squad", "good to meet you, homie, welcome to the crew" } },
 			smalltalk = { mode = "replace", triggers = { "how are you", "how are you today", "how are you doing", "how's it going", "hows it going" }, phrases = { "livin' large, fam, you", "stacked and smooth, you", "all good, running the show, you", "can't complain, the bag's full", "good, fam, the crew's eating" } },
-			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye", "indeed" }, phrases = { "for sure, fam", "you know it", "facts" } },
+			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye", "indeed" }, phrases = { "for sure, fam", "you know it", "facts", "no doubt", "word", "straight up", "100, fam", "you already know", "true, true", "that's right, homie" } },
 			ok = { mode = "replace", triggers = { "ok", "okay", "very well", "alright", "all right" }, phrases = { "bet", "say less", "we good, fam" } },
 			sure = { mode = "replace", triggers = { "sure", "certainly" }, phrases = { "for sure, homie", "you got it", "bet" } },
-			disagreement = { mode = "replace", triggers = { "no", "nope", "nah", "nay" }, phrases = { "nah, fam", "no way, homie", "not happening" } },
-			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks" }, phrases = { "respect, fam, I owe you one", "much respect, homie", "appreciate you, the crew remembers" } },
-			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm" }, phrases = { "respect", "preciate it, fam", "good looking out, homie" } },
+			disagreement = { mode = "replace", triggers = { "no", "nope", "nah", "nay" }, phrases = { "nah, fam", "no way, homie", "not happening", "nah, that's a no", "cap", "I'm good, fam", "not on my watch", "hell nah", "nope, not today", "that's a pass, homie" } },
+			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks" }, phrases = { "respect, fam, I owe you one", "much respect, homie", "appreciate you, the crew remembers", "I owe you big, fam", "you a real one, homie", "that means a lot, respect", "much love, fam", "I won't forget this, homie", "good looking out, I owe you one", "you always come through, respect" } },
+			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm" }, phrases = { "respect", "preciate it, fam", "good looking out, homie", "thanks, fam", "much love", "appreciate it, big dawg", "you a real one", "I see you, thanks", "preciate you, homie", "thanks, homie, we good" } },
 			-- raw "sorry"/"my bad" are always pre-rewritten by the shared lexicon to "my
 			-- apologies"/"my fault" before this voice sees them.
-			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault" }, phrases = { "my bad, fam, I'll make it right", "that's on me, homie", "my fault, respect for stickin' with me" } },
-			goodluck = { mode = "replace", triggers = { "good luck", "good fortune" }, phrases = { "go get that bag, fam", "stay lucky, homie", "good luck, you got this" } },
+			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault" }, phrases = { "my bad, fam, I'll make it right", "that's on me, homie", "my fault, respect for stickin' with me", "sorry, fam, my bad", "I messed up, homie, sorry", "that was on me, sorry", "my bad, big dawg, won't happen again", "sorry about that, fam", "I slipped, my bad", "apologies, homie, I'll fix it" } },
+			goodluck = { mode = "replace", triggers = { "good luck", "good fortune", "good fortune and good fighting", "good fortune, and may your blades stay sharp", "solid fortune and solid fighting", "dope fortune and dope fightin'", "solid fortune, and may your blades stay sharp", "dope fortune, and may your blades stay sharp" }, phrases = { "go get that bag, fam", "stay lucky, homie", "good luck, you got this", "good luck out there, fam", "run it up, homie", "go hard, you got this", "stay sharp and stay lucky", "may the dice roll your way, fam", "handle your business, good luck", "luck's on your side, big dawg" } },
+			congrats = { mode = "replace", triggers = { "congratulations", "congrats", "grats", "gz", "gratz" }, phrases = { "congrats, fam", "that's big, homie, congrats", "you earned it, respect", "let's go, congrats", "you did that, big dawg", "much respect, congrats", "that's a W, fam", "proud of you, homie", "clean win, congrats", "you ate that, fam" } },
 			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "by the ancestors" }, phrases = { "yo, that's wild", "straight up, whoa", "no cap, that's crazy" } },
 			-- raw "damn"/"dammit"/"ugh"/"crap" are always pre-rewritten by the shared lexicon to
 			-- "curse it"/"bah"/"dung" before this voice sees them.
@@ -339,13 +337,13 @@ ns.RegisterVoiceV2({
 			behind = { mode = "replace", triggers = { "behind you" }, phrases = { "got you, one's behind you, fam", "yo, behind you, watch it" } },
 			-- "need healing" is always pre-rewritten by the shared lexicon to "need mending".
 			heal = { mode = "replace", triggers = { "heal me", "need healing", "need mending", "need heals", "need a heal" }, phrases = { "fam, I need a lil healing", "yo, healer, patch me up", "heal me up, homie, I'm hurtin'" } },
-			mana = { mode = "replace", triggers = { "need mana", "out of mana", "oom", "low on mana" }, phrases = { "I'm tapped out, fam, need mana", "bone dry on mana, give me a sec", "out of mana, hold the line" } },
+			mana = { mode = "replace", triggers = { "need mana", "out of mana", "oom", "low on mana" }, phrases = { "I'm tapped out, fam, need mana", "bone dry on mana, give me a sec", "out of mana, give me a sec" } },
 			back = { mode = "replace", triggers = { "i'm back", "i am back", "back now" }, phrases = { "I'm back, fam, miss me", "back in the building, squad", "yo, I'm back, did we miss the bag" } },
 			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly" }, phrases = { "be right back, fam, hold it down", "brb, keep the spot warm", "back in a sec, squad" } },
 			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "hold up, fam", "chill a sec, homie", "hang tight, squad" } },
 			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post" }, phrases = { "stepping out a sec, fam", "gotta step away, hold it down", "away a minute, don't spend my stacks" } },
 			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight", "gg", "good game", "well played", "gg wp" }, phrases = { "that was a clean job", "that was a clean job, crew", "that's how we run it", "clean work, squad", "that's how we roll, fam", "respect, flawless" } },
-			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "anytime, fam", "no sweat, homie", "we got you, that's what the crew's for" } },
+			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "anytime, fam", "no sweat, homie", "we got you, that's what the crew's for", "don't sweat it, fam", "all good, homie", "you're welcome, big dawg", "that's nothing, we family", "anything for the squad", "always, fam", "you good, homie" } },
 			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure" }, phrases = { "no clue, fam", "ain't got the intel, homie", "dunno, ask the crew" } },
 			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "facts, fam", "word, same here", "you said it, homie" } },
 			maybe = { mode = "replace", triggers = { "maybe", "perhaps" }, phrases = { "could be, fam", "we'll see, homie", "maybe, let's see how it plays" } },

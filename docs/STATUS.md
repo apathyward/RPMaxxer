@@ -4,7 +4,7 @@ Living checklist for the V1 -> V2 voice migration. Spec: `update.md`. Working ru
 Tools: `docs/TOOLS.md`. New voices still to build: `docs/PERSONALITIES.md`.
 Engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
 
-**Release version: 2.0.0** (2.0.0 = 1.20.2 plus: later sentences are no longer mistaken for names, "these arms and mail" agreement, duplicate-clause collapse, Orc and "dont no" fixes. 1.20.2 added clause-level rewriting on 34 "v3" voices, a noun-context check, verb argument data, a runtime sanity fallback, more protected names and an always-uppercase Hype; 1.20.1 added protected names, MMO shorthand and the "5k" and nickname fixes) (`RPMaxxer.toc`, README changelog and the download note all match; to be published as release v1.20.0 after the in-game test; the previous release is v1.19.0).
+**Release version: 2.1.0** (2.1.0 = 2.0.0 plus: expanded per-voice sayings for all 34 voices, plain-verb audit, `keep`/`keepInf` compound-sentence guards, no class-voice nicknames. 2.0.0 = 2.0.0 = 1.20.2 plus: later sentences are no longer mistaken for names, "these arms and mail" agreement, duplicate-clause collapse, Orc and "dont no" fixes. 1.20.2 added clause-level rewriting on 34 "v3" voices, a noun-context check, verb argument data, a runtime sanity fallback, more protected names and an always-uppercase Hype; 1.20.1 added protected names, MMO shorthand and the "5k" and nickname fixes) (`RPMaxxer.toc`, README changelog and the download note all match; to be published as release v1.20.0 after the in-game test; the previous release is v1.19.0).
 
 ## Status (V1 dictionary/translate() -> V2 `ns.RegisterVoiceV2` Loom Pipeline)
 
@@ -95,6 +95,10 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
 ## Notes round after v2.0.0
 - Done: modern `|cnIQ4:` item links survive at the start of a message (`E.Protect` + a pipe-count guard in `E.Speak`); Orc says "me" for I/am; shared Lexicon is register-aware (courtly rewrites of thanks/sorry/hello/yes/ok/bye/please etc. apply only to voices with `meta.register = "formal"`: Noble, Actor, Prophet, DetachedScholar, Mage, Paladin, Priest, Warlock, NightElf, Skyborne, Corporate; the word list is `FORMAL_ONLY` in `Loom/Loom.lua`).
 - Still open (from the notes in `Lexicon/context.md`, `Voices/context.md`, `docs/VOICE_EXAMPLES.md`): per-voice greetings/thanks/sayings with variants for the casual voices; roleplay-friendly nicknames (`Lexicon/Nicknames.lua`); dedupe the ~120 conflicting rules across Lexicon files (Azeroth vs Gaming vs Slang vs Texting); plain-English verbs instead of invented ones; compound-sentence grammar; optional "me" for Troll light / Tauren.
+
+## Round 3 (2.1.0)
+- Done: compound-sentence guards (`keep`/`keepInf` on verb rules; `E.VerbKeep`, `E.BareVerbs`); irregular past no longer "sayed"; plain Lexicon verbs; 34 voices got 8-14 phrases per greeting/parting/thanks/apology/welcome/congrats/good-luck/agree/disagree intent with formality audited; ~200 padded verb rules removed; class voices have no nicknames.
+- Still open: whole-remark intents only fire on exact matches (mixed lines like "Thanks a lot for the help." use the word-level swaps); Lexicon rewrites such as home->workshop; in-game test of the voice picker.
 
 ## Handoff notes for a fresh session
 - Verify any uncommitted agent work with loadfile, shapecheck, selftest, probes, `tests/run.lua`,

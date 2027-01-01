@@ -157,7 +157,7 @@ Everything below this spec now lives in separate, labeled files — **read these
 
 Full engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
 
-**Current state (supersedes the older notes below; release version 2.0.0):** every voice (race, class, form, personality) is on V2 and the
+**Current state (supersedes the older notes below; release version 2.1.0):** every voice (race, class, form, personality) is on V2 and the
 7 new personalities exist. The user picks exactly one of race/class/personality (radio buttons; personalities never
 layer). Probes (`tests/probes.lua`, 10 categories incl. `sloppy`), the per-voice fix pass, the thematic redo and
 the vocabulary expansion are all done for all 39 voices. Next: the user's in-game test (deferred; user is
@@ -251,8 +251,4 @@ unavailable), then engine/Lexicon cleanup and the final regression. See `docs/ST
   isn't followed by anything of the kind) — found and fixed in Gnome's "glade"/"park" collision
   guard this session.
 
-##
-there seems to be a limitation in allowing sending of chat messages that jave been translated when they contain an item link at the beginning of a chest message. I linked the item kn chat then wrote after it. clicking enter translated the text, but didn't send it. only when I moved the item link elsewhere at the end, was I able to send the message to live chat. it should also work anywhere in the sentence. 
-
-##
-lots of translation in the lexicon that dont flow well. they use a verb substitute formation like "making use of" or "making fun"  these examples are okay. but some voices abstract this to substitute and create verbs. I'd prefer just using a standard English verb instead. 
+(The notes on item-link sending, padded verbs, per-voice sayings, nicknames and compound-sentence grammar were resolved in 2.0.x-2.1.0; see `docs/STATUS.md`.)

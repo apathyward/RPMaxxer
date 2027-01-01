@@ -53,18 +53,14 @@ ns.RegisterVoiceV2({
 			{ root = "walk", to = "wander", regular = true },
 			{ root = "run", to = "run", regular = true }, -- plain movement sense only (loot/jargon sense handled by guards)
 			{ root = "jump", to = "leap", regular = true },
-			{ root = "move", to = "stir", regular = true },
 			{ root = "follow", to = "accompany", regular = true },
 			{ root = "wait", to = "tarry", regular = true },
 			{ root = "stop", to = "cease", regular = true },
 			{ root = "leave", to = "depart", regular = true },
-			{ root = "arrive", to = "appear", regular = true },
-			{ root = "return", to = "come again", sourceForms = { s = "returns", ing = "returning", ed = "returned" }, forms = { s = "comes again", ing = "coming again", ed = "came again" } },
 			-- "venture into" (not "pass into"): the WoW loot-jargon "pass" guard below
 			-- (notBefore "it"/"that"/"on") would otherwise hijack this bare "pass" into "let
 			-- pass into", reading like declining loot rather than entering a place.
 			{ root = "enter", to = "venture into", obj = true, sourceForms = { s = "enters", ing = "entering", ed = "entered" }, forms = { s = "ventures into", ing = "venturing into", ed = "ventured into" } },
-			{ root = "hide", to = "meld with the shadows", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "melds with the shadows", ing = "melding with the shadows", ed = "melded with the shadows" } },
 			{ root = "sneak", to = "creep", regular = true, forms = { ed = "crept" } },
 			{ root = "climb", to = "scale", regular = true },
 			{ root = "swim", to = "wade", regular = true },
@@ -76,14 +72,9 @@ ns.RegisterVoiceV2({
 			{ root = "chase", to = "pursue", regular = true },
 			{ root = "approach", to = "draw near", sourceForms = { s = "approaches", ing = "approaching", ed = "approached" }, forms = { s = "draws near", ing = "drawing near", ed = "drew near" } },
 			{ root = "retreat", to = "withdraw", sourceForms = { s = "retreats", ing = "retreating", ed = "retreated" }, forms = { s = "withdraws", ing = "withdrawing", ed = "withdrew" } },
-			{ root = "patrol", to = "keep watch over", regular = true, forms = { s = "keeps watch over", ing = "keeping watch over", ed = "kept watch over" } },
-			{ root = "track", to = "follow the trail of", obj = true, regular = true, forms = { s = "follows the trail of", ing = "following the trail of", ed = "followed the trail of" } },
 			{ root = "hunt", to = "hunt", regular = true },
 			{ root = "stalk", to = "creep upon", obj = true, regular = true, forms = { s = "creeps upon", ing = "creeping upon", ed = "crept upon" } },
-			{ root = "dash", to = "race swiftly", regular = true, forms = { s = "races swiftly", ing = "racing swiftly", ed = "raced swiftly" } },
 			{ root = "glide", to = "glide", regular = true },
-			{ root = "mount", to = "mount the nightsaber", regular = true, forms = { s = "mounts the nightsaber", ing = "mounting the nightsaber", ed = "mounted the nightsaber" } },
-			{ root = "dismount", to = "step down from the nightsaber", regular = true, forms = { s = "steps down from the nightsaber", ing = "stepping down from the nightsaber", ed = "stepped down from the nightsaber" } },
 
 			-- combat
 			{ root = "attack", to = "strike", regular = true },
@@ -95,9 +86,8 @@ ns.RegisterVoiceV2({
 			-- "pass" guard below (notBefore "it"/"that"/"on") would otherwise hijack a bare
 			-- "pass" that is immediately followed by "into", turning this into the nonsensical
 			-- "let pass into shadow".
-			{ root = "die", to = "fade into the Emerald Dream", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "fades into the Emerald Dream", ing = "fading into the Emerald Dream", ed = "faded into the Emerald Dream" } },
+			{ root = "die", to = "perish", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "perishes", ing = "perishing", ed = "perished" } },
 			{ root = "wound", to = "wound", regular = true },
-			{ root = "shoot", to = "loose an arrow at", obj = true, sourceForms = { s = "shoots", ing = "shooting", ed = "shot" }, forms = { s = "looses an arrow at", ing = "loosing an arrow at", ed = "loosed an arrow at" } },
 			{ root = "aim", to = "take aim", regular = true, forms = { s = "takes aim", ing = "taking aim", ed = "took aim" } },
 			{ root = "parry", to = "turn aside", regular = true, forms = { s = "turns aside", ing = "turning aside", ed = "turned aside" } },
 			{ root = "block", to = "ward off", regular = true, forms = { s = "wards off", ing = "warding off", ed = "warded off" } },
@@ -130,9 +120,7 @@ ns.RegisterVoiceV2({
 			{ root = "praise", to = "praise", regular = true },
 			{ root = "honor", to = "honor", regular = true },
 			{ root = "bless", to = "bless", regular = true },
-			{ root = "pray", to = "pray to Elune", regular = true, forms = { s = "prays to Elune", ing = "praying to Elune", ed = "prayed to Elune" } },
 			{ root = "worship", to = "worship", regular = true },
-			{ root = "meditate", to = "commune with the moon", regular = true, forms = { s = "communes with the moon", ing = "communing with the moon", ed = "communed with the moon" } },
 			{ root = "counsel", to = "counsel", regular = true },
 			{ root = "advise", to = "counsel", regular = true },
 			{ root = "warn", to = "warn", regular = true },
@@ -159,7 +147,6 @@ ns.RegisterVoiceV2({
 			{ root = "listen", to = "heed", regular = true },
 			{ root = "hear", to = "hear", sourceForms = { s = "hears", ing = "hearing", ed = "heard" }, forms = { ed = "heard" } },
 			{ root = "observe", to = "observe", regular = true },
-			{ root = "watch", to = "keep vigil over", regular = true, forms = { s = "keeps vigil over", ing = "keeping vigil over", ed = "kept vigil over" } },
 			{ root = "see", to = "behold", sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, forms = { s = "beholds", ing = "beholding", ed = "beheld" }, chance = 0.3 },
 			{ root = "look", to = "behold", regular = true, forms = { s = "beholds", ing = "beholding", ed = "beheld" } },
 			{ root = "notice", to = "notice", regular = true },
@@ -167,7 +154,6 @@ ns.RegisterVoiceV2({
 			{ root = "perceive", to = "perceive", regular = true },
 			{ root = "feel", to = "feel", sourceForms = { s = "feels", ing = "feeling", ed = "felt" }, forms = { ed = "felt" } },
 			{ root = "remember", to = "recall", regular = true },
-			{ root = "forget", to = "let fade", sourceForms = { s = "forgets", ing = "forgetting", ed = "forgot" }, forms = { s = "lets fade", ing = "letting fade", ed = "let fade" } },
 			{ root = "know", to = "know", sourceForms = { s = "knows", ing = "knowing", ed = "knew" }, forms = { ed = "knew" } },
 			{ root = "believe", to = "believe", regular = true },
 			{ root = "understand", to = "understand", sourceForms = { s = "understands", ing = "understanding", ed = "understood" }, forms = { ed = "understood" } },
@@ -271,7 +257,6 @@ ns.RegisterVoiceV2({
 			{ root = "celebrate", to = "celebrate", regular = true },
 			{ root = "promise", to = "vow", regular = true },
 			{ root = "swear", to = "swear", sourceForms = { s = "swears", ing = "swearing", ed = "swore" }, forms = { ed = "swore" } },
-			{ root = "lie", to = "speak falsely", sourceForms = { s = "lies", ing = "lying", ed = "lied" }, forms = { s = "speaks falsely", ing = "speaking falsely", ed = "spoke falsely" } },
 			{ root = "boast", to = "boast", regular = true },
 			{ root = "complain", to = "lament", regular = true },
 			{ root = "worry", to = "fret", regular = true },
@@ -757,32 +742,32 @@ ns.RegisterVoiceV2({
 			greeting = {
 				mode = "replace",
 				triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" },
-				phrases = { "Ishnu-alah", "Elune-adore, friend", "Greetings, friend", "Well met, young one", "The moon lights your path, welcome", "The moon watches our meeting", "Be welcome under Elune's light" },
+				phrases = { "Ishnu-alah", "Ishnu-alah, friend", "Greetings, friend", "Well met, friend", "Well met, young one", "Greetings to you", "Welcome, friend", "Elune's light upon you", "Be welcome here", "Good to see you, friend", "Greetings, and well met" },
 			},
 			parting = {
 				mode = "replace",
 				triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" },
-				phrases = { "Ande'thoras-ethil", "Elune be with you", "Until the next moonrise", "Walk in Elune's light", "Farewell, friend", "Walk gently, friend", "Until the forest calls us together again" },
+				phrases = { "Elune-adore", "Elune-adore, friend", "Elune be with you", "Farewell, friend", "Farewell, and safe travels", "Until we meet again", "Until the next moonrise", "Walk in Elune's light", "Walk gently, friend", "Go safely, friend", "May we meet again soon", "Farewell for now" },
 			},
 			agreement = {
 				mode = "replace",
 				triggers = { "yes", "yeah", "yep", "yup", "sure", "ok", "okay", "alright", "indeed", "agreed" },
-				phrases = { "It is so", "Yes", "Elune wills it", "Indeed", "We are of one mind" },
+				phrases = { "It is so", "Yes", "Indeed", "Agreed", "I agree", "Just so", "Of course", "Certainly", "Very well", "I think the same", "We are of one mind", "You speak truly", "Elune wills it" },
 			},
 			disagreement = {
 				mode = "replace",
 				triggers = { "no", "nope", "nah", "never", "no way" },
-				phrases = { "No", "It is not so", "That cannot be" },
+				phrases = { "No", "It is not so", "That cannot be", "I think not", "I disagree", "I cannot agree", "Surely not", "I do not think so", "That is not how I see it", "I must refuse", "Not so, friend" },
 			},
 			thanks = {
 				mode = "replace",
 				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm" },
-				phrases = { "My thanks", "Thank you, friend", "Elune bless you for it" },
+				phrases = { "My thanks", "My thanks, friend", "Thank you", "Thank you, friend", "Many thanks", "I thank you", "You have my thanks", "I am grateful", "I am in your debt", "That is kind of you", "Elune bless you for it" },
 			},
 			apology = {
 				mode = "replace",
 				triggers = { "sorry", "my bad", "apologies", "my apologies" },
-				phrases = { "Forgive me", "I am sorry", "My apologies" },
+				phrases = { "Forgive me", "I am sorry", "My apologies", "I apologize", "Please forgive me", "I beg your pardon", "I am sorry, friend", "That was my fault", "The fault is mine", "I regret that", "Pardon me" },
 			},
 			warning = {
 				mode = "replace",
@@ -908,12 +893,23 @@ ns.RegisterVoiceV2({
 			welcome = {
 				mode = "replace",
 				triggers = { "welcome" },
-				phrases = { "Welcome", "Ishnu-alah, welcome" },
+				phrases = { "Welcome", "Ishnu-alah, welcome", "Welcome, friend", "Be welcome", "You are most welcome", "Welcome here" },
+			},
+			youreWelcome = {
+				mode = "replace",
+				triggers = { "yw", "you are welcome", "you're welcome", "np", "no problem", "no trouble", "no worries" },
+				phrases = { "You are welcome", "You are most welcome", "It was no trouble", "Think nothing of it", "Gladly done", "It was my pleasure", "Happy to help", "Of course, friend", "It was freely given", "There is no debt between friends" },
+			},
+			congrats = {
+				mode = "replace",
+				triggers = { "congrats", "congratulations", "grats", "gratz", "gz", "well done", "nice job", "good job" },
+				phrases = { "Congratulations", "Congratulations, friend", "Well done", "Well done indeed", "A fine achievement", "You have earned it", "I am glad for you", "Elune smiles on you", "My congratulations", "Truly well done" },
 			},
 			goodluck = {
 				mode = "replace",
-				triggers = { "good luck" },
-				phrases = { "Elune be with you", "Elune-adore, go with her light", "May the moon light your path" },
+				-- the shared lexicon rewrites gl/glhf into these variants before this voice sees them
+				triggers = { "good luck", "gl", "glhf", "good fortune and good fighting", "good fortune, and may your blades stay sharp", "good fortune" },
+				phrases = { "Good fortune", "Good luck, friend", "Elune be with you", "May the moon light your path", "May Elune guide you", "Fortune favor you", "Fight well, friend", "May your blades stay sharp", "Go with Elune's light", "I wish you good fortune", "Good fortune and a steady hand" },
 			},
 			gtg = {
 				mode = "replace",
@@ -973,17 +969,17 @@ ns.RegisterVoiceV2({
 			timeOfDay = {
 				mode = "replace",
 				triggers = { "good morning", "good day" },
-				phrases = { "The sun rises, good morning", "A good morning to you", "The sun finds the ancient trees; good morning" },
+				phrases = { "Good morning", "Good morning, friend", "A good morning to you", "Good morning to you", "Good day, friend", "The sun rises, good morning", "Good day to you", "A fine morning, friend", "Good morning, and well met" },
 			},
 			eveningGreet = {
 				mode = "replace",
 				triggers = { "good evening", "good afternoon" },
-				phrases = { "Good evening, friend", "The moon rises, good evening", "The forest grows quiet; good evening" },
+				phrases = { "Good evening", "Good evening, friend", "A good evening to you", "Good evening to you", "The moon rises, good evening", "Good evening, and well met", "A fine evening, friend", "Good afternoon, friend" },
 			},
 			nightGreet = {
 				mode = "replace",
 				triggers = { "good night" },
-				phrases = { "Elune watch over your rest", "Good night, friend" },
+				phrases = { "Good night", "Good night, friend", "Elune watch over your rest", "Rest well, friend", "Sleep well", "Good night, and rest well", "May Elune guard your sleep", "Peaceful dreams, friend" },
 			},
 			-- Only on exclamations that speak of a fight: no stock openers or leads (the voice
 			-- comes from word choice, see docs/VOICE_THEMES.md rule 1).

@@ -131,7 +131,7 @@ ns.AddLexicon({
   { "dps is", "damage is" }, { "dps are", "damage-dealers are" },
   { "congrats", "congratulations" }, { "my internet", "my connection to the ether" },
   { "the internet", "the ether" }, { "internet", "the ether" },
-  { "texting", "sending word to", obj = true },
+  { "texting", "messaging", obj = true },
   -- the world itself ("game" is never "world": a game is a contest, a good game is a good fight)
   { "world of warcraft", "Azeroth" }, { "wow", { "by the spirits", "by the ancestors" } },
   { "in game", "in Azeroth" }, { "in-game", "in Azeroth" }, { "ingame", "in Azeroth" },
@@ -217,10 +217,10 @@ ns.AddLexicon({
   { "logged out", { "retired to the inn", "made camp", "gone to rest" } },
   { "signing off", { "retiring for the night", "making camp" } }, { "sign off", "retire for the night" },
   { "going offline", "retiring from the road" }, { "going to bed", "going to my bedroll" },
-  { "logging in", { "returning from my rest", "rising from my bedroll" } },
-  { "log in", { "return from my rest", "rise from my bedroll" } },
-  { "logged in", { "returned from rest", "risen from my bedroll" } },
-  { "log on", "return from my rest" }, { "logging on", "returning from my rest" },
+  { "logging in", "arriving" },
+  { "log in", "arrive" },
+  { "logged in", "arrived" },
+  { "log on", "arrive" }, { "logging on", "arriving" },
   { "login", "return" }, { "logout", "retirement" },
   { "rage quit", "storm off" }, { "give into anger", "storm off" },
 })

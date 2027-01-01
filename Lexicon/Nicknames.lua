@@ -1,4 +1,4 @@
--- Cute (never cruel) nicknames each voice uses for the other playable races.
+-- Cute (never cruel) nicknames the animal forms and the race voices use for the other playable races.
 -- Read by Loom.E.Nicknames(voiceKey) and applied as a phrase swap in each Voices/*.lua file.
 local _, ns = ...
 
@@ -55,98 +55,10 @@ ns.nicknames = {
     gnome = "Quick-paw", gnomes = "Quick-paws",
     ["night elf"] = "Moon-runner", ["night elves"] = "Moon-runners",
   },
-  -- Class voices: universal flavor, available to any race playing that class. They nickname
-  -- races the same way forms do, since class itself is not a race.
-  warrior = {
-    orc = "Tusked shield", orcs = "Tusked shields",
-    troll = "Lanky blade", trolls = "Lanky blades",
-    tauren = "Big shield", undead = "Bone-soldier", forsaken = "Bone-soldier",
-    ["blood elf"] = "Pretty blade", ["blood elves"] = "Pretty blades",
-    human = "Soft shield", humans = "Soft shields",
-    dwarf = "Stout shield", dwarves = "Stout shields",
-    gnome = "Tiny blade", gnomes = "Tiny blades",
-    ["night elf"] = "Moon blade", ["night elves"] = "Moon blades",
-  },
-  paladin = {
-    orc = "Tusked zealot", orcs = "Tusked zealots",
-    troll = "Jungle zealot", trolls = "Jungle zealots",
-    tauren = "Sun-horn", undead = "Faithful bones", forsaken = "Faithful bones",
-    ["blood elf"] = "Sun-child", ["blood elves"] = "Sun-children",
-    human = "Humble zealot", humans = "Humble zealots",
-    dwarf = "Stone zealot", dwarves = "Stone zealots",
-    gnome = "Spark zealot", gnomes = "Spark zealots",
-    ["night elf"] = "Moon zealot", ["night elves"] = "Moon zealots",
-  },
-  hunter = {
-    orc = "Tusk-tracker", orcs = "Tusk-trackers",
-    troll = "Jungle-eyes", trolls = "Jungle-eyes",
-    tauren = "Plains-tracker", undead = "Bone-tracker", forsaken = "Bone-tracker",
-    ["blood elf"] = "Keen-eye", ["blood elves"] = "Keen-eyes",
-    human = "Soft-tracker", humans = "Soft-trackers",
-    dwarf = "Stone-tracker", dwarves = "Stone-trackers",
-    gnome = "Spark-tracker", gnomes = "Spark-trackers",
-    ["night elf"] = "Moon-tracker", ["night elves"] = "Moon-trackers",
-  },
-  rogue = {
-    orc = "Quiet tusk", orcs = "Quiet tusks",
-    troll = "Shadow-juju", trolls = "Shadow-juju",
-    tauren = "Soft-hoof", undead = "Quiet bones", forsaken = "Quiet bones",
-    ["blood elf"] = "Sly ear", ["blood elves"] = "Sly ears",
-    human = "Soft-step", humans = "Soft-steps",
-    dwarf = "Quiet beard", dwarves = "Quiet beards",
-    gnome = "Sly spark", gnomes = "Sly sparks",
-    ["night elf"] = "Shadow-ear", ["night elves"] = "Shadow-ears",
-  },
-  priest = {
-    orc = "Calm tusk", orcs = "Calm tusks",
-    troll = "Juju whisperer", trolls = "Juju whisperers",
-    tauren = "Sun-horn kin", undead = "Mended bones", forsaken = "Mended bones",
-    ["blood elf"] = "Light-child", ["blood elves"] = "Light-children",
-    human = "Calm soul", humans = "Calm souls",
-    dwarf = "Stone-faithful", dwarves = "Stone-faithful",
-    gnome = "Spark-faithful", gnomes = "Spark-faithful",
-    ["night elf"] = "Moon-faithful", ["night elves"] = "Moon-faithful",
-  },
-  shaman = {
-    orc = "Earth-tusk", orcs = "Earth-tusks",
-    troll = "Spirit-juju", trolls = "Spirit-juju",
-    tauren = "Earth-horn", undead = "Spirit-bones", forsaken = "Spirit-bones",
-    ["blood elf"] = "Wind-child", ["blood elves"] = "Wind-children",
-    human = "Soft-spirit", humans = "Soft-spirits",
-    dwarf = "Stone-spirit", dwarves = "Stone-spirits",
-    gnome = "Spark-spirit", gnomes = "Spark-spirits",
-    ["night elf"] = "Moon-spirit", ["night elves"] = "Moon-spirits",
-  },
-  mage = {
-    orc = "Spellbrute", orcs = "Spellbrutes",
-    troll = "Juju-scholar", trolls = "Juju-scholars",
-    tauren = "Rune-horn", undead = "Clever bones", forsaken = "Clever bones",
-    ["blood elf"] = "Sparkle-scholar", ["blood elves"] = "Sparkle-scholars",
-    human = "Book-scholar", humans = "Book-scholars",
-    dwarf = "Rune-beard", dwarves = "Rune-beards",
-    gnome = "Spark-scholar", gnomes = "Spark-scholars",
-    ["night elf"] = "Moon-scholar", ["night elves"] = "Moon-scholars",
-  },
-  warlock = {
-    orc = "Dark tusk", orcs = "Dark tusks",
-    troll = "Juju-pact", trolls = "Juju-pacts",
-    tauren = "Shadow-horn", undead = "Pact-bones", forsaken = "Pact-bones",
-    ["blood elf"] = "Shadow-child", ["blood elves"] = "Shadow-children",
-    human = "Dark pact-kin", humans = "Dark pact-kin",
-    dwarf = "Stone pact-kin", dwarves = "Stone pact-kin",
-    gnome = "Spark pact-kin", gnomes = "Spark pact-kin",
-    ["night elf"] = "Moonshadow", ["night elves"] = "Moonshadows",
-  },
-  druidclass = {
-    orc = "Root-tusk", orcs = "Root-tusks",
-    troll = "Vine juju", trolls = "Vine juju",
-    tauren = "Earthen-hoof", undead = "Mossbones", forsaken = "Mossbones",
-    ["blood elf"] = "Leaf-child", ["blood elves"] = "Leaf-children",
-    human = "Soft-root", humans = "Soft-roots",
-    dwarf = "Stone-root", dwarves = "Stone-roots",
-    gnome = "Spark-root", gnomes = "Spark-roots",
-    ["night elf"] = "Moon-leaf", ["night elves"] = "Moon-leaves",
-  },
+  -- Class voices (warrior, paladin, hunter, ...) have no nicknames on purpose: a class is not a
+  -- people, and every race plays every class of its faction, so a class-flavored race name
+  -- ("tusk-tracker") only made the speaker sound like they were insulting their own allies.
+  -- They keep the real race names; flavor comes from the voice's own vocabulary instead.
   -- Races: a friendly jab at everyone but their own kind.
   orc = {
     troll = "Juju-boy", trolls = "Juju-boys",

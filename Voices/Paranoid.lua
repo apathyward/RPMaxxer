@@ -173,37 +173,15 @@ ns.RegisterVoiceV2({
 		verbs = {
 			-- go/run/fight are ambiguous ("go ahead", "run out of", "an easy fight"), so they live in guards below
 			{ root = "flee", to = "slip away", sourceForms = { s = "flees", ing = "fleeing", ed = "fled" }, forms = { s = "slips away", ing = "slipping away", ed = "slipped away" } },
-			{ root = "wait", to = "hold still", sourceForms = { s = "waits", ing = "waiting", ed = "waited" }, forms = { s = "holds still", ing = "holding still", ed = "held still" } },
-			{ root = "hurry", to = "hurry quietly", sourceForms = { s = "hurries", ing = "hurrying", ed = "hurried" }, forms = { s = "hurries quietly", ing = "hurrying quietly", ed = "hurried quietly" } },
 			{ root = "kill", to = "silence", obj = true, regular = true, forms = { s = "silences", ing = "silencing", ed = "silenced" } },
 			{ root = "slay", to = "silence", obj = true, sourceForms = { s = "slays", ing = "slaying", ed = "slew" }, forms = { s = "silences", ing = "silencing", ed = "silenced" } },
-			{ root = "attack", to = "ambush", obj = true, regular = true },
-			{ root = "defeat", to = "unmask", obj = true, regular = true },
 			{ root = "find", to = "track down", obj = true, sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "tracks down", ing = "tracking down", ed = "tracked down" } },
 			{ root = "hide", to = "lie low", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "lies low", ing = "lying low", ed = "lay low" } },
-			{ root = "trust", to = "trust (cautiously)", regular = true, forms = { s = "trusts (cautiously)", ing = "trusting (cautiously)", ed = "trusted (cautiously)" } },
 			{ root = "steal", to = "snatch", obj = true, sourceForms = { s = "steals", ing = "stealing", ed = "stole" }, forms = { s = "snatches", ing = "snatching", ed = "snatched" } },
-			{ root = "come", to = "slink over", sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = "slinks over", ing = "slinking over", ed = "slunk over" } },
-			{ root = "give", to = "slip", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "slips", ing = "slipping", ed = "slipped" } },
-			{ root = "take", to = "discreetly take", sourceForms = { s = "takes", ing = "taking", ed = "took" }, forms = { s = "discreetly takes", ing = "discreetly taking", ed = "discreetly took" } },
-			{ root = "bring", to = "smuggle", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "smuggles", ing = "smuggling", ed = "smuggled" } },
-			{ root = "say", to = "whisper", sourceForms = { s = "says", ing = "saying", ed = "said" }, forms = { s = "whispers", ing = "whispering", ed = "whispered" } },
-			{ root = "tell", to = "whisper to", obj = true, sourceForms = { s = "tells", ing = "telling", ed = "told" }, forms = { s = "whispers to", ing = "whispering to", ed = "whispered to" } },
-			{ root = "ask", to = "carefully ask", sourceForms = { s = "asks", ing = "asking", ed = "asked" }, forms = { s = "carefully asks", ing = "carefully asking", ed = "carefully asked" } },
 			{ root = "follow", to = "tail", sourceForms = { s = "follows", ing = "following", ed = "followed" }, forms = { s = "tails", ing = "tailing", ed = "tailed" } },
-			{ root = "join", to = "slip in with", obj = true, sourceForms = { s = "joins", ing = "joining", ed = "joined" }, forms = { s = "slips in with", ing = "slipping in with", ed = "slipped in with" } },
-			{ root = "use", to = "discreetly use", sourceForms = { s = "uses", ing = "using", ed = "used" }, forms = { s = "discreetly uses", ing = "discreetly using", ed = "used" } },
 			{ root = "try", to = "attempt", regular = true },
 			{ root = "buy", to = "procure", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "procures", ing = "procuring", ed = "procured" } },
-			{ root = "sell", to = "fence", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "fences", ing = "fencing", ed = "fenced" } },
-			{ root = "die", to = "die mysteriously", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "dies mysteriously", ing = "dying mysteriously", ed = "died mysteriously" } },
-			{ root = "win", to = "supposedly win", sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "supposedly wins", ing = "supposedly winning", ed = "supposedly won" } },
 			{ root = "defend", to = "stand guard for", obj = true, regular = true, forms = { s = "stands guard for", ing = "standing guard for", ed = "stood guard for" } },
-			{ root = "protect", to = "keep watch for", obj = true, regular = true, forms = { s = "keeps watch for", ing = "keeping watch for", ed = "kept watch for" } },
-			{ root = "eat", to = "cautiously eat", sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "cautiously eats", ing = "cautiously eating", ed = "cautiously ate" } },
-			{ root = "sleep", to = "sleep with one eye open", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "sleeps with one eye open", ing = "sleeping with one eye open", ed = "slept with one eye open" } },
-			{ root = "look", to = "glance", regular = true },
-			{ root = "heal", to = "discreetly patch {obj} up", obj = true, sourceForms = { s = "heals", ing = "healing", ed = "healed" }, forms = { s = "discreetly patches {obj} up", ing = "healing", ed = "discreetly patched {obj} up" } },
 		},
 
 		guards = {
@@ -259,11 +237,11 @@ ns.RegisterVoiceV2({
 		cooldownMessages = 15,
 		cooldownSeconds = 300,
 		intents = {
-			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "who's asking", "keep your voice down, hi", "careful what you say, greetings", "were you followed" } },
-			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya", "later", "laters", "ttyl" }, phrases = { "watch your back, bye", "stay vigilant, farewell", "bye, trust no one" } },
-			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "morning. did you check the locks" } },
-			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "evening. they come out at dusk" } },
-			nightTime = { mode = "replace", triggers = { "good night", "gn", "night", "nighty night" }, phrases = { "good night. sleep with one eye open", "night. check under the bed" } },
+			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "who's asking", "keep your voice down, hi", "careful what you say, greetings", "were you followed", "who's asking, hello", "hi. Did anyone see you come in", "hello. Keep it down", "oh, it's you. Prove it", "hey. Check over your shoulder first", "hi, but I'm watching you", "hello, if that's your real name", "greetings. Shh, they listen" } },
+			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya", "later", "laters", "ttyl" }, phrases = { "watch your back, bye", "stay vigilant, farewell", "bye, trust no one", "goodbye. Take the back way", "bye. Don't tell anyone where you're going", "see you. If I'm not followed", "later. Check behind you", "farewell. Stay off the main roads", "bye, and don't look back", "see you. Act normal on the way out" } },
+			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "morning. did you check the locks", "good morning. Did anyone follow you", "morning. Anything strange overnight", "good morning. The streets feel too quiet", "morning. Who's up this early", "good morning. Stay alert today", "morning. I didn't sleep, in case you wondered", "good morning, if it's really morning" } },
+			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "evening. they come out at dusk", "good evening. Stay where the light is", "evening. Lock up early", "good evening. Did you notice the shadows", "afternoon. It's too quiet", "good afternoon. Keep your back to the wall", "evening. Nothing good happens after dark", "good evening, if it's safe out" } },
+			nightTime = { mode = "replace", triggers = { "good night", "gn", "night", "nighty night" }, phrases = { "good night. sleep with one eye open", "night. check under the bed", "good night. Lock the door twice", "night. Keep one ear open", "good night. Don't trust the quiet", "night. Watch the windows", "good night. They're out there", "night. Sleep lightly", "good night. Leave a light on" } },
 			-- "what news"/"how fare you" get pre-rewritten by the shared lexicon to "what tidings"
 			-- before this voice ever sees them, and "sup"/"wassup" to "how fare you" - list every
 			-- raw and post-lexicon form so the intent actually fires.
@@ -272,16 +250,17 @@ ns.RegisterVoiceV2({
 			smalltalk = { mode = "replace", triggers = { "how are you", "how are you doing", "how's it going", "hows it going" }, phrases = { "still being watched, but fine", "can't be too careful, but ok", "alert as always", "holding up, they haven't got me yet", "fine, probably bugged" } },
 			smalltalkToday = { mode = "replace", triggers = { "how are you today" }, phrases = { "still being watched today, but fine", "can't be too careful today, but ok", "alert as always today", "holding up today, they haven't got me yet", "fine today, probably bugged" } },
 			-- raw "yes"/"yep"/"yup" are pre-rewritten by the shared lexicon to "aye", "sure" to "indeed".
-			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye", "indeed" }, phrases = { "Yes... but why do you ask", "Yes, I think, who wants to know" } },
+			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye", "indeed" }, phrases = { "Yes... but why do you ask", "Yes, I think, who wants to know", "Yes. Keep your voice down", "Yeah. But who told you", "Yes. Don't repeat it", "Yep, and I didn't say that", "Yes, unfortunately, they know", "Indeed. I've been saying that", "Yes. Someone's listening, though" } },
 			ok = { mode = "replace", triggers = { "ok", "okay", "very well", "alright", "all right", "k", "kk", "kay" }, phrases = { "Fine, but I'm watching", "Alright, cautiously", "Very well, quietly" } },
 			sure = { mode = "replace", triggers = { "sure", "certainly" }, phrases = { "Sure, but who's asking" } },
 			ofcourse = { mode = "replace", triggers = { "of course" }, phrases = { "Of course... wait, why?" } },
-			disagreement = { mode = "replace", triggers = { "no", "nope", "nah", "nay" }, phrases = { "No", "No, and don't ask again", "Absolutely not, it's a trap" } },
-			thanks = { mode = "replace", triggers = { "thank you", "many thanks", "thanks", "thx", "ty", "thankyou", "tysm" }, phrases = { "Many thanks. Keep this quiet." } },
+			disagreement = { mode = "replace", triggers = { "no", "nope", "nah", "nay" }, phrases = { "No", "No, and don't ask again", "Absolutely not, it's a trap", "No. That's exactly what they want", "Nope. Not falling for it", "No. Who put you up to this", "Nah. Too suspicious", "No. Someone's been talking", "No, and keep your voice down", "Never. I see what you're doing" } },
+			thanks = { mode = "replace", triggers = { "thank you", "many thanks", "thanks", "thx", "ty", "thankyou", "tysm" }, phrases = { "Many thanks. Keep this quiet.", "Thanks. Don't tell anyone", "Thank you. I owe you, quietly", "Thanks. You didn't see me here", "Thanks. I'll remember who helped", "Thank you. Let's not speak of it", "Thanks, I think. Can I trust this", "Thanks. Did anyone see that", "Much appreciated. Stay sharp" } },
 			-- raw "sorry"/"my bad" are always pre-rewritten by the shared lexicon to "my
 			-- apologies"/"my fault" before this voice ever sees them.
-			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault" }, phrases = { "Sorry, I was distracted, watching", "My bad, I thought I saw something" } },
-			goodluck = { mode = "replace", triggers = { "good luck", "good fortune" }, phrases = { "Good luck, watch your back", "Luck, you'll need it" } },
+			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault" }, phrases = { "Sorry, I was distracted, watching", "My bad, I thought I saw something", "Sorry. I thought we were being watched", "Sorry, I didn't mean to draw attention", "My fault. I should have checked first", "Sorry. I'm jumpy, that's all", "Apologies. I got spooked", "I'm sorry. I don't trust anyone, even myself", "Sorry. Forgive me, I'm on edge" } },
+			goodluck = { mode = "replace", triggers = { "good luck", "good fortune", "good fortune and good fighting", "good fortune, and may your blades stay sharp", "supposedly good fortune and supposedly good fighting", "supposedly good fortune, and may your blades stay sharp" }, phrases = { "Good luck, watch your back", "Luck, you'll need it", "Good luck. Check every corner", "Good luck. Trust no one out there", "Good luck. Stay out of sight", "Good luck. Don't go alone", "Good luck. Keep your eyes open", "Good luck. Come back in one piece", "Luck to you. Someone's watching" } },
+			congrats = { mode = "replace", triggers = { "congratulations", "congrats", "grats", "gz", "gratz" }, phrases = { "Congratulations. Too good to be true", "Congrats. Don't let them see you celebrate", "Well done. Stay sharp anyway", "Congrats. I mean it, I think", "Congratulations. Keep it quiet", "Congrats. Enjoy it before something goes wrong", "Congrats. Who's jealous now", "Congratulations. Don't let your guard down" } },
 			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "by the ancestors", "by the spirits", "great spirits" }, phrases = { "Whoa, did you see that", "Hm, that's... unsettling" } },
 			-- raw "damn"/"dammit"/"ugh"/"crap" are always pre-rewritten by the shared lexicon to
 			-- "curse it"/"bah"/"dung" before this voice ever sees them.
@@ -301,7 +280,7 @@ ns.RegisterVoiceV2({
 			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "Wait, did you hear that", "Hold on, something's wrong", "One moment, let me check" } },
 			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post", "afk", "away from keyboard" }, phrases = { "Away a moment, trust no one", "Gone a second, stay alert" } },
 			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight", "gg", "gj", "wp" }, phrases = { "Well done... too easy", "Good work, but something's off", "Well played, I suppose, hm" } },
-			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries", "np", "yw" }, phrases = { "You're welcome, I think", "Don't mention it, to anyone" } },
+			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries", "np", "yw" }, phrases = { "You're welcome, I think", "Don't mention it, to anyone", "No problem. Keep it between us", "Anytime. Just don't tell anyone", "You're welcome. Did anyone see", "It's nothing. Stay quiet", "No trouble. Watch your back", "Sure. You'd do the same, I hope", "No worries. Forget I was here" } },
 			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure" }, phrases = { "I don't know, and that worries me", "No idea, which is suspicious" } },
 			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "Agreed, cautiously", "Same, but keep it quiet", "I suppose, hm" } },
 			maybe = { mode = "replace", triggers = { "maybe", "perhaps" }, phrases = { "Maybe, it's hard to say", "Perhaps, but who's asking" } },

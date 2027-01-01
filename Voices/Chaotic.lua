@@ -24,24 +24,22 @@ verb({ "go", "goes", "going", "went" }, { "skedaddle", "zoom" }, { "skedaddles",
 same({ "going to", "go on", "go ahead", "go for it", "go wrong", "go without", "goes wrong", "went wrong", "going on" })
 verb({ "run", "runs", "running", "ran" }, { "galumph", "scamper" }, { "galumphs", "scampers" }, { "galumphing", "scampering" }, { "galumphed", "scampered" })
 same({ "run out of", "runs out of", "running out of", "ran out of", "run out", "runs out", "ran out" })
-verb({ "wait", "waits", "waiting", "waited" }, { "marinate", "dawdle" }, { "marinates", "dawdles" }, { "marinating", "dawdling" }, { "marinated", "dawdled" })
-add("wait up", "marinate a second")
+verb({ "wait", "waits", "waiting", "waited" }, { "linger", "loiter" }, { "lingers", "loiters" }, { "lingering", "loitering" }, { "lingered", "loitered" })
+add("wait up", "hang on a second")
 add("hurry", { "scoot", "skedaddle" }); add("hurry up", { "scoot along", "skedaddle faster" })
-verb({ "kill", "kills", "killing", "killed" }, { "gently defeat", "politely squish" }, { "gently defeats", "politely squishes" }, { "gently defeating", "politely squishing" }, { "gently defeated", "politely squished" })
+verb({ "kill", "kills", "killing", "killed" }, { "squish", "zap" }, { "squishes", "zaps" }, { "squishing", "zapping" }, { "squished", "zapped" })
 verb({ "fight", "fights", "fighting", "fought" }, { "dance-battle", "snack-fight" }, { "dance-battles", "snack-fights" }, { "dance-battling", "snack-fighting" }, { "dance-battled", "snack-fought" })
-verb({ "attack", "attacks", "attacking", "attacked" }, { "pounce-attack", "boop" }, { "pounce-attacks", "boops" }, { "pounce-attacking", "booping" }, { "pounce-attacked", "booped" })
+verb({ "attack", "attacks", "attacking", "attacked" }, { "pounce-attack", "bonk" }, { "pounce-attacks", "bonks" }, { "pounce-attacking", "bonking" }, { "pounce-attacked", "bonked" })
 add("an attack", "a pounce-attack"); add("the attack", "the pounce-attack")
 verb({ "find", "finds", "finding", "found" }, { "unearth", "sniff-find" }, { "unearths", "sniff-finds" }, { "unearthing", "sniff-finding" }, { "unearthed", "sniff-found" })
 same({ "find out", "finds out", "finding out", "found out" })
 verb({ "bring", "brings", "bringing", "brought" }, { "schlep", "tote" }, { "schleps", "totes" }, { "schlepping", "toting" }, { "schlepped", "toted" })
 verb({ "give", "gives", "giving", "gave", "given" }, { "bestow", "gift" }, { "bestows", "gifts" }, { "bestowing", "gifting" }, { "bestowed", "gifted" })
-add("give up", "flop over dramatically"); add("gives up", "flops over dramatically"); add("giving up", "flopping over dramatically"); add("gave up", "flopped over dramatically")
+add("give up", "throw in the towel"); add("gives up", "throws in the towel"); add("giving up", "throwing in the towel"); add("gave up", "threw in the towel")
 verb({ "take", "takes", "taking", "took", "taken" }, { "snatch", "yoink" }, { "snatches", "yoinks" }, { "snatching", "yoinking" }, { "snatched", "yoinked" })
 for _, part in ipairs({ "care", "it easy", "a break", "a look", "a seat", "cover", "damage", "over", "on", "out", "off", "part", "turns", "time", "a moment" }) do
 	same({ "take " .. part, "takes " .. part, "taking " .. part, "took " .. part })
 end
-add("need", { "need", "truly need" }); add("needs", { "needs", "truly needs" }); add("needed", { "needed", "truly needed" })
-same({ "the need", "no need", "in need" })
 add("want", { "want", "crave" }); add("wants", { "wants", "craves" }); add("wanted", { "wanted", "craved" })
 add("want to", "want to"); add("wants to", "wants to"); add("wanted to", "wanted to")
 verb({ "drink", "drinks", "drinking", "drank" }, "slurp", "slurps", "slurping", "slurped")
@@ -49,15 +47,8 @@ add("a drink", { "a fizzy potion", "a bubbly beverage" }); add("the drink", "the
 
 -- helping and healing
 for _, o in ipairs(OBJ) do
-	add("help " .. o, "flap helpfully at " .. o); add("helps " .. o, "flaps helpfully at " .. o)
-	add("helped " .. o, "flapped helpfully at " .. o); add("helping " .. o, "flapping helpfully at " .. o)
-	add("heal " .. o, "glue " .. o .. " back together"); add("heals " .. o, "glues " .. o .. " back together")
-	add("healed " .. o, "glued " .. o .. " back together"); add("healing " .. o, "gluing " .. o .. " back together")
-end
-add("help", { "flap-help", "confetti-help" }); add("helps", { "flap-helps", "confetti-helps" })
-add("helped", { "flap-helped", "confetti-helped" }); add("helping", { "flap-helping", "confetti-helping" })
-for _, w in ipairs({ "need", "needs", "some", "your", "my", "the", "for", "any", "more", "no", "with", "without", "a little", "a bit of", "needed" }) do
-	add(w .. " help", w .. " flappy help")
+	add("heal " .. o, "glue-heal " .. o); add("heals " .. o, "glue-heals " .. o)
+	add("healed " .. o, "glue-healed " .. o); add("healing " .. o, "glue-healing " .. o)
 end
 add("heal", { "glue-heal", "sticker-patch" }); add("heals", { "glue-heals", "sticker-patches" })
 add("healed", { "glue-healed", "sticker-patched" }); add("healing", { "glue-healing", "sticker-patching" })
@@ -141,12 +132,8 @@ end
 vv("come,comes,coming,came", "scuttle|scuttles|scuttling|scuttled", "waddle|waddles|waddling|waddled")
 keep("have,has,had,having", "come"); keep("come", "on", "true", "up with", "across", "about")
 nounkeep("go", "have a")
-vv("die,dies,dying,died", "keel over|keels over|keeling over|keeled over", "dramatically expire|dramatically expires|dramatically expiring|dramatically expired")
-vv("win,wins,winning,won", "gloriously win|gloriously wins|gloriously winning|gloriously won", "accidentally win|accidentally wins|accidentally winning|accidentally won")
+vv("die,dies,dying,died", "keel over|keels over|keeling over|keeled over", "croak|croaks|croaking|croaked")
 nounkeep("win", "big", "easy", "first")
-vv("lose,loses,losing,lost", "misplace|misplaces|misplacing|misplaced", "fumble|fumbles|fumbling|fumbled")
-keep("get,got,getting,gets", "lost"); keep("am,are,is,was,were,feel,feels,felt,feeling", "lost")
-same({ "lost city", "lost cause", "lost soul", "lost souls", "lost and found", "lost in" })
 vv("sleep,sleeps,sleeping,slept", "hibernate|hibernates|hibernating|hibernated", "snooze|snoozes|snoozing|snoozed")
 for _, w in ipairs({ "some", "more", "good", "no", "enough", "much", "deep", "beauty", "my", "your", "the", "a", "need", "needs", "get", "getting", "little", "any", "our", "to", "in", "at" }) do same({ w .. " sleep" }) end
 vv("eat,eats,eating,ate,eaten", "chomp|chomps|chomping|chomped", "gobble|gobbles|gobbling|gobbled")
@@ -162,27 +149,15 @@ same({ "cast time", "cast bar", "the cast", "a cast", "have cast", "has cast", "
 vv("join,joins,joining,joined", "wiggle-join|wiggle-joins|wiggle-joining|wiggle-joined", "cannonball-join|cannonball-joins|cannonball-joining|cannonball-joined")
 vv("follow,follows,following,followed", "duckling-follow|duckling-follows|duckling-following|duckling-followed", "conga-follow|conga-follows|conga-following|conga-followed")
 same({ "the following", "as follows", "following orders" })
-vv("use,uses,using,used", "brandish|brandishes|brandishing|brandished", "wiggle-wield|wiggle-wields|wiggle-wielding|wiggle-wielded")
 keep("used", "to"); keep("use", "to"); keep("get,got,getting,gets,am,are,is,was,were,be", "used to")
 nounkeep("use", "of", "in", "for", "its", "much", "little")
-vv("try,tries,trying,tried", "gamely try|gamely tries|gamely trying|gamely tried", "recklessly try|recklessly tries|recklessly trying|recklessly tried")
 nounkeep("try", "good", "worth a"); same({ "few tries", "more tries", "many tries", "some tries", "two tries", "three tries", "no tries", "your tries", "a few tries" })
 vv("start,starts,starting,started", "kick off|kicks off|kicking off|kicked off", "kaboom-start|kaboom-starts|kaboom-starting|kaboom-started")
 nounkeep("start", "fresh", "head", "good", "bad", "late", "early", "false", "clean")
 keep("start", "over", "again")
 vv("stop,stops,stopping,stopped", "screech-stop|screech-stops|screech-stopping|screech-stopped", "emergency-stop|emergency-stops|emergency-stopping|emergency-stopped")
 nounkeep("stop", "bus", "pit", "last", "full", "non", "next"); same({ "non-stop" })
-vv("stay,stays,staying,stayed", "stubbornly stay|stubbornly stays|stubbornly staying|stubbornly stayed", "obstinately stay|obstinately stays|obstinately staying|obstinately stayed")
 nounkeep("stay", "short", "long", "overnight")
-vv("leave,leaves,leaving", "ditch|ditches|ditching|ditched", "abandon|abandons|abandoning|abandoned")
-for _, p in ipairs({ "me alone", "us alone", "him alone", "her alone", "them alone", "it alone", "it be", "behind", "a message", "a note", "a review", "the tank", "me behind", "us behind", "him behind", "her behind", "them behind", "it behind" }) do
-	same({ "leave " .. p, "leaves " .. p, "leaving " .. p })
-end
-add("left behind", "left behind")
-for _, pr in ipairs({ "i", "we", "you", "they", "he", "she", "who", "have", "has", "had" }) do
-	add(pr .. " left", { pr .. " ditched", pr .. " abandoned" })
-end
-for _, pr in ipairs({ "he", "she", "it", "who" }) do add(pr .. " leaves", { pr .. " ditches", pr .. " abandons" }) end
 nounkeep("leave", "sick", "maternity", "on")
 vv("buy,buys,buying,bought", "snag|snags|snagging|snagged", "yoink-buy|yoink-buys|yoink-buying|yoink-bought")
 vv("sell,sells,selling,sold", "hawk|hawks|hawking|hawked", "fling-sell|fling-sells|fling-selling|fling-sold")
@@ -193,24 +168,15 @@ keep("see", "you", "ya", "if", "what", "how", "who", "where", "why", "when", "wh
 same({ "i see", "oh i see", "ah i see", "you see", "as you see", "let us see", "let me see", "we shall see", "will see", "to see", "can see" })
 vv("say,says,saying,said", "blurt|blurts|blurting|blurted", "squawk|squawks|squawking|squawked")
 keep("say", "no more", "so", "that", "hello", "when", "the word", "goodbye"); same({ "let us say", "to say", "i would say", "i will say", "that is to say" })
-vv("tell,tells,telling,told", "tattle-tell|tattle-tells|tattle-telling|tattle-told", "dramatically tell|dramatically tells|dramatically telling|dramatically told")
-vv("ask,asks,asking,asked", "squeak-ask|squeak-asks|squeak-asking|squeak-asked", "loudly ask|loudly asks|loudly asking|loudly asked")
+vv("ask,asks,asking,asked", "squeak-ask|squeak-asks|squeak-asking|squeak-asked")
 nounkeep("ask", "big")
-vv("know,knows,knowing,knew,known", "psychically know|psychically knows|psychically knowing|psychically knew", "secretly know|secretly knows|secretly knowing|secretly knew")
 same({ "you know", "i know", "do you know", "known as", "well known", "i knew" })
-vv("think,thinks,thinking,thought", "wildly suspect|wildly suspects|wildly suspecting|wildly suspected", "hazard a guess|hazards a guess|hazarding a guess|hazarded a guess")
 keep("think,thinks,thinking,thought", "about", "of", "so", "not", "twice", "over", "through", "ahead")
 nounkeep("thought", "second", "first", "last", "random"); same({ "thoughts", "my thoughts", "your thoughts", "our thoughts", "any thoughts", "some thoughts", "no thoughts", "all thoughts" })
 add("thought of", "thought of")
 
 -- "make" and "get" only when an object noun phrase follows (they have too many other senses)
 local OBJDET = { "a", "an", "the", "some", "more", "any", "another", "enough", "my", "your", "our", "his", "her", "their", "this", "that", "these", "those", "no" }
-for _, d in ipairs(OBJDET) do
-	add("make " .. d, "cook up " .. d); add("makes " .. d, "cooks up " .. d); add("making " .. d, "cooking up " .. d); add("made " .. d, "cooked up " .. d)
-	add("get " .. d, { "snaffle " .. d, "wrangle " .. d }); add("gets " .. d, { "snaffles " .. d, "wrangles " .. d })
-	add("getting " .. d, { "snaffling " .. d, "wrangling " .. d }); add("got " .. d, { "snaffled " .. d, "wrangled " .. d })
-	add("gotten " .. d, { "snaffled " .. d, "wrangled " .. d })
-end
 keep("have,has,had", "got")
 
 -- "look", "watch", "call" and "meet" only in clear senses
@@ -220,17 +186,16 @@ add("look for", { "snoop for", "sniff around for" }); add("looks for", { "snoops
 add("looking for", { "snooping for", "sniffing around for" }); add("looked for", { "snooped for", "sniffed around for" })
 same({ "look like", "looks like", "looking like", "looked like", "look out for", "look out", "looks good", "look good", "looks bad", "look bad" })
 nounkeep("look", "quick", "good", "new", "first", "last", "hard", "long", "close")
-vv("watch,watches,watching,watched", "side-eye|side-eyes|side-eyeing|side-eyed", "eagle-watch|eagle-watches|eagle-watching|eagle-watched")
 keep("watch,watches,watching", "out", "your", "my", "for", "it", "the"); keep("watched", "over")
 nounkeep("watch", "night", "city", "death", "wrist", "pocket")
 add("watch over", "keep a googly eye on"); add("watching over", "keeping a googly eye on"); add("watched over", "kept a googly eye on")
-add("call forth", { "holler into being", "accidentally conjure" }); add("calls forth", { "hollers into being", "accidentally conjures" })
-add("calling forth", { "hollering into being", "accidentally conjuring" }); add("called forth", { "hollered into being", "accidentally conjured" })
+add("call forth", "holler into being"); add("calls forth", "hollers into being")
+add("calling forth", "hollering into being"); add("called forth", "hollered into being")
 add("call out", { "holler out", "yodel out" }); add("calls out", { "hollers out", "yodels out" })
 add("calling out", { "hollering out", "yodeling out" }); add("called out", { "hollered out", "yodeled out" })
 keep("call,calls,calling,called", "me", "it", "him", "her", "them", "us", "you", "for", "a", "off", "of"); nounkeep("call", "close", "last", "roll", "phone", "judgment")
 keep("is,are,was,were", "called"); same({ "so called", "so-called" })
-vv("meet,meets,meeting,met", "bump-meet|bump-meets|bump-meeting|bump-met", "randomly meet|randomly meets|randomly meeting|randomly met")
+vv("meet,meets,meeting,met", "bump-meet|bump-meets|bump-meeting|bump-met")
 keep("meet,meets,meeting,met", "up", "me", "you", "us", "at", "in", "with", "the", "again"); same({ "meet up" })
 nounkeep("meeting", "a", "the", "team", "staff", "guild"); same({ "meeting point", "meeting place", "nice to meet" })
 nounkeep("run", "dungeon", "good", "great", "quick", "nice", "fun", "first", "last", "next", "bad", "long", "clean", "fast", "speed", "short")
@@ -238,8 +203,8 @@ same({ "on the run", "in the long run", "in the run" })
 
 -- "give me the letter": the indirect object needs a verb that takes two objects
 for _, o in ipairs({ "me", "you", "us", "him", "her", "them" }) do
-	add("give " .. o, { "gift " .. o, "toss " .. o }); add("gives " .. o, { "gifts " .. o, "tosses " .. o })
-	add("gave " .. o, { "gifted " .. o, "tossed " .. o }); add("giving " .. o, { "gifting " .. o, "tossing " .. o })
+	add("give " .. o, "gift " .. o); add("gives " .. o, "gifts " .. o)
+	add("gave " .. o, "gifted " .. o); add("giving " .. o, "gifting " .. o)
 end
 
 -- ===== nouns =====
@@ -386,11 +351,11 @@ ns.RegisterVoiceV2({
 		cooldownMessages = 15,
 		cooldownSeconds = 300,
 		intents = {
-			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "well helloooo", "heyyy", "oh look who it is", "HELLO hello hello" } },
-			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "ta-ta", "toodle-oo", "byyyee", "poof, gone" } },
-			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "GOOD morning, is it though", "mooorning, chaos awaits" } },
-			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "good eeevening, the fun hour" } },
-			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "nighty night, don't let the bedbugs win", "good night, sleep is optional" } },
+			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "well helloooo", "heyyy", "oh look who it is", "HELLO hello hello", "hello, hello, hi", "oh hi, fancy seeing you", "ooh, a visitor, hi", "hiya, hiya, hiya", "well well well, hello", "hello there, friend or foe", "hi! it's happening", "hey hey hey" } },
+			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "ta-ta", "toodle-oo", "byyyee", "poof, gone", "bye bye, don't explode", "see you later, alligator", "off I go, bye", "catch you on the flip side", "bye, try not to miss me", "until next time, chaos awaits", "bye for now, more later", "ta-ta for now" } },
+			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "GOOD morning, is it though", "mooorning, chaos awaits", "morning, sunshine, or whatever", "rise and shine, or just rise", "good morning, let's cause trouble", "mornin', who's awake", "morning! the day is ours", "ooh, it's morning, hi", "good day, what shall we break" } },
+			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "good eeevening, the fun hour", "evening, the night is young", "afternoon! snack time, surely", "good afternoon, what did I miss", "evening, time for mischief", "ooh, evening, hello", "good evening, let's stir things up", "afternoon, is it nap time yet" } },
+			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "nighty night, don't let the bedbugs win", "good night, sleep is optional", "night night, sweet chaos", "sleep tight, or don't", "good night, dream weird", "off to bed, goodnight", "nighty night, see you at dawn", "goodnight, don't let the gremlins bite" } },
 			-- "what news"/"how fare you" get pre-rewritten by the shared lexicon to "what tidings"
 			-- before this voice ever sees them, and "sup"/"wassup" to "how fare you" - list every
 			-- raw and post-lexicon form so the intent actually fires.
@@ -400,23 +365,24 @@ ns.RegisterVoiceV2({
 			smalltalkToday = { mode = "replace", triggers = { "how are you today" }, phrases = { "oh, I'm a riot today", "never better today, truly", "feeling delightfully unhinged today", "fantastic today, chaos agrees with me", "wonderful today, who's laughing now" } },
 			-- raw yes/yep/yup are pre-rewritten by the lexicon to "aye", and sure to "indeed".
 			-- The old mid-sentence overrides beat the old everyday replies, so their text wins.
-			agreement = { mode = "replace", triggers = { "yes", "aye" }, phrases = { "ohhh yes" } },
-			agreementCasual = { mode = "replace", triggers = { "yeah", "yep", "yup" }, phrases = { "Yes! Or no! Yes", "YES, probably", "Yep, yep, yes" } },
+			agreement = { mode = "replace", triggers = { "yes", "aye" }, phrases = { "ohhh yes", "yes yes yes", "absolutely, yes", "oh, definitely yes", "yes, a thousand times yes", "yes, obviously", "oh yes, yes, yes", "yes! finally, a good question", "yesss", "yes, and also yes" } },
+			agreementCasual = { mode = "replace", triggers = { "yeah", "yep", "yup" }, phrases = { "Yes! Or no! Yes", "YES, probably", "Yep, yep, yes", "Yeah, totally", "Yeah yeah yeah", "Yup, yup, yup", "Yep, sounds right", "Oh yeah", "Yeah, why not", "Yep, for sure" } },
 			ok = { mode = "replace", triggers = { "ok", "okay" }, phrases = { "sure, why not, let's go" } },
 			veryWell = { mode = "replace", triggers = { "very well" }, phrases = { "oh, very well then" } },
 			alright = { mode = "replace", triggers = { "alright", "all right" }, phrases = { "alright, alright" } },
 			sure = { mode = "replace", triggers = { "sure", "indeed" }, phrases = { "but of course" } },
 			ofcourse = { mode = "replace", triggers = { "of course", "certainly" }, phrases = { "Of course, obviously, duh", "Sure, why not" } },
-			disagreement = { mode = "replace", triggers = { "no" }, phrases = { "no? wrong answer" } },
-			disagreementCasual = { mode = "replace", triggers = { "nope", "nah", "nay" }, phrases = { "No! Wait, no", "Nope, nuh uh, nope", "No, no, a thousand times, maybe" } },
-			thanksFormal = { mode = "replace", triggers = { "thank you" }, phrases = { "oh, you flatter me" } },
-			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm" }, phrases = { "much obliged", "Thanks! Chaos approves." } },
-			thanksMany = { mode = "replace", triggers = { "many thanks" }, phrases = { "Thanks! The chaos approves." } },
+			disagreement = { mode = "replace", triggers = { "no" }, phrases = { "no? wrong answer", "no, absolutely not", "nooo, no, no", "no, but make it dramatic", "hard no", "no, and that's final", "nope, not a chance", "oh no, no, no", "no, I'd rather not", "no, nope, nuh-uh" } },
+			disagreementCasual = { mode = "replace", triggers = { "nope", "nah", "nay" }, phrases = { "No! Wait, no", "Nope, nuh uh, nope", "No, no, a thousand times, maybe", "Nah, not today", "Nope, that's wrong", "Nah, no way", "Nope, try again", "Nah, I don't think so", "Nay, nay, nay", "Nope, nope, nope" } },
+			thanksFormal = { mode = "replace", triggers = { "thank you" }, phrases = { "oh, you flatter me", "thank you, truly", "thank you, you're a star", "oh, thank you, how kind", "thank you, I'm touched", "thank you, most appreciated", "thank you, you absolute gem", "aww, thank you", "thank you, friend" } },
+			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm" }, phrases = { "much obliged", "Thanks! Chaos approves.", "thankies", "thanks a bunch", "cheers, thanks", "thanks, you're the best", "thanks, I owe you one", "ooh, thanks", "thanks, that helped", "big thanks" } },
+			thanksMany = { mode = "replace", triggers = { "many thanks" }, phrases = { "Thanks! The chaos approves.", "many thanks, truly", "thanks a million", "oh, many thanks", "thanks ever so much", "many many thanks", "thanks, you're wonderful", "thanks a ton" } },
 			-- raw "sorry"/"my bad" are pre-rewritten by the lexicon to "my apologies"/"my fault".
-			apology = { mode = "replace", triggers = { "sorry", "my apologies" }, phrases = { "oops, my mistake, truly" } },
-			apologyCasual = { mode = "replace", triggers = { "my bad", "my fault", "i'm sorry", "i am sorry", "apologies" }, phrases = { "Oops, sorry, not sorry, sorry", "My bad, probably" } },
-			goodluck = { mode = "replace", triggers = { "good luck" }, phrases = { "you'll need it" } },
-			goodFortune = { mode = "replace", triggers = { "good fortune" }, phrases = { "Luck! Chaos! Both" } },
+			apology = { mode = "replace", triggers = { "sorry", "my apologies" }, phrases = { "oops, my mistake, truly", "sorry, sorry, sorry", "oh dear, sorry about that", "my apologies, that was silly", "sorry, I didn't mean to", "sorry, that one's on me", "whoops, sorry", "sorry, I got carried away", "apologies, chaos happens" } },
+			apologyCasual = { mode = "replace", triggers = { "my bad", "my fault", "i'm sorry", "i am sorry", "apologies" }, phrases = { "Oops, sorry, not sorry, sorry", "My bad, probably", "my bad, totally my bad", "sorry, my oopsie", "I'm sorry, truly, sort of", "oops, that was me", "sorry, I'll fix it, maybe", "my fault, sorry", "oh, sorry, my whoopsie" } },
+			goodluck = { mode = "replace", triggers = { "good luck", "gl", "gl hf", "good fortune and good fighting", "spectacular fortune and spectacular snack-fighting", "spectacular fortune, and may your blades stay sharp", "fluffy fortune and fluffy snack-fighting", "fluffy fortune, and may your blades stay sharp", "good fortune, and may your blades stay sharp", "good fortune and fight well" }, phrases = { "good luck, you've got this", "luck and chaos to you", "go get them, good luck", "may the odds be ever wobbly", "good luck, break a leg", "knock them dead, good luck", "good luck, have fun", "fingers crossed for you", "good luck out there", "may chaos be on your side", "go forth and be lucky", "good luck, don't explode" } },
+			goodFortune = { mode = "replace", triggers = { "good fortune" }, phrases = { "Luck! Chaos! Both", "good fortune to you, friend", "fortune favors the weird", "may fortune find you", "good fortune, go be brilliant", "fortune smile upon you", "all the luck in the world", "good fortune, be chaotic" } },
+			congrats = { mode = "replace", triggers = { "congratulations", "congrats", "grats", "gz", "gratz" }, phrases = { "congratulations, you wonderful mess", "congrats! confetti for everyone", "yay, congrats", "well done, congratulations", "woohoo, congrats", "congrats, that was amazing", "congratulations, truly", "you did it, congrats", "congrats, party time", "look at you, congratulations" } },
 			wow = { mode = "replace", triggers = { "wow" }, phrases = { "oh, delightful" } },
 			wowCasual = { mode = "replace", triggers = { "whoa", "by the ancestors", "by the spirits", "great spirits", "omg" }, phrases = { "WOW", "Whoa, whoa, whoa" } },
 			-- raw "damn"/"dammit"/"ugh"/"crap" -> "curse it"/"bah"/"dung" in the lexicon.
@@ -434,9 +400,9 @@ ns.RegisterVoiceV2({
 			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly" }, phrases = { "Back in a flash, or a bang", "Be right back, don't touch the explosives" } },
 			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post" }, phrases = { "Away a sec, don't blow anything up without me", "Stepping away, chaos pauses" } },
 			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "Nicely chaotic", "Well done, surprisingly", "Good job, nobody died, right?" } },
-			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "Welcome, welcome, welcome", "Any time, any place, any dimension" } },
+			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "Welcome, welcome, welcome", "Any time, any place, any dimension", "you're welcome, friend", "no problem, happy to help", "anytime, truly", "don't mention it, seriously", "my pleasure, chaos agrees", "you're welcome, you beautiful disaster", "no worries, it was fun", "welcome, welcome, any time" } },
 			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure" }, phrases = { "No idea, isn't it great", "Who knows! Not me" } },
-			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "Same, same, same", "Agreed, chaotically", "Yes, exactly, probably" } },
+			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "Same, same, same", "Agreed, chaotically", "Yes, exactly, probably", "I agree, wholeheartedly", "Agreed, one hundred percent", "Exactly what I was thinking", "Same here, wow", "Couldn't agree more", "Me too, me too", "Right? Totally agreed" } },
 			maybe = { mode = "replace", triggers = { "maybe", "perhaps" }, phrases = { "Maybe, maybe not, maybe both", "Perhaps, flip a coin" } },
 			noway = { mode = "replace", triggers = { "no way" }, phrases = { "No way, way, no way", "Never, unless" } },
 			really = { mode = "replace", triggers = { "really", "seriously" }, phrases = { "Really? REALLY?", "Wait, what, really?" } },
@@ -456,8 +422,8 @@ ns.RegisterVoiceV2({
 			omw = { mode = "replace", triggers = { "on my way", "on the way" }, phrases = { "On my way, somehow", "Coming, zig zag style" } },
 			-- raw "incoming" is pre-rewritten by the lexicon to "they approach".
 			inc = { mode = "replace", triggers = { "incoming", "they approach" }, phrases = { "INCOMING, surprise", "Here they come, party time" } },
-			wb = { mode = "replace", triggers = { "welcome back" }, phrases = { "Welcome back to the chaos", "You're back, things got weird" } },
-			welcome = { mode = "replace", triggers = { "welcome" }, phrases = { "Welcome to the madness", "Welcome, welcome" } },
+			wb = { mode = "replace", triggers = { "welcome back" }, phrases = { "Welcome back to the chaos", "You're back, things got weird", "welcome back, we missed you", "oh, you're back, hooray", "welcome back, what did you bring", "back already? wonderful", "welcome back, the chaos waited", "ooh, welcome back, hi" } },
+			welcome = { mode = "replace", triggers = { "welcome" }, phrases = { "Welcome to the madness", "Welcome, welcome", "welcome, make yourself at home", "welcome, mind the chaos", "ooh, welcome, come in", "welcome, friend, sit anywhere", "welcome, it's a party", "welcome, we've been expecting you" } },
 			-- raw "gotta go" is pre-rewritten by the lexicon to "got to go".
 			gtg = { mode = "replace", triggers = { "i must be off", "i have to go", "gotta go", "got to go", "i must go" }, phrases = { "Gotta go, bye, bye, bye", "Poof, I'm gone" } },
 			-- "let's fight" is uncontracted to "let us fight" before this voice sees it.

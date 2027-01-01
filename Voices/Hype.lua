@@ -197,11 +197,9 @@ ns.RegisterVoiceV2({
 			{ root = "destroy", to = { light = "demolish", heavy = "OBLITERATE" }, regular = true, forms = { s = { light = "demolishes", heavy = "OBLITERATES" }, ing = { light = "demolishing", heavy = "OBLITERATING" }, ed = { light = "demolished", heavy = "OBLITERATED" } } },
 			{ root = "defeat", to = "demolish", regular = true, forms = { s = "demolishes", ing = "demolishing", ed = "demolished" } },
 			{ root = "fight", to = "throw down with", obj = true, sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "throws down with", ing = "throwing down with", ed = "threw down with" } },
-			{ root = "attack", to = "go all-in on", obj = true, sourceForms = { s = "attacks", ing = "attacking", ed = "attacked" }, forms = { s = "goes all-in on", ing = "going all-in on", ed = "went all-in on" } },
 			{ root = "win", to = { light = "win", heavy = "clutch" }, sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = { light = "wins", heavy = "clutches" }, ing = { light = "winning", heavy = "clutching" }, ed = { light = "won", heavy = "clutched" } } },
 			{ root = "defend", to = "lock down", sourceForms = { s = "defends", ing = "defending", ed = "defended" }, forms = { s = "locks down", ing = "locking down", ed = "locked down" } },
 			{ root = "protect", to = "shield", regular = true },
-			{ root = "die", to = "get deleted", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "gets deleted", ing = "getting deleted", ed = "got deleted" } },
 
 			-- movement
 			{ root = "run", to = "sprint", sourceForms = { s = "runs", ing = "running", ed = "ran" }, forms = { s = "sprints", ing = "sprinting", ed = "sprinted" } },
@@ -229,9 +227,7 @@ ns.RegisterVoiceV2({
 			{ root = "sell", to = "flip", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "flips", ing = "flipping", ed = "flipped" } },
 			{ root = "eat", to = "chow down on", obj = true, sourceForms = { s = "eats", ing = "eating", ed = "ate" }, forms = { s = "chows down on", ing = "chowing down on", ed = "chowed down on" } },
 			{ root = "sleep", to = "crash", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "crashes", ing = "crashing", ed = "crashed" } },
-			{ root = "stop", to = "pause", regular = true, forms = { s = "pauses", ing = "pausing", ed = "paused" } },
 			{ root = "start", to = "kick off", regular = true, forms = { s = "kicks off", ing = "kicking off", ed = "kicked off" } },
-			{ root = "lose", to = "fumble", sourceForms = { s = "loses", ing = "losing", ed = "losed" }, forms = { s = "fumbles", ing = "fumbling", ed = "fumbled" } },
 		},
 
 		modifiers = {
@@ -304,24 +300,25 @@ ns.RegisterVoiceV2({
 		cooldownMessages = 20,
 		cooldownSeconds = 300,
 		intents = {
-			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "hey team", "hey hey", "hey legend", "what's good, champ" } },
-			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "you've got this, bye", "stay awesome, bye", "later, champ" } },
-			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "GOOD MORNING TEAM", "rise and grind" } },
-			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "good evening, let's finish strong" } },
-			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "good night, champ, rest up", "sleep hard, win harder" } },
+			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "hey team", "hey hey", "hey legend", "what's good, champ", "HEY HEY HEY", "yooo, what's up", "look who's here, let's GO", "heyyy, so good to see you", "hey superstar", "hi hi, ready to crush it", "hello, champ, you look ready" } },
+			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "you've got this, bye", "stay awesome, bye", "later, champ", "catch you later, legend", "see you soon, go crush it", "bye for now, stay hyped", "peace out, superstar", "see ya, you're awesome", "bye, go win something", "later, team, be awesome" } },
+			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "GOOD MORNING TEAM", "rise and grind", "morning, champ, let's GO", "GOOD MORNING, legend", "rise and shine, today's our day", "morning! Let's crush it", "good morning, superstar", "top of the morning, let's win today", "wakey wakey, time to be awesome" } },
+			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "good evening, let's finish strong", "evening, champ, still going strong", "GOOD EVENING, team", "evening! Great day so far", "good afternoon, legend, keep it rolling", "evening, superstar, let's keep the energy up", "afternoon, team, we're killing it", "good evening, let's end today on a W" } },
+			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "good night, champ, rest up", "sleep hard, win harder", "night, legend, big day tomorrow", "good night, superstar, dream big", "GOOD NIGHT, team", "sleep tight, we crush it tomorrow", "night night, champ", "good night, you earned this rest", "rest up, tomorrow's gonna be huge" } },
 			whatsup = { mode = "replace", triggers = { "what news", "how fare you", "what's up", "what is up" }, phrases = { "what's the play, champ?", "what's the vibe, squad?", "what are we running?", "you locked in, legend?", "what's the move, team?" } },
 			nicetomeet = { mode = "replace", triggers = { "nice to meet you", "pleased to meet you" }, phrases = { "awesome to have you", "let's do great things together", "so glad you're here", "welcome to the team", "this is gonna be great" } },
 			smalltalk = { mode = "replace", triggers = { "how are you", "how are you today", "how are you doing", "how's it going" }, phrases = { "how's it going, champ?", "how we feeling, legend?", "you doing great, squad?", "how's the energy, team?", "you feeling unstoppable, champ?" } },
-			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye" }, phrases = { "absolutely" } },
+			agreement = { mode = "replace", triggers = { "yes", "yeah", "yep", "yup", "aye", "indeed" }, phrases = { "absolutely", "YES, 100%", "heck yes", "you know it", "totally, let's go", "for SURE", "yes yes yes", "100%, champ", "so true", "you got it, legend" } },
 			ok = { mode = "replace", triggers = { "ok", "okay", "alright", "very well", "all right" }, phrases = { "you got it" } },
 			ofcourse = { mode = "replace", triggers = { "of course", "certainly" }, phrases = { "of course", "obviously" } },
-			disagreement = { mode = "replace", triggers = { "no", "nope", "nah" }, phrases = { "not this time, but good effort" } },
-			thanksCasual = { mode = "replace", triggers = { "thanks" }, phrases = { "appreciate you", "thanks, team!" } },
-			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks" }, phrases = { "thank YOU, team", "thanks, team!" } },
+			disagreement = { mode = "replace", triggers = { "no", "nope", "nah", "nay" }, phrases = { "not this time, but good effort", "nope, but you're awesome", "nah, let's try something better", "no way, but love the energy", "not quite, champ", "nah, we can do better", "nope, but great try", "no, but we're still winning", "hard pass, friend", "nah, but keep that energy" } },
+			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm" }, phrases = { "appreciate you", "thanks, team!", "THANKS, you're the best", "thanks, legend", "you rock, thanks", "huge thanks, champ", "love it, thanks", "thanks, you're amazing", "thank you SO much" } },
+			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks" }, phrases = { "thank YOU, team", "thanks, team!", "thank you SO much, legend", "massive thanks, champ", "I can't thank you enough", "thank you, you're the absolute best", "thanks a million, superstar", "you're a lifesaver, thank you", "so grateful, thank you" } },
 			-- raw "sorry"/"my bad" are always pre-rewritten by the shared lexicon to "my
 			-- apologies"/"my fault" before this voice ever sees them.
-			apology = { mode = "replace", triggers = { "sorry", "my bad", "my fault", "i'm sorry", "i am sorry", "apologies", "my apologies" }, phrases = { "my bad, let's keep going" } },
-			goodluck = { mode = "replace", triggers = { "good luck", "good fortune" }, phrases = { "you've got this" } },
+			apology = { mode = "replace", triggers = { "sorry", "my bad", "my fault", "i'm sorry", "i am sorry", "apologies", "my apologies" }, phrases = { "my bad, let's keep going", "sorry! Shake it off, let's go", "my bad, I'll nail it next time", "oops, sorry, back at it", "sorry, team, I got this", "my fault, coming back stronger", "sorry about that, champ", "apologies, let's turn it around", "my bad, no stress, we got this" } },
+			goodluck = { mode = "replace", triggers = { "good luck", "good fortune", "good fortune and good fighting", "good fortune, and may your blades stay sharp", "sick fortune and sick fighting", "sick fortune, and may your blades stay sharp", "GOATED fortune and GOATED fighting", "GOATED fortune, and may your blades stay sharp" }, phrases = { "you've got this", "good luck, go crush it", "GOOD LUCK, champ", "go get 'em, legend", "you're gonna crush it", "luck's on your side, go win", "good luck, you're a star", "go show 'em what you've got", "good luck, we believe in you", "let's GO, good luck" } },
+			congrats = { mode = "replace", triggers = { "congratulations", "congrats", "grats", "gz", "gratz" }, phrases = { "CONGRATS, champ", "congratulations, you legend", "HUGE congrats", "let's GOOO, congrats", "so proud of you", "congrats, that was massive", "you crushed it, congrats", "congratulations, superstar", "that's a massive W, congrats", "you earned it, congrats" } },
 			-- raw "wow" is always pre-rewritten by the shared lexicon to "by the ancestors"/"by
 			-- the spirits" before this voice ever sees it.
 			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "by the ancestors", "by the spirits", "great spirits" }, phrases = { "WOW", "oh my gosh" } },
@@ -348,7 +345,7 @@ ns.RegisterVoiceV2({
 			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "wait", "hold up", "one sec" } },
 			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post" }, phrases = { "away a sec", "stepping away, keep the energy up" } },
 			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "LET'S GO", "huge, well done", "massive" } },
-			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "any time", "you got it" } },
+			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "any time", "you got it", "anytime, champ", "no problem, legend", "of course, you're worth it", "happy to help, team", "my pleasure, superstar", "always, friend", "no sweat, we're a team" } },
 			-- "not sure" is always pre-rewritten by the shared lexicon to "not certain".
 			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure", "not certain" }, phrases = { "no idea", "who knows, let's find out" } },
 			maybe = { mode = "replace", triggers = { "maybe", "perhaps" }, phrases = { "maybe", "could be, could be" } },
