@@ -57,7 +57,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "%f[%a][Yy]ou are%f[%A]", replace = "you're", minLevel = "heavy" },
 		{ pattern = "%f[%a][Kk]indly%s*", replace = "", minLevel = "heavy" },
 		{ pattern = "%f[%a]very%f[%A]", replace = "straight up", minLevel = "heavy" },
-		{ pattern = "%.$", replace = ", you know it.", minLevel = "heavy" },
+		{ pattern = "%.$", replace = ", you know it.", minLevel = "heavy", chance = 0.2 },
 	},
 
 	pragmatics = {
