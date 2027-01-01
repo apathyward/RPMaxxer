@@ -745,7 +745,7 @@ ns.RegisterVoiceV2({
 			victory = {
 				mode = "replace",
 				triggers = { "we won", "victory", "gg", "well fought", "a fine fight", "good fight", "well played", "wp", "good game", "ggwp" },
-				phrases = { "Excellent work, everyone!", "That went exactly to plan! Mostly.", "Ha! We did it!", "Good game, good game!", "Brilliant teamwork!", "We won! Nobody touch anything, it's perfect.", "Great fight! I got notes, but great fight." },
+				phrases = { "Excellent work, everyone!", "That went exactly to plan! Mostly.", "Ha! We did it!", "Good game, good game!", "Brilliant teamwork!", "We won! Nobody touch anything, it's perfect.", "Great fight! Taking notes." },
 			},
 			waiting = {
 				mode = "replace",
