@@ -61,7 +61,7 @@ ns.RegisterVoiceV2({
 			{ root = "fly", to = "soar", sourceForms = { s = "flies", ing = "flying", ed = "flew" } },
 			{ root = "move", to = "relocate", regular = true },
 			{ root = "lead", to = "guide", sourceForms = { s = "leads", ing = "leading", ed = "led" } },
-			{ root = "wait", to = "pause", regular = true },
+			{ root = "wait", to = "wait", regular = true },
 			{ root = "stop", to = "halt", regular = true },
 			{ root = "stay", to = "remain", regular = true },
 			{ root = "hurry", to = "accelerate", forms = { s = "accelerates", ing = "accelerating", ed = "accelerated" },
@@ -145,7 +145,7 @@ ns.RegisterVoiceV2({
 
 			-- trade & crafting
 			{ root = "buy", to = "acquire", sourceForms = { s = "buys", ing = "buying", ed = "bought" } },
-			{ root = "sell", to = "liquidate", sourceForms = { s = "sells", ing = "selling", ed = "sold" } },
+			{ root = "sell", to = "offload", sourceForms = { s = "sells", ing = "selling", ed = "sold" } },
 			{ root = "trade", to = "barter", regular = true },
 			{ root = "craft", to = "fabricate", regular = true },
 			{ root = "build", to = "fabricate", sourceForms = { s = "builds", ing = "building", ed = "built" } },
@@ -402,7 +402,7 @@ ns.RegisterVoiceV2({
 			{ "magic", "arcane engineering" },
 			{ "spell", "arcane procedure" },
 			{ "spells", "arcane procedures" },
-			{ "sword", "blade apparatus" },
+			{ "sword", "blade" }, { "watch out", "heads up" }, { "look out", "heads up" },
 			{ "weapon", { light = "gadget", heavy = "prototype weapon" } },
 			{ "weapons", { light = "gadgets", heavy = "prototype weapons" } },
 			{ "armor", "plating" },

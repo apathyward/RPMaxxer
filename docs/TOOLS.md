@@ -26,3 +26,6 @@ review. Remaining false positives (e.g. intentional repeats like "ok ok ok") are
 
 Orchestrator-only: `git status --short`. Expected clean baseline: `All tests passed` and
 `checked 27324 lines across 66 voice/level pairs, 0 problems` (pair count grows with new levels/voices).
+
+## Accent check
+`lua5.1 tests/accentcheck.lua [voicekey ...] [--show] [--runs=N]` runs 20 in-game sentences through the accented voices (default: orc troll dwarf undead gangster cutesy gnome tauren) at light and heavy, flags grammar artefacts (doubled words, "for to", "too a", dangling prepositions, stray spacing) and reports how many outputs carry an accent marker. Run it after changing a voice's phonology, verbs or phrases; exit code 1 means something was flagged.
