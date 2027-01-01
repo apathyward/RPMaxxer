@@ -304,7 +304,7 @@ ns.RegisterVoiceV2({
 			dangerous = { light = "dangerous", heavy = "a wee bit risky" },
 			safe = { light = "safe", heavy = "safe as hooses" },
 			easy = { light = "easy", heavy = "nae bother" },
-			hard = { light = "hard", heavy = "a richt graft" },
+			hard = { light = "hard", heavy = "tough" },
 			smart = { light = "smart", heavy = "sharp as a tack" },
 			clever = { light = "clever", heavy = "sleekit smart" },
 			dumb = { light = "dumb", heavy = "daft" },
