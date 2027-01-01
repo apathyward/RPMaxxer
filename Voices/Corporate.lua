@@ -8,9 +8,6 @@
 -- jargon, which can make urgent calls (heals, retreats) slower to read, so it is not picked by
 -- default for any channel and the UI nudges players to check the preview before using it.
 local _, ns = ...
---
--- `meta.kind == "personality"` makes Loom/Pipeline.lua also derive `.everyday` and `.overlay`
--- straight from the `pragmatics.intents` table below.
 local def = {
 	meta = {
 		id = "corporate",
@@ -126,8 +123,8 @@ local def = {
 			{ "traitor", "disengaged stakeholder" }, { "coward", "risk-averse stakeholder" }, { "thief", "compliance risk" },
 
 			-- money and loot (the Lexicon renders gold as "coin" and loot as "spoils")
-			{ "gold", { "capital", "budget" } }, { "coin", { "capital", "budget" } }, { "coins", "capital" }, { "gold coins", "capital" },
-			{ "money", { "capital", "budget" } }, { "treasure", "assets" },
+			{ "gold", "capital" }, { "coin", "capital" }, { "coins", "capital" }, { "gold coins", "capital" },
+			{ "money", "capital" }, { "treasure", "assets" },
 			{ "spoils", "compensation" }, { "loot", "compensation" },
 			{ "reward", "incentive" }, { "rewards", "incentives" }, { "price", "rate" }, { "prices", "rates" },
 			{ "payment", "remuneration" }, { "bank", "treasury" },
@@ -203,7 +200,7 @@ local def = {
 			{ "come back", "return" }, { "came back", "returned" }, { "coming back", "returning" }, { "comes back", "returns" },
 			{ "get back", "return" }, { "got back", "returned" }, { "getting back", "returning" }, { "gets back", "returns" },
 			{ "go back", "return" }, { "went back", "returned" }, { "going back", "returning" }, { "goes back", "returns" },
-			{ "come on", "let us proceed" }, { "come up with", "develop" }, { "came up with", "developed" }, { "coming up with", "developing" },
+			{ "come on", "let us proceed" }, { "go ahead", "proceed" }, { "go ahead and", "proceed to" }, { "come up with", "develop" }, { "came up with", "developed" }, { "coming up with", "developing" },
 			{ "come from", "originate from" }, { "came from", "originated from" }, { "comes from", "originates from" }, { "coming from", "originating from" },
 			{ "go away", "disengage" }, { "wait up", "pause" }, { "fall back", "reposition" }, { "falling back", "repositioning" },
 			{ "run out of", "exhaust the supply of" }, { "ran out of", "exhausted the supply of" }, { "running out of", "exhausting the supply of" }, { "runs out of", "exhausts the supply of" },
@@ -317,7 +314,7 @@ local def = {
 		{ pattern = "%f[%a][Ll]ater%f[%A]", replace = "offline", minLevel = "heavy" },
 		{ pattern = "%f[%a]soon%f[%A]", replace = "in the near term" },
 		{ pattern = "%f[%a][Rr]ight now%f[%A]", replace = "at this juncture", minLevel = "heavy" },
-		{ pattern = "(%a)%s+now([%.!?,])", replace = "%1 at this time%2" },
+		{ pattern = "(%a)%s+now([%.!?,])", replace = "%1 immediately%2" },
 		{ pattern = "%f[%a][Aa]s I said%f[%A]", replace = "per my last message", minLevel = "heavy" },
 	},
 
@@ -401,7 +398,7 @@ local def = {
 			engageTail = { mode = "suffix", sentenceTypes = { exclamation = true }, requiresCombatVerb = true, combatPattern = "engage", phrases = { "Excellent execution!", "A win for the quarter!" } },
 			moneyTail = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "capital", phrases = { "Pending budget approval.", "Noted for the record." } },
 			offlineTail = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "offline", phrases = { "Let's circle back." } },
-			deadlineTail = { mode = "suffix", sentenceTypes = { imperative = true }, requiresCombatVerb = true, combatPattern = "at this time", phrases = { "Thanks in advance." } },
+			deadlineTail = { mode = "suffix", sentenceTypes = { imperative = true }, requiresCombatVerb = true, combatPattern = "immediately", phrases = { "Thanks in advance." } },
 		},
 	},
 }

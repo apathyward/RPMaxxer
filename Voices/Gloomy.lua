@@ -89,12 +89,6 @@ guard("tank", "shield-bearer", { "a", "the", "our", "my", "your", "no", "any", "
 guard("tank", "take the blows from", nil, { before = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her", "you" } })
 guard("tank", "take the blows", nil, { notBefore = { "it", "this", "them", "the", "that", "these", "champion", "boss", "him", "her", "you" } })
 guard("run", "endure", nil, { before = { "the", "this", "that" } })
---
--- `meta.kind == "personality"` makes Loom/Pipeline.lua also derive `.everyday` (a standalone
--- whole-remark reply table, used when this voice is layered as an overlay before the base
--- race/class voice's own translate) and `.overlay` (a tone-only pass - cadence/pragmatics only,
--- no vocabulary swap - run over the base voice's already-translated output) straight from the
--- `pragmatics.intents` table below, so nothing extra needs to be declared for that to work.
 ns.RegisterVoiceV2({
 	meta = {
 		id = "gloomy",

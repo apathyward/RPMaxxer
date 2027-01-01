@@ -7,12 +7,6 @@
 -- harmless line read like a threat or a challenge, so it is not picked by default for any
 -- channel and the UI nudges players to check the preview before using it.
 local _, ns = ...
---
--- `meta.kind == "personality"` makes Loom/Pipeline.lua also derive `.everyday` (a standalone
--- whole-remark reply table, used when this voice is layered as an overlay before the base
--- race/class voice's own translate) and `.overlay` (a tone-only pass - cadence/pragmatics only,
--- no vocabulary swap - run over the base voice's already-translated output) straight from the
--- `pragmatics.intents` table below, so nothing extra needs to be declared for that to work.
 -- neighbor lists shared by the guards below (words that signal a verb / a following noun phrase)
 local VERBAL = { "to", "will", "can", "should", "must", "would", "could", "i", "we", "they", "you", "let", "and", "gotta", "wanna", "shall", "might", "just", "not" }
 local DET = { "the", "a", "an", "my", "your", "his", "her", "their", "our", "this", "that", "these", "those", "some", "any", "more", "another", "all" }

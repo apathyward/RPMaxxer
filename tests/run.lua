@@ -624,7 +624,7 @@ do
   local wt = say("warm", "heavy", "I need a heal, friend.")
   check("warm thick dear heart", wt:lower():find("dear heart") and wt:lower():find("grateful"), wt)
   for _, k in ipairs({ "warm", "cold" }) do
-    check(k .. " registered as personality", ns.voices[k].kind == "personality" and ns.voices[k].everyday ~= nil)
+    check(k .. " registered as personality", ns.voices[k].kind == "personality")
   end
 end
 

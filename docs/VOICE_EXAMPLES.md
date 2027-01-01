@@ -83,8 +83,8 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `Can you heal me? I'm almost dead.` -> `Can you heal me? I am almost non-operational.`
 - `I will tank the boss, wait for me at the gate.` -> `I will take point on the senior leadership, wait for me at the gate.`
 - `Thanks for the help, I really don't know what I would do without you.` -> `Thank you for the support, I genuinely do not know what I would do without you.`
-- `Meet me at 5pm in the inn, bring 100 gold.` -> `Sync with me at 5pm in the offsite venue, deliver 100 budget.`
-- `We should go now, they are coming and I am not ready!` -> `We should proactively proceed at this time, they are coming and I am not resourced!`
+- `Meet me at 5pm in the inn, bring 100 gold.` -> `Sync with me at 5pm in the offsite venue, deliver 100 capital.`
+- `We should go now, they are coming and I am not ready!` -> `We should proactively proceed immediately, they are coming and I am not resourced!`
 - `Hello friend, how are you today?` -> `Good to connect, how are you today?`
 - `gg that was a good fight, see you later` -> `Well executed that was a solid engagement, farewell, colleague`
 - `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a project site this evening, I wish to plunder the chest.`

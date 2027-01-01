@@ -4,7 +4,7 @@ Living checklist for the V1 -> V2 voice migration. Spec: `update.md`. Working ru
 Tools: `docs/TOOLS.md`. New voices still to build: `docs/PERSONALITIES.md`.
 Engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
 
-**Release version: 2.3.0** (2.3.0 = 2.2.0 plus: animal-form thanks/congrats/disagree sayings, "thanks for X" and comma-less openers ("gg that was close") in edge remarks, formal-only delve/plunder, Aggressive want/demand removed. 2.2.0 = 2.1.0 plus: social openers/closers inside longer messages, more plain-verb Lexicon cleanup. 2.1.0 = 2.0.0 plus: expanded per-voice sayings for all 34 voices, plain-verb audit, `keep`/`keepInf` compound-sentence guards, no class-voice nicknames. 2.0.0 = 2.0.0 = 1.20.2 plus: later sentences are no longer mistaken for names, "these arms and mail" agreement, duplicate-clause collapse, Orc and "dont no" fixes. 1.20.2 added clause-level rewriting on 34 "v3" voices, a noun-context check, verb argument data, a runtime sanity fallback, more protected names and an always-uppercase Hype; 1.20.1 added protected names, MMO shorthand and the "5k" and nickname fixes) (`RPMaxxer.toc`, README changelog and the download note all match; to be published as release v1.20.0 after the in-game test; the previous release is v1.19.0).
+**Release version: 2.4.0** (2.4.0 = 2.3.0 plus: Corporate phrasing fixes, unused personality overlay/everyday code removed. 2.3.0 = 2.2.0 plus: animal-form thanks/congrats/disagree sayings, "thanks for X" and comma-less openers ("gg that was close") in edge remarks, formal-only delve/plunder, Aggressive want/demand removed. 2.2.0 = 2.1.0 plus: social openers/closers inside longer messages, more plain-verb Lexicon cleanup. 2.1.0 = 2.0.0 plus: expanded per-voice sayings for all 34 voices, plain-verb audit, `keep`/`keepInf` compound-sentence guards, no class-voice nicknames. 2.0.0 = 2.0.0 = 1.20.2 plus: later sentences are no longer mistaken for names, "these arms and mail" agreement, duplicate-clause collapse, Orc and "dont no" fixes. 1.20.2 added clause-level rewriting on 34 "v3" voices, a noun-context check, verb argument data, a runtime sanity fallback, more protected names and an always-uppercase Hype; 1.20.1 added protected names, MMO shorthand and the "5k" and nickname fixes) (`RPMaxxer.toc`, README changelog and the download note all match; to be published as release v1.20.0 after the in-game test; the previous release is v1.19.0).
 
 ## Status (V1 dictionary/translate() -> V2 `ns.RegisterVoiceV2` Loom Pipeline)
 
@@ -25,8 +25,8 @@ one voice TYPE via radio buttons (Race / Class / Personality) and then a voice o
 dropdown (`d.voiceType`, `d.race`, `d.class`, `d.personality`; `ns.BaseVoice()`). Druid forms / Ghost Wolf
 stay a toggle and apply on top of race or class, never on a personality.
 The layering path is removed from `E.Speak` (no `opts.personality`); the Personality settings page is gone and old
-overlay saves migrate into the voice pick (`Data/Settings.lua`). The `.overlay`/`.everyday` pieces the Pipeline
-derives for personalities are unused; leave them unless cleanup is requested.
+overlay saves migrate into the voice pick (`Data/Settings.lua`). The unused `.overlay`/`.everyday` pieces
+the Pipeline derived for personalities were removed in 2.4.0.
 
 ## v3 voices (clause-level pass)
 
@@ -74,22 +74,14 @@ indeed"; "afk for a sec" doubles "for a moment"; Prophet/Veteran `go`/`wait` + p
 2. Fix whatever the in-game test finds.
 3. DONE: engine fixes, shared-Lexicon cleanup and the known-unfixed grammar list (see "Open-issue sweep" and
    "Moderate pass" above).
-4. Optional: remove the unused personality `.overlay`/`.everyday` pieces (only when the user asks).
+4. DONE (2.4.0): unused personality `.overlay`/`.everyday` pieces removed.
 5. Final: full regression (`tests/run.lua`, `tests/samples.lua`, shapecheck over everything), refresh stale
    docs (`update.md` current-state note), README/changelog and version bump, release (check for a PR
    template first).
 Backlog items 1-3 and 7 below are DONE (item 7's expansion finished; only its in-game hand-off remains,
 see step 1).
 
-**Personality migration note (read before migrating the next one):** personality voices (unlike
-races/classes/forms) can also be *layered* as a tone-only overlay on top of whatever base voice is
-picked (`.everyday`/`.overlay` on the registered voice, consumed by `Loom.lua`'s `E.Speak`). This
-didn't exist on the Pipeline before Flirty; `Loom/Pipeline.lua`'s `ns.RegisterVoiceV2` now derives
-both automatically from `pragmatics.intents` whenever `meta.kind == "personality"` - see
-`Loom/context.md`'s "Personality voices on the Pipeline" section and `Voices/Flirty.lua` for the
-worked example (whole-clause `pragmatics.intents` entries replace the old `everyday` table +
-`E.Everyday`; sentence-type-gated `mode = "prefix"`/`"suffix"` intents replace the old hand-written
-`sentenceStyles`/opener arrays). No further engine changes should be needed for the rest.
+**Personality note:** personalities are ordinary Pipeline voices (`meta.kind = "personality"`); whole-clause `pragmatics.intents` entries replace the old `everyday` table + `E.Everyday`, and sentence-type-gated `mode = "prefix"`/`"suffix"` intents replace the old opener arrays. See `Loom/context.md` and `Voices/Flirty.lua`.
 
 ## Notes round after v2.0.0
 - Done: modern `|cnIQ4:` item links survive at the start of a message (`E.Protect` + a pipe-count guard in `E.Speak`); Orc says "me" for I/am; shared Lexicon is register-aware (courtly rewrites of thanks/sorry/hello/yes/ok/bye/please etc. apply only to voices with `meta.register = "formal"`: Noble, Actor, Prophet, DetachedScholar, Mage, Paladin, Priest, Warlock, NightElf, Skyborne, Corporate; the word list is `FORMAL_ONLY` in `Loom/Loom.lua`).
@@ -106,7 +98,10 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
 
 ## Round 5 (2.3.0)
 - Done: animal-form everyday groups (thanks, congrats, disagree); edge remarks handle "thanks for X" and bare openers/praise phrases; stashed phrases capitalise after sentence punctuation; delve/plunder Lexicon rules apply only to formal voices; Aggressive meaning-changing want/ask-for rules removed.
-- Not done: removing the unused personality `.overlay`/`.everyday` pieces (left in place, judged risky); a fuller audit of flavour oddities (Corporate, Chaotic "HELLO hello hello").
+- Not done in 2.3.0 (done in 2.4.0): removing the unused personality `.overlay`/`.everyday` pieces; a fuller audit of flavour oddities (Corporate, Chaotic "HELLO hello hello").
+
+## Round 6 (2.4.0)
+- Done: Corporate ("100 capital", "proceed", "immediately" instead of "at this time"); removed `buildPersonalityEveryday`/`buildPersonalityOverlay` and the `.everyday`/`.overlay` fields; Chaotic "HELLO hello hello" no longer reproduces.
 
 ## Handoff notes for a fresh session
 - Verify any uncommitted agent work with loadfile, shapecheck, selftest, probes, `tests/run.lua`,

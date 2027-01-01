@@ -823,9 +823,6 @@ E.Uncontract = E.Compile({
 ---------------------------------------------------------------------------
 -- Races
 -- ns.RegisterVoice{ key, label, raceTokens = {UnitRace tokens}, levels = {...}, translate = fn(text, level, ctx) }
--- Personalities may also set overlay = fn(text, level, ctx) (tone-only pass over another voice's
--- output) and everyday = E.Compile(E.Everyday(replies)) (their stand-alone remarks, applied before
--- the base voice when layered).
 -- ctx.extras is false when the line must be kept short (openers, closers and sounds are skipped).
 ---------------------------------------------------------------------------
 function ns.RegisterVoice(def)

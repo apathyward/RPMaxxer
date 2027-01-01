@@ -11,12 +11,6 @@
 -- DISCLAIMER (shown in the settings UI): this voice cuts messages down - filler, warmth and
 -- exclamation marks go - so check the preview before anything that needs to land gently.
 local _, ns = ...
---
--- `meta.kind == "personality"` makes Loom/Pipeline.lua also derive `.everyday` (a standalone
--- whole-remark reply table, used when this voice is layered as an overlay before the base
--- race/class voice's own translate) and `.overlay` (a tone-only pass - cadence/pragmatics only,
--- no vocabulary swap - run over the base voice's already-translated output) straight from the
--- `pragmatics.intents` table below, so nothing extra needs to be declared for that to work.
 local FUNCTION_WORDS = {}
 for w in ("for of to in on at with from by into about the a an and or but my your his her our their that this as than if because so is are was be i we you it he she they"):gmatch("%S+") do FUNCTION_WORDS[w] = true end
 local SUBORDINATORS = {}

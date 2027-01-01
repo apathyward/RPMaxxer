@@ -8,12 +8,6 @@ local _, ns = ...
 -- DISCLAIMER (shown in the settings UI): this voice dramatically rewrites tone and can turn an
 -- ordinary line into something far more suggestive than intended, so it is not picked by
 -- default for any channel and the UI nudges players to check the preview before using it.
---
--- `meta.kind == "personality"` makes Loom/Pipeline.lua also derive `.everyday` (a standalone
--- whole-remark reply table, used when this voice is layered as an overlay before the base
--- race/class voice's own translate) and `.overlay` (a tone-only pass - cadence/pragmatics only,
--- no vocabulary swap - run over the base voice's already-translated output) straight from the
--- `pragmatics.intents` table below, so nothing extra needs to be declared for that to work.
 ns.RegisterVoiceV2({
 	meta = {
 		id = "flirty",
