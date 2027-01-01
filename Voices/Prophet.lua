@@ -33,6 +33,7 @@ ns.RegisterVoiceV2({
 		id = "prophet",
 		label = "Prophet",
 		kind = "personality",
+		register = "formal",
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
 		syntaxClauses = true,

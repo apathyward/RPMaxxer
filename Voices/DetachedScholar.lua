@@ -319,6 +319,7 @@ ns.RegisterVoiceV2({
 		id = "detachedscholar",
 		label = "Detached Scholar",
 		kind = "personality",
+		register = "formal",
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
 		syntaxClauses = true,

@@ -92,6 +92,10 @@ worked example (whole-clause `pragmatics.intents` entries replace the old `every
 `E.Everyday`; sentence-type-gated `mode = "prefix"`/`"suffix"` intents replace the old hand-written
 `sentenceStyles`/opener arrays). No further engine changes should be needed for the rest.
 
+## Notes round after v2.0.0
+- Done: modern `|cnIQ4:` item links survive at the start of a message (`E.Protect` + a pipe-count guard in `E.Speak`); Orc says "me" for I/am; shared Lexicon is register-aware (courtly rewrites of thanks/sorry/hello/yes/ok/bye/please etc. apply only to voices with `meta.register = "formal"`: Noble, Actor, Prophet, DetachedScholar, Mage, Paladin, Priest, Warlock, NightElf, Skyborne, Corporate; the word list is `FORMAL_ONLY` in `Loom/Loom.lua`).
+- Still open (from the notes in `Lexicon/context.md`, `Voices/context.md`, `docs/VOICE_EXAMPLES.md`): per-voice greetings/thanks/sayings with variants for the casual voices; roleplay-friendly nicknames (`Lexicon/Nicknames.lua`); dedupe the ~120 conflicting rules across Lexicon files (Azeroth vs Gaming vs Slang vs Texting); plain-English verbs instead of invented ones; compound-sentence grammar; optional "me" for Troll light / Tauren.
+
 ## Handoff notes for a fresh session
 - Verify any uncommitted agent work with loadfile, shapecheck, selftest, probes, `tests/run.lua`,
   `tests/samples.lua`, then commit path-scoped (message via temp file + `git commit -F`, with the

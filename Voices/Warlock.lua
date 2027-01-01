@@ -18,6 +18,7 @@ ns.RegisterVoiceV2({
 		id = "warlock",
 		label = "Warlock",
 		kind = "class",
+		register = "formal",
 		allLower = false,
 		levelOrder = { "light", "heavy" },
 		syntaxClauses = true,

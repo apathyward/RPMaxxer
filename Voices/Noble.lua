@@ -130,6 +130,7 @@ local voice = {
 		id = "noble",
 		label = "Noble",
 		kind = "personality",
+		register = "formal",
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
 		syntaxClauses = true,

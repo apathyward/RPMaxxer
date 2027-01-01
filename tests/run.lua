@@ -137,7 +137,7 @@ local function sp(k, l, s) return E.Speak(k, l, s, 255, { ic = true }) end
 -- "im ready" is deliberately not used here: it's an exact match for the "ready" everyday
 -- group's whole-clause trigger ("i am ready"), so it always resolves to one of Orc's canned
 -- "ready" replies (which don't include "I am") instead of exercising the plain im -> I am fix.
-check("im -> I am (orc)", sp("orc", "light", "im here"):find("I am") ~= nil, sp("orc", "light", "im here"))
+check("im -> Me here (orc)", sp("orc", "light", "im here"):find("Me here") ~= nil, sp("orc", "light", "im here"))
 check("dont fixed", not sp("orc", "light", "i dont know"):find("dont"))
 check("lone i capital", not sp("tauren", "light", "i walk"):find("%f[%a]i%f[%A]"))
 check("elongation", not sp("orc", "light", "hellooooo friend"):find("ooo"))
@@ -793,11 +793,11 @@ do
   check("troll swaps bruddah -> sistah for a known female target: " .. trollF, trollF:lower():find("sistah") ~= nil, trollF)
 end
 
--- "Lag" is translated the same consistent, RP-friendly way everywhere (no in-game jargon),
+-- "Lag" is translated the same consistent, RP-friendly way everywhere ("realm delay", no in-game jargon),
 -- regardless of which lexicon bucket a line's other words happen to come from.
 do
   local out = E.Speak("human", "light", "the lag is killing me", 255, { ic = true })
-  check("lag becomes turbulence: " .. out, out:lower():find("turbulence") ~= nil, out)
+  check("lag becomes realm delay: " .. out, out:lower():find("realm delay") ~= nil, out)
   check("lag wording never leaks through: " .. out, not out:lower():find("%f[%a]lag%f[%A]"), out)
 end
 
@@ -899,6 +899,16 @@ do
   check("orc parry does not repeat its object", not p:find("blow.*blow"), p)
   local w = E.Speak("orc", "heavy", "Please write it down.", 255, { ic = false })
   check("orc write keeps its particle sane", not w:find("notice") and not w:find("down.*down"), w)
+end
+
+do
+  local L = "|cnIQ4:|Hitem:19019::::::::60:::::|h[Thunderfury]|h|r"
+  for _, key in ipairs({ "human", "orc", "hype" }) do
+    local at_start = E.Speak(key, "heavy", L .. " can you give me this", 255, { ic = true })
+    check(key .. " keeps a colour-name link intact at the start of a message", at_start:sub(1, #L) == L, at_start)
+    local mid = E.Speak(key, "heavy", "look " .. L .. " please", 255, { ic = true })
+    check(key .. " keeps a colour-name link intact mid-message", mid:find(L, 1, true) ~= nil, mid)
+  end
 end
 
 if fails == 0 then print("All tests passed") else os.exit(1) end
