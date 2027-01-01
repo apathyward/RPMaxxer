@@ -615,7 +615,7 @@ ns.RegisterVoiceV2({
 			},
 			victory = {
 				mode = "replace",
-				triggers = { "we won", "victory", "gg", "good game", "well played", "wp", "ggwp", "gg wp" },
+				triggers = { "we won", "victory", "gg", "good game", "well played", "well fought", "wp", "ggwp", "gg wp" },
 				phrases = { "A good hunt.", "Well fought, all of you.", "The herd fought well.", "That was a good fight.", "We did well today.", "The ancestors would be proud." },
 			},
 			waiting = {

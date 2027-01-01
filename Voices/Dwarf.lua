@@ -735,7 +735,7 @@ ns.RegisterVoiceV2({
 		{ pattern = "^I am going to (.+)", replace = "Ah'm gonnae %1", minLevel = "heavy", sentenceType = "statement" },
 		{ pattern = "^I'm going to (.+)", replace = "Ah'm gonnae %1", minLevel = "heavy" },
 		{ pattern = "^I am not (.+)", replace = "Ah'm nae %1", minLevel = "heavy" },
-		{ pattern = "^I am (.+)", replace = "Ah'm %1", minLevel = "heavy" },
+		{ pattern = "^I am (.+)", replace = "Ah'm %1", unless = "^I am not", minLevel = "heavy" },
 		{ pattern = "^I will not (.+)", replace = "Ah'll nae %1", minLevel = "heavy" },
 		{ pattern = "^I will shield%-bearer it(.*)", replace = "I will be the shield-bearer%1" },
 		{ pattern = "^I will (.+)", replace = "Ah'll %1", minLevel = "heavy" },

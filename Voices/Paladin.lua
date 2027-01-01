@@ -786,7 +786,7 @@ ns.RegisterVoiceV2({
 			},
 			victory = {
 				mode = "replace",
-				triggers = { "we won", "victory", "gg", "good game", "well played", "good fight" },
+				triggers = { "we won", "victory", "gg", "good game", "well played", "well fought", "good fight" },
 				phrases = { "Well done, by the Light", "Righteous work", "The Light is pleased", "A glorious victory", "Well fought" },
 			},
 			waiting = {

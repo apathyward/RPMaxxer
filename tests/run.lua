@@ -892,6 +892,15 @@ end
 do
   local out = E.Speak("human", "light", "Nice. Thanks for the help.", 255, { ic = false })
   check("later sentence starts are translated, not shielded as names", not out:find("Thanks for the help"), out)
+  for _, v in ipairs({ "human", "gnome", "warm", "gangster", "mage" }) do
+    local g = E.Speak(v, "heavy", "gg that was a good fight, see you later", 255, { ic = true })
+    check(v .. ": comma-less opener gets a comma", g:find("^[^,]+, that") or g:find("^[^,]+,[^,]+, that"), g)
+    local w = E.Speak(v, "heavy", "I have to go to work.", 255, { ic = false }):lower()
+    check(v .. ": go to work stays an errand", w:find("go to ") ~= nil, w)
+    check(v .. ": make it stays plain", E.Speak(v, "heavy", "I cannot make it", 255, { ic = false }):lower():find("make it") ~= nil)
+    check(v .. ": loot stays a verb", not E.Speak(v, "heavy", "I want to loot the chest", 255, { ic = false }):lower():find("to spoils"))
+  end
+  check("mage does not double 'I am not'", not E.Speak("mage", "heavy", "I am not ready", 255, { ic = false }):find("demonstrate.*demonstrate"))
   check("a spelled-out name mid-message stays", E.Speak("human", "light", "Nice. Thrall is here.", 255, { ic = false }):find("Thrall"))
   check("mb, my bad is not said twice", not E.Speak("human", "light", "mb, my bad", 255, { ic = false }):lower():find("mistake.*mistake"))
   check("this gear agrees in number", E.Speak("human", "light", "I love this gear.", 255, { ic = true }):find("these arms"))

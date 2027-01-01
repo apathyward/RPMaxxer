@@ -616,7 +616,7 @@ ns.RegisterVoiceV2({
 	syntax = {
 		{ pattern = "^I am going to (.+)", replace = "gonna %1", minLevel = "heavy", sentenceType = "statement" },
 		{ pattern = "^I am not (.+)", replace = "not %1", minLevel = "heavy", chance = 0.4 },
-		{ pattern = "^I am (.+)", replace = "%1", minLevel = "heavy", chance = 0.4 },
+		{ pattern = "^I am (.+)", replace = "%1", unless = "^I am not", minLevel = "heavy", chance = 0.4 },
 		{ pattern = "^I will not (.+)", replace = "not %1", minLevel = "heavy", chance = 0.4 },
 		{ pattern = "^I will (.+)", replace = "will %1", minLevel = "heavy", chance = 0.4 },
 		{ pattern = "^I would (.+)", replace = "would %1", minLevel = "heavy", chance = 0.4 },

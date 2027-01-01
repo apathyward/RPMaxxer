@@ -243,7 +243,7 @@ ns.RegisterVoiceV2({
 			{ "go meet", "go forth and meet" }, { "go join", "go forth and join" }, { "go ask", "go forth and ask" },
 			{ "make it to", "limp to" }, { "made it to", "limped to" }, { "making it to", "limping to" },
 			{ "make it back", "limp back" }, { "made it back", "limped back" }, { "make it out", "limp out" }, { "made it out", "limped out" },
-			{ "make it", "scrape through" }, { "made it", "scraped through" }, { "makes it", "scrapes through" }, { "making it", "scraping through" },
+			{ "make it through", "scrape through" }, { "made it through", "scraped through" }, { "makes it through", "scrapes through" }, { "making it through", "scraping through" },
 			{ "let us say", "let us suppose" },
 			{ "call for help", "cry out for aid" }, { "called for help", "cried out for aid" }, { "calling for help", "crying out for aid" },
 			{ "call it a day", "give up for the day" }, { "called it a day", "gave up for the day" },

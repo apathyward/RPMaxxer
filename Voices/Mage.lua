@@ -704,7 +704,7 @@ ns.RegisterVoiceV2({
 	syntax = {
 		{ pattern = "^I am going to (.+)", replace = "I shall %1", minLevel = "heavy", sentenceType = "statement" },
 		{ pattern = "^I am not (.+)", replace = "I am not, as my calculations show, %1", minLevel = "heavy" },
-		{ pattern = "^I am (.+)", replace = "I am, as my calculations show, %1", minLevel = "heavy" },
+		{ pattern = "^I am (.+)", replace = "I am, as my calculations show, %1", unless = "^I am not", minLevel = "heavy" },
 		{ pattern = "^I will not (.+)", replace = "I shall not %1", minLevel = "heavy" },
 		{ pattern = "^I will (.+)", replace = "I shall, theoretically, %1", minLevel = "heavy" },
 		{ pattern = "^I would (.+)", replace = "I would, hypothetically, %1", minLevel = "heavy" },
@@ -848,7 +848,7 @@ ns.RegisterVoiceV2({
 			},
 			victory = {
 				mode = "replace",
-				triggers = { "we won", "victory", "gg", "good game", "well played", "good fight" },
+				triggers = { "we won", "victory", "gg", "good game", "well played", "well fought", "good fight" },
 				phrases = { "Well done, competent work", "A satisfactory result", "Splendid, well executed", "A noteworthy victory" },
 			},
 			waiting = {

@@ -12,7 +12,7 @@ Your race is detected automatically, so there's nothing to set up — just talk.
 2. Unzip it into `_forever_/Interface/AddOns/`. The zip already contains a single `RPMaxxer/` folder, so you don't need to rename anything.
 3. Make sure the file ends up at `_forever_/Interface/AddOns/RPMaxxer/RPMaxxer.toc`, then restart the game.
 
-> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `RPMaxxer-2.4.0`) to exactly `RPMaxxer` — the folder name has to match the `.toc` file's name or WoW won't load it.
+> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `RPMaxxer-2.5.0`) to exactly `RPMaxxer` — the folder name has to match the `.toc` file's name or WoW won't load it.
 
 > **Upgrading from an older install?** Delete the old `HordeICOnly` folder first. WoW stores saved settings under the addon folder's name, so moving to RPMaxxer means settings start from defaults — re-pick your voices once. (If you'd rather keep them, rename `WTF/Account/<account>/SavedVariables/HordeICOnly.lua` and each `WTF/Account/<account>/<realm>/<character>/SavedVariables/HordeICOnly.lua` to `RPMaxxer.lua` before launching, and the addon adopts them.)
 
@@ -99,6 +99,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **2.5.0:** Openers with no comma ("gg that was a good fight", "thank you that was great") now use the voice's own phrase. "Good luck with the boss" keeps its tail. "Go to work" and "make it" keep their plain verbs. "Loot" is no longer turned into the noun "spoils" as a verb. Fixed doubled "I am, as my calculations show" in several voices, Cat "demand", and more.
 - **2.4.0:** Corporate says "capital" instead of "budget", "proceed" for "go ahead" and "immediately" instead of "at this time". Removed unused personality overlay code (no change to how voices sound).
 - **2.3.0:** Animal forms (Bear, Cat, Chicken, Ghost Wolf, Walrus) now answer thanks, congratulations and disagreement, and more thanks/sorry phrasings. "Thanks for the help" and "gg that was close" keep the voice's phrase plus the rest of the sentence. Casual voices no longer say "delve" or "plunder"; Aggressive no longer turns "want" into "demand".
 - **2.2.0:** Greetings, thanks, apologies and goodbyes at the start or end of a longer message ("Thanks, that was great") now use the voice's own phrases too. Removed Lexicon rewrites that changed meaning (wipe, interrupt, update, weekdays).

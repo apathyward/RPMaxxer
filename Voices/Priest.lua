@@ -670,7 +670,7 @@ ns.RegisterVoiceV2({
 	syntax = {
 		{ pattern = "^I am going to (.+)", replace = "I shall %1", minLevel = "heavy", sentenceType = "statement" },
 		{ pattern = "^I am not (.+)", replace = "I am not, by the Light's grace, %1", minLevel = "heavy", chance = 0.15 },
-		{ pattern = "^I am (.+)", replace = "I am, by grace, %1", minLevel = "heavy", chance = 0.12 },
+		{ pattern = "^I am (.+)", replace = "I am, by grace, %1", unless = "^I am not", minLevel = "heavy", chance = 0.12 },
 		{ pattern = "^I will not (.+)", replace = "I shall not %1", minLevel = "heavy" },
 		{ pattern = "^I will (.+)", replace = "I shall %1", minLevel = "heavy" },
 		{ pattern = "^I think (.+)", replace = "I sense %1", chance = 0.7 },
@@ -809,7 +809,7 @@ ns.RegisterVoiceV2({
 			},
 			victory = {
 				mode = "replace",
-				triggers = { "we won", "victory", "gg", "good game", "well played", "good fight" },
+				triggers = { "we won", "victory", "gg", "good game", "well played", "well fought", "good fight" },
 				phrases = { "Well done, blessed be", "The Light is pleased", "A peaceful victory", "Blessed work" },
 			},
 			waiting = {
