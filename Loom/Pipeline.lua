@@ -479,7 +479,7 @@ local EDGE_INTENTS = {
   thanks = true, thanksformal = true, thankscasual = true, apology = true, welcome = true, yw = true,
   congrats = true, goodluck = true, wp = true, wb = true, victory = true, welcomeback = true,
   yourewelcome = true, yourwelcome = true, greetingmorning = true, greetingevening = true, greetingnight = true,
-  nightgreeting = true, morninggreeting = true, eveninggreeting = true, nicemeet = true,
+  sorry = true, night = true, nightgreeting = true, morninggreeting = true, eveninggreeting = true, nicemeet = true,
 }
 local EDGE_OPENERS = { gg = true, wp = true, ty = true, thx = true, gz = true, grats = true, gratz = true, gl = true, gn = true, gm = true, np = true, hello = true, hi = true, hey = true, howdy = true, sorry = true, thanks = true, congrats = true }
 local EDGE_LINKERS = { on = true, ["for"] = true, to = true, with = true, about = true, at = true, ["in"] = true, of = true, from = true, ["and"] = true, but = true, ["or"] = true, ["not"] = true, no = true, ["if"] = true }
@@ -491,9 +491,9 @@ local function edgeMatch(clause, intents, thanksOnly)
   local bare = clause:gsub("^%s+", ""):gsub("%s+$", ""):lower()
   for _ = 1, 2 do
     for name, intent in pairs(intents) do
-      if EDGE_INTENTS[name:lower()] and (not thanksOnly or name:lower():find("^thanks")) and (intent.mode == "replace" or intent.mode == nil) then
+      if EDGE_INTENTS[name:lower():gsub("^everyday_", "")] and (not thanksOnly or name:lower():gsub("^everyday_", ""):find("^thanks")) and (intent.mode == "replace" or intent.mode == nil) then
         for _, trig in ipairs(intent.triggers or {}) do
-          if bare == trig:lower() then return intent, name end
+          if bare == trig:lower() then return intent, (name:gsub("^everyday_", "")) end
         end
       end
     end
