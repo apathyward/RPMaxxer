@@ -7,12 +7,6 @@ local _, ns = ...
 -- baby-talk energy with more "~" tacked on and heavier flavor chance.
 -- DISCLAIMER (shown in the settings UI): this voice rewrites tone with giggly baby-talk, so it
 -- is not picked by default for any channel and the UI nudges players to check the preview.
---
--- `meta.kind == "personality"` makes Loom/Pipeline.lua also derive `.everyday` (a standalone
--- whole-remark reply table, used when this voice is layered as an overlay before the base
--- race/class voice's own translate) and `.overlay` (a tone-only pass - cadence/pragmatics only,
--- no vocabulary swap - run over the base voice's already-translated output) straight from the
--- `pragmatics.intents` table below, so nothing extra needs to be declared for that to work.
 ns.RegisterVoiceV2({
 	meta = {
 		id = "cutesy",

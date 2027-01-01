@@ -6,10 +6,6 @@
 -- DISCLAIMER (shown in the settings UI): this voice swaps in heavy slang and swagger, so it is
 -- not picked by default for any channel and the UI nudges players to check the preview first.
 local _, ns = ...
---
--- `meta.kind == "personality"` makes Loom/Pipeline.lua also derive `.everyday` (a standalone
--- whole-remark reply table) and `.overlay` (a tone-only pass over a base voice's output)
--- straight from the `pragmatics.intents` table below.
 ns.RegisterVoiceV2({
 	meta = {
 		id = "gangster",

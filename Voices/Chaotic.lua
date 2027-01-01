@@ -4,8 +4,7 @@
 -- Heavy: many more swaps and the occasional rare non-sequitur.
 local _, ns = ...
 --
--- Rewritten on the declarative Pipeline engine (see Loom/Pipeline.lua). `meta.kind ==
--- "personality"` makes it derive `.everyday` and `.overlay` from `pragmatics.intents`.
+-- Rewritten on the declarative Pipeline engine (see Loom/Pipeline.lua).
 
 -- Phrase table built with helpers so every verb form / plural gets its own random alternatives.
 local P = {}
