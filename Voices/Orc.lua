@@ -589,9 +589,9 @@ ns.RegisterVoiceV2({
 			{ word = "mine", to = "mine", after = { "the", "a", "this", "that", "coin", "gold", "old", "abandoned", "iron", "copper" } },
 			{ word = "mine", to = { light = "mine", heavy = "me own" }, notAfter = { "to", "will", "shall", "must", "may", "can", "could", "should", "would", "we", "i", "you", "they", "let's", "go", "the", "a", "this", "that", "coin", "gold", "old", "abandoned", "iron", "copper" } },
 			{ word = "mining", to = "digging" }, { word = "mined", to = "dug" },
-			{ word = "right", to = "aye", after = { "is", "are", "that's", "thats", "you're", "youre" } },
-			{ word = "right", to = "right", notAfter = { "is", "are", "that's", "thats", "you're", "youre" }, notBefore = { "turn", "take", "go" } },
-			{ word = "well", to = "aye", atStart = true },
+			{ word = "right", to = "true", after = { "is", "are", "that's", "thats", "you're", "youre" } },
+			{ word = "right", to = "right", notAfter = { "is", "are", "that's", "thats", "you're", "youre", "turn", "go", "take", "bear", "keep", "stay", "head", "veer", "hang", "went", "turned" }, notBefore = { "turn", "take", "go", "back", "now", "here", "there", "away", "behind", "next" } },
+			{ word = "well", to = "hah", atStart = true },
 			{ word = "well", to = "strong", after = { "doing", "feeling", "looking" } },
 			{ word = "well", to = "fine", notAfter = { "doing", "feeling", "looking" } },
 			{ word = "like", to = "fancy", before = { "that", "this", "it" } },
@@ -778,7 +778,7 @@ ns.RegisterVoiceV2({
 			agreement = {
 				mode = "replace",
 				triggers = { "yes", "yeah", "yep", "yup", "sure", "ok", "okay", "alright", "aye", "indeed", "agreed", "very well", "i agree", "me too", "same", "same here", "exactly", "true", "right", "dabu", "sounds good", "fair enough" },
-				phrases = { "Aye", "Lok'tar, aye", "Dabu", "Yes", "Me too", "Same here", "That is true", "Me agree", "Zug zug, aye", "Right you are", "Sounds good to me", "Aye, that is so", "True words, warrior", "Zug zug" },
+				phrases = { "Lok'tar", "Lok'tar, warrior", "Dabu", "Yes", "Me too", "Same here", "That is true", "Me agree", "Zug zug", "Right you are", "Sounds good to me", "Dabu, that is so", "True words, warrior", "Zug zug" },
 			},
 			disagreement = {
 				mode = "replace",

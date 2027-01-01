@@ -97,6 +97,43 @@ local PROFILE = {
     target = { light = 10, heavy = 25 },
     m = { "earth mother", wd"kin", "spirits", "hooves", "beneath", "elders", "herd", "earth", wd"sun", wd"moon", "ancestors", "mender", "foes", "chieftain", "hearth", "lodge", "folk", "hunt", "steady", "strength", "strike true", "watch over", "wind" },
     forbid = { wd"mon", wd"fam", wd"yo", wd"aye", "zug", "waaagh", "uwu" } },
+  -- class voices: word-choice voices (little or no dialect spelling), so markers are vocabulary
+  paladin = { theme = "Holy knight: honor, the Light, valour, righteous and formal wording; never slangy or grim.",
+    target = { light = 15, heavy = 40 },
+    m = { "honor", "the light", "valor", "vanquish", "righteous", "glorious", "arduous", "behold", "foe", "company", "coin", "mine to", "blessed" },
+    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven", "hex" } },
+  priest = { theme = "Priest: gentle, pious, devout; blessings, grace, peace, mercy; never aggressive or slangy.",
+    target = { light = 15, heavy = 40 },
+    m = { "grace", "blessed", "bless", "peace", "mercy", "light", "forgive", "divine", "faith", "congregation", "prayer", "behold", "arduous", "mender", "duty" },
+    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven", "vanquish", "slay" } },
+  mage = { theme = "Arcane scholar: precise, learned, a little smug; calculations, hypothesis, logic, data.",
+    target = { light = 15, heavy = 40 },
+    m = { "calculation", "hypothes", "logical", "data", "arcane", "scholar", "remarkable", "observe", "formidable", "adversary", "evening", "intellect", "theor", "precise", "fascinating", "indeed" },
+    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh" } },
+  warrior = { theme = "Blunt veteran soldier: warband, mighty, strike, blood and steel; short, hard sentences.",
+    target = { light = 15, heavy = 40 },
+    m = { "warband", "warlord", "mighty", "glory", "steel", "toil", "cut down", "fall in", "bah", "battle", "blade", "war", "slay", "coin", "mission" },
+    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "blessed", "prayer" } },
+  rogue = { theme = "Sly rogue: crew, marks, jobs and payouts, street-smart and tight-lipped.",
+    target = { light = 15, heavy = 40 },
+    m = { "crew", "mark", "job", "payout", "take out", "prime", "outfit", "score", "cut", "shadow", "slip", "quiet", "back up", "coin", "head to", "sure thing" },
+    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "blessed", "prayer", "holy" } },
+  hunter = { theme = "Wilderness hunter: beasts, trail, hunting party, practical and outdoorsy.",
+    target = { light = 15, heavy = 40 },
+    m = { "beast", "hunting party", "trail", "wild", "track", "prey", "quarry", "companion", "bring down", "fall in", "pack", "friend", "the hunt", "glad" },
+    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven", "prayer" } },
+  shaman = { theme = "Shaman: elements, spirits and ancestors; by earth and sky; calm, grounded, reverent.",
+    target = { light = 15, heavy = 40 },
+    m = { "ancestors", "spirit", "earth", "sky", "element", "totem", "circle", "storm", "sacred", "lay low", "wind", "flame", "tide", "glad" },
+    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven" } },
+  warlock = { theme = "Warlock: dark pacts, conjuring, covens, tribute and overlords; sinister but courteous, never cute.",
+    target = { light = 15, heavy = 40 },
+    m = { "conjure", "coven", "tribute", "overlord", "consume", "delighted", "curse", "dark", "soul", "pact", "shadow", "demon", "arduous", "behold", "grand" },
+    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "blessed", "prayer" } },
+  druidclass = { theme = "Druid out of form: nature and balance, the wilds, moon and circle; calm and wise.",
+    target = { light = 15, heavy = 40 },
+    m = { "wilds", "balance", "moon", "circle", "grove", "nature", "elder", "fell", "grand", "seasons", "root", "wild", "beast", "glad" },
+    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven" } },
 }
 
 local CORPUS = {
@@ -177,7 +214,6 @@ local REDUP = { had = true, that = true, no = true, aye = true, hi = true, yo = 
 local PREPS = { "to", "of", "for", "with", "at", "by", "in", "from", "the", "a", "an", "and", "but", "or" }
 -- padding phrases the verb rule forbids (a voice verb is a synonym or short idiom, never padding)
 local PADDING = { "partake of", "come to know", "make use of", "bring about" }
-local NEG_IN = { "not", "n't", "never", "cannot", "nobody", "nothing", "without" }
 local NEG_OUT = { "not", "n't", "never", "nae", "nay", "naw", "nah", "nuttin", "nothin", "n'", "without", "none", "nobody", "nowhere", "cannot", "can't", "don't", "no " }
 local STOP = { that = true, this = true, with = true, have = true, from = true, they = true, will = true, your = true, what = true, were = true, been = true, just = true, there = true, them = true, ["then"] = true, than = true, into = true, some = true, when = true, here = true, about = true, would = true, could = true, should = true }
 
@@ -204,7 +240,7 @@ local function artefact(out, inp)
   local last = words[#words]
   if last == "|" then last = words[#words - 1] end
   for _, p in ipairs(PREPS) do
-    if last == p and not out:find("[%?%!]%s*$") and not inp:lower():find(p .. "[%p%s]*$") then return "ends on '" .. p .. "'" end
+    if last == p and not out:find("[%?%!]%s*$") and not out:lower():find("i'?m in%W*$") and not inp:lower():find(p .. "[%p%s]*$") then return "ends on '" .. p .. "'" end
   end
   if out:find(",%s*,") or out:find("%s%s") or out:find("%s[%.,!%?]") then return "punctuation/spacing" end
   local bare = out:gsub("|H.-|h.-|h", "")
@@ -226,7 +262,9 @@ end
 -- meaning must survive the accent
 local function meaning(inp, out)
   local flat = inp:gsub("|H.-|h.-|h", ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
-  if has(flat, NEG_IN) and not has(out, NEG_OUT) and not out:lower():find(wd"no") then return "negation lost" end
+  local negated = flat:lower():find("n't") or flat:lower():find(wd"not") or flat:lower():find(wd"never") or flat:lower():find(wd"cannot")
+    or flat:lower():find(wd"nobody") or flat:lower():find(wd"nothing") or flat:lower():find(wd"without")
+  if negated and not has(out, NEG_OUT) and not out:lower():find(wd"no") then return "negation lost" end
   if inp:find("%?%s*$") and not out:find("%?") then return "question lost its '?'" end
   local p = has(out, PADDING)
   if p then return "padding phrase '" .. p .. "'" end
@@ -238,7 +276,7 @@ end
 
 local function offTheme(out, prof)
   if not prof then return nil end
-  local low = out:lower()
+  local low = out:gsub("|H.-|h.-|h", ""):lower()
   for _, f in ipairs(prof.forbid or {}) do
     -- plain alphabetic words match whole words only ("aye" must not hit "played")
     local pat = f:match("^%a+$") and wd(f) or f
@@ -295,6 +333,7 @@ for _, key in ipairs(keys) do
   local per = {}
   local hard, off, added, totalOuts = 0, 0, {}, 0
   local hits, hitTotal, markerSum = {}, 0, { light = 0, heavy = 0 }
+  local newWords = { light = 0, heavy = 0 }
   local swapT, swapL = 0, 0
   for _, level in ipairs({ "light", "heavy" }) do
     local s = { outs = 0, accented = 0, changed = 0 }
@@ -324,6 +363,11 @@ for _, key in ipairs(keys) do
             swapT, swapL = swapT + t, swapL + l
           end
           addedWords(sentence, out, added)
+          do
+            local have = {}
+            for w in sentence:lower():gmatch("[%a']+") do have[w] = true end
+            for w in out:lower():gmatch("[%a']+") do if not have[w] then newWords[level] = newWords[level] + 1 end end
+          end
           if why or theme then
             if why then hard = hard + 1 end
             print(string.format("FLAG [%s/%s] %s\n      in:  %s\n      out: %s", key, level, why or theme, sentence, out))
@@ -363,9 +407,12 @@ for _, key in ipairs(keys) do
           file .. ": broaden the accent with other in-theme markers instead of leaning on one word")
       end
     end
-    if markerSum.light > 0 and markerSum.heavy / markerSum.light < 1.25 then
-      note(string.format("heavy is barely more intense than light (%.1f vs %.1f markers per output)", markerSum.heavy / math.max(1, per.heavy.outs), markerSum.light / math.max(1, per.light.outs)), 6,
-        file .. ": move stronger rules to minLevel = heavy, keep light to a mild sample of the theme")
+    if per.light.outs > 0 and per.heavy.outs > 0 then
+      local nl, nh = newWords.light / per.light.outs, newWords.heavy / per.heavy.outs
+      if nh < nl * 1.15 + 0.05 then
+        note(string.format("heavy is barely more intense than light (%.1f vs %.1f new words per output)", nh, nl), 6,
+          file .. ": move stronger rules to minLevel = heavy, keep light to a mild sample of the theme")
+      end
     end
   end
   if per.light.outs > 0 and per.heavy.outs > 0 then

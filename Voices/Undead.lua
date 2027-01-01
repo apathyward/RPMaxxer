@@ -105,7 +105,7 @@ local MY_NAME = L(
 ---------------------------------------------------------------------------
 local everyday = {
 	_tails = { ", living one", ", for what it is worth" },
-	yes = { "yes", "yesss", "it is so", "yeah", "that is right", "you are right", "true enough", "aye" },
+	yes = { "yes", "yesss", "it is so", "yeah", "that is right", "you are right", "true enough", "indeed" },
 	no = { "no", "never", "the dead say no", "nope", "not happening", "i do not think so", "no, and that is final" },
 	ok = { "okay", "all right", "fine by me", "sounds good", "if you say so", "that works", "deal", "fair enough" },
 	nice = { "how delightful", "splendid, in a rotting sort of way", "most pleasing", "good, good" },

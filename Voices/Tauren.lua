@@ -213,7 +213,7 @@ ns.RegisterVoiceV2({
 		-- ===================================================================
 		modifiers = {
 			little = { light = "little", heavy = "small" },
-			small = "small",
+			small = { light = "small", heavy = "humble" },
 			tiny = "small",
 			old = { light = "old", heavy = "venerable" },
 			great = "great",
@@ -224,7 +224,7 @@ ns.RegisterVoiceV2({
 			pretty = "lovely",
 			strong = { light = "strong", heavy = "stout" },
 			tough = "hardy",
-			weak = "weak",
+			weak = { light = "weak", heavy = "frail" },
 			crazy = "wild",
 			tired = "weary",
 			cold = "cold",
