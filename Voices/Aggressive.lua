@@ -119,7 +119,7 @@ local bp = {
 			{ "food", "grub" }, { "ale", "booze" }, { "an ale", "some booze" },
 
 			-- frames
-			{ "wait for", "stand around for" }, { "waiting for", "standing around for" },
+			
 			{ "waited for", "stood around for" }, { "waits for", "stands around for" },
 			{ "find out", "figure out" }, { "found out", "figured out" }, { "finding out", "figuring out" },
 			{ "bring it on", "bring it on" }, { "well fought", "nicely done" }, { "a fine fight", "a decent brawl" },
@@ -129,9 +129,6 @@ local bp = {
 			{ "run away", "clear out" }, { "ran away", "cleared out" }, { "running away", "clearing out" },
 			{ "need to", "have to" }, { "needs to", "has to" }, { "needed to", "had to" },
 			{ "hurry up", "move it" }, { "hurry", "move it" },
-			{ "i want a", "I demand a" }, { "i want an", "I demand an" }, { "i want the", "I demand the" },
-			{ "i want some", "I demand some" }, { "i want more", "I demand more" },
-			{ "we want a", "we demand a" }, { "we want the", "we demand the" },
 			{ "thanks for the help", "thanks for the backup" }, { "thank you for the help", "thanks for the backup" },
 
 			-- a/an repairs: the engine fixes a -> an after a swap but never an -> a
@@ -166,11 +163,10 @@ local bp = {
 			{ "come from", "hail from" }, { "comes from", "hails from" }, { "came from", "hailed from" }, { "coming from", "hailing from" },
 			{ "come up with", "cook up" }, { "came up with", "cooked up" },
 			{ "make sure", "make damn sure" }, { "made sure", "made damn sure" }, { "making sure", "making damn sure" },
-			{ "i want to", "I demand to" }, { "we want to", "we demand to" },
 			{ "want you to", "expect you to" }, { "want him to", "expect him to" }, { "want her to", "expect her to" },
 			{ "want them to", "expect them to" }, { "want us to", "expect us to" },
 			{ "do you know", "do you even know" }, { "did you know", "did you even know" },
-			{ "ask for", "demand" }, { "asked for", "demanded" }, { "asking for", "demanding" }, { "asks for", "demands" },
+			
 			{ "look at", "glare at" }, { "looked at", "glared at" }, { "looking at", "glaring at" }, { "looks at", "glares at" },
 			{ "look for", "hunt for" }, { "looked for", "hunted for" }, { "looking for", "hunting for" }, { "looks for", "hunts for" },
 			{ "watch for", "keep your eyes peeled for" }, { "watched for", "kept eyes peeled for" }, { "watching for", "keeping eyes peeled for" },
@@ -210,9 +206,6 @@ local bp = {
 			{ word = "gets", to = "grabs", before = DET },
 			{ word = "getting", to = "grabbing", before = DET },
 			{ word = "got", to = "grabbed", before = { "the", "my", "your", "his", "her", "our", "their", "some", "another" } },
-			{ word = "want", to = "demand", after = { "i", "we", "they", "you", "who" }, before = { "the", "a", "an", "some", "more", "my", "your", "our", "to" } },
-			{ word = "wants", to = "demands", before = { "the", "a", "an", "some", "more", "my", "your", "his", "her", "their", "our", "to" } },
-			{ word = "wanted", to = "demanded", before = { "the", "a", "an", "some", "more", "my", "your", "his", "her", "their", "our", "to" } },
 			{ word = "think", to = "figure", after = { "i", "we", "you", "they", "he", "she", "who", "do", "not" }, before = { "that", "it", "so", "the", "we", "you", "he", "she", "they", "this", "there", "i" } },
 			{ word = "thought", to = "figured", after = SUBJ, before = { "that", "it", "so", "the", "we", "you", "he", "she", "they", "this", "there", "i" } },
 			{ word = "see", to = "spot", before = { "the", "a", "an", "them", "him", "her", "that", "this", "my", "your", "his", "their", "those", "these" } },

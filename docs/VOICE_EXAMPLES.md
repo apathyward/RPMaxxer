@@ -5,7 +5,7 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 ## actor
 - `Can you heal me? I'm almost dead.` -> `Can you mend me? I am almost slain.`
 - `I will tank the boss, wait for me at the gate.` -> `I will bear the brunt of the villain of the piece, wait for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `My thanks for the help, I really do not know what I would do without you.`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thank you kindly for the help, I really do not know what I would do without you.`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Await me at 5pm in the inn, fetch 100 silver for the players.`
 - `We should go now, they are coming and I am not ready!` -> `We should go now, they are coming and I am not prepared!`
 - `Hello friend, how are you today?` -> `Greetings, and welcome, how are you this day?`
@@ -15,15 +15,15 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `Forgive me, I have flubbed my line, I cannot make it, I have to go to work. (brb)`
 ## aggressive
 - `Can you heal me? I'm almost dead.` -> `Can you just stitch me up? I'm almost finished!`
-- `I will tank the boss, wait for me at the gate.` -> `I will take the hits from the massive brute, stand around for me at the gate! Wreck it!`
+- `I will tank the boss, wait for me at the gate.` -> `I will take the hits from the massive brute, wait for me at the gate!`
 - `Thanks for the help, I really don't know what I would do without you.` -> `Thanks for the backup, I really do not know what I would do without you!`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Meet me at 5pm in the dive, bring 100 cash!`
 - `We should go now, they are coming and I am not ready!` -> `We should move now, they are coming and I'm not ready!`
-- `Hello friend, how are you today?` -> `Hey. make it quick, how are you today?`
-- `gg that was a good fight, see you later` -> `Nicely done that was a not garbage fight, see you, if you keep up`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a pit tonight, I demand to plunder the chest!`
-- `Who wants to join my group for the dungeon tonight?` -> `Who demands to join my gang for the pit tonight?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `Okay, okay, sorry, I cannot make it, I have to move to work. (brb)`
+- `Hello friend, how are you today?` -> `You again, how are you today?`
+- `gg that was a good fight, see you later` -> `Nicely done that was a not garbage fight, don't call me`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us run a pit tonight, I want to haul the chest!`
+- `Who wants to join my group for the dungeon tonight?` -> `Who wants to join my gang for the pit tonight?`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `I screwed up, sorry, I cannot make it, I have to move to work. (brb)`
 ## bear
 - `Can you heal me? I'm almost dead.` -> `can cub heal bear? bear almost dead.`
 - `I will tank the boss, wait for me at the gate.` -> `bear tank foe, wait for bear at gate.`
@@ -32,7 +32,7 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `bear and cub should lumber now, cubs come and bear not ready!`
 - `Hello friend, how are you today?` -> `bear sniff, hello cub, cub good today?`
 - `gg that was a good fight, see you later` -> `good maul that good fight, bear lumber now`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `bear and cub delve into deep den tonight, bear want plunder chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `bear and cub run deep den tonight, bear want honey chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `who want join bear's pack for deep den tonight?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `bear sorry, bear not can make it, bear to lumber to work. (brb)`
 ## cat
@@ -43,20 +43,20 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `we should go now, they are coming and i am not ready!`
 - `Hello friend, how are you today?` -> `meow packmate, content today?`
 - `gg that was a good fight, see you later` -> `well hunted, that was a good fight, mrrow, bye`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `let us delve into a lair tonight, i demand to plunder the chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `let us dash a lair tonight, i demand to catnip the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `who wants to curl up with my clowder for the lair tonight?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `forgive me, i was grooming, i cannot make it, i have to prowl to work. (brb)`
 ## chaotic
 - `Can you heal me? I'm almost dead.` -> `Can you glue-heal me? I am almost extra flat.`
 - `I will tank the boss, wait for me at the gate.` -> `I will stand in front of the big cheese, linger for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `Big thanks for the help, I really do not know what I would do without you.`
-- `Meet me at 5pm in the inn, bring 100 gold.` -> `Meet me at 5pm in the soup palace, schlep 100 pocket moons. Anyway, turnips.`
-- `We should go now, they are coming and I am not ready!` -> `We should zoom now, they are waddling and I am not kaboom-ready!`
-- `Hello friend, how are you today?` -> `Hey hey hey, how are you today?`
-- `gg that was a good fight, see you later` -> `Well snack-fought that was a good snack-fight, off I go, bye`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a spooky basement tonight, I want to plunder the chest.`
-- `Who wants to join my group for the dungeon tonight?` -> `Who wants to cannonball-join my conga line for the gremlin cellar tonight?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry, that one's on me, I cannot make it, I have to zoom to work. (brb)`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks a bunch for the help, I really do not know what I would do without you.`
+- `Meet me at 5pm in the inn, bring 100 gold.` -> `Meet me at 5pm in the snooze-barn, schlep 100 shiny beans.`
+- `We should go now, they are coming and I am not ready!` -> `We should skedaddle now, they are waddling and I am not kaboom-ready!`
+- `Hello friend, how are you today?` -> `HELLO hello hello, how are you today?`
+- `gg that was a good fight, see you later` -> `Well snack-fought that was a good snack-fight, bye for now, more later`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us scamper a spooky basement tonight, I want to pile of trinkets the chest.`
+- `Who wants to join my group for the dungeon tonight?` -> `Who wants to wiggle-join my flock of gremlins for the gremlin cellar tonight?`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `Apologies, chaos happens, I cannot make it, I have to skedaddle to work. (brb)`
 ## chicken
 - `Can you heal me? I'm almost dead.` -> `tell me, hen, can you p-preen me? i am almost cooked.`
 - `I will tank the boss, wait for me at the gate.` -> `i will tank the head r-rooster, perch for me at the gate.`
@@ -65,7 +65,7 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `we should go now, they are flocking and i am not fully fledged!`
 - `Hello friend, how are you today?` -> `h-hello feathered friend, how are t-those f-feathers today?`
 - `gg that was a good fight, see you later` -> `well pecked that was an egg-cellent scrap, off to roost`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `let us d-delve into a dungeon tonight, cluck, i want to plunder the chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `let us scurry a dungeon tonight, cluck, i want to loot the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `who w-wants to flock to my f-flock for the dungeon tonight?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `i laid an egg there, i cannot make it, i have to go to work. (brb)`
 ## cold
@@ -74,53 +74,53 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `Thanks for the help, I really don't know what I would do without you.` -> `Thanks for the help, I would be lost without you.`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Meet me at 5pm in the inn, bring 100 gold.`
 - `We should go now, they are coming and I am not ready!` -> `We should go now, they are coming and I am not ready.`
-- `Hello friend, how are you today?` -> `Hi, how are you?`
+- `Hello friend, how are you today?` -> `Hello, how are you?`
 - `gg that was a good fight, see you later` -> `Well fought, that was a good fight, see you later`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us go into a dungeon tonight...`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us run a dungeon tonight...`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to join my group for the dungeon tonight?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `Oops. Sorry, I cannot make it, I have to go to work. (brb)`
 ## corporate
 - `Can you heal me? I'm almost dead.` -> `Can you heal me? I am almost non-operational.`
 - `I will tank the boss, wait for me at the gate.` -> `I will take point on the senior leadership, wait for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks for the support, I genuinely do not know what I would do without you.`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thank you for the support, I genuinely do not know what I would do without you.`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Sync with me at 5pm in the offsite venue, deliver 100 budget.`
 - `We should go now, they are coming and I am not ready!` -> `We should proactively proceed at this time, they are coming and I am not resourced!`
-- `Hello friend, how are you today?` -> `Good to see you, how are you today?`
-- `gg that was a good fight, see you later` -> `Well executed that was a solid engagement, until next time, team`
+- `Hello friend, how are you today?` -> `Good to connect, how are you today?`
+- `gg that was a good fight, see you later` -> `Well executed that was a solid engagement, farewell, colleague`
 - `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a project site this evening, I wish to plunder the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wishes to join my task force for the project site this evening?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `Please accept my apologies, I cannot make it, I have to proceed to work. (brb)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `I apologize for the confusion, I cannot make it, I have to proceed to work. (brb)`
 ## cutesy
 - `Can you heal me? I'm almost dead.` -> `can you heal me? i am almost knocked out.`
 - `I will tank the boss, wait for me at the gate.` -> `i will shield the mega meanie, wait for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `thankies for the wittle help, i really do not know what i would do without you. uwu`
+- `Thanks for the help, I really don't know what I would do without you.` -> `thankiesss for the wittle help, i really do not know what i would do without you.`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `come spot me at 5pm in the cozy inn, fetch 100 shinies.`
 - `We should go now, they are coming and I am not ready!` -> `we should skip along now, they are scampering over and i am not all set!`
-- `Hello friend, how are you today?` -> `hewwo everyone~, how are you today?`
-- `gg that was a good fight, see you later` -> `well done that was a sparkly wittle scuffle, bye bye~`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `let us delve into a spooky cave tonight, i want to plunder the chest.`
+- `Hello friend, how are you today?` -> `hewwo, friend, how are you today?`
+- `gg that was a good fight, see you later` -> `well done that was a sparkly wittle scuffle, catch you later~`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `let us run a spooky cave tonight, i want to goodies the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `who wants to hop in with my wittle gang for the spooky cave tonight?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `sowwy, i cannot make it, i have to skip along to work. (brb)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `sorry about that~, i cannot make it, i have to skip along to work. (brb)`
 ## detachedscholar
 - `Can you heal me? I'm almost dead.` -> `Can you restore me? I am almost expired.`
 - `I will tank the boss, wait for me at the gate.` -> `I will hold the aggression of the primary subject, hold position for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks for the assistance, I really do not comprehend what I would do without you.`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thank you kindly for the assistance, I really do not comprehend what I would do without you; noted.`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Convene with me at 5pm in the inn, convey 100 units of currency.`
-- `We should go now, they are coming and I am not ready!` -> `We should proceed now, they are coming and I am not prepared; noted.`
-- `Hello friend, how are you today?` -> `Greetings; I hope the day finds you well, how are you today?`
-- `gg that was a good fight, see you later` -> `Well engaged that was a favorable engagement, until we meet again, colleague`
+- `We should go now, they are coming and I am not ready!` -> `We should proceed now, they are coming and I am not prepared.`
+- `Hello friend, how are you today?` -> `Greetings; the session is now in progress, how are you today?`
+- `gg that was a good fight, see you later` -> `Well engaged that was a favorable engagement, until later; farewell`
 - `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into an experimental site tonight, I wish to plunder the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who desires to join my cohort for the experimental site tonight?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `Fault acknowledged; correction will follow, I cannot make it, I am obliged to proceed to work. (brb)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `I am sorry; I will correct it, I cannot make it, I am obliged to proceed to work. (brb)`
 ## druidclass
 - `Can you heal me? I'm almost dead.` -> `Can you tend me? I am nearly fallen.`
 - `I will tank the boss, wait for me at the gate.` -> `I shall stand guard against the elder beast, wait for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `The grove thanks you for the help, I truly do not know what I would do without you.`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks for the help, I truly do not know what I would do without you.`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Meet me at 5pm in the inn, fetch 100 coin.`
 - `We should go now, they are coming and I am not ready!` -> `We ought to journey now, they are coming and I am not prepared!`
 - `Hello friend, how are you today?` -> `Nature's greetings, are you rooted and well today?`
 - `gg that was a good fight, see you later` -> `Well did battle with that was a fair fight, safe travels`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a hollow under tonight's moon, I wish to plunder the chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us run a hollow under tonight's moon, I wish to claim the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to join my circle for the hollow under tonight's moon?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `Pardon me, I cannot make it, I have to journey to work. (brb)`
 ## dwarf
@@ -131,7 +131,7 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `We should gang now, they are comin' and ah'm nae primed!`
 - `Hello friend, how are you today?` -> `Aye aye, what's the crack, how are ye the day?`
 - `gg that was a good fight, see you later` -> `Aye fought that wis a guid fight, see ye later, pal`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let's delve intae the deeps the nicht, Ah want to plunder the chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let's run a delve the nicht, Ah want to spoils the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to throw in with me band for the delve the nicht?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `Ach, I've done worse masel', Ah cannae make it, ah've to gang to work. (brb)`
 ## flirty
@@ -142,9 +142,9 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `We should go now, they are coming and I am, darling, not primed!`
 - `Hello friend, how are you today?` -> `Well, well, hello, how are you today?`
 - `gg that was a good fight, see you later` -> `Well tussled that was a delicious fight, bye for now, cutie`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a shadowy dungeon tonight, I crave to plunder the chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us dash a shadowy dungeon tonight, I crave to sweet spoils the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who craves to slip in with my cozy little band for the shadowy dungeon tonight?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `I'm sorry, can you forgive me, I cannot make it, I have to go to work. (brb)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `Oops, sorry darling, I cannot make it, I have to go to work. (brb)`
 ## gangster
 - `Can you heal me? I'm almost dead.` -> `Can ya patch me up? I'm almost done for.`
 - `I will tank the boss, wait for me at the gate.` -> `I will take the heat from the don, wait for me at the gate.`
@@ -153,9 +153,9 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `We should roll now, they are pulling up and I ain't set!`
 - `Hello friend, how are you today?` -> `Yo, what's good, how ya holdin' up today?`
 - `gg that was a good fight, see you later` -> `A clean job that was a clean throwdown, holla at me, homie`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a lockup tonight, I wanna plunder the chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us run a lockup tonight, I wanna score the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to link up with my crew for the lockup tonight?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry about that, fam, I cannot make it, I gotta roll to work. (brb)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `My bad, fam, I'll make it right, I cannot make it, I gotta roll to work. (brb)`
 ## ghostwolf
 - `Can you heal me? I'm almost dead.` -> `can you mend me? i am almost slain.`
 - `I will tank the boss, wait for me at the gate.` -> `i will guard the alpha... wait for me at the gate.`
@@ -164,9 +164,9 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `we should prowl now... they are coming and i am not ready!`
 - `Hello friend, how are you today?` -> `the wind carries your scent packmate, the spirit burns fierce today?`
 - `gg that was a good fight, see you later` -> `well fought, that was a keen fight, until the spirits hail again`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `let us delve into a dark den this moonlit night, i hunger to plunder the chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `let us dash a dark den this moonlit night, i hunger to bounty the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `who hungers to run with my pack for the dark den this moonlit night?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `my apologies... i cannot make it... i have to prowl to work. (brb)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `my apologies... i cannot make it, i have to prowl to work. (brb)`
 ## gloomy
 - `Can you heal me? I'm almost dead.` -> `Can you heal me? I am almost dead.`
 - `I will tank the boss, wait for me at the gate.` -> `I will take the blows from the looming dread, wait for me at the gate.`
@@ -175,68 +175,68 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `We should trudge now, they are coming and I am not braced...`
 - `Hello friend, how are you today?` -> `Hello, again, how are you holding up under this grey sky?`
 - `gg that was a good fight, see you later` -> `Well struggled against that was a passable struggle, bye. It was nice while it lasted`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a doomed dungeon tonight, I wish to plunder the chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us run a doomed dungeon tonight, I wish to pick over the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wishes to throw in with my doomed band for the doomed dungeon tonight?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry. Again, I cannot scrape through, I have to trudge to work. (brb)`
 ## gnome
 - `Can you heal me? I'm almost dead.` -> `Can you repair me? I am almost decommissioned.`
 - `I will tank the boss, wait for me at the gate.` -> `I will absorb the hits from the prime specimen, wait for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks for the help, I genuinely do not know what I would do without you.`
-- `Meet me at 5pm in the inn, bring 100 gold.` -> `Rendezvous with me at 5pm in the inn, deliver 100 coin.`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks a bunch for the help, I genuinely do not know what I would do without you.`
+- `Meet me at 5pm in the inn, bring 100 gold.` -> `Rendezvous with me at 5pm in the inn, deliver 100 coin!`
 - `We should go now, they are coming and I am not ready!` -> `We should go now, they are coming and I am not primed!`
-- `Hello friend, how are you today?` -> `Well hello there, how are you today?`
-- `gg that was a good fight, see you later` -> `Right, skirmished that was a good fight, bye, bye`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a dungeon tonight, I want to plunder the chest.`
+- `Hello friend, how are you today?` -> `Oh, hi there, how are you today?`
+- `gg that was a good fight, see you later` -> `Right, skirmished that was a good fight, off I go! See you`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us dash a dungeon tonight, I want to salvage the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to link up with my crew for the dungeon tonight?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry, sorry, I cannot fabricate it, I have to go to work. (brb)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry! Small explosion. It's fine, I cannot fabricate it, I have to go to work. (brb)`
 ## human
 - `Can you heal me? I'm almost dead.` -> `Can you mend me? I am almost slain.`
 - `I will tank the boss, wait for me at the gate.` -> `I will tank the champion, await me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks, I truly do not know what I would do without you!`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks for the help, I truly do not know what I would do without you!`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Meet me at 5pm in the inn, bring 100 coin.`
 - `We should go now, they are coming and I am not ready!` -> `We should proceed now, they are coming and I am not ready!`
 - `Hello friend, how are you today?` -> `Well met, friend, how are you today?`
 - `gg that was a good fight, see you later` -> `Well battled that was a fine battle, bye for now`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a dungeon this night, I want to plunder the chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us run a dungeon this night, I want to loot the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to join my company for the dungeon this night?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `My mistake, I cannot make it, I have to proceed to work. (brb)`
 ## hunter
 - `Can you heal me? I'm almost dead.` -> `Can you patch me up? I am almost dead.`
 - `I will tank the boss, wait for me at the gate.` -> `Will hold the line against the mighty beast, wait for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks. I'll cover you next time, I do not know what I would do without you.`
-- `Meet me at 5pm in the inn, bring 100 gold.` -> `Cross trails with me at 5pm in the inn, fetch 100 coin!`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks for the hand, I do not know what I would do without you.`
+- `Meet me at 5pm in the inn, bring 100 gold.` -> `Cross trails with me at 5pm in the inn, fetch 100 coin.`
 - `We should go now, they are coming and I am not ready!` -> `We should move out now, they are coming and not primed and ready!`
-- `Hello friend, how are you today?` -> `Hail. Quiet trail today, how are you today?`
-- `gg that was a good fight, see you later` -> `Well hunted, that was a sound fight, I'll be out in the brush if you need me`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a dungeon tonight, I want to plunder the chest.`
+- `Hello friend, how are you today?` -> `Hey, glad you made it, how are you today?`
+- `gg that was a good fight, see you later` -> `Well hunted, that was a sound fight, safe hunting`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us dash a dungeon tonight, I want to pelts and spoils the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to fall in with my hunting party for the dungeon tonight?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry, that's on me, I cannot make it, I have to move out to work. (brb)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `I messed up. Sorry, I cannot make it, I have to move out to work. (brb)`
 ## hype
 - `Can you heal me? I'm almost dead.` -> `CAN YOU MEGA-HEAL ME? I AM ALMOST COOKED!`
 - `I will tank the boss, wait for me at the gate.` -> `I'LL TANK THE FINAL BOSS, WAIT FOR ME AT THE GATE!`
-- `Thanks for the help, I really don't know what I would do without you.` -> `PROPS FOR THE BACKUP, I REALLY DO NOT KNOW WHAT I WOULD DO WITHOUT YOU!`
+- `Thanks for the help, I really don't know what I would do without you.` -> `THANK YOU SO MUCH FOR THE BACKUP, I REALLY DO NOT KNOW WHAT I WOULD DO WITHOUT YOU!`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `SQUAD UP WITH ME AT 5PM IN THE INN, BRING 100 GOLD!`
 - `We should go now, they are coming and I am not ready!` -> `WE SHOULD CHARGE IN NOW, THEY ARE PULLING UP AND I AM NOT PRIMED!`
 - `Hello friend, how are you today?` -> `YOOO, WHAT'S UP, HOW ARE YOU TODAY?`
 - `gg that was a good fight, see you later` -> `WELL PLAYED THAT WAS A GOATED SHOWDOWN, CATCH YOU LATER, LEGEND`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `LET US DELVE INTO A DUNGEON TONIGHT, I WANT TO PLUNDER THE CHEST!`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `LET US SPRINT A DUNGEON TONIGHT, I WANT TO LOOT THE CHEST!`
 - `Who wants to join my group for the dungeon tonight?` -> `WHO WANTS TO TEAM UP WITH MY SQUAD FOR THE DUNGEON TONIGHT?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `MY BAD, NO STRESS, WE GOT THIS, I CANNOT MAKE IT, I HAVE TO HEAD TO WORK. (BRB)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `SORRY, TEAM, I GOT THIS, I CANNOT MAKE IT, I HAVE TO HEAD TO WORK. (BRB)`
 ## mage
 - `Can you heal me? I'm almost dead.` -> `Can you heal me? I am, as my calculations demonstrate, almost deceased.`
 - `I will tank the boss, wait for me at the gate.` -> `I shall, theoretically, shoulder the burden of the formidable adversary, wait for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `My gratitude for the assistance, I truly do not know what I would do without you.`
-- `Meet me at 5pm in the inn, bring 100 gold.` -> `Convene with me at 5pm in the inn, convey 100 coin.`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thank you kindly for the assistance, I truly do not know what I would do without you.`
+- `Meet me at 5pm in the inn, bring 100 gold.` -> `Convene with me at 5pm in the inn, convey 100 coin!`
 - `We should go now, they are coming and I am not ready!` -> `We should, logically, proceed now, they are coming and I am, as my calculations demonstrate, not, as my calculations demonstrate, prepared!`
-- `Hello friend, how are you today?` -> `Good day, colleague, how are you today?`
-- `gg that was a good fight, see you later` -> `Indeed executed that was a logically sound engagement, take care, colleague`
+- `Hello friend, how are you today?` -> `Greetings, fellow scholar, how are you today?`
+- `gg that was a good fight, see you later` -> `Indeed executed that was a logically sound engagement, go well, colleague`
 - `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a dungeon this evening, I desire to plunder the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who desires to join my band for the dungeon this evening?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `A calculation error on my part, I cannot make it, I have to proceed to labor. (brb)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `I beg your pardon, I cannot make it, I have to proceed to labor. (brb)`
 ## nightelf
 - `Can you heal me? I'm almost dead.` -> `Can you mend me? I am almost returned to the earth.`
 - `I will tank the boss, wait for me at the gate.` -> `I will hold the line against the fell warlord, wait for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `Ishnu-dal-dieb for the help, I truly do not know what I would do without you.`
+- `Thanks for the help, I really don't know what I would do without you.` -> `I thank you for the help, I truly do not know what I would do without you.`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Meet me at 5pm in the inn, bring 100 coin.`
 - `We should go now, they are coming and I am not ready!` -> `We should fare now, they are coming and I am not prepared!`
 - `Hello friend, how are you today?` -> `Greetings to you, how are you this day?`
@@ -263,7 +263,7 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `Us must go now, they coming and me no ready!`
 - `Hello friend, how are you today?` -> `Good to see you, Horde, how you this day?`
 - `gg that was a good fight, see you later` -> `Aye fought that strong fight, go well, warrior`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into dungeon this night, me want plunder chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us run dungeon this night, me want spoils chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to join me war band for dungeon this night?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `Me wrong, sorry, me no can make it, me must go to work. (brb)`
 ## paladin
@@ -285,13 +285,13 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `We should slip away now, they are coming and I am, allegedly, not prepared (I think)!`
 - `Hello friend, how are you today?` -> `Hi. Did anyone see you come in, how are you today?`
 - `gg that was a good fight, see you later` -> `Well confronted (supposedly) that was an ambush (supposedly good), see you. If I'm not followed`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a dark hideout tonight (when they move), I want to plunder the chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us run a dark hideout tonight (when they move), I want to stash the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to join the ones I trust for the dark hideout tonight (when they move)?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry. Forgive me, I'm on edge, I cannot make it, I have to slip away to work. (brb)`
 ## priest
 - `Can you heal me? I'm almost dead.` -> `Can you mend me? I am almost dead.`
 - `I will tank the boss, wait for me at the gate.` -> `I shall bear the weight of the great adversary, wait for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `My thanks for the aid, I really do not know what I would do without you!`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thank you kindly for the aid, I really do not know what I would do without you!`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Meet me at 5pm in the inn, bring 100 coin!`
 - `We should go now, they are coming and I am not ready!` -> `We should journey now, they are coming and I am not, by the Light's grace, prepared!`
 - `Hello friend, how are you today?` -> `Light be with you, how are you today?`
@@ -302,40 +302,40 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 ## prophet
 - `Can you heal me? I'm almost dead.` -> `Can you mend me? I am almost beyond the veil.`
 - `I will tank the boss, wait for me at the gate.` -> `I will stand as the shield against the harbinger, wait for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `Gratitude for the guidance, I truly do not know what I would do without you.`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thank you kindly for the guidance, I truly do not know what I would do without you.`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Seek me at 5pm in the wayhouse, carry 100 offerings.`
 - `We should go now, they are coming and I am not ready!` -> `We should walk the path in this hour, they are coming and I am not prepared!`
-- `Hello friend, how are you today?` -> `Hello, friend, I am glad you came, how are you this day?`
-- `gg that was a good fight, see you later` -> `A reckoning well encountered that was an auspicious reckoning, farewell, the omens favor your path`
+- `Hello friend, how are you today?` -> `Well met, wanderer, how are you this day?`
+- `gg that was a good fight, see you later` -> `A reckoning well encountered that was an auspicious reckoning, goodbye, wanderer`
 - `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a catacomb beneath tonight's stars, I desire to plunder the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who desires to join my gathering for the catacomb beneath tonight's stars?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `I apologize, I cannot make it, I have to walk the path to work. (brb)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `I am sorry, friend, I cannot make it, I have to walk the path to work. (brb)`
 ## rogue
 - `Can you heal me? I'm almost dead.` -> `Can you patch me up? Almost dead.`
 - `I will tank the boss, wait for me at the gate.` -> `I will shoulder the mark, wait for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks. Drinks are on me, I do not know what I would do without you.`
-- `Meet me at 5pm in the inn, bring 100 gold.` -> `Link up with me at 5pm in the inn, bring 100 coin...`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks for the hand, I do not know what I would do without you.`
+- `Meet me at 5pm in the inn, bring 100 gold.` -> `Link up with me at 5pm in the inn, bring 100 coin!`
 - `We should go now, they are coming and I am not ready!` -> `We should go now, they are coming and not set!`
-- `Hello friend, how are you today?` -> `Oh, it's you, how are you today?`
-- `gg that was a good fight, see you later` -> `Well scrapped that was a slick fight, take care. Lock your door`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a den tonight, I want to plunder the chest.`
+- `Hello friend, how are you today?` -> `Didn't see me, did you, how are you today?`
+- `gg that was a good fight, see you later` -> `Well scrapped that was a slick fight, later. Watch your pockets`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us bolt a den tonight, I want to take the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to fall in with my crew for the den tonight?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry, didn't mean for that, I cannot make it, I have to head to work. (brb)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry, that was sloppy, I cannot make it, I have to head to work. (brb)`
 ## shaman
 - `Can you heal me? I'm almost dead.` -> `Can you mend me? I am, by earth and sky, almost dead.`
 - `I will tank the boss, wait for me at the gate.` -> `I will bear the weight of the mighty foe, wait for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks for the help, I really do not know what I would do without you.`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thank you for the help, I really do not know what I would do without you.`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Meet me at 5pm in the inn, bring 100 coin.`
 - `We should go now, they are coming and I am not ready!` -> `We should journey now, they are coming and I am, by earth and sky, not, by earth and sky, ready!`
 - `Hello friend, how are you today?` -> `Hey, friend, how are you today?`
 - `gg that was a good fight, see you later` -> `Truly stood and fought that was a balanced struggle, the earth keep you`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a deep hold tonight, I want to plunder the chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us race a deep hold tonight, I want to spoils the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to join my circle for the deep hold tonight?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `I got that wrong. Sorry, I cannot make it, I have to journey to work. (brb)`
 ## skyborne
 - `Can you heal me? I'm almost dead.` -> `Might you mend me? I am most nearly fallen.`
 - `I will tank the boss, wait for me at the gate.` -> `I shall withstand the formidable adversary, wait for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `My thanks for the aid, I truly do not know what I would do without you.`
+- `Thanks for the help, I really don't know what I would do without you.` -> `I thank you for the aid, I truly do not know what I would do without you.`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Meet me at 5pm in the inn, fetch 100 coin.`
 - `We should go now, they are coming and I am not ready!` -> `We should journey now, they are coming and I am by no means prepared!`
 - `Hello friend, how are you today?` -> `Well met, how are you today?`
@@ -351,9 +351,9 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `We should go now, they are coming and I am not ready!`
 - `Hello friend, how are you today?` -> `Hello, friend, how are you beneath this sun?`
 - `gg that was a good fight, see you later` -> `Well fought, that was a fine fight, take care out there`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a cavern beneath the moon, I want to plunder the chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us run a cavern beneath the moon, I want to spoils the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to gather with my band for the cavern beneath the moon?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry, friend. I should have been more careful, I cannot make it, I have to go to labor. (brb)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `That one is on me. Sorry, I cannot make it, I have to go to labor. (brb)`
 ## troll
 - `Can you heal me? I'm almost dead.` -> `Can ya work juju on me? Me be almost wit' Bwonsamdi.`
 - `I will tank the boss, wait for me at the gate.` -> `Me gonna tank da champion, wait fa me at da gate.`
@@ -362,8 +362,8 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `We oughta go now, dey be coming an' me ain't ready!`
 - `Hello friend, how are you today?` -> `Ey, ya made it, mon, wha' gwan wit' ya today?`
 - `gg that was a good fight, see you later` -> `Ya know fought dat be a good fight, stay safe, mon`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let's delve into a dark ruin dis night, me wanna plunder da chest.`
-- `Who wants to join my group for the dungeon tonight?` -> `Who wants to join me band fa da dark ruin dis night?`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let's run a dark ruin dis night, me wanna bounty da chest.`
+- `Who wants to join my group for the dungeon tonight?` -> `Who wants ta join me band fa da dark ruin dis night?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `Me wrong, mon, sorry, me can't make it, me ta go ta work. (brb)`
 ## undead
 - `Can you heal me? I'm almost dead.` -> `Can you mendk me? Me almostk dead.`
@@ -373,9 +373,9 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `We should go now, tkey cuming and me notk ready!`
 - `Hello friend, how are you today?` -> `Tk, visitor, no worse today?`
 - `gg that was a good fight, see you later` -> `Well fought tkatk goodk fightk, tk, take care`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Letk us dkelve into dkungeon tkonightk, me want plunder chest.`
-- `Who wants to join my group for the dungeon tonight?` -> `Who wants join me band for dkungeon tonight?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry, me falling apart bit today, me no can make it, me have go work. (brb)`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Letk us run dkungeon tonight, me want spoils chest.`
+- `Who wants to join my group for the dungeon tonight?` -> `Who wents join me band for dungeon tonight?`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `Me sorry, breather, me no can make it, me have go work. (brb)`
 ## veteran
 - `Can you heal me? I'm almost dead.` -> `Can you patch me up? I am almost dead.`
 - `I will tank the boss, wait for me at the gate.` -> `I will hold the line against the big one, wait for me at the gate.`
@@ -384,9 +384,9 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `We should move out now, they are coming and I am not ready!`
 - `Hello friend, how are you today?` -> `Hey. Keep it quiet, how are you today?`
 - `gg that was a good fight, see you later` -> `Well scrapped that was a solid fight, if we both live. Seen worse at Hillsbrad.`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a trench push tonight, I aim to scavenge the chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us sprint a trench push tonight, I aim to spoils the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who aims to fall in with my squad for the trench push tonight?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry, soldier. My call, I cannot make it, I have to move out to work. (brb)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `That one's mine, I cannot make it, I have to move out to work. (brb)`
 ## walrus
 - `Can you heal me? I'm almost dead.` -> `can you bluubber-mend me? i am almost belly-up.`
 - `I will tank the boss, wait for me at the gate.` -> `i will stand blubber-first aagainst the bull, wait forrr me at the gate.`
@@ -395,13 +395,13 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 - `We should go now, they are coming and I am not ready!` -> `we ought to go now, they are coming and i am not ready!`
 - `Hello friend, how are you today?` -> `orrk, you've arrived pod-mate, slow and coontent today?`
 - `gg that was a good fight, see you later` -> `well tusk-fought that was a fine tusk-fiight, fair tides`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `let us delve into an ice cave tonight, i hunger to pluunder the cheest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `let us waddle an ice cave tonight, i huunger to haul the cheest.`
 - `Who wants to join my group for the dungeon tonight?` -> `who waants to join my pod forrr the ice cave tonight?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `my fliippers slipped, i cannot make it... i have to luumber to worrrk. (brb)`
 ## warlock
 - `Can you heal me? I'm almost dead.` -> `Can you mend me? I am, by my pact, almost soulless.`
 - `I will tank the boss, wait for me at the gate.` -> `I shall tank the overlord, wait for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `My thanks for the help, I truly do not know what I would do without you!`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thank you kindly for the help, I truly do not know what I would do without you!`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Cross paths with me at 5pm in the inn, bring 100 tribute.`
 - `We should go now, they are coming and I am not ready!` -> `We should venture now, they are coming and I am not prepared!`
 - `Hello friend, how are you today?` -> `Good to see you, mortal, how are you today?`
@@ -412,22 +412,22 @@ Heavy level, ten inputs per voice. Regenerate after voice changes.
 ## warm
 - `Can you heal me? I'm almost dead.` -> `Well now, could you, please, look after me? I am almost fallen.`
 - `I will tank the boss, wait for me at the gate.` -> `I will step up to face the big one, wait patiently for me at the gate.`
-- `Thanks for the help, I really don't know what I would do without you.` -> `I'm so grateful for the help, I really do not know what I would do without you.`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thank you kindly for the help, I really do not know what I would do without you.`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Gather with me at 5pm in the cozy inn, bring 100 coin.`
 - `We should go now, they are coming and I am not ready!` -> `We should head over together now, they are coming and I am not ready!`
-- `Hello friend, how are you today?` -> `Hi there, friend, how are you today?`
-- `gg that was a good fight, see you later` -> `Beautifully worked together against that was a lovely fight, go gently`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a dungeon tonight, I would love to plunder the chest.`
+- `Hello friend, how are you today?` -> `Well hello, how are you today?`
+- `gg that was a good fight, see you later` -> `Beautifully worked together against that was a lovely fight, safe travels, dear`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us run a dungeon tonight, I would love to gather the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to join my little band of friends for the dungeon tonight?`
-- `Sorry, I can't make it, I have to go to work. (brb)` -> `Sorry, friend, that's on me, I cannot make it, I have to go to work. (brb)`
+- `Sorry, I can't make it, I have to go to work. (brb)` -> `Oh, that was my mistake, sorry, I cannot make it, I have to go to work. (brb)`
 ## warrior
 - `Can you heal me? I'm almost dead.` -> `Can you patch me up? I'm almost slain.`
 - `I will tank the boss, wait for me at the gate.` -> `I'll hold the line against the warlord, wait for me at the gate!`
-- `Thanks for the help, I really don't know what I would do without you.` -> `Good of you. Thanks, I truly do not know what I would do without you!`
+- `Thanks for the help, I really don't know what I would do without you.` -> `Thanks for the help, I truly do not know what I would do without you!`
 - `Meet me at 5pm in the inn, bring 100 gold.` -> `Meet me at 5pm in the inn, bring 100 coin!`
 - `We should go now, they are coming and I am not ready!` -> `We should march now, they are advancing and I'm not ready!`
 - `Hello friend, how are you today?` -> `Hail, warrior, how are you today?`
 - `gg that was a good fight, see you later` -> `Well fought, that was a good fight, keep your blade sharp`
-- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us delve into a dungeon tonight, I want to plunder the chest.`
+- `Let's run a dungeon tonight, I want to loot the chest.` -> `Let us run a dungeon tonight, I want to spoils the chest.`
 - `Who wants to join my group for the dungeon tonight?` -> `Who wants to fall in with my warband for the dungeon tonight?`
 - `Sorry, I can't make it, I have to go to work. (brb)` -> `My mistake, I'll fix it, I cannot make it, I have to march to toil. (brb)`

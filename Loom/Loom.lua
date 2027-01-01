@@ -325,10 +325,12 @@ E.EverydayGroups = {
   { "follow", { "follow me" } },
   { "omw", { "on my way", "on the way" } },
   { "inc", { "incoming" } },
-  { "sorry", { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies" } },
+  { "sorry", { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "sorry about that", "sorry for that", "so sorry", "my apologies" } },
   { "wb", { "welcome back" } },
   { "welcome", { "welcome" } },
-  { "thanks", { "thanks", "thank you", "many thanks" } },
+  { "thanks", { "thanks", "thank you", "many thanks", "thanks a lot", "thanks so much", "thank you so much", "thank you very much", "thanks again", "thx", "ty" } },
+  { "congrats", { "congratulations", "congrats", "gz", "grats", "gratz", "well deserved" } },
+  { "disagree", { "i disagree", "disagreed", "i don't think so", "i do not think so", "not really", "i don't agree" } },
   { "goodluck", { "good luck", "good fortune" } },
   { "gtg", { "i must be off", "i have to go", "gotta go", "i must go" } },
   { "fight", { "let's fight", "to battle", "fight" } },
@@ -870,7 +872,8 @@ function ns.Azerothize(text, voiceKey)
   if not plainCompiled or plainCompiled.n ~= #lexiconRules then
     local list = {}
     for _, r in ipairs(lexiconRules) do
-      if type(r[1]) ~= "string" or not FORMAL_ONLY[r[1]:lower()] then list[#list + 1] = r end
+      local grand = type(r[2]) == "string" and (r[2]:find("plunder", 1, true) or r[2]:find("delve", 1, true))
+      if not grand and (type(r[1]) ~= "string" or not FORMAL_ONLY[r[1]:lower()]) then list[#list + 1] = r end
     end
     list[#list + 1] = { "please don't", "do not" }
     list[#list + 1] = { "please dont", "do not" }

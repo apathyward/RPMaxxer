@@ -891,7 +891,7 @@ end
 
 do
   local out = E.Speak("human", "light", "Nice. Thanks for the help.", 255, { ic = false })
-  check("later sentence starts are translated, not shielded as names", not out:find("Thanks"), out)
+  check("later sentence starts are translated, not shielded as names", not out:find("Thanks for the help"), out)
   check("a spelled-out name mid-message stays", E.Speak("human", "light", "Nice. Thrall is here.", 255, { ic = false }):find("Thrall"))
   check("mb, my bad is not said twice", not E.Speak("human", "light", "mb, my bad", 255, { ic = false }):lower():find("mistake.*mistake"))
   check("this gear agrees in number", E.Speak("human", "light", "I love this gear.", 255, { ic = true }):find("these arms"))

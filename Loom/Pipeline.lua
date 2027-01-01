@@ -474,17 +474,18 @@ local EDGE_INTENTS = {
   thanks = true, thanksformal = true, thankscasual = true, apology = true, welcome = true, yw = true,
   congrats = true, goodluck = true, wp = true, wb = true,
 }
+local EDGE_OPENERS = { gg = true, wp = true, ty = true, thx = true, gz = true, grats = true, gratz = true, gl = true, gn = true, gm = true, np = true, hello = true, hi = true, hey = true, howdy = true, sorry = true, thanks = true, congrats = true }
 local EDGE_FILLER = { " a lot", " so much", " very much", " again", " everyone", " everybody", " guys", " all", " mate", " friend", " friends" }
 
-local function edgeMatch(clause, intents)
+local function edgeMatch(clause, intents, thanksOnly)
   -- a lone apostrophe word ("Lok'tar") is a racial saying the player typed, not plain English
   if not clause:find("%s") and clause:find("'") then return nil end
   local bare = clause:gsub("^%s+", ""):gsub("%s+$", ""):lower()
   for _ = 1, 2 do
     for name, intent in pairs(intents) do
-      if EDGE_INTENTS[name:lower()] and (intent.mode == "replace" or intent.mode == nil) then
+      if EDGE_INTENTS[name:lower()] and (not thanksOnly or name:lower():find("^thanks")) and (intent.mode == "replace" or intent.mode == nil) then
         for _, trig in ipairs(intent.triggers or {}) do
-          if bare == trig:lower() then return intent end
+          if bare == trig:lower() then return intent, name end
         end
       end
     end
@@ -510,10 +511,45 @@ local function stageEdgeRemarks(job, intents)
     elseif not lower then
       phrase = phrase:gsub("^%l", string.upper)
     end
+    if not lower then phrase = phrase:gsub("([%.!?]%s+)(%l)", function(p, c) return p .. c:upper() end) end
     saved[#saved + 1] = lower and phrase:lower() or phrase
     return "\1" .. #saved .. "\2"
   end
+  -- "Thanks for the help": only a plain "thank..." phrase can take the "for ..." tail naturally
+  local pre, post = job.text:match("^(%a[%a ]-) for (.+)$")
+  if pre and select(2, pre:gsub("%s+", "")) <= 3 then
+    local intent = edgeMatch(pre, intents, true)
+    local pool = intent and resolveLevel(intent.phrases, job.level, job.levelIds)
+    if type(pool) == "table" then
+      local plain = {}
+      for _, ph in ipairs(pool) do
+        local bare = type(ph) == "string" and ph:gsub("[%.!?]+$", "") or ""
+        local lb = bare:lower()
+        if (lb:find("^thanks?[ %a]*$") or lb:find("^i thank you[ %a]*$")) and #lb <= 24 and not lb:find("%f[%a]for%f[%A]") and not lb:find("%f[%a]that%f[%A]") then plain[#plain + 1] = ph end
+      end
+      if #plain > 0 then
+        local pick = { phrases = plain, triggers = {} }
+        local tok = stash(pick, false)
+        if tok then job.text = tok .. " for " .. post; return end
+      end
+    end
+  end
   local head, sep, rest = job.text:match("^([^,%.!?;]+)([,%.!?;]+)%s+(.+)$")
+  if not head then
+    -- a bare opener word with no punctuation ("gg that was close", "hello how are you")
+    local word, after = job.text:match("^(%a+)%s+([^,%.!?;].*)$")
+    if word and EDGE_OPENERS[word:lower()] and not after:lower():match("^[onft][no]r?%f[%A]") then head, sep, rest = word, ",", after end
+    if not head then
+      -- "well fought that was close": a praise phrase of up to three words also opens a remark
+      for n = 3, 2, -1 do
+        local pre, tail = job.text:match("^(" .. string.rep("%a+%s+", n - 1) .. "%a+)%s+([^,%.!?;].*)$")
+        if pre then
+          local intent, name = edgeMatch(pre, intents)
+          if intent and (name:lower() == "wp" or name:lower() == "congrats") then head, sep, rest = pre, ",", tail break end
+        end
+      end
+    end
+  end
   if head then
     local intent = edgeMatch(head, intents)
     if intent then
