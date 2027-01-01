@@ -14,6 +14,7 @@ ns.RegisterVoiceV2({
 		id = "paladin",
 		label = "Paladin",
 		kind = "class",
+		register = "formal",
 		allLower = false,
 		levelOrder = { "light", "heavy" },
 		syntaxClauses = true,

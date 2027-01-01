@@ -16,6 +16,7 @@ ns.RegisterVoiceV2({
 		id = "mage",
 		label = "Mage",
 		kind = "class",
+		register = "formal",
 		allLower = false,
 		levelOrder = { "light", "heavy" },
 		syntaxClauses = true,

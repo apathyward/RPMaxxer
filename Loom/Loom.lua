@@ -148,6 +148,11 @@ function E.Protect(text)
   local saved, n = {}, 0
   local function stash(s) n = n + 1; saved[n] = s; return "\1" .. n .. "\2" end
   text = text:gsub("|c%x%x%x%x%x%x%x%x|H.-|h.-|h|r", stash)
+  -- modern colour-name escapes ("|cnIQ4:|Hitem:...|h[Name]|h|r") as well as the hex form
+  text = text:gsub("|cn[%w_]+:|H.-|h.-|h|r", stash)
+  text = text:gsub("|cn[%w_]+:", stash)
+  text = text:gsub("|K.-|k", stash)
+  text = text:gsub("|n", stash)
   text = text:gsub("|H.-|h.-|h", stash)
   text = text:gsub("|T.-|t", stash)
   text = text:gsub("|A.-|a", stash)
@@ -572,6 +577,8 @@ function E.Tidy(s)
   s = s:gsub("(%a[%a']*%s+[%a%s']-)%s*,%s*(%a[%a']*%s+[%a%s']-)(%f[%A])", function(c1, c2, tail)
     if c1:lower() == c2:lower() and c1:find(" ") then return c1 .. tail end
   end)
+  -- "I'm sorry" said by a voice that says "me" and turns "my fault" into "me fault"
+  s = s:gsub("%f[%a]([Mm])e [Mm]e fault", "%1e sorry")
   -- "this gear" becomes the plural phrase "arms and armor", so its demonstrative has to follow
   s = s:gsub("%f[%a]([Tt])his (arms and)", function(t, rest) return (t == "T" and "These " or "these ") .. rest end)
   s = s:gsub("%f[%a]([Tt])hat (arms and)", function(t, rest) return (t == "T" and "Those " or "those ") .. rest end)
@@ -835,9 +842,31 @@ function ns.VoiceKind(key)
   return v and v.kind
 end
 
-function ns.Azerothize(text)
-  if not lexiconCompiled then lexiconCompiled = E.Compile(lexiconRules) end
-  return E.Apply(text, lexiconCompiled)
+-- Everyday words the shared Lexicon turns into courtly wording ("thanks" -> "my thanks", "hi" ->
+-- "greetings"). Only voices with meta.register = "formal" get that flavor; every other voice
+-- keeps the plain word and says it in its own way.
+local FORMAL_ONLY = {}
+for w in ([[please don't|please dont|cya|bye|k|kk|dude|bro|bruh|okay|ok|cu|ily|bff|bestie|homie|bruv|mate|epic|awesome|sure|yup|yep|yes|nope|nah|hello|hi|hiya|howdy|goodbye|please|thanks|thank you|thx|ty|sorry|sry|my bad|welcome]]):gmatch("[^|]+") do
+  FORMAL_ONLY[w] = true
+end
+local plainCompiled
+function ns.Azerothize(text, voiceKey)
+  local v = voiceKey and ns.voices[voiceKey]
+  if not v or v.register == "formal" then
+    if not lexiconCompiled then lexiconCompiled = E.Compile(lexiconRules) end
+    return E.Apply(text, lexiconCompiled)
+  end
+  if not plainCompiled or plainCompiled.n ~= #lexiconRules then
+    local list = {}
+    for _, r in ipairs(lexiconRules) do
+      if type(r[1]) ~= "string" or not FORMAL_ONLY[r[1]:lower()] then list[#list + 1] = r end
+    end
+    list[#list + 1] = { "please don't", "do not" }
+    list[#list + 1] = { "please dont", "do not" }
+    plainCompiled = E.Compile(list)
+    plainCompiled.n = #lexiconRules
+  end
+  return E.Apply(text, plainCompiled)
 end
 
 -- Nicknames a voice uses for the other playable races, cute instead of cruel.
@@ -891,6 +920,8 @@ function E.Sane(out, base)
   return true
 end
 
+local function pipes(t) return select(2, t:gsub("|", "")) end
+
 function E.Speak(raceKey, level, text, max, opts)
   opts = opts or {}
   local race = ns.voices[raceKey]
@@ -901,7 +932,7 @@ function E.Speak(raceKey, level, text, max, opts)
   -- Custom player substitutions run first and are stashed (like links/colour codes) so that
   -- neither the global lexicon nor the voice's own word-swap tables can override them.
   if ns.ApplyCustomByKind then base = ns.ApplyCustomByKind(base, raceKey, saved) end
-  if opts.ic ~= false then base = ns.Azerothize(base) end
+  if opts.ic ~= false then base = ns.Azerothize(base, raceKey) end
 
   local lighter
   for i, l in ipairs(race.levels) do
@@ -927,7 +958,10 @@ function E.Speak(raceKey, level, text, max, opts)
       end
       out = E.Restore(out, stash)
       if opts.racialGloss then out = E.GlossRacials(out) end
-      if not max or #out <= max then return out end
+      -- never hand the client a message whose |c/|H/|h/|r escapes were altered: it refuses to send it
+      if pipes(out) ~= pipes(text) then
+        if E.SanityLog then E.SanityLog(raceKey, lvl, text, out) end
+      elseif not max or #out <= max then return out end
     elseif E.SanityLog then
       E.SanityLog(raceKey, lvl, text, out)
     end

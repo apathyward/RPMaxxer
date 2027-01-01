@@ -11,6 +11,7 @@ ns.RegisterVoiceV2({
 		id = "nightelf",
 		label = "Night Elf",
 		kind = "race",
+		register = "formal",
 		raceTokens = { "NightElf" },
 		faction = "Alliance",
 		allLower = false,

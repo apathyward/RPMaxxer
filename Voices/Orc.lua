@@ -45,7 +45,7 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	morphology = {
 		pronouns = {
-			["i"] = { light = "I", heavy = "me" },
+			["i"] = "me", -- an orc always says "me", at every level
 			me = "me",
 			my = { light = "my", heavy = "me" },
 			myself = { light = "myself", heavy = "meself" },
@@ -57,7 +57,7 @@ ns.RegisterVoiceV2({
 		auxiliaries = {
 			-- blunt martial speech drops helper verbs at heavy ("you are a warrior" -> "you a warrior")
 			["is"] = { light = "is", heavy = "" },
-			["am"] = { light = "am", heavy = "" },
+			["am"] = "", -- "I am hungry" -> "me hungry" at every level
 			["are"] = { light = "are", heavy = "" },
 			["was"] = { light = "was", heavy = "" },
 			["were"] = { light = "were", heavy = "" },
@@ -440,7 +440,7 @@ ns.RegisterVoiceV2({
 			{ "i think", "I say" }, { "i believe", "I say" }, { "perhaps", "maybe" },
 			{ "a watch", "a timepiece" },
 			{ "the pass", "the pass" }, { "no do not", "no, do not" }, { "no dont", "no, dont" },
-			{ "sorry", "my fault" }, { "my apologies", "my fault" }, { "my apology", "my fault" },
+			{ "i am sorry", "me sorry" }, { "i'm sorry", "me sorry" }, { "sorry", "my fault" }, { "my apologies", "my fault" }, { "my apology", "my fault" },
 			{ "no trouble", "no matter" }, { "no problem", "no matter" },
 			-- people and family
 			{ "younglings", "whelps" }, { "youngling", "whelp" },

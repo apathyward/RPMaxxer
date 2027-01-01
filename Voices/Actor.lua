@@ -8,6 +8,7 @@ ns.RegisterVoiceV2({
 		id = "actor",
 		label = "Actor",
 		kind = "personality",
+		register = "formal",
 		raceTokens = {},
 		levelOrder = { "light", "heavy" },
 		syntaxClauses = true,

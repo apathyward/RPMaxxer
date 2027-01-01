@@ -15,6 +15,7 @@ ns.RegisterVoiceV2({
 		id = "priest",
 		label = "Priest",
 		kind = "class",
+		register = "formal",
 		allLower = false,
 		levelOrder = { "light", "heavy" },
 		syntaxClauses = true,

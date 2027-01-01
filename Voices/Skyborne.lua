@@ -24,6 +24,7 @@ ns.RegisterVoiceV2({
 		id = "skyborne",
 		label = skyborneLabel,
 		kind = "race",
+		register = "formal",
 		raceTokens = { "BloodElf", "Skyborne" },
 		-- no faction: Skyborne Elves show in the picker for both factions (see Loom.lua's
 		-- ns.VoiceListed), same as the old hand-written registration.
