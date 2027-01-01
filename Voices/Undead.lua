@@ -1053,12 +1053,6 @@ ns.RegisterVoiceV2({
 		{ pattern = "^[Dd]o you (.+)%?$", replace = only("heavy", "you %1?") },
 		{ pattern = "^[Aa]re you (.+)%?$", replace = only("heavy", "you %1?") },
 		{ pattern = "^[Ll]et us (.+)", replace = only("heavy", "tk, we %1"), chance = 0.3 },
-		-- the bone click lands after a random word (never a fixed start/end spot)
-		{ pattern = "^(%u[^,]*)$", replace = only("heavy", "*tk* %1"), chance = 0.08, unless = "%*tk%*" },
-		{ pattern = "^(%S+) (%S+ .*)$", replace = only("heavy", "%1 *tk* %2"), chance = 0.1, unless = "%*tk%*" },
-		{ pattern = "^(%S+ %S+) (%S+ .*)$", replace = only("heavy", "%1 *tk* %2"), chance = 0.1, unless = "%*tk%*" },
-		{ pattern = "^(%S+ %S+ %S+) (%S+ .*)$", replace = only("heavy", "%1 *tk* %2"), chance = 0.1, unless = "%*tk%*" },
-		{ pattern = "^(%S+ %S+ %S+ %S+) (%S+ .*)$", replace = only("heavy", "%1 *tk* %2"), chance = 0.1, unless = "%*tk%*" },
 
 		-- Locked jaw: suggestions are floated plainly.
 		{ pattern = "^[Ll]et us (.+)", replace = only("light", "perhaps we %1"), chance = 0.06 },
@@ -1122,6 +1116,10 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	phonology = {
 		rules = {
+			-- Gutterspeak: the bone click hangs off the front or back of a random word (a few per sentence at most, most sentences none).
+			{ match = "^(%l%l%l+)$", replace = only("heavy", "tk-%1"), minWordLen = 4, chance = 0.045 },
+			{ match = "^(%l%l%l+)$", replace = only("heavy", "%1-clk"), minWordLen = 4, chance = 0.045 },
+
 			-- Locked jaw (also flattens some heavy words the clicks missed): a->e, o->u, ou->uu, igh->ey.
 			{ match = "[iI][gG][hH]", replace = L("%0", "ey", "%0", "%0", "%0"), minWordLen = 4, chance = 0.3 },
 			{ match = "[oO][uU]", replace = L("%0", "uu", "%0", "%0", "%0"), minWordLen = 4, chance = 0.3 },
