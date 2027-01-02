@@ -217,8 +217,20 @@ for _, key in ipairs(keys) do
   local hard, off, added, totalOuts = 0, 0, {}, 0
   local hits, hitTotal, markerSum = {}, 0, { light = 0, heavy = 0 }
   local newWords = { light = 0, heavy = 0 }
+  -- light and heavy always; any further level the voice declares (Undead: apothecary, scourge, lich) is scored too
+  local levelList = { "light", "heavy" }
+  do
+    local decl = ns.voices and ns.voices[key] and ns.voices[key].levels
+    for _, l in ipairs(decl or {}) do
+      local id = type(l) == "table" and l.id or l
+      if id ~= "light" and id ~= "heavy" then
+        levelList[#levelList + 1] = id
+        markerSum[id], newWords[id] = 0, 0
+      end
+    end
+  end
   local swapT, swapL = 0, 0
-  for _, level in ipairs({ "light", "heavy" }) do
+  for _, level in ipairs(levelList) do
     local s = { outs = 0, accented = 0, changed = 0 }
     per[level] = s
     for _, sentence in ipairs(CORPUS) do
@@ -232,7 +244,13 @@ for _, key in ipairs(keys) do
           if theme then off = off + 1 end
           if prof then
             local low, any = out:lower(), false
-            for _, m in ipairs(prof.m) do
+            local ml = prof.m
+            if prof.lm and prof.lm[level] then
+              ml = {}
+              for _, m in ipairs(prof.m) do ml[#ml + 1] = m end
+              for _, m in ipairs(prof.lm[level]) do ml[#ml + 1] = m end
+            end
+            for _, m in ipairs(ml) do
               if low:find(m) then
                 markerSum[level] = markerSum[level] + 1
                 if level == "heavy" then hits[m] = (hits[m] or 0) + 1 hitTotal = hitTotal + 1 end
@@ -274,9 +292,9 @@ for _, key in ipairs(keys) do
   local file = "Voices/" .. titleCase(key) .. ".lua"
 
   if prof then
-    for _, level in ipairs({ "light", "heavy" }) do
-      local c = level == "light" and covL or covH
-      if per[level].outs > 0 and c < prof.target[level] then
+    for _, level in ipairs(levelList) do
+      local c = pct(per[level])
+      if prof.target[level] and per[level].outs > 0 and c < prof.target[level] then
         note(string.format("%s accent coverage %d%% is below the %d%% target", level, c, prof.target[level]),
           math.min(20, (prof.target[level] - c) * 0.8),
           string.format("%s: add in-theme vocabulary/phonology rules (intent or phonology table) for %s; per-message rules move coverage, random flavour lines barely do", file, level))

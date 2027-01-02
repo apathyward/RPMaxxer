@@ -23,7 +23,11 @@ local PROFILE = {
     m = { "stash","greens","hideout","hood", wd"yo", wd"fam", wd"homie", wd"ya", "in'", "ain't", "wanna", "gotta", "no cap", "real talk", wd"facts", wd"da", "'em" },
     forbid = { wd"aye", wd"mon", "uwu", "lok'tar", "zug" } },
   undead = { theme = "Forsaken: grave/bone/rot imagery, dry dark humour, light = locked-jaw click speech, heavy = Gutterspeak; never cute or slangy.",
-    target = { light = 15, heavy = 50 },
+    target = { light = 15, heavy = 50, apothecary = 20, scourge = 20, lich = 20 },
+    -- level markers come from the level themes in Voices/Undead.lua (apothecary: clinical; scourge: the will and vessels; lich: grandiose)
+    lm = { apothecary = { "specimen", "subject", "physician", "patient", "remed", "affliction", "blight", "cohort" },
+           scourge = { "the will", "vessel", "flesh", "commanded", "service", "abomination", "master" },
+           lich = { "mortal", "magnificent", "superior", "deathless", "eternity", "deign", "lesser", "inferior" } },
     m = { "tk", "%-clk", "grave", "bone", wd"living", "breather", "crypt", "coffin", "apothecary", "still standing", "m%-m", "w%-w", "dead", "rot", "%*" },
     forbid = { "uwu", wd"fam", wd"yo", "lok'tar", wd"mon", wd"aye" } },
   cutesy = { theme = "Cutesy: baby-talk (wittle, fink, wun), uwu/teehee, tildes; harmless and sweet, never violent or grim.",

@@ -39,7 +39,7 @@ local HELLO = L(
 	{ "tk, hello", "hello, tk", "tk, you", "nngh, hello", "tk, visitor", "tk, hey", "hello, friend", "tk, good to see you", "hey, breather", "nngh, well met", "hello again, tk" },
 	{ "ah, welcome", "ah, a visitor", "welcome, colleague", "ah, a fresh specimen approaches", "good day, colleague", "a pleasure to see you", "ah, hello. mind the vials" },
 	{ "you stand before the will", "another vessel presents itself", "we see you, flesh", "approach. you are seen", "the will acknowledges you", "hello. state your purpose", "the will greets you" },
-	{ "ah, a mortal approaches my domain", "rise. I permit this audience", "you stand before the deathless. how quaint", "well. someone still draws breath to greet me", "kneel not. I merely indulge your presence today" })
+	{ "ah, a mortal approaches my domain", "rise. I permit this audience", "you stand before the deathless", "well. someone still draws breath to greet me", "kneel not. I merely indulge your presence today" })
 local BYE = L(
 	{ "farewell, for now", "until we meet again... if you live", "do not die before I return", "farewell", "go on, then, before you rot here", "see you around", "bye for now", "take care, try not to die", "until next time", "see you later", "good night, sleep well", "go safely, breather" },
 	{ "farewell, tk", "tk, gone", "do not die, tk", "tk, go", "bye, tk", "see you, tk", "tk, take care", "later, breather", "until next time, tk", "tk, good night" },
@@ -75,7 +75,7 @@ local HOWARE = L(
 	{ "still standing", "nngh, upright", "no worse", "tk, holding together", "still here" },
 	{ "and how are your humors today", "I trust you are in good health", "how fare your specimens", "are you keeping well, colleague", "how progresses your research" },
 	{ "this vessel endures", "we endure as commanded", "our service continues", "unbroken for now", "the will sustains us" },
-	{ "magnificent as ever. And you", "I have never been better. I am incapable of being otherwise", "death agreed with me centuries ago", "flawless, as always. your turn, mortal", "eternal, as I intend to remain" })
+	{ "magnificent as ever. And you", "I have never been better", "death agreed with me centuries ago", "flawless, as always. your turn, mortal", "eternal, as I intend to remain" })
 local HOWARE_TODAY = L(
 	{ "still standing today", "nngh, still upright today", "no worse than yesterday", "the flesh holds today", "still shambling along today" },
 	{ "still standing", "nngh, upright today", "no worse today", "tk, holding together today", "still here today" },
@@ -523,9 +523,15 @@ local PHRASES = {
 	{ "people", L("people", "breathers", { "people", "subjects" }, "vessels", "mortals") },
 	{ "everyone", L("everyone", "every breather", "everyone", "all vessels", "all mortals") },
 	{ "king", L("king", "king", "king", "king", "king") },
-	{ "herbs", L("moss", "moss", "moss", "moss", "moss") },
+	{ "herbs", L("moss", "moss", "remedies", "moss", "moss") },
 	{ "chest", L("coffin", "coffin", "chest", "chest", "chest") },
-	{ "nobody", L("nobody", "no living soul", "nobody", "nobody", "nobody") },
+	{ "nobody", L("nobody", "no living soul", "nobody", "no vessel", "no mortal") },
+	{ "best", L("best", "best", "best", "best", "superior") },
+	{ "anyone", L("anyone", "anyone", "anyone", "any vessel", "any mortal") },
+	{ "anybody", L("anybody", "anybody", "anybody", "any vessel", "any mortal") },
+	{ "someone", L("someone", "someone", "someone", "some vessel", "some mortal") },
+	{ "bandits", L("bandits", "bandits", "criminal subjects", "bandits", "lesser thieves") },
+	{ "bandit", L("bandit", "bandit", "criminal subject", "bandit", "lesser thief") },
 	{ "risky", L("risky", "deadly", "risky", "risky", "risky") },
 	{ "weak", L("weak", "bone-frail", "weak", "weak", "weak") },
 	{ "city", L("city", "dead city", "city", "city", "domain") },

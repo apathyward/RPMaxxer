@@ -46,3 +46,7 @@ THEME in `docs/VOICE_THEMES.md`, not from what the voice currently outputs, or t
 Workflow: `list` -> `draft` -> human edit (prune generic markers, add theme words the voice SHOULD use) -> `check` ->
 `accentcheck` and improve the VOICE until GREAT -> a human removes `draft = true`. Draft charters cap at GOOD. If
 coverage is below target, fix the voice; never lower a target to match the output.
+
+Levels: every charter has `target.light` and `target.heavy`. Voices with extra levels (Undead: apothecary, scourge, lich)
+add `target.<level>` and may add `lm = { <level> = { markers } }` for vocabulary specific to that level; `accentcheck`
+scores every declared level and `charter.lua check` warns when a declared level has no target.

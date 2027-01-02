@@ -30,6 +30,9 @@
 --   4. check <key>   -> fix every ERROR; read every WARN.
 --   5. accentcheck <key>  -> improve the VOICE (not the charter) until GREAT.
 --   6. Remove draft = true only after a human has read the theme, markers and forbid list.
+-- Levels: charters always carry target.light and target.heavy. A voice that declares more levels
+-- (Undead: apothecary, scourge, lich) gets its own target.<level> and optional level markers
+-- lm = { <level> = { patterns } }; accentcheck scores every declared level, draft emits the extra targets.
 -- Exit code: 1 if `check` finds an ERROR, otherwise 0.
 
 local cmd, rest = arg[1], {}
@@ -150,13 +153,21 @@ local function addedWords(key, level, runs)
   return counts, outs
 end
 
+-- shared markers plus this level's own (prof.lm[level]), for voices with extra levels
+local function markersFor(prof, level)
+  local out = {}
+  for _, m in ipairs(prof.m or {}) do out[#out + 1] = m end
+  for _, m in ipairs(prof.lm and prof.lm[level] or {}) do out[#out + 1] = m end
+  return out
+end
+
 local function coverage(key, level, prof, runs)
   local hit, outs = 0, 0
   for _, s in ipairs(CORPUS) do
     for _ = 1, runs do
       outs = outs + 1
       local low = speak(key, level, s):lower()
-      for _, m in ipairs(prof.m) do
+      for _, m in ipairs(markersFor(prof, level)) do
         local ok, f = pcall(string.find, low, m)
         if ok and f then hit = hit + 1 break end
       end
@@ -265,8 +276,12 @@ if cmd == "draft" then
     for _, m in ipairs(list) do t[#t + 1] = (wrap and m:match("^%a+$")) and ('wd"' .. m .. '"') or ('"' .. m .. '"') end
     return table.concat(t, ", ")
   end
-  local snippet = string.format('  %s = { theme = %q, kind = %q, draft = true,\n    target = { light = %d, heavy = %d },\n    m = { %s },\n    forbid = { %s } },',
-    key, speech, kind, target.light, target.heavy, q(markers, false), q(forbid, true))
+  local extra = ""
+  for _, l in ipairs(levelsOf(key)) do
+    if l ~= "light" and l ~= "heavy" then extra = extra .. string.format(", %s = %d", l, target.heavy) end
+  end
+  local snippet = string.format('  %s = { theme = %q, kind = %q, draft = true,\n    target = { light = %d, heavy = %d%s },\n    m = { %s },\n    forbid = { %s } },',
+    key, speech, kind, target.light, target.heavy, extra, q(markers, false), q(forbid, true))
   print(snippet)
   print()
   if #markers < 6 then
@@ -321,6 +336,16 @@ for _, key in ipairs(keys) do
     else
       if p.target.heavy < p.target.light then err(key, "heavy target is below the light target") end
       if p.target.heavy > 90 or p.target.light < 5 then warn(key, "target outside 5..90 looks unrealistic") end
+      -- every other level the voice declares (e.g. Undead apothecary/scourge/lich) needs its own target; a target for a level the voice lacks is an error
+      local declared = {}
+      for _, l in ipairs(levelsOf(key)) do declared[l] = true end
+      for lvl, v in pairs(p.target) do
+        if not declared[lvl] then err(key, "target for level '" .. lvl .. "' but the voice declares no such level")
+        elseif type(v) ~= "number" or v < 5 or v > 90 then err(key, "target." .. lvl .. " must be a number in 5..90") end
+      end
+      for l in pairs(declared) do
+        if l ~= "light" and l ~= "heavy" and not p.target[l] then warn(key, "level '" .. l .. "' has no target: it is not scored for coverage (add target." .. l .. ")") end
+      end
     end
     if not p.m or #p.m < 6 then err(key, "needs at least 6 markers (has " .. (p.m and #p.m or 0) .. ")") end
     if not p.forbid or #p.forbid < 1 then err(key, "needs at least one forbid entry") end
@@ -340,6 +365,15 @@ for _, key in ipairs(keys) do
     if theme ~= "" and p.m and #p.m > 0 and backedN / #p.m < 0.25 then
       warn(key, ("only %d of %d markers are backed by the theme text: check the charter matches docs/VOICE_THEMES.md"):format(backedN, #p.m))
     end
+    -- level-specific markers
+    for lvl, list in pairs(p.lm or {}) do
+      if not hasLevel(key, lvl) then err(key, "lm (level markers) for undeclared level '" .. lvl .. "'")
+      else
+        for _, m in ipairs(list) do
+          if not pcall(string.find, "x", m) then err(key, "level marker is not a valid Lua pattern: " .. m) end
+        end
+      end
+    end
     -- forbid sanity
     for _, f in ipairs(p.forbid or {}) do
       local bare = f:gsub("%%f%[%%a%]", ""):gsub("%%f%[%%A%]", ""):lower()
@@ -352,8 +386,8 @@ for _, key in ipairs(keys) do
     -- reachability: do the markers fire at all, and do they meet the target?
     if ns.voices[key] and p.m and #p.m > 0 and p.target then
       local dead, fired = {}, {}
-      for _, level in ipairs({ "light", "heavy" }) do
-        if hasLevel(key, level) then
+      for _, level in ipairs(levelsOf(key)) do
+        if p.target[level] then
           local cov = coverage(key, level, p, 2)
           if cov < p.target[level] then warn(key, ("%s coverage is %d%%, target %d%%: the VOICE needs more themed vocabulary (do not lower the target)"):format(level, cov, p.target[level])) end
         end
