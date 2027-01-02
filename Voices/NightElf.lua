@@ -421,6 +421,27 @@ ns.RegisterVoiceV2({
 		-- PHRASES -- idioms, Kaldorei culture nouns, and Darnassian (heavy-only) swaps.
 		-- ===================================================================
 		phrases = {
+			{ "cave", { light = "shadowed cave", heavy = "shadowed cave" } },
+			{ "gate", { light = "gate of the grove", heavy = "gate of the grove" } },
+			{ "herbs", { light = "herbs of the forest", heavy = "herbs of the forest" } },
+			{ "merchant", { light = "merchant", heavy = "wandering sentinel of trade" } },
+			{ "inn", { light = "inn beneath the moon", heavy = "inn beneath the moon" } },
+			{ "mage", { light = "mage", heavy = "mage of ancient wisdom" } },
+			{ "sword", { light = "glaive", heavy = "blade blessed by starlight" } },
+			{ "glaive", { light = "glaive", heavy = "moonlit glaive" } },
+			{ "chest", { light = "chest", heavy = "shadowed chest" } },
+			{ "grand foe", { light = "grand foe", heavy = "ancient foe" } },
+			{ "dungeon", { light = "dungeon", heavy = "shadowed depths" } },
+			{ "village", { light = "village", heavy = "village of the forest" } },
+			{ "steed", { light = "nightsaber", heavy = "nightsaber of the hunt" } },
+			{ "drop", { light = "yield", heavy = "gift of the hunt" } },
+			{ "nobody", { light = "nobody", heavy = "not a soul in the grove" } },
+			{ "town", { light = "village", heavy = "village of the forest" } },
+			{ "road", { light = "path", heavy = "forest path" } },
+			{ "path", { light = "path", heavy = "forest path" } },
+			{ "reward", { light = "reward", heavy = "gift of Elune" } },
+			{ "gold", { light = "gold", heavy = "silver of the moon" } },
+			{ "coin", { light = "coin", heavy = "silver of the moon" } },
 			{ "you all", { "all of you", "friends" } },
 			{ "my name is", { "I am called", "I am", "I am known as", "the name I carry is", "you may call me" } },
 			-- The shared Lexicon's own slang/jargon normalization pass runs before this voice's
