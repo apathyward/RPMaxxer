@@ -55,6 +55,18 @@ local function nounFrames(dst, from, to, plFrom, plTo)
 	end
 end
 
+-- everyday words the light level leaves plain; heavy swaps them for the courtly term
+local HEAVY_ONLY = {}
+for w in ("friend friends buddy pal mate enemy enemies monster monsters mob mobs boss bosses healer healers mender menders "
+	.. "people guys party group band team gold money treasure price prices hut town tavern sword battle war food weapon weapons "
+	.. "city road dungeon problem problems idea ideas potion bag reward rewards spoils help attack drink meal heal affray home break hurry village stuff mistake"):gmatch("%S+") do HEAVY_ONLY[w] = true end
+local function heavyOnlyPhrases(t)
+	for i, p in ipairs(t) do
+		if HEAVY_ONLY[p[1]:match("(%S+)$")] and not p[1]:find("^go") then t[i] = { p[1], { light = p[1], heavy = p[2] } } end
+	end
+	return t
+end
+
 local framePhrases = {}
 local nounPhrases = {}
 -- Swapped only before an object (as guards, so the determiner stays free for noun phrases like "the fight").
@@ -158,7 +170,7 @@ local voice = {
 			{ root = "hide", to = "take cover", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "takes cover", ing = "taking cover", ed = "took cover" } },
 
 			-- combat
-			{ root = "kill", to = "dispatch", regular = true, forms = { s = "dispatches", ing = "dispatching", ed = "dispatched" } },
+			{ root = "kill", to = { light = "kill", heavy = "dispatch" }, regular = true, forms = { s = { light = "kills", heavy = "dispatches" }, ing = { light = "killing", heavy = "dispatching" }, ed = { light = "killed", heavy = "dispatched" } } },
 			{ root = "slay", to = "dispatch", sourceForms = { s = "slays", ing = "slaying", ed = "slew" }, forms = { s = "dispatches", ing = "dispatching", ed = "dispatched" } },
 			{ root = "defeat", to = "vanquish", regular = true, forms = { s = "vanquishes", ing = "vanquishing", ed = "vanquished" } },
 			{ root = "destroy", to = "demolish", regular = true, forms = { s = "demolishes", ing = "demolishing", ed = "demolished" } },
@@ -183,7 +195,7 @@ local voice = {
 			{ root = "buy", to = "purchase", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "purchases", ing = "purchasing", ed = "purchased" } },
 			{ root = "sell", to = "sell", sourceForms = { s = "sells", ing = "selling", ed = "sold" } },
 			{ root = "steal", to = "pilfer", regular = true, sourceForms = { s = "steals", ing = "stealing", ed = "stole" } },
-			{ root = "drink", to = "imbibe", regular = true },
+			{ root = "drink", to = { light = "drink", heavy = "imbibe" }, regular = true },
 			{ root = "want", to = "desire", regular = true },
 			{ root = "gather", to = "assemble", regular = true },
 
@@ -214,7 +226,7 @@ local voice = {
 			{ root = "start", to = "commence", regular = true },
 			{ root = "begin", to = "commence", sourceForms = { s = "begins", ing = "beginning", ed = "began" }, forms = { s = "commences", ing = "commencing", ed = "commenced" } },
 			{ root = "try", to = "attempt", regular = true },
-			{ root = "watch", to = "observe", regular = true },
+			{ root = "watch", to = { light = "watch", heavy = "observe" }, regular = true },
 
 			-- fighting and fortune
 			{ root = "lose", to = "forfeit", sourceForms = { s = "loses", ing = "losing", ed = "lost" }, forms = { s = "forfeits", ing = "forfeiting", ed = "forfeited" } },
@@ -249,7 +261,19 @@ local voice = {
 			danger = "peril", dangers = "perils", soon = "presently", again = "once more", really = "truly", maybe = "perhaps",
 		},
 
-		phrases = {
+		phrases = heavyOnlyPhrases({
+			{ "chest", { light = "splendid chest", heavy = "splendid chest" } },
+			{ "cave", { light = "cave", heavy = "rather damp cave" } },
+			{ "inn", { light = "inn", heavy = "rather humble inn" } },
+			{ "herbs", { light = "herbs", heavy = "quite ordinary herbs" } },
+			{ "steed", { light = "splendid steed", heavy = "most splendid steed" } },
+			{ "mage", { light = "quite capable mage", heavy = "quite capable mage" } },
+			{ "merchant", { light = "merchant", heavy = "commoner merchant" } },
+			{ "gate", { light = "gate", heavy = "most imposing gate" } },
+			{ "anyone", { light = "anyone", heavy = "any commoner" } },
+			{ "nobody", { light = "not a soul", heavy = "not even a commoner" } },
+			{ "best", { light = "finest", heavy = "most splendid" } },
+			{ "rare drop", { light = "rare prize", heavy = "rare prize" } }, { "a rare drop", "a rare prize" },
 			{ "you all", { "the lot of you", "all of you" } }, -- yall / y'all / you guys arrive here as "you all"
 			{ "my name is", { "I am styled", "I am known as", "one is called" } },
 
@@ -409,7 +433,7 @@ local voice = {
 			{ "idea", "notion" }, { "ideas", "notions" }, { "an idea", "a notion" }, { "mistake", "error" }, { "mistakes", "errors" },
 			{ "my stuff", "my belongings" }, { "your stuff", "your belongings" }, { "our stuff", "our belongings" },
 			{ "an awful", "a ghastly" }, { "an angry", "a vexed" },
-		},
+		}),
 
 		guards = {
 			-- the Lexicon turns the verb "loot" into "spoils"; "I will loot" must not read "I will rightful due"
@@ -465,7 +489,7 @@ local voice = {
 		cooldownSeconds = 300,
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "greetings there", "hail", "ho", "well met" }, phrases = { "Good day to you, I suppose", "Ah, you. Greetings", "One acknowledges your presence", "Well met, my good fellow", "Ah, good day; do come in", "How do you do", "Greetings; one trusts you are presentable", "Good day, and welcome to my attention", "Ah, there you are; good day", "Hello; do try to make it brief", "Well, hello; you may approach", "Good to see you; one supposes", "Greetings, and mind your manners", "Ah, a visitor; how diverting" } },
-			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya", "see you later, bye", "see you later, farewell", "later", "catch you later", "take care", "see you around", "see you tomorrow" }, phrases = { "You are dismissed", "Farewell; one has matters of consequence", "Do run along, then", "Until we are forced to meet again", "Good day to you; one is expected elsewhere", "Farewell; do see yourself out", "Until next time; do try to improve", "Goodbye, and give my regards to no one", "One takes one's leave; good day", "Off you go, then", "We shall meet again, one fears", "Farewell, and mind the door", "Good day; the servants will show you out" } },
+			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya", "see you later, bye", "see you later, farewell", "later", "catch you later", "take care", "see you around", "see you tomorrow" }, phrases = { "You are dismissed", "Farewell; duty calls", "Do run along, then", "Until we are forced to meet again", "Good day to you; one is expected elsewhere", "Farewell; do see yourself out", "Until next time; do try to improve", "Goodbye; regards to none", "One takes one's leave; good day", "Off you go, then", "We shall meet again, one fears", "Farewell, and mind the door", "Good day; do see yourself out" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "A tolerable morning to you", "Good morning; do not dawdle", "Morning, and mind the carpets", "Good morning; one has not yet had tea", "Good morning; do lower your voice", "A fine morning, for those who are up", "Good morning to you; do be useful today", "Morning; the day awaits, and so do I", "Good morning; one trusts you slept adequately", "Good day; the morning is not yet spoiled", "Ah, morning; breakfast is at eight" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "A pleasant evening, if one must", "Good evening; one dines shortly", "Evening, and do keep to the servants' stair", "Good evening; one trusts you are dressed for dinner", "Good evening; the wine is breathing", "A good evening to you, if you must linger", "Evening; do not track mud in", "Good afternoon; one was just about to take tea", "Good evening; one's patience is intact, for now", "Ah, evening; the lamps are lit" } },
 			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "Good night; one retires", "Sleep well, commoner", "One bids you goodnight, and not a sound", "Good night; do not wake the household", "Good night, and pleasant dreams, I suppose", "Good night; one's bed awaits", "Sleep well; one certainly shall", "Good night; the candles are out", "Good night to you; do keep the noise down", "One wishes you a restful night; do not make a habit of it" } },
@@ -503,7 +527,7 @@ local voice = {
 			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly" }, phrases = { "One shall return shortly; do not touch anything", "A brief absence; keep the household in order", "One withdraws momentarily" } },
 			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "One moment; you shall wait", "Do be patient, commoner", "Hold, one is not finished" } },
 			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post" }, phrases = { "One steps away; carry on without me", "A brief absence; do behave", "One is indisposed a moment" } },
-			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "Adequate; do not let it go to your heads", "Satisfactory, given the company", "Tolerable work; one is nearly pleased" } },
+			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "Adequate; do not grow vain", "Satisfactory, given the company", "Tolerable work" } },
 			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "You are welcome, naturally", "It was nothing; to one of my station", "Think nothing of it", "Not at all; it was no trouble", "You are most welcome", "Quite all right; do not mention it", "Happy to oblige", "It was my pleasure, I suppose", "No trouble at all; one is generous", "Don't mention it", "One was glad to be of use" } },
 			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure" }, phrases = { "One is not informed on the matter", "No notion; such details are for servants", "One has no idea, and has no interest" } },
 			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "One concurs", "Quite right, and so say I", "Precisely my view" } },
