@@ -279,6 +279,14 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs. Calm, Light-and-compassion colour on description.
 		-- ===================================================================
 		modifiers = {
+			really = { light = "really", heavy = "in truth" },
+			["nice"] = { light = "nice", heavy = "gracious" },
+			["believe"] = { light = "believe", heavy = "have faith" },
+			["almost"] = { light = "almost", heavy = "nigh" },
+			["first"] = { light = "first", heavy = "foremost" },
+			["awful"] = { light = "awful", heavy = "dreadful" },
+			["careful"] = { light = "careful", heavy = "heedful" },
+			["busy"] = { light = "busy", heavy = "occupied" },
 			["silver"] = { light = "silver", heavy = "silver coins" },
 			["almost"] = { light = "almost", heavy = "nearly" },
 			["whole"] = { light = "whole", heavy = "entire" },

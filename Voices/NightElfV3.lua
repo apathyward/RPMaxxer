@@ -35,8 +35,8 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	morphology = {
 		pronouns = {
-			["anyone"] = { light = "anyone", heavy = "any soul" },
-			["someone"] = { light = "someone", heavy = "some soul" },
+			["anyone"] = { light = "any soul", heavy = "any soul" },
+			["someone"] = { light = "some soul", heavy = "some soul" },
 		},
 		auxiliaries = {},
 		modals = {},
@@ -283,13 +283,18 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs. The old voice's "manner" vocabulary, expanded.
 		-- ===================================================================
 		modifiers = {
+			["awful"] = { light = "grievous", heavy = "grievous" },
+			["careful"] = { light = "watchful", heavy = "watchful" },
+			["believe"] = { light = "sense", heavy = "sense" },
+			["need"] = { light = "need", heavy = "require" },
+			["needs"] = { light = "needs", heavy = "requires" },
 			["fight"] = { light = "fight", heavy = "battle" },
 			["bring"] = { light = "bring", heavy = "fetch" },
 			["silver"] = { light = "silver", heavy = "silver coins" },
-			["almost"] = { light = "almost", heavy = "nigh" },
+			["almost"] = { light = "nigh", heavy = "nigh" },
 			["whole"] = { light = "whole", heavy = "entire" },
-			["first"] = { light = "first", heavy = "foremost" },
-			["away"] = { light = "away", heavy = "afar" },
+			["first"] = { light = "foremost", heavy = "foremost" },
+			["away"] = { light = "afar", heavy = "afar" },
 			cool = "fine",
 			awesome = "wondrous",
 			amazing = "wondrous",

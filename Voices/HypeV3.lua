@@ -280,6 +280,9 @@ ns.RegisterVoiceV2({
 		},
 
 		modifiers = {
+			awful = { light = "rough", heavy = "absolutely cooked" },
+			careful = { light = "careful", heavy = "LOCKED IN" },
+			lot = { light = "lot", heavy = "TON" },
 			good = { light = "sick", heavy = "GOATED" },
 			great = { light = "legendary", heavy = "ABSOLUTELY LEGENDARY" },
 			nice = { light = "clean", heavy = "unreal" }, mighty = "legendary", awesome = "unreal", amazing = "unreal", excellent = { light = "elite", heavy = "legendary" },

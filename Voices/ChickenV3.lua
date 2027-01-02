@@ -62,7 +62,7 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "hello", "hullo", "howdy", "cock-a-doodle-doo" }
+local greetHello = { "hello", "hullo", "howdy", "cock-a-doodle" }
 local greetBye = { "off to roost", "fly safe", "see you at dawn", "good roosting", "until we flock again" }
 local greetMorning, greetEvening, greetNight = { "rise and shine, early bird", "good morning, early bird", "the dawn is cracking" }, { "good roosting soon", "the coop's calling" }, { "good roosting", "sleep tight, hen", "good night, feathered friend" }
 local greetWhatNews = { "what's hatching", "what's the flap", "what's the latest in the coop" }
@@ -161,7 +161,7 @@ local rules = E.Everyday(everyday, {
   { "tavern", "henhouse" }, { "ale", "barley brew" }, { "an ale", "a barley brew" }, { "beer", "barley brew" },
   { "foe", "fox" }, { "foes", "foxes" },
   -- the world, as a chicken sees it
-  { "friend", { "flockmate", "hen", "feathered friend" } }, { "friends", { "flockmates", "hens", "feathered friends" } }, { "everyone", "the whole flock" }, { "people", "birds" },
+  { "friend", { "flockmate", "hen", "feathered friend" } }, { "friends", { "flockmates", "hens", "flock friends" } }, { "everyone", "the whole flock" }, { "people", "birds" },
   { "guys", "flock" }, { "group", "flock" }, { "band", "flock" },
   { "food", { "grain", "feed" } }, { "drink", "sip" }, { "hungry", "peckish" },
   { "gold coin", "grain" }, { "gold coins", { "grain", "seeds" } }, { "why not", "why not" },

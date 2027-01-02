@@ -223,6 +223,12 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs, martial register throughout.
 		-- ===================================================================
 		modifiers = {
+			["fun"] = { light = "fun", heavy = "glorious sport" },
+			["believe"] = { light = "believe", heavy = "reckon" },
+			["busy"] = { light = "busy", heavy = "locked in battle" },
+			["awful"] = { light = "awful", heavy = "wretched" },
+			["careful"] = { light = "careful", heavy = "on guard" },
+			["really"] = { light = "really", heavy = "truly" },
 			["silver"] = { light = "silver", heavy = "silver pieces" },
 			["almost"] = { light = "almost", heavy = "all but" },
 			["whole"] = { light = "whole", heavy = "entire" },

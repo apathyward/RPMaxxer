@@ -68,6 +68,13 @@ ns.RegisterVoiceV2({
 		},
 
 		modifiers = {
+			["awful"] = { light = "awful", heavy = "god-awful" },
+			["lot"] = { light = "lot", heavy = "heap" },
+			["because"] = { light = "because", heavy = "since" },
+			["believe"] = { light = "believe", heavy = "reckon" },
+			["need"] = { light = "need", heavy = "require" },
+			["needs"] = { light = "needs", heavy = "requires" },
+			["bandage"] = { light = "bandage", heavy = "field dressing" },
 			["fight"] = { light = "fight", heavy = "scrap" },
 			["silver"] = { light = "silver", heavy = "silver pieces" },
 			["almost"] = { light = "almost", heavy = "damn near" },

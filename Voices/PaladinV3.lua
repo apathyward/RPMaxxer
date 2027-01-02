@@ -259,6 +259,13 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs. Light/devout colour on description.
 		-- ===================================================================
 		modifiers = {
+			["awful"] = { light = "awful", heavy = "unholy" },
+			["careful"] = { light = "careful", heavy = "vigilant" },
+			["really"] = { light = "really", heavy = "truly" },
+			["lot"] = { light = "lot", heavy = "great deal" },
+			["because"] = { light = "because", heavy = "since" },
+			["believe"] = { light = "believe", heavy = "have faith" },
+			["bandage"] = { light = "bandage", heavy = "blessed bandage" },
 			["fight"] = { light = "fight", heavy = "battle" },
 			["bring"] = { light = "bring", heavy = "fetch" },
 			["silver"] = { light = "silver", heavy = "silver coins" },

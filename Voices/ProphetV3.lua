@@ -108,6 +108,12 @@ ns.RegisterVoiceV2({
 		},
 
 		modifiers = {
+			["awful"] = { light = "awful", heavy = "dire" },
+			["lot"] = { light = "lot", heavy = "great deal" },
+			["thanks"] = { light = "thanks", heavy = "my gratitude" },
+			["because"] = { light = "because", heavy = "since" },
+			["bandage"] = { light = "bandage", heavy = "healing cloth" },
+			["busy"] = { light = "busy", heavy = "taken up" },
 			["bring"] = { light = "bring", heavy = "fetch" },
 			["silver"] = { light = "silver", heavy = "silver coins" },
 			["almost"] = { light = "almost", heavy = "nigh" },

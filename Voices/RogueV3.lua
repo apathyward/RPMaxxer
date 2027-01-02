@@ -252,6 +252,13 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs. Sly, dry, understated colour.
 		-- ===================================================================
 		modifiers = {
+			["awful"] = { light = "awful", heavy = "rotten" },
+			["really"] = { light = "really", heavy = "damn" },
+			["lot"] = { light = "lot", heavy = "heap" },
+			["believe"] = { light = "believe", heavy = "figure" },
+			["need"] = { light = "need", heavy = "require" },
+			["needs"] = { light = "needs", heavy = "requires" },
+			["bandage"] = { light = "bandage", heavy = "rag" },
 			["fight"] = { light = "fight", heavy = "scrap" },
 			["bring"] = { light = "bring", heavy = "fetch" },
 			["silver"] = { light = "silver", heavy = "silver pieces" },
