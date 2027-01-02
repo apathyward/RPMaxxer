@@ -4,7 +4,7 @@ Living checklist for the V1 -> V2 voice migration. Spec: `update.md`. Working ru
 Tools: `docs/TOOLS.md`. New voices still to build: `docs/PERSONALITIES.md`.
 Engine detail: `Loom/context.md`; per-voice guidance: `Voices/context.md`.
 
-**Release version: 2.7.0** (2.7.0 = 2.6.2 plus: guided accentcheck, class-voice fixes, heavy-contrast pass. 2.6.2 = 2.6.1 plus: Gnome/Dwarf phrasing fixes and `tests/accentcheck.lua`. 2.6.1 = 2.6.0 plus: light accent tweaks for Dwarf/Gangster/Tauren/Gnome. 2.6.0 = 2.5.2 plus: Orc accent phonology (no Warhammer slang). 2.5.2 = 2.5.1 plus: Undead edge remarks fixed (Pipeline strips the `everyday_` intent prefix; `sorry`/`night` are edge intents). 2.5.1 = 2.5.0 plus: Veteran/Warrior/Undead/Gangster phrasing polish. 2.5.0 = 2.4.0 plus: whole-corpus audit fixes (comma-less edge openers, goodluck/with tail, go-to-work and make-it keeps, loot verb, I-am-not doubling via `unless`, Chaotic/Cat/Gnome/Gloomy fixes). 2.4.0 = 2.3.0 plus: Corporate phrasing fixes, unused personality overlay/everyday code removed. 2.3.0 = 2.2.0 plus: animal-form thanks/congrats/disagree sayings, "thanks for X" and comma-less openers ("gg that was close") in edge remarks, formal-only delve/plunder, Aggressive want/demand removed. 2.2.0 = 2.1.0 plus: social openers/closers inside longer messages, more plain-verb Lexicon cleanup. 2.1.0 = 2.0.0 plus: expanded per-voice sayings for all 34 voices, plain-verb audit, `keep`/`keepInf` compound-sentence guards, no class-voice nicknames. 2.0.0 = 2.0.0 = 1.20.2 plus: later sentences are no longer mistaken for names, "these arms and mail" agreement, duplicate-clause collapse, Orc and "dont no" fixes. 1.20.2 added clause-level rewriting on 34 "v3" voices, a noun-context check, verb argument data, a runtime sanity fallback, more protected names and an always-uppercase Hype; 1.20.1 added protected names, MMO shorthand and the "5k" and nickname fixes) (`RPMaxxer.toc`, README changelog and the download note all match; to be published as release v1.20.0 after the in-game test; the previous release is v1.19.0).
+**Release version: 3.0.0** (3.0.0 = all 39 voices re-upgraded on the phrase pool, files renamed <Name>V3.lua; random-seed runs still dip to GOOD by 1-2 coverage points on a few voices (warm, detachedscholar, dwarf, druidclass, cat, warlock, hype); 2.7.0 = 2.7.0 = 2.6.2 plus: guided accentcheck, class-voice fixes, heavy-contrast pass. 2.6.2 = 2.6.1 plus: Gnome/Dwarf phrasing fixes and `tests/accentcheck.lua`. 2.6.1 = 2.6.0 plus: light accent tweaks for Dwarf/Gangster/Tauren/Gnome. 2.6.0 = 2.5.2 plus: Orc accent phonology (no Warhammer slang). 2.5.2 = 2.5.1 plus: Undead edge remarks fixed (Pipeline strips the `everyday_` intent prefix; `sorry`/`night` are edge intents). 2.5.1 = 2.5.0 plus: Veteran/Warrior/Undead/Gangster phrasing polish. 2.5.0 = 2.4.0 plus: whole-corpus audit fixes (comma-less edge openers, goodluck/with tail, go-to-work and make-it keeps, loot verb, I-am-not doubling via `unless`, Chaotic/Cat/Gnome/Gloomy fixes). 2.4.0 = 2.3.0 plus: Corporate phrasing fixes, unused personality overlay/everyday code removed. 2.3.0 = 2.2.0 plus: animal-form thanks/congrats/disagree sayings, "thanks for X" and comma-less openers ("gg that was close") in edge remarks, formal-only delve/plunder, Aggressive want/demand removed. 2.2.0 = 2.1.0 plus: social openers/closers inside longer messages, more plain-verb Lexicon cleanup. 2.1.0 = 2.0.0 plus: expanded per-voice sayings for all 34 voices, plain-verb audit, `keep`/`keepInf` compound-sentence guards, no class-voice nicknames. 2.0.0 = 2.0.0 = 1.20.2 plus: later sentences are no longer mistaken for names, "these arms and mail" agreement, duplicate-clause collapse, Orc and "dont no" fixes. 1.20.2 added clause-level rewriting on 34 "v3" voices, a noun-context check, verb argument data, a runtime sanity fallback, more protected names and an always-uppercase Hype; 1.20.1 added protected names, MMO shorthand and the "5k" and nickname fixes) (`RPMaxxer.toc`, README changelog and the download note all match; to be published as release v1.20.0 after the in-game test; the previous release is v1.19.0).
 
 ## Status (V1 dictionary/translate() -> V2 `ns.RegisterVoiceV2` Loom Pipeline)
 
@@ -68,6 +68,23 @@ voice, in the theme from `docs/VOICE_THEMES.md`; each verified with 0 probe flag
 "wtf" -> "What in the Nether" matches no intent; "carry" -> "bear the burden for"; "make sure" -> "make
 indeed"; "afk for a sec" doubles "for a moment"; Prophet/Veteran `go`/`wait` + pronoun shapecheck notes.
 
+**Voice quality loop (handoff, after 2.7.0):** `tests/accentcheck.lua` is a guided loop for the 8 accent and 9 class
+voices (charters = my own guesses from the themes; sanity-check them). On branch `round14` (unreleased, user said no
+release for now) all 17 voices score GREAT (`--runs=4 --no-state`). How: heavy-only `{ light, heavy }` noun/adjective
+pairs (boss/dungeon/cave/chest/healer/herbs/inn...) per voice, each new heavy word also added to that voice's charter
+`m` markers, Cutesy's strongest light rules moved to heavy, shorter Gnome victory phrases. Lowering `densityCap` alone
+does nothing. Known random flags: Dwarf "Dream on", Rogue "I'm in", one probe flag per run, Warrior "walk the line you"
+shapecheck suspect (pre-existing `patrol` rule), and the occasional `tests/run.lua` "trailing thanks" flake. Open
+Since then (branch `round14`, unreleased): all 39 voices (9 races, 9 classes, 16 personalities, 5 druid forms) have a
+charter and score 100 in `accentcheck --runs=4 --no-state`; Undead's five levels are all scored. `draft = true` was removed from all
+charters at the user's request, so every voice can rate GREAT; 22 charters are still my guesses from
+`docs/VOICE_THEMES.md` and want the user's review. `tests/charter.lua` (`list`/`draft`/`check`) is level-aware and integrated into
+selftest's quality gate (`--no-quality` skips it). Levers used: `heavyOnlyPhrases` wrapper (Noble, Corporate, Skyborne,
+Chaotic, Scholar variant), level-table verbs, heavy-only marker entries, syntax rules with `minLevel = "heavy"`.
+Forms: charter `kind = "form"`, Bear is light-only, `allowTic = { "bear" }` exempts its by-design name repetition.
+NEXT: user reviews the charters; then merge/release only when asked. Open
+smell: Gnome can stack a victory phrase with a parting phrase after a multi-clause message.
+
 **Order of remaining work (current):**
 1. **In-game test (user, partly done).** Basic voice picker and translation confirmed working. Still untested in
    game: item links in chat at the start/middle/end, export, other small features, each individual voice.
@@ -81,7 +98,7 @@ indeed"; "afk for a sec" doubles "for a moment"; Prophet/Veteran `go`/`wait` + p
 Backlog items 1-3 and 7 below are DONE (item 7's expansion finished; only its in-game hand-off remains,
 see step 1).
 
-**Personality note:** personalities are ordinary Pipeline voices (`meta.kind = "personality"`); whole-clause `pragmatics.intents` entries replace the old `everyday` table + `E.Everyday`, and sentence-type-gated `mode = "prefix"`/`"suffix"` intents replace the old opener arrays. See `Loom/context.md` and `Voices/Flirty.lua`.
+**Personality note:** personalities are ordinary Pipeline voices (`meta.kind = "personality"`); whole-clause `pragmatics.intents` entries replace the old `everyday` table + `E.Everyday`, and sentence-type-gated `mode = "prefix"`/`"suffix"` intents replace the old opener arrays. See `Loom/context.md` and `Voices/FlirtyV3.lua`.
 
 ## Notes round after v2.0.0
 - Done: modern `|cnIQ4:` item links survive at the start of a message (`E.Protect` + a pipe-count guard in `E.Speak`); Orc says "me" for I/am; shared Lexicon is register-aware (courtly rewrites of thanks/sorry/hello/yes/ok/bye/please etc. apply only to voices with `meta.register = "formal"`: Noble, Actor, Prophet, DetachedScholar, Mage, Paladin, Priest, Warlock, NightElf, Skyborne, Corporate; the word list is `FORMAL_ONLY` in `Loom/Loom.lua`).
@@ -161,4 +178,4 @@ see step 1).
 `Lexicon/Names.lua` lists WoW proper names (dungeons, raids, battlegrounds, zones, characters, factions, expansions, languages, items, addons) that `E.Protect` stashes before any word swap. `any` = every capitalisation; `caps` = only when capitalised (ambiguous words like "The Nexus", or items such as Hearthstone that are translated in lowercase). Playable race names are deliberately excluded because voices nickname them. Add new names to that file.
 
 ## Hype is always uppercase
-`meta.allUpper = true` (Voices/Hype.lua, wired through Loom/Pipeline.lua) makes `E.Speak` uppercase the whole message, including layered over a race/class voice. Stashed plain words (names, numbers) are uppercased too via `E.UpperStash`; links, colour codes, raid marks and slash commands are left as typed.
+`meta.allUpper = true` (Voices/HypeV3.lua, wired through Loom/Pipeline.lua) makes `E.Speak` uppercase the whole message, including layered over a race/class voice. Stashed plain words (names, numbers) are uppercased too via `E.UpperStash`; links, colour codes, raid marks and slash commands are left as typed.

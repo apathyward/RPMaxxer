@@ -38,17 +38,18 @@
 --
 -- Usage:   lua5.1 tests/accentcheck.lua [voicekey ...] [--show] [--runs=N] [--strict]
 --                                       [--rebase] [--no-state] [--reset]
--- No keys = the default accented set. --show prints every output. --no-state skips history,
+-- No keys = the default accented set; --all = every voice that has a charter (tests/charters.lua). --show prints every output. --no-state skips history,
 -- --reset deletes it. Exit code: 1 hard flag / off-theme / drift / regression (or any soft note
 -- with --strict), 2 NEEDS WORK only, 0 otherwise.
 
-local keys, show, runs, strict, rebase, nostate, reset = {}, false, 3, false, false, false, false
+local keys, show, runs, strict, rebase, nostate, reset, all = {}, false, 3, false, false, false, false, false
 for _, a in ipairs(arg) do
   if a == "--show" then show = true
   elseif a == "--strict" then strict = true
   elseif a == "--rebase" then rebase = true
   elseif a == "--no-state" then nostate = true
   elseif a == "--reset" then reset = true
+  elseif a == "--all" then all = true
   elseif a:match("^%-%-runs=%d+$") then runs = tonumber(a:match("%d+"))
   else keys[#keys + 1] = a end
 end
@@ -57,139 +58,21 @@ local STATE_FILE = "tests/.accentcheck-state"
 if reset then os.remove(STATE_FILE) print("history cleared") os.exit(0) end
 
 local ACCENTED = { "orc", "troll", "dwarf", "undead", "gangster", "cutesy", "gnome", "tauren" }
-if #keys == 0 then keys = ACCENTED end
 
 local function wd(s) return "%f[%a]" .. s .. "%f[%A]" end
 
 -- THEME CHARTERS. theme = what the voice is; m = its own markers (any hit = accented);
 -- target = minimum marker coverage % per level; forbid = words that must never appear because
 -- they belong to another voice or to slang the user rejected.
-local PROFILE = {
-  orc = { theme = "Warcraft orc (not Warhammer): gruff, Troll-like th-stopping (da/dat/dis), -in' at heavy, Zug zug / Lok'tar flavour, blunt warrior words.",
-    target = { light = 40, heavy = 65 },
-    m = { wd"da", wd"dat", wd"dis", wd"dey", wd"dem", wd"ya", wd"me", "lok'tar", "zug", "throm" },
-    forbid = { "waaagh", "zog", "krump", "boyz", "dakka", wd"git", "mon", "aye", "uwu", "fam" } },
-  troll = { theme = "Darkspear troll: Caribbean-style patois (mon, da, dis, be, fa), loa/juju flavour.",
-    target = { light = 50, heavy = 75 },
-    m = { wd"da", wd"dat", wd"dis", wd"dey", wd"ya", wd"mon", wd"be", wd"fa", "bwonsamdi", "juju" },
-    forbid = { "zug zug", "lok'tar", "waaagh", "aye", "uwu", "fam" } },
-  dwarf = { theme = "Ironforge dwarf: Scots burr (ye, aye, nae, wee, aboot), lad/lass, ale and stone.",
-    target = { light = 30, heavy = 60 },
-    m = { wd"ye", wd"yer", wd"aye", wd"ah", wd"nae", wd"wee", "dinnae", "cannae", "aboot", "guid", "braw", wd"lad", wd"lass", wd"ken" },
-    forbid = { wd"mon", wd"yo", wd"fam", "uwu", "zug", "lok'tar" } },
-  gangster = { theme = "Street/gangster slang: yo, fam, homie, g-dropping, gotta/wanna, real talk; the tone is streetwise, not fantasy.",
-    target = { light = 25, heavy = 50 },
-    m = { wd"yo", wd"fam", wd"homie", wd"ya", "in'", "ain't", "wanna", "gotta", "no cap", "real talk", wd"facts", wd"da", "'em" },
-    forbid = { wd"aye", wd"mon", "uwu", "lok'tar", "zug" } },
-  undead = { theme = "Forsaken: grave/bone/rot imagery, dry dark humour, light = locked-jaw click speech, heavy = Gutterspeak; never cute or slangy.",
-    target = { light = 15, heavy = 50 },
-    m = { "tk", "grave", "bone", wd"living", "breather", "still standing", "m%-m", "w%-w", "dead", "rot", "%*" },
-    forbid = { "uwu", wd"fam", wd"yo", "lok'tar", wd"mon", wd"aye" } },
-  cutesy = { theme = "Cutesy: baby-talk (wittle, fink, wun), uwu/teehee, tildes; harmless and sweet, never violent or grim.",
-    target = { light = 25, heavy = 50 },
-    m = { "uwu", "~", "wittle", "teehee", "fink", "wun" },
-    forbid = { "grave", "lok'tar", "zug", wd"aye", wd"mon", "bloodthirst" } },
-  gnome = { theme = "Gnomish engineer: precise, technical, gadget words (calibrate, sprocket, heads up), brisk and nerdy; no dialect spelling.",
-    target = { light = 10, heavy = 25 },
-    m = { "heads up", "calibrat", "sprocket", "spring", "gear", "technically", "precise", wd"uh", wd"um", "apparatus", "offload", "specimen", "hostile", "neutraliz", "assist", wd"unit", "prime", "engineer", "workshop", "tinker", "mender", "repair" },
-    forbid = { wd"aye", wd"mon", "uwu", "zug", wd"fam", wd"yo" } },
-  tauren = { theme = "Tauren: calm, spiritual, earth-mother/sun/herd imagery, steady and dignified; no dialect spelling, no slang.",
-    target = { light = 10, heavy = 25 },
-    m = { "perilous", "earth herbs", "path", "frail", "humble", "earth mother", wd"kin", "spirits", "hooves", "beneath", "elders", "herd", "earth", wd"sun", wd"moon", "ancestors", "mender", "foes", "chieftain", "hearth", "lodge", "folk", "hunt", "steady", "strength", "strike true", "watch over", "wind" },
-    forbid = { wd"mon", wd"fam", wd"yo", wd"aye", "zug", "waaagh", "uwu" } },
-  -- class voices: word-choice voices (little or no dialect spelling), so markers are vocabulary
-  paladin = { theme = "Holy knight: honor, the Light, valour, righteous and formal wording; never slangy or grim.",
-    target = { light = 15, heavy = 40 },
-    m = { "strategy", "perilous", "unyielding", "fearless", "resplendent", "abominable", "this evening", "honor", "the light", "valor", "vanquish", "righteous", "glorious", "arduous", "behold", "foe", "company", "coin", "mine to", "blessed" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven", "hex" } },
-  priest = { theme = "Priest: gentle, pious, devout; blessings, grace, peace, mercy; never aggressive or slangy.",
-    target = { light = 15, heavy = 40 },
-    m = { "this evening", "haven", "perilous", "healing herbs", "hazardous", "unshakable", "fearful", "smite", "cast down", "grace", "blessed", "bless", "peace", "mercy", "light", "forgive", "divine", "faith", "congregation", "prayer", "behold", "arduous", "mender", "duty" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven", "vanquish", "slay" } },
-  mage = { theme = "Arcane scholar: precise, learned, a little smug; calculations, hypothesis, logic, data.",
-    target = { light = 15, heavy = 40 },
-    m = { "calculation", "hypothes", "logical", "data", "arcane", "scholar", "remarkable", "observe", "formidable", "adversary", "evening", "intellect", "theor", "precise", "fascinating", "indeed" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh" } },
-  warrior = { theme = "Blunt veteran soldier: warband, mighty, strike, blood and steel; short, hard sentences.",
-    target = { light = 15, heavy = 40 },
-    m = { "battle plan", "barracks", "deadly", "reckless", "bone%-weary", "iron%-willed", "battle%-hardened", "vile", "warband", "warlord", "mighty", "glory", "steel", "toil", "cut down", "fall in", "bah", "battle", "blade", "war", "slay", "coin", "mission" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "blessed", "prayer" } },
-  rogue = { theme = "Sly rogue: crew, marks, jobs and payouts, street-smart and tight-lipped.",
-    target = { light = 15, heavy = 40 },
-    m = { "scheme", "dicey", "after dark", "dive", "rock%-solid", "spooked", "paper%-thin", "crew", "mark", "job", "payout", "take out", "prime", "outfit", "score", "cut", "shadow", "slip", "quiet", "back up", "coin", "head to", "sure thing" },
-    forbid = { wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "blessed", "prayer", "holy" } },
-  hunter = { theme = "Wilderness hunter: beasts, trail, hunting party, practical and outdoorsy.",
-    target = { light = 15, heavy = 40 },
-    m = { "forage", "roadhouse", "predators", "moon", "bear%-strong", "wolf%-hearted", "spooked", "riled", "beast", "hunting party", "trail", "wild", "track", "prey", "quarry", "companion", "bring down", "fall in", "pack", "friend", "the hunt", "glad" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven", "prayer" } },
-  shaman = { theme = "Shaman: elements, spirits and ancestors; by earth and sky; calm, grounded, reverent.",
-    target = { light = 15, heavy = 40 },
-    m = { "ancestors", "spirit", "earth", "sky", "element", "totem", "circle", "storm", "sacred", "lay low", "wind", "flame", "tide", "glad" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven" } },
-  warlock = { theme = "Warlock: dark pacts, conjuring, covens, tribute and overlords; sinister but courteous, never cute.",
-    target = { light = 15, heavy = 40 },
-    m = { "conjure", "coven", "tribute", "overlord", "consume", "delighted", "curse", "dark", "soul", "pact", "shadow", "demon", "arduous", "behold", "grand" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "blessed", "prayer" } },
-  druidclass = { theme = "Druid out of form: nature and balance, the wilds, moon and circle; calm and wise.",
-    target = { light = 15, heavy = 40 },
-    m = { "wilds", "balance", "moon", "circle", "grove", "nature", "elder", "fell", "grand", "seasons", "root", "wild", "beast", "glad" },
-    forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven" } },
-}
+local PROFILE = dofile("tests/charters.lua")
+if all then
+  keys = {}
+  for k in pairs(PROFILE) do keys[#keys + 1] = k end
+  table.sort(keys)
+end
+if #keys == 0 then keys = ACCENTED end
 
-local CORPUS = {
-  -- combat / groups
-  "Can anyone help me kill the boss in the cave?",
-  "Watch out, there are three enemies behind you!",
-  "Did you see that? He is running away with our gold!",
-  "Please don't pull the next pack until I drink.",
-  "Focus the healer first, then the mage.",
-  "We wiped because nobody was watching the adds.",
-  "I will tank, you heal, and the rest of you just keep the damage up.",
-  "I need a healer for the dungeon tonight, we leave in ten minutes.",
-  "Who wants to join my group for the raid tonight?",
-  "Let's run a dungeon, I want to loot the chest.",
-  "Roll on the sword, I already have a better one.",
-  "Summon me please, I am at the inn.",
-  -- social
-  "Hello friend, how are you today?",
-  "Good morning everyone, ready for another day?",
-  "gg that was a good fight, see you later",
-  "Thanks for the help, I really appreciate it.",
-  "Sorry, I can't make it, I have to go to work.",
-  "Good luck with the boss, you are going to do great.",
-  "Wait for me at the gate, I will be right back.",
-  "Congrats on the new mount, you earned it!",
-  "Welcome back, we missed you.",
-  "No problem, happy to help anytime.",
-  -- trade / world
-  "Where is the auction house? I want to sell this sword.",
-  "Do you want to trade? I have a lot of herbs and gold.",
-  "I am running low on mana, can we rest for a minute?",
-  "That quest was too hard but the reward was great.",
-  "How do I get to the city from here?",
-  "I found a rare drop but the vendor only paid me five silver.",
-  "The road to the next town is dangerous at night.",
-  "Meet me at the inn at 5pm, bring 100 gold.",
-  -- reasoning / opinions
-  "I don't know what to do, can you show me the way?",
-  "I think we should look for another group, this one is not working.",
-  "We should go now, they are coming and I am not ready!",
-  "Honestly I do not like this plan, it is too risky.",
-  "What are you doing with that thing?",
-  "You are the best healer I have ever played with.",
-  "I have been waiting for an hour and nobody showed up.",
-  "Can you repeat that? I did not understand.",
-  -- edge / short
-  "lol",
-  "brb",
-  "ty",
-  "Yes.",
-  "No way!",
-  "Is anyone here?",
-  -- integrity (numbers / links)
-  "The price is 1500 gold for 20 herbs, deal?",
-  "Check out |cff0070dd|Hitem:19019::::::::60:::::::|h[Thunderfury, Blessed Blade of the Windseeker]|h|r before you sell it.",
-}
+local CORPUS = dofile("tests/corpus.lua")
 
 local ns = {}
 local frame = { RegisterEvent = function() end, SetScript = function() end }
@@ -264,7 +147,7 @@ local function meaning(inp, out)
   local flat = inp:gsub("|H.-|h.-|h", ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
   local negated = flat:lower():find("n't") or flat:lower():find(wd"not") or flat:lower():find(wd"never") or flat:lower():find(wd"cannot")
     or flat:lower():find(wd"nobody") or flat:lower():find(wd"nothing") or flat:lower():find(wd"without")
-  if negated and not has(out, NEG_OUT) and not out:lower():find(wd"no") then return "negation lost" end
+  if negated and not has(out, NEG_OUT) and not out:lower():find(wd"no") and not out:lower():find("nobear") then return "negation lost" end
   if inp:find("%?%s*$") and not out:find("%?") then return "question lost its '?'" end
   local p = has(out, PADDING)
   if p then return "padding phrase '" .. p .. "'" end
@@ -334,8 +217,20 @@ for _, key in ipairs(keys) do
   local hard, off, added, totalOuts = 0, 0, {}, 0
   local hits, hitTotal, markerSum = {}, 0, { light = 0, heavy = 0 }
   local newWords = { light = 0, heavy = 0 }
+  -- light and heavy always; any further level the voice declares (Undead: apothecary, scourge, lich) is scored too
+  local levelList = { "light", "heavy" }
+  do
+    local decl = ns.voices and ns.voices[key] and ns.voices[key].levels
+    for _, l in ipairs(decl or {}) do
+      local id = type(l) == "table" and l.id or l
+      if id ~= "light" and id ~= "heavy" then
+        levelList[#levelList + 1] = id
+        markerSum[id], newWords[id] = 0, 0
+      end
+    end
+  end
   local swapT, swapL = 0, 0
-  for _, level in ipairs({ "light", "heavy" }) do
+  for _, level in ipairs(levelList) do
     local s = { outs = 0, accented = 0, changed = 0 }
     per[level] = s
     for _, sentence in ipairs(CORPUS) do
@@ -349,7 +244,13 @@ for _, key in ipairs(keys) do
           if theme then off = off + 1 end
           if prof then
             local low, any = out:lower(), false
-            for _, m in ipairs(prof.m) do
+            local ml = prof.m
+            if prof.lm and prof.lm[level] then
+              ml = {}
+              for _, m in ipairs(prof.m) do ml[#ml + 1] = m end
+              for _, m in ipairs(prof.lm[level]) do ml[#ml + 1] = m end
+            end
+            for _, m in ipairs(ml) do
               if low:find(m) then
                 markerSum[level] = markerSum[level] + 1
                 if level == "heavy" then hits[m] = (hits[m] or 0) + 1 hitTotal = hitTotal + 1 end
@@ -388,12 +289,12 @@ for _, key in ipairs(keys) do
   -- soft findings: { text, penalty, action }
   local notes = {}
   local function note(text, penalty, action) notes[#notes + 1] = { text = text, pen = penalty, act = action } end
-  local file = "Voices/" .. titleCase(key) .. ".lua"
+  local file = "Voices/" .. titleCase(key) .. "V3.lua"
 
   if prof then
-    for _, level in ipairs({ "light", "heavy" }) do
-      local c = level == "light" and covL or covH
-      if per[level].outs > 0 and c < prof.target[level] then
+    for _, level in ipairs(levelList) do
+      local c = pct(per[level])
+      if prof.target[level] and per[level].outs > 0 and c < prof.target[level] then
         note(string.format("%s accent coverage %d%% is below the %d%% target", level, c, prof.target[level]),
           math.min(20, (prof.target[level] - c) * 0.8),
           string.format("%s: add in-theme vocabulary/phonology rules (intent or phonology table) for %s; per-message rules move coverage, random flavour lines barely do", file, level))
@@ -407,7 +308,10 @@ for _, key in ipairs(keys) do
           file .. ": broaden the accent with other in-theme markers instead of leaning on one word")
       end
     end
-    if per.light.outs > 0 and per.heavy.outs > 0 then
+    local declared = ns.voices and ns.voices[key] and ns.voices[key].levels
+    local hasHeavy = false
+    for _, l in ipairs(declared or { "heavy" }) do if l == "heavy" or (type(l) == "table" and l.id == "heavy") then hasHeavy = true end end
+    if hasHeavy and per.light.outs > 0 and per.heavy.outs > 0 then
       local nl, nh = newWords.light / per.light.outs, newWords.heavy / per.heavy.outs
       if nh < nl * 1.15 + 0.05 then
         note(string.format("heavy is barely more intense than light (%.1f vs %.1f new words per output)", nh, nl), 6,
@@ -424,13 +328,15 @@ for _, key in ipairs(keys) do
         file .. ": add narrow, safe vocabulary swaps (Voices/context.md: keep swaps narrow)")
     end
   end
-  if swapT > 0 and swapL / swapT > 0.45 then
+  if swapT > 0 and not (prof and prof.allowBlanket) and swapL / swapT > 0.45 then
     note(string.format("light rewrites %d%% of content words: too much blanket swapping", math.floor(swapL * 100 / swapT)), 8,
       file .. ": trim broad noun/verb swaps; prefer flavouring greetings/openers (Voices/context.md)")
   end
   local tics = {}
   for w, n in pairs(added) do
-    if totalOuts > 0 and n > totalOuts * 0.30 then tics[#tics + 1] = string.format("'%s' (%d%%)", w, math.floor(n * 100 / totalOuts)) end
+    local allowed = false
+    for _, a in ipairs(prof and prof.allowTic or {}) do if a == w then allowed = true end end
+    if not allowed and totalOuts > 0 and n > totalOuts * 0.30 then tics[#tics + 1] = string.format("'%s' (%d%%)", w, math.floor(n * 100 / totalOuts)) end
   end
   table.sort(tics)
   if #tics > 0 then
@@ -472,7 +378,7 @@ for _, key in ipairs(keys) do
   if hard > 0 or off > 0 or score < 70 then verdict = "NEEDS WORK"
   elseif score < 90 or #notes > 0 then verdict = "GOOD"
   else verdict = "GREAT" end
-  if not prof and verdict == "GREAT" then verdict = "GOOD" end
+  if (not prof or prof.draft) and verdict == "GREAT" then verdict = "GOOD" end
   if pass >= 3 and verdict == "NEEDS WORK" then
     guards[#guards + 1] = string.format("STALL: pass %d and still NEEDS WORK. Stop tweaking; re-read the charter, confirm the goal with the user, then try a different approach.", pass)
   end

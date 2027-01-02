@@ -14,6 +14,65 @@ changelog, `docs/STATUS.md` and `update.md` in step. Run permission-gated comman
   selftest plus manual bare/pronoun/NP sentences, probes, full `tests/run.lua` + `tests/samples.lua`)
   rather than trusting the agent's report; this has repeatedly caught missed bugs.
 - Resolve flagged issues immediately, before the next batch.
+
+## Voice quality workflow (every voice change and every version upgrade)
+One loop, in this order. Shared layers first, so improvements trickle down to every voice. Do not hand-pick markers or
+lower a target to make a voice pass. Cheap scripts first: every measuring step below costs no AI credits; use AI only to
+write fixes and to do the read-through, and never re-read theme text per voice (the charter holds it).
+1. **Measure and expand the shared layers first.** `lua5.1 tests/gapreport.lua` lists corpus words that >= 90% of voices
+   leave unchanged: these are `Lexicon/*.lua` / engine (`Loom/Pipeline.lua`, `Loom/Loom.lua`) candidates. Add shared entries
+   for the meaningful ones, then run `tests/run.lua`, `tests/samples.lua` and `accentcheck --all` to see the effect on all
+   39 voices. Lexicon pre-renames run before voice rules; voice keys must target the renamed word.
+2. **Expand each voice and accent** (every race, class, personality, druid form, and Undead level) on top of the new
+   shared layer: themed vocabulary, heavy-only `{ light, heavy }` entries, level rules. Only the verb rule and theme rules apply.
+3. **Charter is valid.** `lua5.1 tests/charter.lua check [key]` (missing? `charter.lua draft <key> --write`, then prune
+   markers against `docs/VOICE_THEMES.md`). Charters measure a voice; they never improve it. Edit the voice, not the charter.
+4. **Scripted quality checks.** `lua5.1 tests/selftest.lua <key>` (shape checks + quality gate), then
+   `lua5.1 tests/accentcheck.lua <key> --runs=4 --no-state`. Rubric: `docs/TOOLS.md`. GREAT stays score >= 90, no soft notes.
+5. **Read-through (second quality signal).** `lua5.1 tests/readthrough.lua <key>` prints a fixed sample at every level. Judge
+   meaning, naturalness and theme; the scripts cannot. Fix bad lines in the voice (verb rule: never a phrase that changes
+   meaning or pads it).
+6. **Not GREAT? Improve and repeat from step 2 (or step 1 if the gap is shared).** At most 2 changes per pass; revert on
+   REGRESSION. A gap that several voices share belongs in the Lexicon or engine, not in each voice.
+7. **Confirm:** `tests/run.lua`, `tests/samples.lua`, probes, shapecheck, then `accentcheck --all --runs=4 --no-state` run
+   twice in a row; every voice must be GREAT both times (random variance), with no guard trips.
+8. **Charter sign-off.** A human adds `reviewed = "name YYYY-MM-DD"` to the charter after reading its theme, markers and
+   forbid list and the read-through. `charter.lua check` warns on every unreviewed charter; `list` shows the status.
+9. **Release linkage (only when the user asks for a release).** Require step 7 green (two consecutive runs) and step 8
+   complete (no UNREVIEWED warnings, or list the open ones in the release notes). Then sync the version in `RPMaxxer.toc`,
+   `update.md`, `README.md` and `docs/STATUS.md`, and describe voice changes in the release notes.
+## Update cycles (each one grows the Lexicon and the voices while keeping quality)
+Review input is `tests/phrasepool.lua` (200+ lines of real WoW chat) via `tests/corpus.lua`: 3 fixed control lines, the
+NEWEST 25-line batch (always), and a random sample of the rest (`RPM_SAMPLE`, default 40; `RPM_SEED=random` for a fresh
+sample, the seed is printed so it can be repeated). Default seed is fixed so selftest stays stable.
+**Minor update (voices version +0.1, e.g. 3.0 -> 3.1; previously called "small update"). Prompt: "run a minor update":**
+1. Write 25 NEW lines of how normal players chat in WoW (young, old, casual, LFG/trade/guild/whisper, slang, typos) as a
+   new batch in `tests/phrasepool.lua`. Never delete old lines.
+2. Add new entries to EXISTING Lexicon files (`Lexicon/*.lua`, plus engine rules if the gap is shared); see `tests/gapreport.lua`.
+3. Run every voice and accent against the corpus: `RPM_SEED=random lua5.1 tests/accentcheck.lua --all --runs=3 --no-state`,
+   then `tests/run.lua`, `tests/samples.lua`.
+4. Write the findings (examples of each issue: input, output, voice, level; what is not levelled light vs heavy) and
+   PROMPT THE USER to approve the fixes. Then run steps 2-9 of the quality workflow above.
+   **GREAT gate (both update types): every voice and every accent/level must reach GREAT before the update is done or any
+   release is cut.** Fix, re-run `accentcheck --all --runs=3 --no-state` on the default seed AND with `RPM_SEED=random`,
+   and repeat until all voices are GREAT on two consecutive runs of each (plus `tests/run.lua` and `tests/samples.lua`
+   clean). Do not release, or bump the version, while any voice is below GREAT; report any voice that cannot get there.
+5. **Bar review (every cycle, in the findings).** Judge whether raising the GREAT bar (score, coverage targets, soft-note
+   limits in `tests/accentcheck.lua` / `tests/charters.lua`) is productive and meaningful before proposing it:
+   - Productive: raise only if >= 90% of voices were GREAT on two consecutive runs with room to spare (score >= 95, coverage
+     >= target + 3) and the raise would separate voices that are actually weaker. Report how many voices sit within 3 points of
+     a threshold and how many flipped verdict between two runs (flake rate); if flips come from sampling noise, add runs or
+     margin instead of raising the bar.
+   - Meaningful: a higher bar must track something a reader notices (fewer broken lines, more themed lines, a clearer light vs
+     heavy step), not just a bigger number. Never lower a bar to pass; never raise one the voices cannot reach without
+     padding or blanket swapping; weigh the AI credits the extra fixes would cost against that gain.
+   Put the recommendation and its evidence in the findings for the user to decide; do not change a bar on your own.
+**Major update (new major version, e.g. 3.0 -> 4.0). Prompt: "run a major update":** everything in a minor update (including the GREAT gate), plus:
+- a large batch of new Lexicon entries (many more than a minor update adds), and
+- `lua5.1 tests/untested.lua` to list Lexicon entries no phrase exercises yet: write pool lines for them, then run the WHOLE
+  pool (`RPM_SAMPLE=all`, `RPM_SEED=random` optional) so every entry is tested at least once before release.
+The version is bumped only when a release is requested (see step 9 above); the user has said not to release until asked.
+
 - Commits: path-scoped, message via temp file + `git commit -F`, with the
   `Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>` trailer.
 
@@ -21,7 +80,7 @@ changelog, `docs/STATUS.md` and `update.md` in step. Run permission-gated comman
 - **Pre-authorize** all expected actions up front (lua5.1 tests, editing its one voice file, git scoped
   to that file) so agents never pause for routine permission. Only a real judgment call outside that
   should reach the user; the orchestrator should make such calls itself.
-- **Every git command carries a path scoped to the agent's own file** (`git diff --stat -- Voices/X.lua`).
+- **Every git command carries a path scoped to the agent's own file** (`git diff --stat -- Voices/XV3.lua`).
   Never bare `git diff/status/stash/reset/checkout .`/`add -A`; an unscoped command triggers a dialog.
 - **No ad-hoc scripts of any kind:** no scratch files (repo or `/tmp`), no heredoc/inline `lua5.1 - <<EOF`
   snippets, no python/sed/cat/rm, no pipes/redirects/`&&` chains/`cd`. Use the standard tools; if they

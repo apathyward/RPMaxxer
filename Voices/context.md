@@ -31,7 +31,7 @@ Warm, Cold). Every file registers itself with the shared engine in `Loom/Loom.lu
   only populated for whispers (see `Chat/Intercept.lua`), to avoid guessing wrong about someone
   you haven't actually targeted or whispered. Only use it for a voice's blanket, non-contextual
   address term for *the listener* (e.g. Dwarf's generic "lad"), not for words the player typed
-  that could describe a third party. See `Voices/Dwarf.lua`'s `addressForTarget` for the pattern:
+  that could describe a third party. See `Voices/DwarfV3.lua`'s `addressForTarget` for the pattern:
   a final word-level gsub over the fully-translated string, using `E.MatchCase` to preserve case,
   gated on `ctx.targetGender` being set so unknown targets keep today's default wording unchanged.
 
@@ -39,7 +39,7 @@ Warm, Cold). Every file registers itself with the shared engine in `Loom/Loom.lu
 Most voices only expose `"light"`/`"heavy"`, but a voice can register more entries in its
 `levels` array plus matching `levelNotes` (short description shown in the Settings UI dropdown -
 no separate UI code needed, both are read dynamically by `Interface/Panel.lua`'s level dropdown
-and `E.LevelValid` in `Loom/Loom.lua`). `Voices/Undead.lua` is the example to copy: it has 5
+and `E.LevelValid` in `Loom/Loom.lua`). `Voices/UndeadV3.lua` is the example to copy: it has 5
 levels - `"light"` (locked jaw), `"heavy"` (Gutterspeak), `"apothecary"` (Royal Apothecary
 Society - clinical/courteous, now with a touch of unhinged mad-scientist flavor), `"scourge"`
 (a cold, passive, collective hive-mind register - "we"/"our"/"us", no sense of individuality,
@@ -52,7 +52,7 @@ arrays, wired into the voice's `translate` function via an `elseif level == "...
 ## Known engine pitfalls to avoid when adding to any voice
 - **No generic `_tails` suffix arrays appended indiscriminately** to every reply - they can
   double up with an unrelated word swap on the same line (e.g. a "trail"-themed greeting next to
-  a `friend` -> `trail-mate` swap produced "trail trail-mate" - fixed in `Voices/Hunter.lua`).
+  a `friend` -> `trail-mate` swap produced "trail trail-mate" - fixed in `Voices/HunterV3.lua`).
   Keep every canned reply a complete, standalone line instead.
 - **Sentence-style leads/tails must be complete, grammatical sentences on their own** - a
   dangling fragment like "I propose we" stacked in front of an already-complete canned reply
@@ -68,7 +68,7 @@ arrays, wired into the voice's `translate` function via an `elseif level == "...
   immediately follow with no space (see `Loom/Loom.lua`'s `E.Apply`). A multi-word `whole` trigger
   like `"that is hard"` only matches when the player's message is literally that clause (e.g.
   "That's hard." - note `E.Uncontract` runs before a voice's own table, so write triggers in their
-  *uncontracted* form), not when it's buried mid-sentence. This is also how `Voices/Flirty.lua`'s
+  *uncontracted* form), not when it's buried mid-sentence. This is also how `Voices/FlirtyV3.lua`'s
   playful, PG-13 "innuendo" replies work (`that is hard`, `nice package`, etc.) - occasional,
   chance-gated misreadings of a whole clause, never a mid-sentence word swap, so they can't ever
   break grammar.
@@ -78,6 +78,20 @@ arrays, wired into the voice's `translate` function via an `elseif level == "...
   elsewhere - add new reply variety to the *existing* rule's array instead, or add an explicit
   override ahead of the generated rule in the table passed to `E.Everyday`.
 
+- **Heavy vs light contrast:** put stronger words in `{ light = "x", heavy = "y" }` pairs (phrases, modifiers) and
+  keep light a mild sample; `levels` caps alone barely move contrast. Check with `lua5.1 tests/accentcheck.lua <key>`.
+  Every new heavy word must also be listed in that voice's charter `m` markers in `tests/accentcheck.lua`, or it
+  won't count as coverage. Use adjectives for adjective slots (not "a poor bet" after "too").
+- **Intransitive/place-sense words:** "tank", "work", "run", "show" need `before`/`after` guards or `E.VerbKeep`/
+  `E.PlaceLead` entries (Loom/Pipeline.lua) so "go to work" or "run low" stay intact. `atEnd` only means no word
+  follows; a comma does not stop the lookahead, so use a `before = {...}` list.
+- **Replace-mode intents next to leftover clauses** ("gg that was a good fight, see you later") can stack: keep canned
+  replies short and standalone (Gnome victory bloat fix).
+- **Quiet light, loud heavy:** to stop light "blanket swapping" wrap everyday string phrases in a `heavyOnlyPhrases`
+  helper (see Noble, Corporate, Skyborne) or use level-table verbs `to = { light = "drink", heavy = "imbibe" }`.
+  Undead click rules (`tk-`, `-clk`) and the charter's `lm` per-level markers are documented in `tests/charters.lua`.
+- **Do not give a voice words its charter forbids** (Orc/Undead "aye", Gnome dialect spelling); fix the voice, or
+  relax the charter deliberately (Rogue "yo").
 
 ## Voice types and testing (current)
 A user picks exactly ONE voice type (race, class or personality), plus an optional druid-form/Ghost Wolf
