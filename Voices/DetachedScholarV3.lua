@@ -188,7 +188,7 @@ local baseSwaps = {
 	{ "herbs", { light = "herbs", heavy = "specimens of herbs" } },
 	{ "city", { light = "city", heavy = "city under observation" } },
 	{ "gate", { light = "gate", heavy = "control gate" } },
-	{ "adds", { light = "adds", heavy = "additional variables" } },
+	{ "adds", { light = "adds", heavy = "variables" } },
 	{ "damage", { light = "damage", heavy = "measured damage" } },
 	{ "day", { light = "day", heavy = "observation day" } },
 	{ "chest", { light = "chest", heavy = "sample chest" } },
@@ -318,7 +318,7 @@ local baseSwaps = {
 
 	-- reasoning
 	{ "i think", "my hypothesis is" }, { "we think", "our hypothesis is" },
-	{ "because of", "as a consequence of" }, { "because", "as a consequence of the fact that" },
+	{ "because of", "as a consequence of" }, { "because", "given that" },
 	{ "run away", "withdraw" }, { "wait and see", "observe the outcome" },
 	{ "wait for", "hold position for" }, { "i cannot wait", "i am eager" }, { "we cannot wait", "we are eager" },
 	{ "look at", "observe" }, { "find out", "ascertain" }, { "figure out", "ascertain" },
@@ -499,12 +499,12 @@ ns.RegisterVoiceV2({
 		{ pattern = "%.$", replace = "; noted.", minLevel = "heavy", chance = 0.12 },
 		-- heavy-only closers on mid-length plain statements (40-60 chars); all contain "ecord", so only one ever lands
 		{ pattern = "^(" .. string.rep("[^\1]", 25) .. string.rep("[^\1]?", 15) .. "[%a%d])%.$", replace = "%1. Noted for the record.", sentenceType = "statement", chance = 0.22, unless = "ecord" },
-		{ pattern = "^(" .. string.rep("[^\1]", 25) .. string.rep("[^\1]?", 3) .. "[%a%d])$", replace = "%1; noted for the record", sentenceType = "statement", chance = 0.22, unless = "ecord" },
+		{ pattern = "^(" .. string.rep("[^\1]", 25) .. string.rep("[^\1]?", 3) .. "[%a%d])$", replace = "%1; noted", sentenceType = "statement", chance = 0.22, unless = "noted" },
 		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. Recorded as an observation.", minLevel = "heavy", sentenceType = "statement", chance = 0.4, unless = "ecord" },
-		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. Result noted for the record.", minLevel = "heavy", sentenceType = "statement", chance = 0.35, unless = "ecord" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. Noted.", minLevel = "heavy", sentenceType = "statement", chance = 0.35, unless = "oted" },
 		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. The data are recorded.", minLevel = "heavy", sentenceType = "statement", chance = 0.35, unless = "ecord" },
 		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1; recorded as an observation.", minLevel = "heavy", sentenceType = "statement", chance = 0.4, unless = "ecord" },
-		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1; result noted for the record.", minLevel = "heavy", sentenceType = "statement", chance = 0.35, unless = "ecord" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1; noted.", minLevel = "heavy", sentenceType = "statement", chance = 0.35, unless = "oted" },
 		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1; the data are recorded.", minLevel = "heavy", sentenceType = "statement", chance = 0.35, unless = "ecord" },
 	},
 
@@ -513,7 +513,7 @@ ns.RegisterVoiceV2({
 		cooldownSeconds = 150,
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "greetings there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "Greetings, colleague", "Subject acknowledged", "Greetings; noted", "Hello, colleague", "Greetings; observing", "Hello; recording", "Greetings, subject", "Good to see you", "Welcome, colleague", "Greetings; you are expected" } },
-			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "Observation concluded; farewell", "Session ended; notes later", "Farewell, colleague", "Until the next trial", "Farewell, colleague; travel safely", "Goodbye; we will continue later", "Until we meet again, colleague", "Farewell; session concluded", "Goodbye; until our next discussion", "Take care, colleague", "Farewell; may your work go well", "Until later; farewell" } },
+			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "Session ended", "Farewell, colleague", "Until the next trial", "Until we meet again", "Farewell; session concluded", "Take care, colleague", "Until later" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "Good morning; conditions are acceptable", "Morning, colleague; the data await", "A favorable morning, per the observation", "Good morning, colleague; I trust you slept well", "Good morning; a productive day is anticipated", "A pleasant morning to you, colleague", "Good morning; shall we begin", "Good day, colleague; the work awaits", "Good morning; the conditions are favorable", "Good morning; I hope the day proves fruitful" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "Good evening; the day's results are pending", "Evening, colleague; the notes are in order", "A pleasant evening, per the observation", "Good evening, colleague; I trust the day went well", "Good afternoon, colleague; I hope you are well", "Good evening; the work is nearly done", "A pleasant evening to you, colleague", "Good evening; shall we review the day", "Good afternoon; the hours have been productive", "Good evening; I hope your day was fruitful" } },
 			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "Good night; rest is a necessary variable", "Sleep well; the experiment resumes at dawn", "Night, colleague; recording ends", "Good night, colleague; rest well", "Good night; we shall resume tomorrow", "Rest well; the work will keep until morning", "Good night; I wish you restful sleep", "Good night, colleague; until morning", "Sleep well, colleague; good night", "Good night; may your rest be undisturbed" } },

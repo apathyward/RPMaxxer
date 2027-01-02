@@ -64,7 +64,7 @@ local everyday = {
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
 local greetHello = { "hoooorf", "orrk", "orrk, hello", "ice to meet you", "orrk, you've arrived", "hello on the ice" }
 local greetBye = { "fair tides", "orrk, fair tides", "back to the ice", "back under the waves", "see you on the floe" }
-local greetMorning, greetEvening, greetNight = { "hoooorf, good morrrning", "orrk, the ice is bright today", "orrk, slow start to a good day" }, { "orrk, good evening, the tide turns", "the tide's turning, hrrm" }, { "fair tides, good night", "night on the ice", "goodnight, hrrm" }
+local greetMorning, greetEvening, greetNight = { "hoooorf, good morrrning", "orrk, the ice is bright today", "orrk, slow start to a good day" }, { "orrk, good evening", "the tide's turning, hrrm" }, { "fair tides, good night", "night on the ice", "goodnight, hrrm" }
 local greetWhatNews = { "what stirs the ice", "orrk?", "what's beneath the waves", "what brings the tide", "hoooorf?", "what's drifted in", "hrrm, speak up" }
 local rules = E.Everyday(everyday, {
   -- heavy only: deeper walrus wording (light keeps the plain word)
@@ -284,7 +284,13 @@ ns.RegisterVoiceV2({
       s = orSwap(s, level, ctx.extras)
       if level == "heavy" then s = E.MapWords(s, drawl) end
       -- walruses are in no hurry: a comma becomes a slow pause
-      if ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.15 and "... " or ", " end) end
+      if ctx.extras then
+        local pauses = 0
+        s = s:gsub(",%s", function()
+          if pauses < 1 and math.random() < 0.15 then pauses = pauses + 1 return "... " end
+          return ", "
+        end)
+      end
       return E.Tidy(s)
     end,
     addressForTarget = genderSwaps,

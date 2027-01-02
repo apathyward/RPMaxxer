@@ -23,7 +23,7 @@ ns.RegisterVoiceV2({
 		generation = 3,
 		levels = {
 			light = { densityCap = 0.14, randomFlavorChance = 0 },
-			heavy = { densityCap = 0.65, randomFlavorChance = 0.02 },
+			heavy = { densityCap = 0.65, randomFlavorChance = 0.3 },
 		},
 	},
 
@@ -32,7 +32,10 @@ ns.RegisterVoiceV2({
 	-- here exist to make negatives/modals read a touch more clipped/dry, not to carry an accent.
 	-- ===================================================================
 	morphology = {
-		pronouns = {},
+		pronouns = {
+			["anyone"] = { light = "anyone", heavy = "anybody" },
+			["someone"] = { light = "someone", heavy = "somebody" },
+		},
 		auxiliaries = {},
 		modals = {
 			must = { light = "must", heavy = "best" },
@@ -249,6 +252,18 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs. Sly, dry, understated colour.
 		-- ===================================================================
 		modifiers = {
+			["awful"] = { light = "awful", heavy = "rotten" },
+			["really"] = { light = "really", heavy = "damn" },
+			["lot"] = { light = "lot", heavy = "heap" },
+			["believe"] = { light = "believe", heavy = "figure" },
+			["need"] = { light = "need", heavy = "require" },
+			["needs"] = { light = "needs", heavy = "requires" },
+			["bandage"] = { light = "bandage", heavy = "rag" },
+			["fight"] = { light = "fight", heavy = "scrap" },
+			["bring"] = { light = "bring", heavy = "fetch" },
+			["silver"] = { light = "silver", heavy = "silver pieces" },
+			["almost"] = { light = "almost", heavy = "damn near" },
+			["whole"] = { light = "whole", heavy = "entire" },
 			good = { light = "good", heavy = "slick" },
 			bad = { light = "bad", heavy = "sloppy" },
 			great = "prime",
@@ -904,7 +919,7 @@ ns.RegisterVoiceV2({
 			welcome = {
 				mode = "replace",
 				triggers = { "welcome", "np", "no problem", "no trouble", "you are welcome", "you're welcome", "youre welcome", "yw", "anytime", "any time", "my pleasure", "dont mention it", "don't mention it", "no worries", "glad to help", "happy to help" },
-				phrases = { light = { "Don't mention it", "Anytime", "No problem", "You're welcome", "Don't sweat it" }, heavy = { "Don't mention it", "Anytime", "No problem", "Sure thing", "Don't sweat it", "Happy to", "You're welcome", "It was nothing", "Don't worry about it", "Just keep it quiet", "Anytime. You know where to find me", "Any time", "Just part of the job" } },
+				phrases = { light = { "Don't mention it", "Anytime", "No problem", "You're welcome", "Don't sweat it" }, heavy = { "Don't mention it", "Anytime", "No problem", "Sure thing", "Don't sweat it", "Glad to help", "You're welcome", "It was nothing", "Don't worry about it", "Just keep it quiet", "Anytime. You know where to find me", "Any time", "Just part of the job" } },
 			},
 			goodluck = {
 				mode = "replace",

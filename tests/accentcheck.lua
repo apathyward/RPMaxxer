@@ -42,12 +42,14 @@
 -- --reset deletes it. Exit code: 1 hard flag / off-theme / drift / regression (or any soft note
 -- with --strict), 2 NEEDS WORK only, 0 otherwise.
 
+local trendLabel
 local keys, show, runs, strict, rebase, nostate, reset, all = {}, false, 3, false, false, false, false, false
 for _, a in ipairs(arg) do
   if a == "--show" then show = true
   elseif a == "--strict" then strict = true
   elseif a == "--rebase" then rebase = true
   elseif a == "--no-state" then nostate = true
+  elseif a:find("^%-%-trend=") then trendLabel = a:sub(9)
   elseif a == "--reset" then reset = true
   elseif a == "--all" then all = true
   elseif a:match("^%-%-runs=%d+$") then runs = tonumber(a:match("%d+"))
@@ -147,7 +149,7 @@ local function meaning(inp, out)
   local flat = inp:gsub("|H.-|h.-|h", ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
   local negated = flat:lower():find("n't") or flat:lower():find(wd"not") or flat:lower():find(wd"never") or flat:lower():find(wd"cannot")
     or flat:lower():find(wd"nobody") or flat:lower():find(wd"nothing") or flat:lower():find(wd"without")
-  if negated and not has(out, NEG_OUT) and not out:lower():find(wd"no") and not out:lower():find("nobear") then return "negation lost" end
+  if negated and not has(out, NEG_OUT) and not out:lower():find(wd"no") and not out:lower():find("nobear") and not out:lower():find("nevah") then return "negation lost" end
   if inp:find("%?%s*$") and not out:find("%?") then return "question lost its '?'" end
   local p = has(out, PADDING)
   if p then return "padding phrase '" .. p .. "'" end
@@ -390,6 +392,18 @@ for _, key in ipairs(keys) do
   for _ in ipairs(guards) do guard_trips = guard_trips + 1 end
   summary[#summary + 1] = { key = key, verdict = verdict, score = score, hard = hard, off = off, notes = notes, guards = guards, prof = prof, pass = pass, prevScore = prev and prev.score }
 
+  if trendLabel then
+    -- one row per (label, voice): re-running an update replaces its rows instead of piling up
+    local rows, prefix = {}, trendLabel .. "," .. key .. ","
+    local rf = io.open("tests/trend.csv", "r")
+    if rf then
+      for line in rf:lines() do if line:sub(1, #prefix) ~= prefix then rows[#rows + 1] = line end end
+      rf:close()
+    end
+    rows[#rows + 1] = string.format("%s,%s,%d,%s,%d,%d,%d,%d", trendLabel, key, score, verdict, hard, #notes, covL or 0, covH or 0)
+    local f = io.open("tests/trend.csv", "w")
+    if f then f:write(table.concat(rows, "\n"), "\n"); f:close() end
+  end
   if not nostate then state[key] = { pass = pass, score = score, hard = hard, bl = baseL, bh = baseH } end
 end
 

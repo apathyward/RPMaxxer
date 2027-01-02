@@ -2,6 +2,7 @@
 -- corpus from it (see docs/PROCESS.md, "Voice quality workflow"):
 --   control   always included, never changes (stable yardstick across every review)
 --   batches   25 NEW lines added per workflow cycle; the NEWEST batch is included in every run
+--   regressions  bug-exposing lines, always included, never removed
 --   pool      everything else (200+ lines); a random sample of it (plus older batches) joins each run
 -- Lines are how real players talk in World of Warcraft (Classic): young, old, casual, try-hard, RP,
 -- trade/LFG chat, whispers and guild chat, with typos and shorthand. Add, never delete: a line that
@@ -14,6 +15,32 @@ M.control = {
   "Can anyone help me kill the boss in the cave?",
   "gg that was a good fight, see you later",
   "Check out |cff0070dd|Hitem:19019::::::::60:::::::|h[Thunderfury, Blessed Blade of the Windseeker]|h|r before you sell it.",
+}
+
+-- Regression lines: every input that ever exposed a bug (bloat, dangling ending, doubled word...). ALWAYS included
+-- in every run and never removed. When a random-seed discovery run flags an output, add its input here.
+M.regressions = {
+  "hey guys, what's up?",
+  "gg that was a good fight, see you later",
+  "that was the funniest run ever, ty all",
+  "hey, are you guys going to the raid tonight?",
+  "Can someone pass me a bandage, I'm almost dead",
+  "sorry I lagged, my internet is awful",
+  "wait for me!",
+  "hello",
+  "hey guys, what's up?",
+  "run, run, run, they're right behind us!",
+  "3 dps, 1 tank, 1 healer, that's perfect",
+  "wtf that rogue just stole my kill",
+  "wow, that's huge",
+  "I'll pass",
+  "stack up on me",
+  "each herb you bring me is 20 silver",
+  "night night, see you tomorrow",
+  "np",
+  "We wiped because nobody was watching the adds.",
+  "good evening, friends, did you miss me?",
+  "I never said that, you made it up.",
 }
 
 -- newest batch last; the corpus always includes the last one
@@ -44,6 +71,33 @@ M.batches = {
     "that boss has like a million health, we need more healers",
     "trade you 10 linen bandages for a stack of flasks",
     "don't go that way, there's a big elite patrolling",
+  } },
+  { id = 2, lines = {
+    "who has a spare invite to the guild? I can pay 5 silver",
+    "sorry guys I forgot to repair, give me a sec",
+    "I keep missing every cast, this lag is so bad",
+    "free water for anyone who needs it, just ask",
+    "omg stop pulling the whole room, you're gonna wipe us",
+    "where is the last boss? the map is confusing",
+    "any healer want to do the deadmines with me?",
+    "lol my mom just called me for dinner, brb",
+    "thanks for waiting, I had to feed my cat",
+    "wtb 20 peacebloom, paying 3 silver each",
+    "this quest is bugged, the guy won't talk to me",
+    "can we go one at a time? I'm low on mana",
+    "I'm so tired of farming herbs all day",
+    "nice kill! you saved the whole group",
+    "no way, he dropped the sword on the first try!",
+    "let's rest for a minute before the next pull",
+    "stop wasting time, just follow the tank",
+    "I think we took a wrong turn somewhere",
+    "Can someone pass me a bandage, I'm almost dead",
+    "hey, are you guys going to the raid tonight?",
+    "that was the funniest run ever, ty all",
+    "careful, there is a second group coming from behind",
+    "one sec, someone is at my door",
+    "I can't believe we beat it without a healer",
+    "anytime! have fun out there, and stay safe",
   } },
 }
 

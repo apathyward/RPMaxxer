@@ -390,7 +390,7 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.3, randomFlavorChance = 0.02 },
+			light = { densityCap = 0.3, randomFlavorChance = 0.06 },
 			heavy = { densityCap = 1000, randomFlavorChance = 0.4 },
 		},
 		disclaimer = "Chaotic rewrites your message with absurd, whimsical word swaps (goblins, shiny beans, snack-fights) as your main voice - check the preview, since it can come across as unhinged or confusing out of context, and group chat is not the place to find out the hard way. Layered on top of a race/class voice, it only adds the occasional random non-sequitur.",

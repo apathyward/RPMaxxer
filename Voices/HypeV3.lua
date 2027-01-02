@@ -280,6 +280,16 @@ ns.RegisterVoiceV2({
 		},
 
 		modifiers = {
+			["anyone"] = { light = "anyone", heavy = "ANYBODY OUT THERE" },
+			["someone"] = { light = "someone", heavy = "SOMEBODY" },
+			["amusing"] = { light = "amusing", heavy = "HILARIOUS" },
+			["tips"] = { light = "tips", heavy = "PRO TIPS" },
+			["hard"] = { light = "hard", heavy = "SWEATY" },
+			["tough"] = { light = "tough", heavy = "SWEATY" },
+			["fun"] = { light = "fun", heavy = "A BLAST" },
+			awful = { light = "rough", heavy = "absolutely cooked" },
+			careful = { light = "careful", heavy = "LOCKED IN" },
+			lot = { light = "lot", heavy = "TON" },
 			good = { light = "sick", heavy = "GOATED" },
 			great = { light = "legendary", heavy = "ABSOLUTELY LEGENDARY" },
 			nice = { light = "clean", heavy = "unreal" }, mighty = "legendary", awesome = "unreal", amazing = "unreal", excellent = { light = "elite", heavy = "legendary" },

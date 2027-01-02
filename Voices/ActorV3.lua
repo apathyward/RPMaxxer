@@ -15,7 +15,7 @@ ns.RegisterVoiceV2({
 		generation = 3,
 		levels = {
 			light = { densityCap = 1000, randomFlavorChance = 0.1 },
-			heavy = { densityCap = 1000, randomFlavorChance = 0.18 },
+			heavy = { densityCap = 1000, randomFlavorChance = 0.3 },
 		},
 		disclaimer = "Actor rewrites your message in grandly theatrical, Shakespearean speech as your main voice - check the preview before sending anything that has to be taken seriously. Layered on top of a race/class voice, it only adds dramatic leads/tails and asides.",
 	},
@@ -54,6 +54,10 @@ ns.RegisterVoiceV2({
 			{ root = "join", to = "fall in with", obj = true, regular = true, forms = { s = "falls in with", ing = "falling in with", ed = "fell in with" } },
 		},
 		modifiers = {
+			["awful"] = { light = "awful", heavy = "tragic" },
+			["really"] = { light = "really", heavy = "verily" },
+			["nice"] = { light = "nice", heavy = "splendid" },
+			["almost"] = { light = "almost", heavy = "well-nigh" },
 			good = { light = "fine", heavy = "splendid" },
 			bad = { light = "dire", heavy = "wretched" },
 			great = { light = "grand", heavy = "magnificent" },

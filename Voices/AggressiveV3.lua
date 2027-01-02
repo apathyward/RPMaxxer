@@ -65,6 +65,10 @@ local bp = {
 		},
 
 		modifiers = {
+			["almost"] = { light = "almost", heavy = "damn near" },
+			["whole"] = { light = "whole", heavy = "entire" },
+			["anyone"] = { light = "anyone", heavy = "anybody" },
+			["someone"] = { light = "someone", heavy = "somebody" },
 			good = { light = "decent", heavy = "not garbage" },
 			great = { light = "decent", heavy = "not bad" },
 			awesome = "not bad", amazing = "not bad", excellent = "not bad", wonderful = "not bad", fantastic = "not bad",

@@ -42,21 +42,32 @@ write fixes and to do the read-through, and never re-read theme text per voice (
    complete (no UNREVIEWED warnings, or list the open ones in the release notes). Then sync the version in `RPMaxxer.toc`,
    `update.md`, `README.md` and `docs/STATUS.md`, and describe voice changes in the release notes.
 ## Update cycles (each one grows the Lexicon and the voices while keeping quality)
-Review input is `tests/phrasepool.lua` (200+ lines of real WoW chat) via `tests/corpus.lua`: 3 fixed control lines, the
-NEWEST 25-line batch (always), and a random sample of the rest (`RPM_SAMPLE`, default 40; `RPM_SEED=random` for a fresh
-sample, the seed is printed so it can be repeated). Default seed is fixed so selftest stays stable.
+**Principle: the test set only ever grows.** Each update adds NEW lines and NEW Lexicon entries, and every voice is judged on
+material it has not seen before plus everything it has already passed. Nothing is deleted, so quality is cumulative and
+the voices are measured on ever more varied, more complex input.
+Review input is `tests/phrasepool.lua` via `tests/corpus.lua`: 3 control lines, the `regressions` (every input that ever
+exposed a bug, always run), the NEWEST 25-line batch (always; unseen by the voices until this update), and a sample of
+the rest (`RPM_SAMPLE`, default 40; `all` = whole pool).
+- **Discovery (random seeds, `RPM_SEED=random`):** finds NEW problems. Only hard flags matter here; each flagged input is
+  added to `regressions` so it is tested forever. Coverage dips of 1-2 points on a random draw are sampling noise, not a finding.
+- **Gate (whole pool, `RPM_SAMPLE=all lua5.1 tests/accentcheck.lua --all --runs=4 --no-state --trend=<version>`):** the
+  deterministic pass/fail for release; it gets stricter and broader every update because the pool grows. `--trend` appends
+  one row per voice to `tests/trend.csv` so quality and coverage can be compared across updates.
+- **New entries must be exercised:** every Lexicon entry or engine rule added in an update needs at least one pool line that
+  triggers it (`lua5.1 tests/untested.lua` must list none of the new entries), so new vocabulary is verified in every voice,
+  not assumed.
 **Minor update (voices version +0.1, e.g. 3.0 -> 3.1; previously called "small update"). Prompt: "run a minor update":**
 1. Write 25 NEW lines of how normal players chat in WoW (young, old, casual, LFG/trade/guild/whisper, slang, typos) as a
    new batch in `tests/phrasepool.lua`. Never delete old lines.
 2. Add new entries to EXISTING Lexicon files (`Lexicon/*.lua`, plus engine rules if the gap is shared); see `tests/gapreport.lua`.
-3. Run every voice and accent against the corpus: `RPM_SEED=random lua5.1 tests/accentcheck.lua --all --runs=3 --no-state`,
+3. Discovery: `RPM_SEED=random lua5.1 tests/accentcheck.lua --all --runs=3 --no-state` a few times (hard flags to `regressions`), then the whole-pool gate above,
    then `tests/run.lua`, `tests/samples.lua`.
 4. Write the findings (examples of each issue: input, output, voice, level; what is not levelled light vs heavy) and
    PROMPT THE USER to approve the fixes. Then run steps 2-9 of the quality workflow above.
    **GREAT gate (both update types): every voice and every accent/level must reach GREAT before the update is done or any
    release is cut.** Fix, re-run `accentcheck --all --runs=3 --no-state` on the default seed AND with `RPM_SEED=random`,
    and repeat until all voices are GREAT on two consecutive runs of each (plus `tests/run.lua` and `tests/samples.lua`
-   clean). Do not release, or bump the version, while any voice is below GREAT; report any voice that cannot get there.
+   clean). Do not release, or bump the version, while any voice is below GREAT on the whole-pool gate; report any voice that cannot get there.
 5. **Bar review (every cycle, in the findings).** Judge whether raising the GREAT bar (score, coverage targets, soft-note
    limits in `tests/accentcheck.lua` / `tests/charters.lua`) is productive and meaningful before proposing it:
    - Productive: raise only if >= 90% of voices were GREAT on two consecutive runs with room to spare (score >= 95, coverage

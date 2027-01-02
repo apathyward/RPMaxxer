@@ -22,7 +22,7 @@ ns.RegisterVoiceV2({
 		generation = 3,
 		levels = {
 			light = { densityCap = 0.22, randomFlavorChance = 0.04 },
-			heavy = { densityCap = 0.65, randomFlavorChance = 0.15 },
+			heavy = { densityCap = 0.65, randomFlavorChance = 0.3 },
 		},
 	},
 
@@ -31,7 +31,10 @@ ns.RegisterVoiceV2({
 	-- exist to make negatives/modals read a touch more devout, not to carry an accent.
 	-- ===================================================================
 	morphology = {
-		pronouns = {},
+		pronouns = {
+			["anyone"] = { light = "anyone", heavy = "any soul" },
+			["someone"] = { light = "someone", heavy = "some soul" },
+		},
 		auxiliaries = {},
 		modals = {
 			must = "must",
@@ -276,6 +279,19 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs. Calm, Light-and-compassion colour on description.
 		-- ===================================================================
 		modifiers = {
+			really = { light = "really", heavy = "in truth" },
+			["nice"] = { light = "nice", heavy = "gracious" },
+			["believe"] = { light = "believe", heavy = "have faith" },
+			["almost"] = { light = "almost", heavy = "nigh" },
+			["first"] = { light = "first", heavy = "foremost" },
+			["awful"] = { light = "awful", heavy = "dreadful" },
+			["careful"] = { light = "careful", heavy = "heedful" },
+			["busy"] = { light = "busy", heavy = "occupied" },
+			["silver"] = { light = "silver", heavy = "silver coins" },
+			["almost"] = { light = "almost", heavy = "nearly" },
+			["whole"] = { light = "whole", heavy = "entire" },
+			["first"] = { light = "first", heavy = "foremost" },
+			["away"] = { light = "away", heavy = "afar" },
 			good = { light = "good", heavy = "blessed" },
 			bad = { light = "bad", heavy = "troubled" },
 			great = "great",

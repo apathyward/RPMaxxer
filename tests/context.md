@@ -1,6 +1,6 @@
 # tests/
 
-Both scripts run under plain `lua5.1` (no WoW client needed) by stubbing the handful of WoW API
+These scripts run under plain `lua5.1` (no WoW client needed) by stubbing the handful of WoW API
 functions the addon touches (`CreateFrame`, `UnitRace`, `UnitClass`, `UnitSex`, `UnitExists`,
 `UnitIsPlayer`, `geterrorhandler`, `SlashCmdList`) and then `loadfile`-ing every `.lua` path listed
 in `RPMaxxer.toc`, **except** anything under `Interface\` (those need real UI templates — see

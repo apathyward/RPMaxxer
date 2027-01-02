@@ -21,7 +21,7 @@ ns.RegisterVoiceV2({
 		generation = 3,
 		levels = {
 			light = { densityCap = 0.22, randomFlavorChance = 0 },
-			heavy = { densityCap = 0.65, randomFlavorChance = 0.15 },
+			heavy = { densityCap = 0.65, randomFlavorChance = 0.3 },
 		},
 	},
 
@@ -30,7 +30,10 @@ ns.RegisterVoiceV2({
 	-- here exist to make negatives read a touch more formal/devout, not to carry an accent.
 	-- ===================================================================
 	morphology = {
-		pronouns = {},
+		pronouns = {
+			["anyone"] = { light = "anyone", heavy = "any soul" },
+			["someone"] = { light = "someone", heavy = "some soul" },
+		},
 		auxiliaries = {},
 		modals = {
 			must = "must",
@@ -256,6 +259,20 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs. Light/devout colour on description.
 		-- ===================================================================
 		modifiers = {
+			["awful"] = { light = "awful", heavy = "unholy" },
+			["careful"] = { light = "careful", heavy = "vigilant" },
+			["really"] = { light = "really", heavy = "truly" },
+			["lot"] = { light = "lot", heavy = "great deal" },
+			["because"] = { light = "because", heavy = "since" },
+			["believe"] = { light = "believe", heavy = "have faith" },
+			["bandage"] = { light = "bandage", heavy = "blessed bandage" },
+			["fight"] = { light = "fight", heavy = "battle" },
+			["bring"] = { light = "bring", heavy = "fetch" },
+			["silver"] = { light = "silver", heavy = "silver coins" },
+			["almost"] = { light = "almost", heavy = "nigh" },
+			["whole"] = { light = "whole", heavy = "entire" },
+			["first"] = { light = "first", heavy = "foremost" },
+			["away"] = { light = "away", heavy = "afar" },
 			good = { light = "good", heavy = "righteous" },
 			bad = { light = "bad", heavy = "unjust" },
 			great = "glorious",

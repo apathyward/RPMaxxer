@@ -22,8 +22,8 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.30, randomFlavorChance = 0 },
-			heavy = { densityCap = 0.55, randomFlavorChance = 0.15 },
+			light = { densityCap = 0.30, randomFlavorChance = 0.08 },
+			heavy = { densityCap = 0.55, randomFlavorChance = 0.3 },
 		},
 	},
 
@@ -34,7 +34,10 @@ ns.RegisterVoiceV2({
 	-- grammar, which was plain, uncontracted English throughout).
 	-- ===================================================================
 	morphology = {
-		pronouns = {},
+		pronouns = {
+			["anyone"] = { light = "any soul", heavy = "any soul" },
+			["someone"] = { light = "some soul", heavy = "some soul" },
+		},
 		auxiliaries = {},
 		modals = {},
 		negatives = {},
@@ -280,6 +283,18 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs. The old voice's "manner" vocabulary, expanded.
 		-- ===================================================================
 		modifiers = {
+			["awful"] = { light = "grievous", heavy = "grievous" },
+			["careful"] = { light = "watchful", heavy = "watchful" },
+			["believe"] = { light = "sense", heavy = "sense" },
+			["need"] = { light = "need", heavy = "require" },
+			["needs"] = { light = "needs", heavy = "requires" },
+			["fight"] = { light = "fight", heavy = "battle" },
+			["bring"] = { light = "bring", heavy = "fetch" },
+			["silver"] = { light = "silver", heavy = "silver coins" },
+			["almost"] = { light = "nigh", heavy = "nigh" },
+			["whole"] = { light = "whole", heavy = "entire" },
+			["first"] = { light = "foremost", heavy = "foremost" },
+			["away"] = { light = "afar", heavy = "afar" },
 			cool = "fine",
 			awesome = "wondrous",
 			amazing = "wondrous",

@@ -25,7 +25,7 @@ ns.RegisterVoiceV2({
 		generation = 3,
 		levels = {
 			light = { densityCap = 0.22, randomFlavorChance = 0.02 },
-			heavy = { densityCap = 1.0, randomFlavorChance = 0.22 },
+			heavy = { densityCap = 1.0, randomFlavorChance = 0.35 },
 		},
 	},
 
@@ -34,7 +34,10 @@ ns.RegisterVoiceV2({
 	-- pact-bound register at "heavy" (old voice's "i will" -> "I shall", "want to" -> "desire to").
 	-- ===================================================================
 	morphology = {
-		pronouns = {},
+		pronouns = {
+			["anyone"] = { light = "anyone", heavy = "any soul" },
+			["someone"] = { light = "someone", heavy = "some wretch" },
+		},
 		auxiliaries = {},
 		modals = {
 			will = { light = "will", heavy = "shall" },
@@ -44,7 +47,9 @@ ns.RegisterVoiceV2({
 		negatives = {},
 		articles = {},
 		prepositions = {},
-		determiners = {},
+		determiners = {
+			["whole"] = { light = "whole", heavy = "entire" },
+		},
 	},
 
 	-- ===================================================================
@@ -257,6 +262,18 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs, in a dark, fel, politely sinister register.
 		-- ===================================================================
 		modifiers = {
+			["nice"] = { light = "nice", heavy = "exquisite" },
+			["fun"] = { light = "fun", heavy = "wicked sport" },
+			["awful"] = { light = "awful", heavy = "wretched" },
+			["careful"] = { light = "careful", heavy = "wary" },
+			["believe"] = { light = "believe", heavy = "suspect" },
+			["water"] = { light = "water", heavy = "black water" },
+			["busy"] = { light = "busy", heavy = "consumed" },
+			["bring"] = { light = "bring", heavy = "fetch" },
+			["silver"] = { light = "silver", heavy = "silver coins" },
+			almost = { light = "almost", heavy = "all but" },
+			away = { light = "away", heavy = "far off" },
+			first = { light = "first", heavy = "foremost" },
 			little = { light = "little", heavy = "slight" },
 			small = "slight",
 			tiny = "meager",
