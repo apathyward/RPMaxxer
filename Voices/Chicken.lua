@@ -151,7 +151,7 @@ local rules = E.Everyday(everyday, {
   { "kill", "peck" }, { "kills", "pecks" }, { "killed", "pecked" }, { "killing", "pecking" },
   { "slay", "scramble" }, { "slain", "scrambled" }, { "defeat", "scramble" }, { "defeated", "scrambled" }, { "destroy", "scramble" }, { "destroyed", "scrambled" },
   { "almost dead", "almost cooked" }, { "nearly dead", "nearly cooked" }, { "am dead", "am cooked" }, { "is dead", "is cooked" }, { "are dead", "are cooked" },
-  { "will die", "will get plucked" }, { "would die", "would get plucked" }, { "to die", "to get plucked" }, { "not die", "not get plucked" },
+  { "will die", "will fall" }, { "would die", "would fall" }, { "to die", "to fall" }, { "not die", "not fall" },
   { "wait", { "perch", "wait" } }, { "waiting", { "perching", "waiting" } }, { "waited", { "perched", "waited" } },
   { "bring", "fetch" }, { "brings", "fetches" }, { "brought", "fetched" }, { "bringing", "fetching" },
   { "buddy", { "hen", "flockmate" } }, { "pal", { "hen", "flockmate" } }, { "mate", { "hen", "flockmate" } }, { "dude", "flockmate" }, { "bro", "flockmate" }, { "lady", "hen" }, { "ladies", "hens" }, { "madam", "hen" },
@@ -241,7 +241,7 @@ add("look out for", "keep a beady eye out for"); add("look out", "mind the hawks
 add("watch your back", "watch your tail feathers"); add("watch out", "mind the hawks")
 add("ran", "scurried"); add("runs", "scurries"); add("running", "scurrying"); add("hurry up", "flap along"); add("hurried", "flapped along"); add("hurrying", "flapping along")
 add("call forth", "hatch"); add("stop", "stop"); add("slow down", "ease off the flapping")
-add("will die", "will get plucked")
+add("will die", "will fall")
 -- nouns
 add("player", "flockmate"); add("players", "flockmates"); add("person", "feathered soul"); add("men", "roosters"); add("women", "hens")
 add("gentleman", "rooster"); add("king", "king rooster"); add("kings", "king roosters"); add("queen", "queen hen"); add("queens", "queen hens")
@@ -324,9 +324,9 @@ ns.RegisterVoiceV2({
       { root = "stay", to = "roost", sourceForms = { s = "stays", ing = "staying", ed = "stayed" }, forms = { s = "roosts", ing = "roosting", ed = "roosted" } },
       { root = "follow", to = "waddle after", sourceForms = { s = "follows", ing = "following", ed = "followed" }, forms = { s = "waddles after", ing = "waddling after", ed = "waddled after" } },
       { root = "join", to = "flock to", obj = true, sourceForms = { s = "joins", ing = "joining", ed = "joined" }, forms = { s = "flocks to", ing = "flocking to", ed = "flocked to" } },
-      { root = "buy", to = "trade seeds for", obj = true, sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "trades seeds for", ing = "trading seeds for", ed = "traded seeds for" } },
+      { root = "buy", to = "purchase", obj = true, sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "purchases", ing = "purchasing", ed = "purchased" } },
       { root = "sell", to = "barter {obj} away", obj = true, sourceForms = { s = "sells", ing = "selling", ed = "sold" }, forms = { s = "barters {obj} away", ing = "bartering {obj} away", ed = "bartered {obj} away" } },
-      { root = "die", to = "get plucked", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "gets plucked", ing = "getting plucked", ed = "got plucked" } },
+      { root = "die", to = "fall", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "falls", ing = "falling", ed = "fell" } },
       { root = "start", to = "hatch", sourceForms = { s = "starts", ing = "starting", ed = "started" }, forms = { s = "hatches", ing = "hatching", ed = "hatched" } },
       { root = "protect", to = "mother-hen", sourceForms = { s = "protects", ing = "protecting", ed = "protected" }, forms = { s = "mother-hens", ing = "mother-henning", ed = "mother-henned" } },
       { root = "defend", to = "hold the roost for", obj = true, sourceForms = { s = "defends", ing = "defending", ed = "defended" }, forms = { s = "holds the roost for", ing = "holding the roost for", ed = "held the roost for" } },

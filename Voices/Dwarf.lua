@@ -184,7 +184,7 @@ ns.RegisterVoiceV2({
 			{ root = "repair", to = "patch", regular = true },
 			{ root = "brew", to = "brew", regular = true },
 			{ root = "craft", to = "forge", regular = true },
-			{ root = "enchant", to = "etch runes on", obj = true, regular = true, forms = { s = "etches runes on", ing = "etchin' runes on", ed = "etched runes on" } },
+			{ root = "enchant", to = "imbue", obj = true, regular = true, forms = { s = "imbues", ing = "imbuin'", ed = "imbued" } },
 			{ root = "share", to = "split", regular = true, forms = { s = "splits", ing = "splittin'", ed = "split" } },
 			{ root = "scrounge", to = "scrounge", regular = true }, -- shared Lexicon normalizes farm -> gather upstream
 			{ root = "collect", to = "scrape up", regular = true, forms = { s = "scrapes up", ing = "scrapin' up", ed = "scraped up" } },
