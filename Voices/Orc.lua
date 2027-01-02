@@ -613,7 +613,7 @@ ns.RegisterVoiceV2({
 			{ word = "farm", to = "steading", notBefore = { "it", "this", "gold" } },
 			{ word = "pop", to = "use", before = { "it", "cooldown", "trinket" } },
 			{ word = "pop", to = "burst", notBefore = { "it", "cooldown", "trinket" } },
-			{ word = "stack", to = "group up", before = { "up", "on" } },
+			{ word = "stack", to = "group", before = { "up", "on" } },
 			{ word = "stack", to = "pile", notBefore = { "up", "on" } },
 			{ word = "split", to = "split spoils", before = { "loot", "it" } },
 			{ word = "split", to = "divide", notBefore = { "loot", "it" } },

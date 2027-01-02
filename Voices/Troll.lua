@@ -751,7 +751,7 @@ ns.RegisterVoiceV2({
 			{ word = "drop", to = "loot drop", after = { "boss", "the" } },
 			{ word = "farm", to = "grind", before = { "it", "this", "gold" } },
 			{ word = "pop", to = "pop", before = { "it", "cooldown", "trinket" } },
-			{ word = "stack", to = "group up", before = { "up", "on" } },
+			{ word = "stack", to = "group", before = { "up", "on" } },
 			{ word = "split", to = "split loot", before = { "loot", "it" } },
 			{ word = "wipe", to = "wipe", after = { "we", "that's", "thats" } },
 			{ word = "kite", to = "kite", before = { "it", "them" } },

@@ -242,7 +242,7 @@ local def = {
 			{ "let me know", "keep me posted" }, { "let us know", "keep us posted" }, { "see if", "verify whether" }, { "see whether", "verify whether" },
 			{ "tell the truth", "be transparent" }, { "told the truth", "was transparent" },
 			{ "ask about", "follow up on" }, { "asked about", "followed up on" }, { "asking about", "following up on" },
-			{ "bring me", "provide me with" }, { "brought me", "provided me with" }, { "bring us", "provide us with" }, { "brought us", "provided us with" },
+			{ "bring me", "supply me" }, { "brought me", "supplied me" }, { "bring us", "supply us" }, { "brought us", "supplied us" },
 			{ "leave the", "vacate the" }, { "left the", "vacated the" }, { "leaving the", "vacating the" }, { "leaves the", "vacates the" },
 			{ "leave it", "table it" }, { "leave them", "deprioritize them" }, { "leave him", "deprioritize him" }, { "leave her", "deprioritize her" },
 			{ "stay here", "remain on site" }, { "join in", "participate" },

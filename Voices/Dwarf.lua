@@ -693,7 +693,7 @@ ns.RegisterVoiceV2({
 			{ word = "farm", to = "farmstead", notBefore = { "it", "this", "gold" } },
 			{ word = "pop", to = "activate", before = { "it", "cooldown", "trinket" } },
 			{ word = "pop", to = "burst", notBefore = { "it", "cooldown", "trinket" } },
-			{ word = "stack", to = "group up", before = { "up", "on" } },
+			{ word = "stack", to = "group", before = { "up", "on" } },
 			{ word = "stack", to = "pile", notBefore = { "up", "on" } },
 
 			{ word = "wipe", to = "wipe", after = { "we", "that's", "thats" } },
