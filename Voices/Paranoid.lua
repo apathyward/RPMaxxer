@@ -33,6 +33,29 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	semantics = {
 		phrases = {
+			{ "road", { light = "road (watched)", heavy = "road (watched)" } },
+			{ "hub", { light = "hub", heavy = "hub (full of eyes)" } },
+			{ "mount", { light = "getaway ride", heavy = "steed (careful)" } },
+			{ "loot", { light = "stash", heavy = "loot (a trap?)" } },
+			{ "priest", { light = "priest", heavy = "priest (listening)" } },
+			{ "rest", { light = "rest", heavy = "rest (watch the exit)" } },
+			{ "drop", { light = "drop", heavy = "drop (a trap?)" } },
+			{ "adds", { light = "adds", heavy = "adds (listening)" } },
+			{ "blade", { light = "concealed blade", heavy = "careful blade" } },
+			{ "boss", { light = "boss", heavy = "boss (watching)" } },
+			{ "herbs", { light = "herbs", heavy = "herbs (careful)" } },
+			{ "champion", { light = "whoever is behind this", heavy = "champion (watching us)" } },
+			{ "gold", { light = "stash", heavy = "stash (shh)" } },
+			{ "chest", { light = "suspicious chest", heavy = "trapped chest" } },
+			{ "gate", { light = "gate (watch the exit)", heavy = "gate (watch the exit)" } },
+			{ "cave", { light = "cave", heavy = "cave (they are listening)" } },
+			{ "merchant", { light = "merchant", heavy = "merchant (a spy?)" } },
+			{ "herbs", { light = "herbs", heavy = "herbs (shh)" } },
+			{ "mage", { light = "mage", heavy = "mage (watching us)" } },
+			{ "sword", { light = "concealed blade", heavy = "careful sword" } },
+			{ "steed", { light = "getaway steed", heavy = "steed, suspiciously quiet" } },
+			{ "nobody", { light = "nobody (supposedly)", heavy = "no one (they know)" } },
+			{ "dungeon", { light = "dark hideout", heavy = "dark hideout (whisper)" } },
 			{ "you all", { "all of you", "every one of you", "you people" } }, -- yall / y'all / you guys arrive here as "you all"
 			{ "my name is", { "that's classified, but it's", "officially, it's", "don't repeat this, it's", "allegedly, it's", "for the record, it's" } },
 			-- people (the Lexicon renders boss as "champion", tank as "shield-bearer", group as "band")
@@ -232,7 +255,7 @@ ns.RegisterVoiceV2({
 		cooldownSeconds = 300,
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "who's asking", "keep your voice down, hi", "careful what you say, greetings", "were you followed", "who's asking, hello", "hi. Did anyone see you come in", "hello. Keep it down", "oh, it's you. Prove it", "hey. Check over your shoulder first", "hi, but I'm watching you", "hello, if that's your real name", "greetings. Shh, they listen" } },
-			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya", "later", "laters", "ttyl" }, phrases = { "watch your back, bye", "stay vigilant, farewell", "bye, trust no one", "goodbye. Take the back way", "bye. Don't tell anyone where you're going", "see you. If I'm not followed", "later. Check behind you", "farewell. Stay off the main roads", "bye, and don't look back", "see you. Act normal on the way out" } },
+			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya", "later", "laters", "ttyl" }, phrases = { "watch your back, bye", "stay vigilant, farewell", "bye, trust no one", "goodbye. Take the back way", "bye. Tell no one", "see you. If I'm not followed", "later. Check behind you", "farewell. Stay off the main roads", "bye, and don't look back", "see you. Act normal on the way out" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "morning. did you check the locks", "good morning. Did anyone follow you", "morning. Anything strange overnight", "good morning. The streets feel too quiet", "morning. Who's up this early", "good morning. Stay alert today", "morning. I didn't sleep, in case you wondered", "good morning, if it's really morning" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "evening. they come out at dusk", "good evening. Stay where the light is", "evening. Lock up early", "good evening. Did you notice the shadows", "afternoon. It's too quiet", "good afternoon. Keep your back to the wall", "evening. Nothing good happens after dark", "good evening, if it's safe out" } },
 			nightTime = { mode = "replace", triggers = { "good night", "gn", "night", "nighty night" }, phrases = { "good night. sleep with one eye open", "night. check under the bed", "good night. Lock the door twice", "night. Keep one ear open", "good night. Don't trust the quiet", "night. Watch the windows", "good night. They're out there", "night. Sleep lightly", "good night. Leave a light on" } },
@@ -270,7 +293,7 @@ ns.RegisterVoiceV2({
 			heal = { mode = "replace", triggers = { "heal me", "need healing", "need mending", "need heals", "need a heal" }, phrases = { "Heal me, quickly, before they notice", "I'm hurt, don't tell anyone, heal me", "Need healing, discreetly" } },
 			mana = { mode = "replace", triggers = { "need mana", "out of mana", "oom", "low on mana" }, phrases = { "Out of mana, don't tell them", "Low on mana, they'll know" } },
 			back = { mode = "replace", triggers = { "i'm back", "i am back", "back now" }, phrases = { "I'm back, did anyone follow me", "Back, was anyone watching" } },
-			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly", "brb", "back soon", "right back" }, phrases = { "Back shortly, don't let anyone in", "Stepping away, watch my back" } },
+			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly", "brb", "back soon", "right back" }, phrases = { "Back shortly, don't let anyone follow", "Stepping away, watch my back" } },
 			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "Wait, did you hear that", "Hold on, something's wrong", "One moment, let me check" } },
 			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post", "afk", "away from keyboard" }, phrases = { "Away a moment, trust no one", "Gone a second, stay alert" } },
 			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight", "gg", "gj", "wp" }, phrases = { "Well done... too easy", "Good work, but something's off", "Well played, I suppose, hm" } },
