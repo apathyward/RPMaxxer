@@ -87,6 +87,9 @@ arrays, wired into the voice's `translate` function via an `elseif level == "...
   follows; a comma does not stop the lookahead, so use a `before = {...}` list.
 - **Replace-mode intents next to leftover clauses** ("gg that was a good fight, see you later") can stack: keep canned
   replies short and standalone (Gnome victory bloat fix).
+- **Quiet light, loud heavy:** to stop light "blanket swapping" wrap everyday string phrases in a `heavyOnlyPhrases`
+  helper (see Noble, Corporate, Skyborne) or use level-table verbs `to = { light = "drink", heavy = "imbibe" }`.
+  Undead click rules (`tk-`, `-clk`) and the charter's `lm` per-level markers are documented in `tests/charters.lua`.
 - **Do not give a voice words its charter forbids** (Orc/Undead "aye", Gnome dialect spelling); fix the voice, or
   relax the charter deliberately (Rogue "yo").
 

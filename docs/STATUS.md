@@ -75,7 +75,14 @@ pairs (boss/dungeon/cave/chest/healer/herbs/inn...) per voice, each new heavy wo
 `m` markers, Cutesy's strongest light rules moved to heavy, shorter Gnome victory phrases. Lowering `densityCap` alone
 does nothing. Known random flags: Dwarf "Dream on", Rogue "I'm in", one probe flag per run, Warrior "walk the line you"
 shapecheck suspect (pre-existing `patrol` rule), and the occasional `tests/run.lua` "trailing thanks" flake. Open
-NEXT: 22 voices still have no charter (3 races, 14 personalities, 5 forms; Undead apothecary/scourge/lich are unscored). Use `tests/charter.lua` (docs/TOOLS.md). First findings: `charter.lua check` already flags weak theme backing and never-firing markers in several existing class charters, and the Warm/Noble drafts show those voices use few of their own theme words. Open
+Since then (branch `round14`, unreleased): all 39 voices (9 races, 9 classes, 16 personalities, 5 druid forms) have a
+charter and score 100 in `accentcheck --runs=4 --no-state`; Undead's five levels are all scored. 22 charters are
+`draft = true` (my guesses from `docs/VOICE_THEMES.md`), so those voices show GOOD, not GREAT, until the user reviews
+the charters and the flag is removed. `tests/charter.lua` (`list`/`draft`/`check`) is level-aware and integrated into
+selftest's quality gate (`--no-quality` skips it). Levers used: `heavyOnlyPhrases` wrapper (Noble, Corporate, Skyborne,
+Chaotic, Scholar variant), level-table verbs, heavy-only marker entries, syntax rules with `minLevel = "heavy"`.
+Forms: charter `kind = "form"`, Bear is light-only, `allowTic = { "bear" }` exempts its by-design name repetition.
+NEXT: user reviews the draft charters (then drop `draft = true`); then merge/release only when asked. Open
 smell: Gnome can stack a victory phrase with a parting phrase after a multi-clause message.
 
 **Order of remaining work (current):**
