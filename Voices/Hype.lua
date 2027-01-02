@@ -31,6 +31,30 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	semantics = {
 		phrases = {
+			{ "great", { light = "epic", heavy = "insane" } },
+			{ "awesome", { light = "epic", heavy = "legendary" } },
+			{ "good", { light = "fire", heavy = "unreal" } },
+			{ "hard", { light = "crazy", heavy = "insane" } },
+			{ "cave", { light = "epic cave", heavy = "insane cave" } },
+			{ "gold", { light = "epic gold", heavy = "epic gold" } },
+			{ "mender", { light = "healer", heavy = "legendary mender" } },
+			{ "blade", { light = "fire blade", heavy = "fire blade" } },
+			{ "herbs", { light = "herbs", heavy = "unreal herbs" } },
+			{ "chest", { light = "epic chest", heavy = "epic chest" } },
+			{ "inn", { light = "hype inn", heavy = "hype inn" } },
+			{ "steed", { light = "epic mount", heavy = "legendary mount" } },
+			{ "mount", { light = "epic mount", heavy = "legendary mount" } },
+			{ "drop", { light = "epic drop", heavy = "insane drop" } },
+			{ "hub", { light = "hub", heavy = "crazy hub" } },
+			{ "merchant", { light = "merchant", heavy = "unreal merchant" } },
+			{ "gate", { light = "epic gate", heavy = "epic gate" } },
+			{ "plan", { light = "plan", heavy = "insane plan" } },
+			{ "nobody", { light = "nobody", heavy = "literally nobody, no cap" } },
+			{ "champion", { light = "boss", heavy = "legendary boss" } },
+			{ "mage", { light = "mage", heavy = "fire mage" } },
+			{ "raid", { light = "raid", heavy = "hype raid" } },
+			{ "squad", { light = "squad", heavy = "hype squad" } },
+			{ "mission", { light = "mission", heavy = "insane mission" } },
 			{ "you all", { "the squad", "all of you legends", "team" } }, -- yall / y'all / you guys arrive here as "you all"
 			{ "my name is", { "you can call me", "I'm", "name's", "it's", "glad to say I'm" } },
 
@@ -296,7 +320,7 @@ ns.RegisterVoiceV2({
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "hey team", "hey hey", "hey legend", "what's good, champ", "HEY HEY HEY", "yooo, what's up", "look who's here, let's GO", "heyyy, so good to see you", "hey superstar", "hi hi, ready to crush it", "hello, champ, you look ready" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "you've got this, bye", "stay awesome, bye", "later, champ", "catch you later, legend", "see you soon, go crush it", "bye for now, stay hyped", "peace out, superstar", "see ya, you're awesome", "bye, go win something", "later, team, be awesome" } },
-			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "GOOD MORNING TEAM", "rise and grind", "morning, champ, let's GO", "GOOD MORNING, legend", "rise and shine, today's our day", "morning! Let's crush it", "good morning, superstar", "top of the morning, let's win today", "wakey wakey, time to be awesome" } },
+			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "GOOD MORNING TEAM", "rise and grind", "morning, champ, let's GO", "GOOD MORNING, legend", "rise and shine, today's our day", "morning! Let's crush it", "good morning, superstar", "top of the morning, let's win today", "rise and shine, time to be awesome" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "good evening, let's finish strong", "evening, champ, still going strong", "GOOD EVENING, team", "evening! Great day so far", "good afternoon, legend, keep it rolling", "evening, superstar, let's keep the energy up", "afternoon, team, we're killing it", "good evening, let's end today on a W" } },
 			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "good night, champ, rest up", "sleep hard, win harder", "night, legend, big day tomorrow", "good night, superstar, dream big", "GOOD NIGHT, team", "sleep tight, we crush it tomorrow", "night night, champ", "good night, you earned this rest", "rest up, tomorrow's gonna be huge" } },
 			whatsup = { mode = "replace", triggers = { "what news", "how fare you", "what's up", "what is up" }, phrases = { "what's the play, champ?", "what's the vibe, squad?", "what are we running?", "you locked in, legend?", "what's the move, team?" } },
