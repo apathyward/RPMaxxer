@@ -35,8 +35,8 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	morphology = {
 		pronouns = {
-			["anyone"] = { light = "any soul", heavy = "any soul" },
-			["someone"] = { light = "some soul", heavy = "some soul" },
+			["anyone"] = { light = "any kaldorei", heavy = "any kaldorei" },
+			["someone"] = { light = "some kaldorei", heavy = "some kaldorei" },
 		},
 		auxiliaries = {},
 		modals = {},
@@ -291,9 +291,9 @@ ns.RegisterVoiceV2({
 			["fight"] = { light = "fight", heavy = "battle" },
 			["bring"] = { light = "bring", heavy = "fetch" },
 			["silver"] = { light = "silver", heavy = "silver coins" },
-			["almost"] = { light = "nigh", heavy = "nigh" },
+			["almost"] = { light = "a breath from", heavy = "a breath from" },
 			["whole"] = { light = "whole", heavy = "entire" },
-			["first"] = { light = "foremost", heavy = "foremost" },
+			["first"] = { light = "primal", heavy = "primal" },
 			["away"] = { light = "afar", heavy = "afar" },
 			cool = "fine",
 			awesome = "wondrous",

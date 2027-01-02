@@ -282,7 +282,7 @@ ns.RegisterVoiceV2({
 			really = { light = "really", heavy = "in truth" },
 			["nice"] = { light = "nice", heavy = "gracious" },
 			["believe"] = { light = "believe", heavy = "have faith" },
-			["almost"] = { light = "almost", heavy = "nigh" },
+			["almost"] = { light = "almost", heavy = "bordering on" },
 			["first"] = { light = "first", heavy = "foremost" },
 			["awful"] = { light = "awful", heavy = "dreadful" },
 			["careful"] = { light = "careful", heavy = "heedful" },

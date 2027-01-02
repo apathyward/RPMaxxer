@@ -50,7 +50,7 @@ THEME in `docs/VOICE_THEMES.md`, not from what the voice currently outputs, or t
   section (output-only words are listed as REVIEW, never added), kind-default targets, and a forbid list. `--write`
   appends it to `tests/charters.lua` with `draft = true`.
 - `lua5.1 tests/charter.lua check [key ...]`: validates charters (too few markers, invalid patterns, markers shared with
-  other charters, markers never hit by the voice, weak theme backing, coverage below target, forbid words the theme uses
+  other charters (ERROR unless listed in SHARED_OK, the pre-3.1.1 legacy list: give the voice its own word instead), markers never hit by the voice, weak theme backing, coverage below target, forbid words the theme uses
   or the voice's own markers match). Exit 1 on any ERROR.
 
 Workflow: `list` -> `draft` -> human edit (prune generic markers, add theme words the voice SHOULD use) -> `check` ->

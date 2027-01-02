@@ -56,9 +56,9 @@ ns.RegisterVoiceV2({
 		modifiers = {
 			["awful"] = { light = "awful", heavy = "tragic" },
 			["really"] = { light = "really", heavy = "verily" },
-			["nice"] = { light = "nice", heavy = "splendid" },
-			["almost"] = { light = "almost", heavy = "well-nigh" },
-			good = { light = "fine", heavy = "splendid" },
+			["nice"] = { light = "nice", heavy = "magnificent" },
+			["almost"] = { light = "almost", heavy = "a hair's breadth from" },
+			good = { light = "fine", heavy = "magnificent" },
 			bad = { light = "dire", heavy = "wretched" },
 			great = { light = "grand", heavy = "magnificent" },
 			big = { light = "large", heavy = "vast" },
@@ -306,7 +306,7 @@ ns.RegisterVoiceV2({
 		cooldownMessages = 40,
 		cooldownSeconds = 1200,
 		intents = {
-			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "Hark! Greetings, gentle friend", "Well met, and welcome to the stage", "Behold, the company assembles", "All hail, good people", "Good day to you, gentle friend", "Greetings, and welcome", "Hail, player", "Hail, and well met", "Good to see you, noble player", "Greetings, one and all", "A warm hello to the company", "Well met, honored guest" } },
+			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "Hark! Greetings, gentle friend", "Well met, welcome to the stage", "Behold, the company assembles", "All hail, good people", "Good day to you, gentle friend", "Greetings, and welcome", "Hail, player", "Hail, and well met", "Good to see you, noble player", "Greetings, one and all", "A warm hello to the company", "Well met, honored guest" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "Parting is such sweet sorrow", "Exit, stage left; farewell", "Farewell; the curtain falls", "Adieu, adieu; remember me", "Farewell; until we meet again", "Until the next act", "Goodbye, and take a bow", "Farewell, till our paths cross again", "The show is done; farewell", "Adieu, dear friend", "Until we meet again upon the stage", "Farewell, and safe travels" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "Hark, the morn breaks upon the stage", "A glorious morn to the company", "Good morrow, gentle friends", "Good morning, and the stage is set", "A fine morning for a performance", "Good morrow to you", "The sun rises on a new act; good morning", "Good morning, players", "A bright morning, gentle friend", "Good morning; the day's drama awaits", "Good morrow, one and all" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "Good even, gentle friends; the evening show awaits", "A fair eventide to the company", "The lamps are lit; good evening", "Good evening, and welcome to tonight's performance", "A pleasant afternoon to you, gentle friend", "Good afternoon, players", "The evening is young; good evening", "Good evening, one and all", "A fine evening for a play", "Good afternoon; the matinee awaits", "Good evening to the company" } },
