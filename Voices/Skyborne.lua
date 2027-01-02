@@ -19,6 +19,21 @@ local function skyborneLabel()
 	return "Skyborne Elf"
 end
 
+-- everyday words the light level leaves plain; heavy swaps them for the courtly term
+local HEAVY_ONLY = {}
+for w in ("friend friends buddy pal mate enemy enemies monster monsters mob mobs boss bosses healer healers mender menders "
+	.. "people guys party group band team gold money treasure price prices hut town tavern sword battle war food weapon weapons "
+	.. "city road dungeon problem problems idea ideas potion bag reward rewards spoils help attack drink meal heal home break "
+	.. "hurry village stuff mistake"):gmatch("%S+") do HEAVY_ONLY[w] = true end
+local function heavyOnlyPhrases(t)
+	for i, p in ipairs(t) do
+		if type(p[2]) == "string" and HEAVY_ONLY[p[1]:match("(%S+)$")] and not p[1]:find("^go") then
+			t[i] = { p[1], { light = p[1], heavy = p[2] } }
+		end
+	end
+	return t
+end
+
 ns.RegisterVoiceV2({
 	meta = {
 		id = "skyborne",
@@ -164,8 +179,8 @@ ns.RegisterVoiceV2({
 			{ root = "dislike", to = "disfavor", regular = true },
 
 			-- trade
-			{ root = "buy", to = "procure", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, regular = true },
-			{ root = "sell", to = "vend", sourceForms = { s = "sells", ing = "selling", ed = "sold" }, regular = true },
+			{ root = "buy", to = { light = "buy", heavy = "procure" }, sourceForms = { s = "buys", ing = "buying", ed = "bought" }, regular = true },
+			{ root = "sell", to = { light = "sell", heavy = "vend" }, sourceForms = { s = "sells", ing = "selling", ed = "sold" }, regular = true },
 			{ root = "trade", to = "barter", forms = { s = "barters", ing = "bartering", ed = "bartered" }, regular = true },
 			{ root = "craft", to = "craft", regular = true },
 			{ root = "repair", to = "repair", regular = true },
@@ -195,7 +210,7 @@ ns.RegisterVoiceV2({
 
 			-- daily
 			{ root = "eat", to = "dine", sourceForms = { s = "eats", ing = "eating", ed = "ate" }, regular = true },
-			{ root = "drink", to = "imbibe", sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, regular = true },
+			{ root = "drink", to = { light = "drink", heavy = "imbibe" }, sourceForms = { s = "drinks", ing = "drinking", ed = "drank" }, regular = true },
 			{ root = "sleep", to = "slumber", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, regular = true },
 			{ root = "wake", to = "awaken", forms = { s = "awakens", ing = "awakening", ed = "awakened" }, regular = true },
 			{ root = "rest", to = "rest", regular = true },
@@ -214,7 +229,7 @@ ns.RegisterVoiceV2({
 			{ root = "wash", to = "cleanse", regular = true },
 
 			-- perception
-			{ root = "watch", to = "observe", regular = true },
+			{ root = "watch", to = { light = "watch", heavy = "observe" }, regular = true },
 			{ root = "see", to = "behold", sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, regular = true },
 			{ root = "listen", to = "heed", regular = true },
 			{ root = "taste", to = "savor", regular = true },
@@ -223,7 +238,7 @@ ns.RegisterVoiceV2({
 
 			-- misc
 			{ root = "fight", to = "battle", sourceForms = { s = "fights", ing = "fighting", ed = "fought" }, forms = { s = "battles", ing = "battling", ed = "battled" }, regular = true },
-			{ root = "find", to = "locate", sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "locates", ing = "locating", ed = "located" }, regular = true },
+			{ root = "find", to = { light = "find", heavy = "locate" }, sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "locates", ing = "locating", ed = "located" }, regular = true },
 			{ root = "bring", to = "fetch", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "fetches", ing = "fetching", ed = "fetched" }, regular = true },
 			{ root = "die", to = "perish", regular = true },
 			{ root = "try", to = "endeavor", regular = true },
@@ -479,7 +494,37 @@ ns.RegisterVoiceV2({
 		-- ===================================================================
 		-- PHRASES -- idioms and multi-word (or single standout noun) swaps.
 		-- ===================================================================
-		phrases = {
+		phrases = heavyOnlyPhrases({
+			{ "hour", { light = "hour", heavy = "hour of grace" } },
+			{ "tonight", { light = "this evening", heavy = "tonight beneath the stars" } },
+			{ "rest", { light = "rest", heavy = "rest beneath the open sky" } },
+			{ "adds", { light = "adds", heavy = "lesser foes" } },
+			{ "mana", { light = "arcane essence", heavy = "magic" } },
+			{ "sorry", { light = "sorry", heavy = "regrettably" } },
+			{ "nobody", { light = "nobody", heavy = "no noble soul" } },
+			{ "night", { light = "night", heavy = "night beneath the sky" } },
+			{ "mage", { light = "magister", heavy = "magister of grace" } },
+			{ "way", { light = "way", heavy = "wind-swept way" } },
+			{ "day", { light = "day", heavy = "radiant day" } },
+			{ "plan", { light = "plan", heavy = "exquisite plan" } },
+			{ "great", { light = "splendid", heavy = "exquisite" } },
+			{ "good", { light = "fine", heavy = "exquisite" } },
+			{ "best", { light = "finest", heavy = "most exquisite" } },
+			{ "watch out", { light = "watch out", heavy = "take heed" } },
+			{ "cave", { light = "wind-swept cave", heavy = "wind-swept cave" } },
+			{ "inn", { light = "exquisite inn", heavy = "exquisite inn" } },
+			{ "gate", { light = "noble gate", heavy = "noble gate" } },
+			{ "chest", { light = "exquisite chest", heavy = "exquisite chest" } },
+			{ "blade", { light = "blade", heavy = "blade of glory" } },
+			{ "herbs", { light = "herbs of the sky", heavy = "herbs of the sky" } },
+			{ "merchant", { light = "noble merchant", heavy = "noble merchant" } },
+			{ "steed", { light = "steed", heavy = "steed of grace" } },
+			{ "reward", { light = "reward", heavy = "reward of glory" } },
+			{ "nobody", { light = "nobody", heavy = "no noble soul" } },
+			{ "magister", { light = "magister", heavy = "magister of magic" } },
+			{ "drop", { light = "yield", heavy = "radiant drop" } },
+			{ "thoroughfare", { light = "thoroughfare", heavy = "wind-swept thoroughfare" } },
+			{ "settlement", { light = "settlement", heavy = "settlement beneath us" } },
 			{ "you all", { "all of you", "the lot of you" } },
 			{ "no problem", "not at all" },
 			{ "very well", "quite so" },
@@ -830,7 +875,7 @@ ns.RegisterVoiceV2({
 			{ "out of the blue", "without the slightest warning" },
 			{ "once more", "once more" },
 			{ "one more time", "once again" },
-		},
+		}),
 
 		-- ===================================================================
 		-- GUARDS -- single ambiguous words, resolved by immediate neighbor (allow-list first:
@@ -1026,7 +1071,7 @@ ns.RegisterVoiceV2({
 				triggers = { "no", "nope", "nah", "never", "no way" },
 				phrases = {
 					"No.", "I think not.", "Certainly not.", "I disagree.", "I cannot agree.",
-					"I am afraid not.", "I do not think so.", "Surely not.", "That, I cannot agree to.",
+					"I am afraid not.", "I do not think so.", "Surely not.", "That I cannot accept.",
 					"I must disagree.", "I see it otherwise.",
 				},
 			},
