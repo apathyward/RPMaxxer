@@ -142,7 +142,7 @@ ns.RegisterVoiceV2({
 		generation = 3,
 		levels = {
 			light = { densityCap = 1000, randomFlavorChance = 0 },
-			heavy = { densityCap = 1000, randomFlavorChance = 0.15 },
+			heavy = { densityCap = 1000, randomFlavorChance = 0.3 },
 		},
 		disclaimer = "Cold is shy and says as little as possible: filler, warmth and exclamation marks are removed, long lines are cut down to their main point and trail off with \"...\", and short remarks shrink to a word - so check the preview before anything that needs to land gently.",
 	},

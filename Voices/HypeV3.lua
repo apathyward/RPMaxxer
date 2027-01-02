@@ -18,7 +18,7 @@ ns.RegisterVoiceV2({
 		generation = 3,
 		levels = {
 			light = { densityCap = 1000, randomFlavorChance = 0.04 },
-			heavy = { densityCap = 1000, randomFlavorChance = 0.08 },
+			heavy = { densityCap = 1000, randomFlavorChance = 0.25 },
 		},
 		disclaimer = "Hype Teammate rewrites your message with relentless cheerleader energy as your main voice - check the preview before anything serious goes out. Layered on top of a race/class voice, it only adds hype leads/tails and exclamation points.",
 	},

@@ -22,7 +22,7 @@ local bp = {
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 1000, randomFlavorChance = 0.08 },
+			light = { densityCap = 1000, randomFlavorChance = 0.11 },
 			heavy = { densityCap = 1000, randomFlavorChance = 0.5 },
 		},
 		disclaimer = "Aggressive rewrites your message with a sharp, confrontational edge as your main voice - check the preview before sending anything you don't want to sound like a threat. Layered on top of a race/class voice, it only adds blunt leads/tails and sharper punctuation.",

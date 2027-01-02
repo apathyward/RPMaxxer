@@ -151,7 +151,7 @@ local VOICE = {
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 1000, randomFlavorChance = 0.16 },
+			light = { densityCap = 1000, randomFlavorChance = 0.25 },
 			heavy = { densityCap = 1000, randomFlavorChance = 0.28 },
 		},
 		disclaimer = "Warm rewrites your message to be gentle and encouraging as your main voice - orders become requests and sharp words soften, so check the preview if you need to be blunt. Layered on top of a race/class voice, it only adds kind leads/tails and the occasional reassurance.",

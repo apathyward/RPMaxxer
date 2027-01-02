@@ -17,8 +17,8 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.45, randomFlavorChance = 0.02 },
-			heavy = { densityCap = 0.75, randomFlavorChance = 0.05 },
+			light = { densityCap = 0.45, randomFlavorChance = 0.01 },
+			heavy = { densityCap = 0.75, randomFlavorChance = 0.5 },
 		},
 		disclaimer = "Paranoid rewrites your message with suspicious, conspiracy-brained phrasing as your main voice - check the preview before sending anything important. Layered on top of a race/class voice, it only adds wary leads/tails and the odd glance over its shoulder.",
 	},

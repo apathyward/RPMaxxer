@@ -19,7 +19,7 @@ local def = {
 		generation = 3,
 		levels = {
 			light = { densityCap = 0.45, randomFlavorChance = 0.03 },
-			heavy = { densityCap = 0.80, randomFlavorChance = 0.07 },
+			heavy = { densityCap = 0.80, randomFlavorChance = 0.2 },
 		},
 		disclaimer = "Cutesy rewrites your message with giggly baby-talk as your main voice - check the preview if you want to stay readable. Layered on top of a race/class voice, it only adds the odd giggle, tilde and soft tail.",
 	},
