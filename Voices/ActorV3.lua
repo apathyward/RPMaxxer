@@ -54,6 +54,10 @@ ns.RegisterVoiceV2({
 			{ root = "join", to = "fall in with", obj = true, regular = true, forms = { s = "falls in with", ing = "falling in with", ed = "fell in with" } },
 		},
 		modifiers = {
+			["awful"] = { light = "awful", heavy = "tragic" },
+			["really"] = { light = "really", heavy = "verily" },
+			["nice"] = { light = "nice", heavy = "splendid" },
+			["almost"] = { light = "almost", heavy = "well-nigh" },
 			good = { light = "fine", heavy = "splendid" },
 			bad = { light = "dire", heavy = "wretched" },
 			great = { light = "grand", heavy = "magnificent" },

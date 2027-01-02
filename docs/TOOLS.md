@@ -34,7 +34,7 @@ Orchestrator-only: `git status --short`. Expected clean baseline: `All tests pas
 - GREAT: score >= 90 and no soft notes. Also capped at GOOD when the charter is missing or `draft = true`.
 Coverage = share of outputs containing at least one charter marker (`m`, plus per-level `lm`). Caveat: markers and targets are written by a person (or drafted from current output by `charter.lua draft`), so GREAT means "meets its own charter"; charter review is the human check.
 
-**Shared-layer and review tools:** `lua5.1 tests/gapreport.lua [--top=N] [--threshold=PCT]` lists corpus words almost no voice changes (Lexicon/engine gaps). `lua5.1 tests/readthrough.lua <key> [--n=8]` prints a fixed, deterministic sample at every level for a human/AI read. Charters carry `reviewed = "name YYYY-MM-DD"` as the human sign-off; `charter.lua check` warns when it is missing.
+**Shared-layer and review tools:** `lua5.1 tests/gapreport.lua [--top=N] [--threshold=PCT]` lists corpus words almost no voice changes (Lexicon/engine gaps); `--voice=<key>` lists the words that one voice leaves unchanged (per-voice vocabulary work). `--trend=<label>` on accentcheck keeps one row per label and voice in `tests/trend.csv` (re-runs replace it). `lua5.1 tests/readthrough.lua <key> [--n=8]` prints a fixed, deterministic sample at every level for a human/AI read. Charters carry `reviewed = "name YYYY-MM-DD"` as the human sign-off; `charter.lua check` warns when it is missing.
 
 **Corpus and untested entries:** `tests/phrasepool.lua` is the phrase pool (control, batches, pool); `tests/corpus.lua` builds each run from it (`RPM_SEED=<n>|random`, `RPM_SAMPLE=<n>|all`). `lua5.1 tests/untested.lua [--limit=N] [--file=Slang]` lists Lexicon entries no pool line exercises.
 

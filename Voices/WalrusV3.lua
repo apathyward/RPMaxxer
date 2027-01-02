@@ -284,7 +284,13 @@ ns.RegisterVoiceV2({
       s = orSwap(s, level, ctx.extras)
       if level == "heavy" then s = E.MapWords(s, drawl) end
       -- walruses are in no hurry: a comma becomes a slow pause
-      if ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.15 and "... " or ", " end) end
+      if ctx.extras then
+        local pauses = 0
+        s = s:gsub(",%s", function()
+          if pauses < 1 and math.random() < 0.15 then pauses = pauses + 1 return "... " end
+          return ", "
+        end)
+      end
       return E.Tidy(s)
     end,
     addressForTarget = genderSwaps,

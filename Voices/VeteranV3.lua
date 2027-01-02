@@ -75,7 +75,7 @@ ns.RegisterVoiceV2({
 			["need"] = { light = "need", heavy = "require" },
 			["needs"] = { light = "needs", heavy = "requires" },
 			["bandage"] = { light = "bandage", heavy = "field dressing" },
-			["fight"] = { light = "fight", heavy = "scrap" },
+			["fight"] = { light = "fight", heavy = "brawl" },
 			["silver"] = { light = "silver", heavy = "silver pieces" },
 			["almost"] = { light = "almost", heavy = "damn near" },
 			["whole"] = { light = "whole", heavy = "entire" },

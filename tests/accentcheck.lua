@@ -393,8 +393,16 @@ for _, key in ipairs(keys) do
   summary[#summary + 1] = { key = key, verdict = verdict, score = score, hard = hard, off = off, notes = notes, guards = guards, prof = prof, pass = pass, prevScore = prev and prev.score }
 
   if trendLabel then
-    local f = io.open("tests/trend.csv", "a")
-    if f then f:write(string.format("%s,%s,%d,%s,%d,%d,%d,%d\n", trendLabel, key, score, verdict, hard, #notes, covL or 0, covH or 0)); f:close() end
+    -- one row per (label, voice): re-running an update replaces its rows instead of piling up
+    local rows, prefix = {}, trendLabel .. "," .. key .. ","
+    local rf = io.open("tests/trend.csv", "r")
+    if rf then
+      for line in rf:lines() do if line:sub(1, #prefix) ~= prefix then rows[#rows + 1] = line end end
+      rf:close()
+    end
+    rows[#rows + 1] = string.format("%s,%s,%d,%s,%d,%d,%d,%d", trendLabel, key, score, verdict, hard, #notes, covL or 0, covH or 0)
+    local f = io.open("tests/trend.csv", "w")
+    if f then f:write(table.concat(rows, "\n"), "\n"); f:close() end
   end
   if not nostate then state[key] = { pass = pass, score = score, hard = hard, bl = baseL, bh = baseH } end
 end

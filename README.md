@@ -12,7 +12,7 @@ Your race is detected automatically, so there's nothing to set up — just talk.
 2. Unzip it into `_forever_/Interface/AddOns/`. The zip already contains a single `RPMaxxer/` folder, so you don't need to rename anything.
 3. Make sure the file ends up at `_forever_/Interface/AddOns/RPMaxxer/RPMaxxer.toc`, then restart the game.
 
-> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `RPMaxxer-3.0.0`) to exactly `RPMaxxer` — the folder name has to match the `.toc` file's name or WoW won't load it.
+> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `RPMaxxer-3.1.0`) to exactly `RPMaxxer` — the folder name has to match the `.toc` file's name or WoW won't load it.
 
 > **Upgrading from an older install?** Delete the old `HordeICOnly` folder first. WoW stores saved settings under the addon folder's name, so moving to RPMaxxer means settings start from defaults — re-pick your voices once. (If you'd rather keep them, rename `WTF/Account/<account>/SavedVariables/HordeICOnly.lua` and each `WTF/Account/<account>/<realm>/<character>/SavedVariables/HordeICOnly.lua` to `RPMaxxer.lua` before launching, and the addon adopts them.)
 
@@ -99,6 +99,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **3.1.0:** minor update: 25 new WoW-chat test lines, new Lexicon entries (one sec, wrong turn, stay safe, low on mana and more), hand-written themed vocabulary for Aggressive, Bear, Hype, Night Elf, Paladin, Paranoid, Priest, Prophet, Rogue, Veteran, Warlock and Warrior, and fixes for bloated or dangling outputs in Corporate, Detached Scholar, Gangster, Skyborne, Undead, Chicken and Walrus. All 39 voices GREAT on the full check (two consecutive runs) with no targets lowered.
 - **3.0.0:** every voice file is now `Voices/<Name>V3.lua`; all 39 voices upgraded against the expanded phrase pool (heavy clearly stronger than light, more themed vocabulary, bloat and dangling-ending fixes), phrase pool with update cycles (minor/major), charter tooling (gapreport, readthrough, untested) and a GREAT gate on the default seed.
 - **2.7.0:** guided `tests/accentcheck.lua` (charters, verdicts, drift/regression guards); class voices and Tauren/Orc/Undead/Cutesy fixes with stronger heavy contrast; engine guards for place-sense, duplicate group nouns and opener casing.
 - **2.6.2:** Gnome "watch out"/"sell"/"wait" phrasing fixed, Dwarf "too hard" fixed; new `tests/accentcheck.lua` quality script for accented voices.

@@ -20,6 +20,11 @@ M.control = {
 -- Regression lines: every input that ever exposed a bug (bloat, dangling ending, doubled word...). ALWAYS included
 -- in every run and never removed. When a random-seed discovery run flags an output, add its input here.
 M.regressions = {
+  "hey guys, what's up?",
+  "gg that was a good fight, see you later",
+  "that was the funniest run ever, ty all",
+  "hey, are you guys going to the raid tonight?",
+  "Can someone pass me a bandage, I'm almost dead",
   "sorry I lagged, my internet is awful",
   "wait for me!",
   "hello",

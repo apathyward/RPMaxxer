@@ -262,6 +262,8 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs, in a dark, fel, politely sinister register.
 		-- ===================================================================
 		modifiers = {
+			["nice"] = { light = "nice", heavy = "exquisite" },
+			["fun"] = { light = "fun", heavy = "wicked sport" },
 			["awful"] = { light = "awful", heavy = "wretched" },
 			["careful"] = { light = "careful", heavy = "wary" },
 			["believe"] = { light = "believe", heavy = "suspect" },

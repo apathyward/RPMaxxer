@@ -35,7 +35,7 @@ end
 -- Greetings and partings per level.
 ---------------------------------------------------------------------------
 local HELLO = L(
-	{ "ah, hello", "greetings, still-breathing one", "hello, hello", "well, well. hello", "ah, a visitor. how nice", "hello, friend", "hey there, breather", "good to see you", "well met", "hello again", "hello. do not mind the smell", "hey, you made it" },
+	{ "ah, hello", "hail, breather", "hello, hello", "well, well. hello", "ah, a visitor. how nice", "hello, friend", "hey there, breather", "good to see you", "well met", "hello again", "hello. do not mind the smell", "hey, you made it" },
 	{ "tk, hello", "hello, tk", "tk, you", "nngh, hello", "tk, visitor", "tk, hey", "hello, friend", "tk, good to see you", "hey, breather", "nngh, well met", "hello again, tk" },
 	{ "ah, welcome", "ah, a new patient", "welcome, colleague", "ah, a fresh specimen", "good day, colleague", "ah, dear subject", "ah, hello" },
 	{ "you stand before the will", "a vessel appears", "we see you, flesh", "approach. you are seen", "the will acknowledges you", "hello. state your purpose", "the will greets you" },
@@ -134,7 +134,7 @@ local everyday = {
 	run = { "flee", "run, living one", "fall back" },
 	whatever = { "it matters little to the dead", "as you like" },
 	friend = { "friend", "breather", "kinsman", "kinswoman" },
-	friends = { "everyone", "the living and the dead" },
+	friends = { "everyone", "all the dead" },
 	please = { "please", "if you can", "would you", "please, living one" },
 	wait = { "wait", "patience, the dead have time", "a moment" },
 	help = { "aid me", "help, if you have a heart" },
@@ -154,7 +154,7 @@ local everyday = {
 	howlong = { "how long?", "how long? i have all eternity, but still" },
 	who = { "who is that?", "who disturbs me?" },
 	anyone = { "anyone there?", "is anyone there, living or otherwise?" },
-	thanks = { "thanks", "thank you", "thanks a lot", "thank you, friend", "i appreciate it", "that was kind of you", "thanks, that helped", "i owe you one", "thanks, truly", "cheers", "thank you. the dead remember favors", "much appreciated" },
+	thanks = { "thanks", "thank you", "thanks a lot", "thank you, friend", "i appreciate it", "that was kind of you", "thanks, that helped", "i owe you one", "thanks, truly", "cheers", "the dead remember favors", "much appreciated" },
 }
 -- Apothecary keeps the polished bedside manner for the lines where courtesy is the whole point.
 local everydayApothecary = {

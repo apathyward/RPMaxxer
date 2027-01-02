@@ -20,6 +20,8 @@ jobs:
         run: lua5.1 tests/run.lua
       - name: Run golden corpus / regression audit
         run: lua5.1 tests/samples.lua
+      - name: Validate voice charters
+        run: lua5.1 tests/charter.lua check
 
   lint:
     name: Lua syntax check

@@ -1,6 +1,7 @@
 -- Measures the SHARED layer (Lexicon + engine): which corpus words almost no voice ever changes.
 --
 --   lua5.1 tests/gapreport.lua [--top=N] [--threshold=PCT]
+--   lua5.1 tests/gapreport.lua --voice=<key> [--top=N]   (words THIS voice leaves unchanged at its strongest level)
 --
 -- Every voice is run over tests/corpus.lua at its strongest level. A content word that survives in
 -- at least PCT% of voices (default 90) is a Lexicon/engine gap candidate: adding a shared entry
@@ -8,10 +9,11 @@
 -- (docs/PROCESS.md, step 1). Words kept by only a few voices are voice-level work, not reported.
 -- Read-only; needs no charter. Exit code is always 0.
 
-local top, threshold = 40, 90
+local top, threshold, onlyVoice = 40, 90, nil
 for _, a in ipairs(arg) do
   if a:match("^%-%-top=%d+$") then top = tonumber(a:match("%d+"))
-  elseif a:match("^%-%-threshold=%d+$") then threshold = tonumber(a:match("%d+")) end
+  elseif a:match("^%-%-threshold=%d+$") then threshold = tonumber(a:match("%d+"))
+  elseif a:match("^%-%-voice=") then onlyVoice = a:sub(9) end
 end
 
 local CORPUS = dofile("tests/corpus.lua")
@@ -47,6 +49,7 @@ end
 math.randomseed(7)
 local kept, seen, voices = {}, {}, 0
 for _, key in ipairs(ns.voiceOrder) do
+  if not onlyVoice or key == onlyVoice then
   voices = voices + 1
   local level = strongest(key)
   local keptHere = {}
@@ -65,6 +68,7 @@ for _, key in ipairs(ns.voiceOrder) do
     end
   end
   for w in pairs(keptHere) do kept[w] = (kept[w] or 0) + 1 end
+  end
 end
 
 local list = {}
