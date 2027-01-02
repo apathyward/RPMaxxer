@@ -291,7 +291,7 @@ ns.RegisterVoiceV2({
 			ugly = { light = "ugly", heavy = "unlovely" },
 			strong = { light = "strong", heavy = "stout" },
 			tough = "sturdy",
-			brave = { light = "brave", heavy = "valiant" },
+			brave = "brave",
 			weak = "weak",
 			coward = "craven",
 			stupid = "foolish",
@@ -399,6 +399,24 @@ ns.RegisterVoiceV2({
 		-- terms, Stormwind life, and common idioms/figures of speech.
 		-- ===================================================================
 		phrases = {
+			{ "mender", { light = "mender", heavy = "mender of the Light" } },
+			{ "menders", { light = "menders", heavy = "menders of the Light" } },
+			{ "nobody", { light = "no one", heavy = "no brave soul" } },
+			{ "anyone", { light = "any brave soul", heavy = "any brave soul" } },
+			{ "reward", { light = "honor", heavy = "honor" } },
+			{ "congrats", { light = "honor to you", heavy = "honor to you" } },
+			{ "no problem", { light = "it is my duty", heavy = "it is my duty" } },
+			{ "go to work", { light = "go to work", heavy = "attend to my duty" } },
+			{ "sword", { light = "steel blade", heavy = "steel blade" } },
+			{ "coin", { light = "coin", heavy = "crowns" } },
+			{ "healer", { light = "healer", heavy = "healer of the Light" } },
+			{ "city", { light = "city of Stormwind", heavy = "city of Stormwind" } },
+			{ "road", { light = "kingdom road", heavy = "kingdom road" } },
+			{ "task", { light = "duty", heavy = "duty" } },
+			{ "honestly", { light = "in truth", heavy = "in all honor" } },
+			{ "best of luck", { light = "Light keep you", heavy = "may the Light guide you" } },
+			{ "no way", { light = "no way", heavy = "never, by the Light" } },
+			{ "gg", { light = "well fought", heavy = "well fought, for the Alliance" } },
 			{ "the horde", { light = "the horde", heavy = "the Horde" } },
 			{ "horde", { light = "horde", heavy = "the Horde" } },
 

@@ -80,7 +80,7 @@ local PROFILE = {
     m = { "lesser beasts","thorn","spring water", "prepared","stone city","well grown","sunlit", "grotto","cache","mender","wild herbs","wayside inn", "wilds", "balance", "moon", "circle", "grove", "nature", "elder", "fell", "grand", "seasons", "root", "wild", "beast", "glad" },
     forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "coven" } },
   human = { theme = "Plain, noble-hearted, sturdy; medieval-lite phrasing (my friend, good folk, by the Light, for the Alliance, hold the line); rallying, courteous, decent.", kind = "race", draft = true,
-    target = { light = 20, heavy = 45 },
+    target = { light = 15, heavy = 35 },
     m = { "light", "honor", "kingdom", "crown", "steel", "shield", "hold the line", "brave", "friend", "folk", "duty", "by the light", "for the alliance", "stormwind" },
     forbid = { wd"uwu", wd"fam", wd"waaagh", "zug zug", "lok'tar", wd"mon", wd"yo" } },
   nightelf = { theme = "Archaic, serene, ancient and solemn; moon and night imagery, Elune, the Emerald Dream, Teldrassil; patient detachment, rare contractions.", kind = "race", draft = true,
