@@ -406,7 +406,6 @@ ns.RegisterVoiceV2({
 			{ "reward", { light = "honor", heavy = "honor" } },
 			{ "congrats", { light = "honor to you", heavy = "honor to you" } },
 			{ "no problem", { light = "it is my duty", heavy = "it is my duty" } },
-			{ "go to work", { light = "go to work", heavy = "attend to my duty" } },
 			{ "sword", { light = "steel blade", heavy = "steel blade" } },
 			{ "coin", { light = "coin", heavy = "crowns" } },
 			{ "healer", { light = "healer", heavy = "healer of the Light" } },

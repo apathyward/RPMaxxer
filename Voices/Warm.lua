@@ -165,6 +165,20 @@ local VOICE = {
 	-- ===================================================================
 	semantics = {
 		phrases = {
+			{ "nobody", { light = "nobody", heavy = "not one dear soul" } },
+			{ "good", { light = "good", heavy = "lovely" } },
+			{ "town", { light = "little town", heavy = "lovely little town" } },
+			{ "rest for a minute", { light = "rest for a minute", heavy = "rest together for a minute" } },
+			{ "reward", { light = "reward", heavy = "lovely reward" } },
+			{ "congratulations", { light = "congratulations", heavy = "so proud of you" } },
+			{ "congrats", { light = "congrats", heavy = "so proud of you" } },
+			{ "honestly", { light = "honestly. you've got this", heavy = "honestly, dear" } },
+			{ "mender", { light = "kind mender", heavy = "caring mender" } },
+			{ "great", { light = "wonderful", heavy = "wonderful" } },
+			{ "best", { light = "best", heavy = "most wonderful" } },
+			{ "sorry", { light = "sorry", heavy = "so sorry, dear" } },
+			{ "welcome back", { light = "welcome back", heavy = "welcome back, dear one" } },
+			{ "the help", { light = "the help", heavy = "the kind help" } },
 			{ "my name is", { "I'm", "please, call me", "my name is", "you can call me", "I go by" } },
 			-- orders become requests
 			{ "give me", "could I have" }, { "gave me", "so kindly gave me" }, { "you need to", "you might want to" }, { "you have to", "it might help to" },

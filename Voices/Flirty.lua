@@ -133,6 +133,12 @@ ns.RegisterVoiceV2({
 		},
 
 		phrases = {
+			{ "mender", { light = "mender", heavy = "gorgeous mender" } },
+			{ "chest", { light = "chest", heavy = "tempting chest" } },
+			{ "reward", { light = "reward", heavy = "delicious reward" } },
+			{ "best", { light = "best", heavy = "most gorgeous" } },
+			{ "herbs", { light = "herbs", heavy = "tempting herbs" } },
+			{ "blade", { light = "blade", heavy = "tempting blade" } },
 			{ "you all", { "all of you darlings", "my darlings", "you lovely lot" } },
 			{ "my name is", { "you may call me", "they call me", "the name's", "if you must know, it's", "darling, it's" } },
 
