@@ -75,7 +75,7 @@ local PROFILE = {
     target = { light = 15, heavy = 40 },
     m = { "lesser fiends","bleak","dagger", "prepared","dark city","minion", "abyss","cursed coffer","mender of flesh","grim herbs","shadowed inn", "conjure", "coven", "tribute", "overlord", "consume", "delighted", "curse", "dark", "soul", "pact", "shadow", "demon", "arduous", "behold", "grand" },
     forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "lok'tar", "waaagh", "blessed", "prayer" } },
-  bear = { theme = "Bear form: gruff, slow, protective and affectionate; bear puns (beary good, bear with me, grizzly), cub for friend, honey, den, hibernate, maul.", kind = "form", allowTic = { "bear" },
+  bear = { theme = "Bear form: gruff, slow, protective and affectionate; bear puns (beary good, bear with me, grizzly), cub for friend, honey, den, hibernate, maul.", kind = "form", allowTic = { "bear" }, allowBlanket = true,
     target = { light = 20 },
     m = { "beary", "bear with", "cub", "honey", "hibernate", "maul", "shiny", "lumber", "everybear", "anybear", "claw" },
     forbid = { wd"yo", wd"fam", "uwu", wd"mon", "zug", "meow", "purr", "cluck", "howl" } },

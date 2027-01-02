@@ -37,47 +37,47 @@ local n = NAME
 local everyday = {
   _tails = { ", cub" },
   yes = { "yes", "yes, cub", "beary sure", "yes, yes" },
-  no = { "no", "bear say no", "no, cub", "not beary likely" },
-  ok = { "okay", "fine", "fine, cub", "beary well" },
+  no = { "no", "bear say no", "no, beary no", "not beary likely" },
+  ok = { "okay", "fine", "fine, honey-fine", "beary well" },
   nice = { "beary good", "good, good", "grizzly good", "good as honey" },
-  laugh = { "huff huff", "ha, beary funny", "ha ha, cub", "heh" },
-  careful = { "careful cub", "danger, cub", "watch out cub", "tread soft, cub" },
-  behind = { "behind cub", "behind bear, cub" },
+  laugh = { "huff huff", "ha, beary funny", "ha ha, beary funny", "heh" },
+  careful = { "careful, paws soft", "danger, growl", "watch out cub", "tread soft, cub" },
+  behind = { "behind, paw-length", "behind bear, cub" },
   heal = { "bear hurt. heal", "ow. heal bear", "heal bear now", "bear need mending" },
   mana = { "bear tired", "bear no magic", "bear out of blue juice" },
   back = { "bear back", "bear here again", "bear out of den again" },
   brb = { "bear go, come back soon", "bear back soon", "bear go sniff, back soon" },
   afk = { "bear go hibernate", "bear away bit", "bear nap, back soon" },
-  wp = { "good hunt", "cub did good", "beary well done", "good maul, cub" },
-  yw = { "cub welcome", "no trouble, cub", "bear glad to help", "anything for cub" },
-  idk = { "bear not know", "bear no idea", "bear not sure, cub" },
-  agree = { "same", "bear agree", "same here, cub" },
-  maybe = { "maybe", "maybe, cub", "bear think maybe" },
+  wp = { "good hunt", "cub did good", "beary well done", "good maul, beary good" },
+  yw = { "cub welcome", "no trouble, paw-shake", "bear glad to help", "anything for cub" },
+  idk = { "bear not know", "bear no idea", "bear not sure, grumble" },
+  agree = { "same", "bear agree", "bear same, honey-same" },
+  maybe = { "maybe", "maybe, bear think", "bear think maybe" },
   ofcourse = { "of course", "yes, yes", "of course, cub" },
-  noway = { "no way", "never", "never, cub" },
+  noway = { "no way", "never", "never, growl" },
   really = { "really?", "bear not believe. really?", "truly?" },
   wow = { "wow", "grizzly big", "paws-itively wow" },
   damn = { "grr", "bear mad", "un-bear-able" },
   ohno = { "oh no", "this un-bear-able", "bear not like this" },
-  stop = { "stop", "stop, cub", "bear say stop" },
-  go = { "go now", "come cub", "hurry cub", "lumber on, cub" },
-  attack = { "bear maul", "maul it", "maul them, cub" },
-  run = { "run cub", "run, run", "bolt, cub" },
-  whatever = { "bear not care", "whatever, cub", "bear not bothered" },
+  stop = { "stop", "stop, growl", "bear say stop" },
+  go = { "go now", "come, follow paw", "hurry, lumber", "lumber on, cub" },
+  attack = { "bear maul", "maul it", "maul them, growl" },
+  run = { "run, bear run", "run, run", "bolt, bear bolt" },
+  whatever = { "bear not care", "whatever, grumble", "bear not bothered" },
   friend = { "cub", "brother", "sister" },
   friends = { "cubs", "all cubs" },
-  please = { "please", "please cub" },
-  wait = { "wait", "wait cub", "bear with bear, cub", "hold on, cub" },
-  help = { "help bear", "help, cub", "lend bear paw" },
+  please = { "please", "please, beary please" },
+  wait = { "wait", "wait, bear wait", "bear with bear, cub", "hold on, paws still" },
+  help = { "help bear", "help, lend paw", "lend bear paw" },
   ready = { "bear ready", "ready, cub" },
   where = { "where cub?", "where all cubs?" },
   follow = { "follow bear", "this way cub" },
   omw = { "bear coming", "bear come now", "bear lumber over" },
   inc = { "danger come", "danger lumber close", "enemy come" },
-  sorry = { "sorry cub", "bear sorry", "bear feel un-bear-able sorry" },
+  sorry = { "sorry, bear sorry", "bear sorry", "bear feel un-bear-able sorry" },
   thanks = { "bear thank", "thank, cub", "beary thank", "owe cub honey", "bear glad. thank" },
-  congrats = { "beary good work", "cub did great", "good maul, cub", "bear proud", "grizzly good job" },
-  disagree = { "bear disagree", "no, cub", "bear not think so", "bear say no" },
+  congrats = { "beary good work", "cub did great", "good maul, beary good", "bear proud", "grizzly good job" },
+  disagree = { "bear disagree", "no, beary no", "bear not think so", "bear say no" },
   wb = { "cub back, good", "welcome back cub", "cub back in den, good" },
   welcome = { "welcome cub", "welcome to den" },
   goodluck = { "good hunt cub", "luck, cub", "good luck. bear hug" },
@@ -220,28 +220,6 @@ local rules = E.Everyday(everyday, {
 })
 
 for _, r in ipairs(rules) do r[2] = dyn(r[2]) end
-
--- Pure vocabulary swaps apply only some of the time, so the plain word still shows through
--- and light does not rewrite the whole message.
-local SOMETIMES = {
-  "battle", "war", "town", "city", "village", "camp", "food", "gold", "coin", "money", "home", "house",
-  "hut", "inn", "tavern", "shop", "market", "reward", "rewards", "spoils", "treasure", "feast", "meal",
-  "fish", "hair", "coat", "gear", "sword", "dagger", "weapon", "weapons", "armor", "potion", "potions",
-  "forest", "dungeon", "dungeons", "raid", "raids", "quest", "quests", "party", "group", "groups", "band",
-  "guild", "guilds", "monster", "monsters", "night", "morning", "tomorrow", "yesterday", "day", "days",
-  "leader", "leaders", "player", "players", "road", "path", "tired", "weary", "great", "awesome", "mighty",
-  "happy", "weak", "rest", "sleep", "cave", "base", "army", "river", "lake", "tree", "trees", "rock",
-  "everyone", "everybody", "anyone", "anybody", "someone", "somebody", "letter", "book", "look",
-  "mom", "mother", "dad", "father", "kids", "kid", "baby", "children", "child", "boss", "champion",
-  "friend", "friends", "buddy", "dude", "guys", "folks", "people", "healer", "healers", "mender", "menders",
-  "priest", "thanks", "sorry", "steed", "mana", "food", "hello", "goodbye", "bye", "nothing", "hungry",
-  "enemy", "companion", "companions", "stranger", "strangers", "tough", "brutal", "scary", "dangerous",
-}
-local sometimes = {}
-for _, k in ipairs(SOMETIMES) do sometimes[k] = true end
-for _, r in ipairs(rules) do
-  if type(r[1]) == "string" and sometimes[r[1]] and not r.chance then r.chance = 0.55 end
-end
 
 -- Past/-ing/-s forms of a verb all collapse to the base form in cave-man speech. Irregulars
 -- supply their source forms; regular verbs get them from the engine's own heuristics.

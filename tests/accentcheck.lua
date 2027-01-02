@@ -328,7 +328,7 @@ for _, key in ipairs(keys) do
         file .. ": add narrow, safe vocabulary swaps (Voices/context.md: keep swaps narrow)")
     end
   end
-  if swapT > 0 and swapL / swapT > 0.45 then
+  if swapT > 0 and not (prof and prof.allowBlanket) and swapL / swapT > 0.45 then
     note(string.format("light rewrites %d%% of content words: too much blanket swapping", math.floor(swapL * 100 / swapT)), 8,
       file .. ": trim broad noun/verb swaps; prefer flavouring greetings/openers (Voices/context.md)")
   end
