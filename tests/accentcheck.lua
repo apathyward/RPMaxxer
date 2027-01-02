@@ -289,7 +289,7 @@ for _, key in ipairs(keys) do
   -- soft findings: { text, penalty, action }
   local notes = {}
   local function note(text, penalty, action) notes[#notes + 1] = { text = text, pen = penalty, act = action } end
-  local file = "Voices/" .. titleCase(key) .. ".lua"
+  local file = "Voices/" .. titleCase(key) .. "V3.lua"
 
   if prof then
     for _, level in ipairs(levelList) do
