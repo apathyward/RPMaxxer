@@ -34,7 +34,10 @@ ns.RegisterVoiceV2({
 	-- grammar, which was plain, uncontracted English throughout).
 	-- ===================================================================
 	morphology = {
-		pronouns = {},
+		pronouns = {
+			["anyone"] = { light = "anyone", heavy = "any soul" },
+			["someone"] = { light = "someone", heavy = "some soul" },
+		},
 		auxiliaries = {},
 		modals = {},
 		negatives = {},
@@ -280,6 +283,13 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs. The old voice's "manner" vocabulary, expanded.
 		-- ===================================================================
 		modifiers = {
+			["fight"] = { light = "fight", heavy = "battle" },
+			["bring"] = { light = "bring", heavy = "fetch" },
+			["silver"] = { light = "silver", heavy = "silver coins" },
+			["almost"] = { light = "almost", heavy = "nigh" },
+			["whole"] = { light = "whole", heavy = "entire" },
+			["first"] = { light = "first", heavy = "foremost" },
+			["away"] = { light = "away", heavy = "afar" },
 			cool = "fine",
 			awesome = "wondrous",
 			amazing = "wondrous",

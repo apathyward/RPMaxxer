@@ -209,6 +209,9 @@ ns.RegisterVoiceV2({
 		},
 
 		modifiers = {
+			["almost"] = { light = "almost", heavy = "nearly" },
+			["anyone"] = { light = "anyone", heavy = "anyone at all" },
+			["someone"] = { light = "someone", heavy = "some stranger" },
 			good = "supposedly good", great = "suspiciously great", nice = "suspiciously nice",
 			fine = "allegedly fine", okay = "allegedly okay", perfect = "suspiciously perfect",
 			safe = "supposedly safe", quiet = "too quiet", calm = "too calm", peaceful = "too peaceful",

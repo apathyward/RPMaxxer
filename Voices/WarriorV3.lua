@@ -38,7 +38,9 @@ ns.RegisterVoiceV2({
 	-- not for dropping words outright.
 	-- ===================================================================
 	morphology = {
-		pronouns = {},
+		pronouns = {
+			["anyone"] = { light = "anyone", heavy = "any warrior" },
+		},
 		auxiliaries = {},
 		modals = {},
 		negatives = {},
@@ -221,6 +223,10 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs, martial register throughout.
 		-- ===================================================================
 		modifiers = {
+			["silver"] = { light = "silver", heavy = "silver pieces" },
+			["almost"] = { light = "almost", heavy = "all but" },
+			["whole"] = { light = "whole", heavy = "entire" },
+			["away"] = { light = "away", heavy = "off" },
 			little = "little",
 			small = "slight",
 			cold = "cold",
@@ -452,7 +458,7 @@ ns.RegisterVoiceV2({
 			{ "perfect", { light = "perfect", heavy = "mighty" } },
 			{ "great", { light = "great", heavy = "mighty" }, chance = 0.7 },
 			{ "thief", { light = "thief", heavy = "vile thief" } },
-			{ "silver", { light = "silver", heavy = "silver coin" } },
+			{ "silver", { light = "silver", heavy = "silver coins" } },
 			{ "prices", { light = "prices", heavy = "coin prices" } },
 			{ "pack", { light = "pack", heavy = "warband" } },
 			{ "stuck", { light = "stuck", heavy = "pinned in a deathtrap" } },

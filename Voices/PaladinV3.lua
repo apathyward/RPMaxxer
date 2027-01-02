@@ -30,7 +30,10 @@ ns.RegisterVoiceV2({
 	-- here exist to make negatives read a touch more formal/devout, not to carry an accent.
 	-- ===================================================================
 	morphology = {
-		pronouns = {},
+		pronouns = {
+			["anyone"] = { light = "anyone", heavy = "any soul" },
+			["someone"] = { light = "someone", heavy = "some soul" },
+		},
 		auxiliaries = {},
 		modals = {
 			must = "must",
@@ -256,6 +259,13 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs. Light/devout colour on description.
 		-- ===================================================================
 		modifiers = {
+			["fight"] = { light = "fight", heavy = "battle" },
+			["bring"] = { light = "bring", heavy = "fetch" },
+			["silver"] = { light = "silver", heavy = "silver coins" },
+			["almost"] = { light = "almost", heavy = "nigh" },
+			["whole"] = { light = "whole", heavy = "entire" },
+			["first"] = { light = "first", heavy = "foremost" },
+			["away"] = { light = "away", heavy = "afar" },
 			good = { light = "good", heavy = "righteous" },
 			bad = { light = "bad", heavy = "unjust" },
 			great = "glorious",

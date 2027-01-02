@@ -68,6 +68,12 @@ ns.RegisterVoiceV2({
 		},
 
 		modifiers = {
+			["fight"] = { light = "fight", heavy = "scrap" },
+			["silver"] = { light = "silver", heavy = "silver pieces" },
+			["almost"] = { light = "almost", heavy = "damn near" },
+			["whole"] = { light = "whole", heavy = "entire" },
+			["away"] = { light = "away", heavy = "off" },
+			["anyone"] = { light = "anyone", heavy = "anybody" },
 			good = "solid", great = "solid", excellent = "first-rate", wonderful = "fine",
 			awesome = "damn fine", amazing = "damn good", fantastic = "damn fine",
 			bad = "rough", terrible = "rotten", horrible = "rotten", awful = "rotten",

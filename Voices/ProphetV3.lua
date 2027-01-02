@@ -108,6 +108,14 @@ ns.RegisterVoiceV2({
 		},
 
 		modifiers = {
+			["bring"] = { light = "bring", heavy = "fetch" },
+			["silver"] = { light = "silver", heavy = "silver coins" },
+			["almost"] = { light = "almost", heavy = "nigh" },
+			["whole"] = { light = "whole", heavy = "entire" },
+			["first"] = { light = "first", heavy = "foremost" },
+			["away"] = { light = "away", heavy = "afar" },
+			["anyone"] = { light = "anyone", heavy = "any soul" },
+			["someone"] = { light = "someone", heavy = "some soul" },
 			happy = "blessed", angry = "wrathful", wrathful = "wrathful", sad = "sorrowful", tired = "weary",
 			afraid = "dread-struck", scared = "dread-struck", rich = "fortune-blessed",
 			dangerous = "fraught with omens", strange = "uncanny", lucky = "fate-favored",

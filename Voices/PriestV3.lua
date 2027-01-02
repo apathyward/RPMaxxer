@@ -31,7 +31,10 @@ ns.RegisterVoiceV2({
 	-- exist to make negatives/modals read a touch more devout, not to carry an accent.
 	-- ===================================================================
 	morphology = {
-		pronouns = {},
+		pronouns = {
+			["anyone"] = { light = "anyone", heavy = "any soul" },
+			["someone"] = { light = "someone", heavy = "some soul" },
+		},
 		auxiliaries = {},
 		modals = {
 			must = "must",
@@ -276,6 +279,11 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs. Calm, Light-and-compassion colour on description.
 		-- ===================================================================
 		modifiers = {
+			["silver"] = { light = "silver", heavy = "silver coins" },
+			["almost"] = { light = "almost", heavy = "nearly" },
+			["whole"] = { light = "whole", heavy = "entire" },
+			["first"] = { light = "first", heavy = "foremost" },
+			["away"] = { light = "away", heavy = "afar" },
 			good = { light = "good", heavy = "blessed" },
 			bad = { light = "bad", heavy = "troubled" },
 			great = "great",
