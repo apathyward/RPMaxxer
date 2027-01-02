@@ -8,6 +8,64 @@ local _, ns = ...
 
 -- Phrase table built with helpers so every verb form / plural gets its own random alternatives.
 local P = {}
+P[#P + 1] = { "cost", { light = "cost", heavy = "spoon cost" } }
+P[#P + 1] = { "deal", { light = "deal", heavy = "cheese deal" } }
+P[#P + 1] = { "thing", { light = "thing", heavy = "wobble thing" } }
+P[#P + 1] = { "lot", { light = "lot", heavy = "biscuit lot" } }
+P[#P + 1] = { "match", { light = "match", heavy = "soup match" } }
+P[#P + 1] = { "guild", { light = "guild", heavy = "sock guild" } }
+P[#P + 1] = { "weapon", { light = "wiggle-stick", heavy = "spoon weapon" } }
+P[#P + 1] = { "cash", { light = "cash", heavy = "sock cash" } }
+P[#P + 1] = { "silver", { light = "silver", heavy = "pickle silver" } }
+P[#P + 1] = { "hour", { light = "hour", heavy = "noodle hour" } }
+P[#P + 1] = { "map", { light = "map", heavy = "llama map" } }
+P[#P + 1] = { "item", { light = "item", heavy = "biscuit item" } }
+P[#P + 1] = { "kill", { light = "zap", heavy = "banana-squish" } }
+P[#P + 1] = { "blade", { light = "blade", heavy = "spoon blade" } }
+P[#P + 1] = { "tonight", { light = "tonight", heavy = "banana night" } }
+P[#P + 1] = { "tomorrow", { light = "tomorrow", heavy = "soup tomorrow" } }
+P[#P + 1] = { "dark", { light = "dark", heavy = "pickle dark" } }
+P[#P + 1] = { "dangerous", { light = "dangerous", heavy = "pigeon dangerous" } }
+P[#P + 1] = { "rare", { light = "rare", heavy = "biscuit rare" } }
+P[#P + 1] = { "damage", { light = "damage", heavy = "wobbly damage" } }
+P[#P + 1] = { "pack", { light = "pack", heavy = "pigeon pack" } }
+P[#P + 1] = { "night", { light = "moonlit goblin hours", heavy = "sock night" } }
+P[#P + 1] = { "minute", { light = "minute", heavy = "biscuit minute" } }
+P[#P + 1] = { "auction hall", { light = "auction hall", heavy = "noodle auction" } }
+P[#P + 1] = { "backup", { light = "backup", heavy = "squirrel backup" } }
+P[#P + 1] = { "yes", { light = "yes", heavy = "yes, pickle" } }
+P[#P + 1] = { "sorry", { light = "sorry", heavy = "sorry, spoon" } }
+P[#P + 1] = { "thanks", { light = "thankies", heavy = "thanks, banana" } }
+P[#P + 1] = { "please", { light = "please", heavy = "please, cheese" } }
+P[#P + 1] = { "fight", { light = "dance-battle", heavy = "noodle fight" } }
+P[#P + 1] = { "mana", { light = "mana", heavy = "soup mana" } }
+P[#P + 1] = { "way", { light = "way", heavy = "wobbly way" } }
+P[#P + 1] = { "home", { light = "cozy burrow", heavy = "sock nest" } }
+P[#P + 1] = { "food", { light = "nibbles", heavy = "soup" } }
+P[#P + 1] = { "reward", { light = "reward", heavy = "biscuit reward" } }
+P[#P + 1] = { "potion", { light = "potion", heavy = "noodle potion" } }
+P[#P + 1] = { "bag", { light = "bag", heavy = "sock bag" } }
+P[#P + 1] = { "town", { light = "muffin town. anyway, turnips", heavy = "squirrel town" } }
+P[#P + 1] = { "hub", { light = "hub", heavy = "soup hub" } }
+P[#P + 1] = { "blade", { light = "blade", heavy = "spoon blade" } }
+P[#P + 1] = { "hard", { light = "hard", heavy = "wobbly" } }
+P[#P + 1] = { "boss", { light = "large gentleman", heavy = "noodle boss" } }
+P[#P + 1] = { "loot", { light = "pile of trinkets", heavy = "sock loot" } }
+P[#P + 1] = { "mender", { light = "sticker nurse. anyway, turnips", heavy = "pickle nurse" } }
+P[#P + 1] = { "cave", { light = "mud burrow", heavy = "banana cave" } }
+P[#P + 1] = { "gate", { light = "llama gate", heavy = "llama gate" } }
+P[#P + 1] = { "herbs", { light = "herbs", heavy = "noodle herbs" } }
+P[#P + 1] = { "merchant", { light = "merchant", heavy = "pigeon merchant" } }
+P[#P + 1] = { "chest", { light = "chest", heavy = "sock chest" } }
+P[#P + 1] = { "mage", { light = "mage", heavy = "squirrel mage" } }
+P[#P + 1] = { "drop", { light = "drop", heavy = "biscuit drop" } }
+P[#P + 1] = { "road", { light = "noodle trail. anyway, turnips", heavy = "wobble road" } }
+P[#P + 1] = { "nobody", { light = "nobody", heavy = "not one squirrel" } }
+P[#P + 1] = { "anyone", { light = "anyone", heavy = "any llama" } }
+P[#P + 1] = { "gold", { light = "shiny beans", heavy = "spoon coins" } }
+P[#P + 1] = { "coin", { light = "pocket moons", heavy = "spoon coins" } }
+P[#P + 1] = { "adds", { light = "adds", heavy = "pickle adds" } }
+P[#P + 1] = { "steed", { light = "grumpy llama", heavy = "biscuit goose" } }
 local function add(from, to) P[#P + 1] = { from, to } end
 -- src = { base, s, ing, ed [, participle] }; the rest are alternative lists per form.
 local function verb(src, base, s, ing, ed)
@@ -328,7 +386,18 @@ ns.RegisterVoiceV2({
 		modifiers = {
 			very = { light = "very", heavy = { "turnip-level", "kazoo-grade" } },
 		},
-		phrases = P,
+		phrases = (function()
+			-- everyday words the light level leaves plain; heavy swaps them
+			local plain = {}
+			for w in ("friend friends buddy enemy enemies monster monsters mob mobs people guys group party team town tavern "
+				.. "battle food problem idea potion help attack drink meal"):gmatch("%S+") do plain[w] = true end
+			for i, p in ipairs(P) do
+				if type(p[2]) ~= "table" or not p[2].light then
+					if plain[p[1]] then P[i] = { p[1], { light = p[1], heavy = p[2] } } end
+				end
+			end
+			return P
+		end)(),
 		guards = {
 			-- the noun is "shield-bearer" after the Lexicon, but the verb "tank" may survive
 			{ word = "tank", to = "wobbly shield", after = { "the", "a", "our", "your", "my", "this", "that", "his", "her", "their", "good", "great", "bad", "new", "main", "off" } },
@@ -352,7 +421,7 @@ ns.RegisterVoiceV2({
 		cooldownMessages = 15,
 		cooldownSeconds = 300,
 		intents = {
-			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "well helloooo", "heyyy", "oh look who it is", "HELLO hello hello", "hello, hello, hi", "oh hi, fancy seeing you", "ooh, a visitor, hi", "hiya, hiya, hiya", "well well well, hello", "hello there, friend or foe", "hi! it's happening", "hey hey hey" } },
+			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "well helloooo", "heyyy", "oh look who it is", "HELLO hello hello", "hello, hello, hi", "oh hi, fancy seeing you", "ooh, a visitor, hi", "hiya, hiya, hiya", "well, well, hello", "hello there, friend or foe", "hi! it's happening", "hey hey hey" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "ta-ta", "toodle-oo", "byyyee", "poof, gone", "bye bye, don't explode", "see you later, alligator", "off I go, bye", "catch you on the flip side", "bye, try not to miss me", "until next time, chaos awaits", "bye for now, more later", "ta-ta for now" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "GOOD morning, is it though", "mooorning, chaos awaits", "morning, sunshine, or whatever", "rise and shine, or just rise", "good morning, let's cause trouble", "mornin', who's awake", "morning! the day is ours", "ooh, it's morning, hi", "good day, what shall we break" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "good eeevening, the fun hour", "evening, the night is young", "afternoon! snack time, surely", "good afternoon, what did I miss", "evening, time for mischief", "ooh, evening, hello", "good evening, let's stir things up", "afternoon, is it nap time yet" } },
