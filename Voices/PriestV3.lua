@@ -8,7 +8,7 @@ local _, ns = ...
 -- soft blessing tacked on at heavy -- restructured, not reinvented.
 -- This voice has no phonological sound-shift (no dialect spelling); its accent is carried by
 -- vocabulary/register and syntax rather than a sound shift, same design choice as
--- Voices/Paladin.lua and Voices/Warrior.lua.
+-- Voices/PaladinV3.lua and Voices/WarriorV3.lua.
 
 ns.RegisterVoiceV2({
 	meta = {

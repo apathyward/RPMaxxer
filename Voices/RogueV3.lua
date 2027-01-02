@@ -9,7 +9,7 @@ local _, ns = ...
 -- shadows -- restructured from the old everyday/thick tables, not reinvented.
 -- This voice has no phonological sound-shift (no dialect spelling); its accent is carried by
 -- vocabulary/register, clipped syntax, and cadence rather than a sound shift, so phonology is
--- empty here by design, not by omission (same convention as Voices/Paladin.lua).
+-- empty here by design, not by omission (same convention as Voices/PaladinV3.lua).
 
 ns.RegisterVoiceV2({
 	meta = {

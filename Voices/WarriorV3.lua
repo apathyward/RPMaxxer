@@ -8,9 +8,9 @@ local _, ns = ...
 -- (dropped helper verbs, trailing "." -> "!") -- restructured, not reinvented.
 -- This voice has no phonological sound-shift (no dialect spelling); its accent is carried by
 -- vocabulary/register, clipped syntax and punctuation rather than a sound shift, same design
--- choice as Voices/Paladin.lua and Voices/Hunter.lua.
+-- choice as Voices/PaladinV3.lua and Voices/HunterV3.lua.
 -- The old file's "thick"-table drop of "please"/"kindly" is reproduced via cadence's
--- stripSofteners, applied at both levels for the same reason Voices/Hunter.lua's migration
+-- stripSofteners, applied at both levels for the same reason Voices/HunterV3.lua's migration
 -- note gives: Pipeline's cadence config isn't level-gated, so a soldier is simply never very
 -- deferential in this voice (light still keeps the softener out, just with less other accent).
 -- The old file's heavy-only ". -> !" forcing is instead a `minLevel = "heavy"` syntax rule
@@ -610,7 +610,7 @@ ns.RegisterVoiceV2({
 		-- `semantics.verbs` roots (identity entries in the plain/dungeon sense) -- the verb
 		-- lexicon pass always runs before guards (stage 60: "lexicon then guards"), so the
 		-- identity entry is a harmless no-op swap and the guard below still gets first crack at
-		-- the ambiguous neighbor-conditioned senses, same pattern as Voices/Dwarf.lua.
+		-- the ambiguous neighbor-conditioned senses, same pattern as Voices/DwarfV3.lua.
 		-- ===================================================================
 		guards = {
 			-- adjectives with fixed idioms ("very well", "big deal", "afraid so") are guarded so the
@@ -807,7 +807,7 @@ ns.RegisterVoiceV2({
 	-- moment"/"back later"/"back soon"/"I will return shortly"/"I will return later"/"I will
 	-- return soon"; hi/hello/hiya become "greetings"; hey/yo become "ho"; sup/wassup become
 	-- "how fare you"; lol/lmao/rofl become "ha"). Raw forms are kept alongside the normalized
-	-- ones for resilience, same convention as Voices/Hunter.lua and Voices/Dwarf.lua.
+	-- ones for resilience, same convention as Voices/HunterV3.lua and Voices/DwarfV3.lua.
 	-- ===================================================================
 	pragmatics = {
 		cooldownMessages = 15,

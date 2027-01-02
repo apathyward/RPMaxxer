@@ -627,7 +627,7 @@ ns.RegisterVoiceV2({
 	-- SYNTAX -- clause / sentence-structure reshaping. Hunter does not set
 	-- keepContractions, so the uncontract stage runs before syntax; patterns
 	-- below target the uncontracted form (both are listed where cheap, to be
-	-- resilient, mirroring the established convention in Voices/Paladin.lua).
+	-- resilient, mirroring the established convention in Voices/PaladinV3.lua).
 	-- ===================================================================
 	syntax = {
 		{ pattern = "^I am going to track (.+)", replace = "I'm on the trail of %1", sentenceType = "statement" },
@@ -712,7 +712,7 @@ ns.RegisterVoiceV2({
 	-- apologies"; my bad becomes "my fault"; not sure becomes "not certain";
 	-- awesome becomes "mighty"; oh no becomes "alas"; inc becomes "incoming";
 	-- wow becomes "by the spirits"/"by the ancestors"). Raw forms are kept
-	-- alongside the normalized ones for resilience, same as Voices/Paladin.lua.
+	-- alongside the normalized ones for resilience, same as Voices/PaladinV3.lua.
 	-- ===================================================================
 	pragmatics = {
 		cooldownMessages = 6,

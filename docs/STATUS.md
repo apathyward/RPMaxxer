@@ -98,7 +98,7 @@ smell: Gnome can stack a victory phrase with a parting phrase after a multi-clau
 Backlog items 1-3 and 7 below are DONE (item 7's expansion finished; only its in-game hand-off remains,
 see step 1).
 
-**Personality note:** personalities are ordinary Pipeline voices (`meta.kind = "personality"`); whole-clause `pragmatics.intents` entries replace the old `everyday` table + `E.Everyday`, and sentence-type-gated `mode = "prefix"`/`"suffix"` intents replace the old opener arrays. See `Loom/context.md` and `Voices/Flirty.lua`.
+**Personality note:** personalities are ordinary Pipeline voices (`meta.kind = "personality"`); whole-clause `pragmatics.intents` entries replace the old `everyday` table + `E.Everyday`, and sentence-type-gated `mode = "prefix"`/`"suffix"` intents replace the old opener arrays. See `Loom/context.md` and `Voices/FlirtyV3.lua`.
 
 ## Notes round after v2.0.0
 - Done: modern `|cnIQ4:` item links survive at the start of a message (`E.Protect` + a pipe-count guard in `E.Speak`); Orc says "me" for I/am; shared Lexicon is register-aware (courtly rewrites of thanks/sorry/hello/yes/ok/bye/please etc. apply only to voices with `meta.register = "formal"`: Noble, Actor, Prophet, DetachedScholar, Mage, Paladin, Priest, Warlock, NightElf, Skyborne, Corporate; the word list is `FORMAL_ONLY` in `Loom/Loom.lua`).
@@ -178,4 +178,4 @@ see step 1).
 `Lexicon/Names.lua` lists WoW proper names (dungeons, raids, battlegrounds, zones, characters, factions, expansions, languages, items, addons) that `E.Protect` stashes before any word swap. `any` = every capitalisation; `caps` = only when capitalised (ambiguous words like "The Nexus", or items such as Hearthstone that are translated in lowercase). Playable race names are deliberately excluded because voices nickname them. Add new names to that file.
 
 ## Hype is always uppercase
-`meta.allUpper = true` (Voices/Hype.lua, wired through Loom/Pipeline.lua) makes `E.Speak` uppercase the whole message, including layered over a race/class voice. Stashed plain words (names, numbers) are uppercased too via `E.UpperStash`; links, colour codes, raid marks and slash commands are left as typed.
+`meta.allUpper = true` (Voices/HypeV3.lua, wired through Loom/Pipeline.lua) makes `E.Speak` uppercase the whole message, including layered over a race/class voice. Stashed plain words (names, numbers) are uppercased too via `E.UpperStash`; links, colour codes, raid marks and slash commands are left as typed.

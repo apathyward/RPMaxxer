@@ -4,7 +4,7 @@ Always allowed for agents (plain single commands, no pipes/redirects):
 
 | Command | Purpose |
 |---|---|
-| `lua5.1 -e "local f,e=loadfile('Voices/X.lua') print(f and 'OK' or e)"` | syntax/load check |
+| `lua5.1 -e "local f,e=loadfile('Voices/XV3.lua') print(f and 'OK' or e)"` | syntax/load check |
 | `lua5.1 tests/run.lua` | full regression (expect `All tests passed`) |
 | `lua5.1 tests/samples.lua` | golden corpus over every voice/level (expect 0 problems) |
 | `lua5.1 tests/selftest.lua <key> ["sentence" ...]` | quick checks; extra sentences probe verb shapes; also runs the quality gate (charter check + accentcheck; `--no-quality` skips; forms exempt) |

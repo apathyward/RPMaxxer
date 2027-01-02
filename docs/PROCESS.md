@@ -76,7 +76,7 @@ The version is bumped only when a release is requested (see step 9 above); the u
 - **Pre-authorize** all expected actions up front (lua5.1 tests, editing its one voice file, git scoped
   to that file) so agents never pause for routine permission. Only a real judgment call outside that
   should reach the user; the orchestrator should make such calls itself.
-- **Every git command carries a path scoped to the agent's own file** (`git diff --stat -- Voices/X.lua`).
+- **Every git command carries a path scoped to the agent's own file** (`git diff --stat -- Voices/XV3.lua`).
   Never bare `git diff/status/stash/reset/checkout .`/`add -A`; an unscoped command triggers a dialog.
 - **No ad-hoc scripts of any kind:** no scratch files (repo or `/tmp`), no heredoc/inline `lua5.1 - <<EOF`
   snippets, no python/sed/cat/rm, no pipes/redirects/`&&` chains/`cd`. Use the standard tools; if they

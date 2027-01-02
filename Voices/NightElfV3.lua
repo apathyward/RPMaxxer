@@ -449,7 +449,7 @@ ns.RegisterVoiceV2({
 			-- nouns below into its own generic Azeroth-flavored words, so the Kaldorei-specific
 			-- entries further down this table for the same source word would otherwise never
 			-- fire ("my horse" comes out "my steed" rather than "my nightsaber" -- see
-			-- Voices/Human.lua for the first instance of this fix). These catch the already-
+			-- Voices/HumanV3.lua for the first instance of this fix). These catch the already-
 			-- renamed word and carry it the rest of the way into this voice's own flavor.
 			{ "hut", "dwelling" }, { "huts", "dwellings" }, -- house/houses -> hut/huts upstream
 			{ "youngling", "young one" }, { "younglings", "young ones" }, -- child(ren)/kid(s) -> youngling(s) upstream
@@ -660,7 +660,7 @@ ns.RegisterVoiceV2({
 			-- "mount"/"mounts"/"mounted" -> "steed"/"steeds"/"astride" and bare "loot" -> "spoils"
 			-- as flavor nouns, so this voice's own "mount"/"dismount" verb entries above never
 			-- get a chance to fire on those forms ("I will mount my nightsaber." comes out
-			-- "I will steed my steed." before it even reaches our rules; see Voices/Human.lua for
+			-- "I will steed my steed." before it even reaches our rules; see Voices/HumanV3.lua for
 			-- the first instance of this fix). These guards catch the verb-context occurrence by
 			-- its neighbor (a modal/subject pronoun immediately before it, never seen before a
 			-- genuine noun use of the word) and restore the verb reading in this voice's own

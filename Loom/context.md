@@ -29,7 +29,7 @@ calls, which is what makes it runnable under plain `lua5.1` outside the game (se
   meaning as bare phrases, but a resultative particle like "clear" in "pull {obj} clear" does NOT:
   "I will pull clear." reads as retreating, not rescuing someone, and "pull clear the wounded
   soldier." is ungrammatical word order regardless (natural English needs "pull the wounded
-  soldier clear", object before the particle, no exceptions) - found in `Voices/Warrior.lua`'s
+  soldier clear", object before the particle, no exceptions) - found in `Voices/WarriorV3.lua`'s
   rescue/save entries, fixed by dropping the particle construction for a plain single-word verb
   (`extract`/`retrieve`) instead, which needs no `{obj}` at all since a bare word swap never
   displaces the words that already follow it in the source sentence.
@@ -55,7 +55,7 @@ calls, which is what makes it runnable under plain `lua5.1` outside the game (se
   `obj = true` with a literal `{obj}` placeholder (phrasal/separable verbs needing reordering) -
   both benefit from the dangling-preposition strip.
 - `E.MatchCase(src, to)` — case-preservation helper (ALL-CAPS / Capitalized / as-is). Reuse this
-  instead of writing bespoke case logic (see `Voices/Dwarf.lua`'s target-gender address swap).
+  instead of writing bespoke case logic (see `Voices/DwarfV3.lua`'s target-gender address swap).
 - `E.LowerFirst(s)` — lowercases the first letter of a string *unless* the sentence's first word is
   the standalone pronoun "I". Use this (not a raw `s:sub(1,1):lower()`) whenever a voice lowercases
   the start of a clause after stitching a preface onto it, so "I" doesn't get mangled into a stray
@@ -89,13 +89,13 @@ and reused by three voices that had copy-pasted the same buggy inline lowercasin
 A personality (Flirty, Aggressive, ...) is picked as the main voice and replaces race/class (the UI never layers it).
 It is a normal Pipeline voice; `meta.kind = "personality"` only changes how the picker groups it. Sentence-type-gated
 flavor lines are `pragmatics.intents` entries with `mode = "prefix"`/`"suffix"` and a `sentenceTypes` filter, same
-mechanism every other voice uses for its own cooldown-gated flavor (see `Voices/Dwarf.lua`'s `flavorOpener`/`flavorCloser`).
+mechanism every other voice uses for its own cooldown-gated flavor (see `Voices/DwarfV3.lua`'s `flavorOpener`/`flavorCloser`).
 - A personality voice still needs `semantics.phrases` (and, rarely, `syntax`) for its own vocabulary
   when picked as the *main* voice; that part works exactly like any other Pipeline voice.
 - Pick trigger words defensively: several are pre-renamed by the shared global lexicon before any
   voice ever sees them (`Lexicon/Texting.lua`: hello/hi -> "greetings", hey/yo -> "ho", bye/goodbye
   -> "farewell", yes -> "aye", sorry -> "my apologies", okay/ok -> "very well" ...) - list both the
   raw and the post-lexicon canonical form as triggers, the same defensive convention already used
-  in `Voices/Dwarf.lua`/`Voices/Troll.lua`.
+  in `Voices/DwarfV3.lua`/`Voices/TrollV3.lua`.
 
 - Edge remarks: after the whole-remark check, `stageEdgeRemarks` (Pipeline.lua) swaps a leading/trailing clause that matches a social intent (greeting/thanks/apology/welcome/congrats/goodluck/parting, `EDGE_INTENTS`) for a stashed voice phrase; the rest of the message is translated normally.

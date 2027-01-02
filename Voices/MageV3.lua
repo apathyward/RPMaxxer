@@ -9,7 +9,7 @@ local _, ns = ...
 -- reinvented.
 -- This voice has no phonological sound-shift (no dialect spelling); its accent is carried by
 -- vocabulary/register and syntax rather than a sound shift, same design choice as
--- Voices/Priest.lua, Voices/Paladin.lua, and Voices/Warrior.lua.
+-- Voices/PriestV3.lua, Voices/PaladinV3.lua, and Voices/WarriorV3.lua.
 
 ns.RegisterVoiceV2({
 	meta = {

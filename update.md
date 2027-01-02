@@ -236,8 +236,8 @@ unavailable), then engine/Lexicon cleanup and the final regression. See `docs/ST
   call outside what was pre-authorized should ever surface to the user, and the orchestrator should
   make that call itself wherever possible rather than leaving an agent blocked.
 - **Every git command in an agent prompt must carry an explicit path argument scoped to its own
-  voice file** (`git diff -- Voices/X.lua`, `git diff --stat -- Voices/X.lua`, `git checkout --
-  Voices/X.lua`) — never a bare/unscoped form (`git diff`, `git status`, `git diff --stat` with no
+  voice file** (`git diff -- Voices/XV3.lua`, `git diff --stat -- Voices/XV3.lua`, `git checkout --
+  Voices/XV3.lua`) — never a bare/unscoped form (`git diff`, `git status`, `git diff --stat` with no
   path, `git checkout .`, `git stash`, `git reset`, `git add -A`). A bare git command exceeds a
   single-file-scoped agent's declared authorization and triggers a permission prompt even when run
   alongside a properly-scoped one in the same shell invocation — so scope *every* git invocation,

@@ -31,7 +31,7 @@ Warm, Cold). Every file registers itself with the shared engine in `Loom/Loom.lu
   only populated for whispers (see `Chat/Intercept.lua`), to avoid guessing wrong about someone
   you haven't actually targeted or whispered. Only use it for a voice's blanket, non-contextual
   address term for *the listener* (e.g. Dwarf's generic "lad"), not for words the player typed
-  that could describe a third party. See `Voices/Dwarf.lua`'s `addressForTarget` for the pattern:
+  that could describe a third party. See `Voices/DwarfV3.lua`'s `addressForTarget` for the pattern:
   a final word-level gsub over the fully-translated string, using `E.MatchCase` to preserve case,
   gated on `ctx.targetGender` being set so unknown targets keep today's default wording unchanged.
 
@@ -39,7 +39,7 @@ Warm, Cold). Every file registers itself with the shared engine in `Loom/Loom.lu
 Most voices only expose `"light"`/`"heavy"`, but a voice can register more entries in its
 `levels` array plus matching `levelNotes` (short description shown in the Settings UI dropdown -
 no separate UI code needed, both are read dynamically by `Interface/Panel.lua`'s level dropdown
-and `E.LevelValid` in `Loom/Loom.lua`). `Voices/Undead.lua` is the example to copy: it has 5
+and `E.LevelValid` in `Loom/Loom.lua`). `Voices/UndeadV3.lua` is the example to copy: it has 5
 levels - `"light"` (locked jaw), `"heavy"` (Gutterspeak), `"apothecary"` (Royal Apothecary
 Society - clinical/courteous, now with a touch of unhinged mad-scientist flavor), `"scourge"`
 (a cold, passive, collective hive-mind register - "we"/"our"/"us", no sense of individuality,
@@ -52,7 +52,7 @@ arrays, wired into the voice's `translate` function via an `elseif level == "...
 ## Known engine pitfalls to avoid when adding to any voice
 - **No generic `_tails` suffix arrays appended indiscriminately** to every reply - they can
   double up with an unrelated word swap on the same line (e.g. a "trail"-themed greeting next to
-  a `friend` -> `trail-mate` swap produced "trail trail-mate" - fixed in `Voices/Hunter.lua`).
+  a `friend` -> `trail-mate` swap produced "trail trail-mate" - fixed in `Voices/HunterV3.lua`).
   Keep every canned reply a complete, standalone line instead.
 - **Sentence-style leads/tails must be complete, grammatical sentences on their own** - a
   dangling fragment like "I propose we" stacked in front of an already-complete canned reply
@@ -68,7 +68,7 @@ arrays, wired into the voice's `translate` function via an `elseif level == "...
   immediately follow with no space (see `Loom/Loom.lua`'s `E.Apply`). A multi-word `whole` trigger
   like `"that is hard"` only matches when the player's message is literally that clause (e.g.
   "That's hard." - note `E.Uncontract` runs before a voice's own table, so write triggers in their
-  *uncontracted* form), not when it's buried mid-sentence. This is also how `Voices/Flirty.lua`'s
+  *uncontracted* form), not when it's buried mid-sentence. This is also how `Voices/FlirtyV3.lua`'s
   playful, PG-13 "innuendo" replies work (`that is hard`, `nice package`, etc.) - occasional,
   chance-gated misreadings of a whole clause, never a mid-sentence word swap, so they can't ever
   break grammar.

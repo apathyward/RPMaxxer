@@ -10,7 +10,7 @@ local _, ns = ...
 -- one is the shaman's everyday, un-shifted voice.
 -- This voice has no phonological sound-shift (no dialect spelling); its accent is carried by
 -- vocabulary/register and syntax rather than a sound shift, same design choice as
--- Voices/Priest.lua and Voices/Paladin.lua.
+-- Voices/PriestV3.lua and Voices/PaladinV3.lua.
 
 ns.RegisterVoiceV2({
 	meta = {

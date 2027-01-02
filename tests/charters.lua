@@ -24,7 +24,7 @@ local PROFILE = {
     forbid = { wd"aye", wd"mon", "uwu", "lok'tar", "zug" } },
   undead = { theme = "Forsaken: grave/bone/rot imagery, dry dark humour, light = locked-jaw click speech, heavy = Gutterspeak; never cute or slangy.",
     target = { light = 15, heavy = 50, apothecary = 20, scourge = 20, lich = 20 },
-    -- level markers come from the level themes in Voices/Undead.lua (apothecary: clinical; scourge: the will and vessels; lich: grandiose)
+    -- level markers come from the level themes in Voices/UndeadV3.lua (apothecary: clinical; scourge: the will and vessels; lich: grandiose)
     lm = { apothecary = { "specimen", "subject", "physician", "patient", "remed", "affliction", "blight", "cohort" },
            scourge = { "the will", "vessel", "flesh", "commanded", "service", "abomination", "master" },
            lich = { "mortal", "magnificent", "superior", "deathless", "eternity", "deign", "lesser", "inferior" } },

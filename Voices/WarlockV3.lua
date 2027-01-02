@@ -11,7 +11,7 @@ local _, ns = ...
 -- framing, and the occasional cold chuckle.
 -- This voice has no phonological sound-shift (no dialect spelling); its accent is carried by
 -- vocabulary/register and syntax rather than a sound shift, same design choice as
--- Voices/Mage.lua and Voices/DruidClass.lua.
+-- Voices/MageV3.lua and Voices/DruidClassV3.lua.
 
 ns.RegisterVoiceV2({
 	meta = {
