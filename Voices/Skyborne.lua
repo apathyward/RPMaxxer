@@ -495,6 +495,10 @@ ns.RegisterVoiceV2({
 		-- PHRASES -- idioms and multi-word (or single standout noun) swaps.
 		-- ===================================================================
 		phrases = heavyOnlyPhrases({
+			{ "city", { light = "city", heavy = "city of grace" } },
+			{ "blade", { light = "blade", heavy = "blade of glory" } },
+			{ "damage", { light = "damage", heavy = "noble damage" } },
+			{ "day", { light = "day", heavy = "day beneath the sky" } },
 			{ "hour", { light = "hour", heavy = "hour of grace" } },
 			{ "tonight", { light = "this evening", heavy = "tonight beneath the stars" } },
 			{ "rest", { light = "rest", heavy = "rest beneath the open sky" } },

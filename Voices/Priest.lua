@@ -446,6 +446,14 @@ ns.RegisterVoiceV2({
 		-- PHRASES -- multi-word idioms, expressions, and Light-themed sayings.
 		-- ===================================================================
 		phrases = {
+			{ "herbs", { light = "herbs", heavy = "healing herbs" } },
+			{ "cave", { light = "cave", heavy = "blessed haven" } },
+			{ "chest", { light = "chest", heavy = "chest of grace" } },
+			{ "blade", { light = "blade", heavy = "blade of the Light" } },
+			{ "city", { light = "city", heavy = "city of peace" } },
+			{ "damage", { light = "damage", heavy = "grievous harm" } },
+			{ "dungeon", { light = "dungeon", heavy = "perilous depths" } },
+			{ "rest", { light = "rest", heavy = "rest in peace" } },
 			-- the shared Lexicon renders a raid/dungeon boss as "champion" and a tank as "shield-bearer"
 			-- before voice rules run
 			{ "champion", { light = "champion", heavy = "great adversary" } },

@@ -95,6 +95,14 @@ ns.RegisterVoiceV2({
 		},
 
 		phrases = {
+			{ "herbs", { light = "herbs", heavy = "yummy herbies" } },
+			{ "inn", { light = "cozy inn", heavy = "cozy inn" } },
+			{ "cave", { light = "cave", heavy = "cozy cave" } },
+			{ "chest", { light = "chest", heavy = "treasure box" } },
+			{ "blade", { light = "blade", heavy = "wittle blade" } },
+			{ "group", { light = "group", heavy = "cozy gwoup" } },
+			{ "help", { light = "wittle help", heavy = "pwease help" } },
+			{ "sell", { light = "sell", heavy = "sell for yummies" } },
 			{ "hour", { light = "hour", heavy = "wittle hour" } },
 			{ "minute", { light = "minute", heavy = "wittle minute" } },
 			{ "minutes", { light = "minutes", heavy = "wittle minutes" } },

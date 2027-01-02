@@ -31,6 +31,14 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	semantics = {
 		phrases = {
+			{ "herbs", { light = "herbs", heavy = "epic herbs" } },
+			{ "inn", { light = "hype inn", heavy = "legendary inn" } },
+			{ "cave", { light = "epic cave", heavy = "epic cave" } },
+			{ "chest", { light = "epic chest", heavy = "legendary chest" } },
+			{ "blade", { light = "fire blade", heavy = "legendary blade" } },
+			{ "damage", { light = "damage", heavy = "epic damage" } },
+			{ "best", { light = "best", heavy = "the absolute best" } },
+			{ "city", { light = "hub", heavy = "legendary city" } },
 			{ "great", { light = "epic", heavy = "insane" } },
 			{ "awesome", { light = "epic", heavy = "legendary" } },
 			{ "good", { light = "fire", heavy = "unreal" } },

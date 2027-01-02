@@ -67,6 +67,15 @@ local greetBye = { "fair tides", "orrk, fair tides", "back to the ice", "back un
 local greetMorning, greetEvening, greetNight = { "hoooorf, good morrrning", "orrk, the ice is bright today", "orrk, slow start to a good day" }, { "orrk, good evening, the tide turns", "the tide's turning, hrrm" }, { "fair tides, good night", "night on the ice", "goodnight, hrrm" }
 local greetWhatNews = { "what stirs the ice", "orrk?", "what's beneath the waves", "what brings the tide", "hoooorf?", "what's drifted in", "hrrm, speak up" }
 local rules = E.Everyday(everyday, {
+  -- heavy only: deeper walrus wording (light keeps the plain word)
+  { "cave", { light = "cave", heavy = "icy cave" } },
+  { "blade", { light = "blade", heavy = "tusk blade" } },
+  { "boss", { light = "boss", heavy = "great bull" } },
+  { "inn", { light = "inn", heavy = "tideside inn" } },
+  { "gate", { light = "gate", heavy = "icy gate" } },
+  { "loot", { light = "loot", heavy = "haul" } },
+  { "rest", { light = "rest", heavy = "rest on the ice" } },
+  { "hard", { light = "hard", heavy = "hard as ice" } },
   { "you all", { "all of you", "the whole pod" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },

@@ -165,6 +165,14 @@ local VOICE = {
 	-- ===================================================================
 	semantics = {
 		phrases = {
+			{ "herbs", { light = "herbs", heavy = "lovely herbs" } },
+			{ "inn", { light = "cozy inn", heavy = "cozy, lovely inn" } },
+			{ "cave", { light = "cave", heavy = "gentle cave" } },
+			{ "chest", { light = "chest", heavy = "lovely chest" } },
+			{ "group", { light = "group", heavy = "caring group" } },
+			{ "help", { light = "help", heavy = "gladly help, dear" } },
+			{ "city", { light = "city", heavy = "lovely city" } },
+			{ "blade", { light = "blade", heavy = "gentle blade" } },
 			{ "nobody", { light = "nobody", heavy = "not one dear soul" } },
 			{ "good", { light = "good", heavy = "lovely" } },
 			{ "town", { light = "little town", heavy = "lovely little town" } },
