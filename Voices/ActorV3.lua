@@ -15,7 +15,7 @@ ns.RegisterVoiceV2({
 		generation = 3,
 		levels = {
 			light = { densityCap = 1000, randomFlavorChance = 0.1 },
-			heavy = { densityCap = 1000, randomFlavorChance = 0.18 },
+			heavy = { densityCap = 1000, randomFlavorChance = 0.3 },
 		},
 		disclaimer = "Actor rewrites your message in grandly theatrical, Shakespearean speech as your main voice - check the preview before sending anything that has to be taken seriously. Layered on top of a race/class voice, it only adds dramatic leads/tails and asides.",
 	},

@@ -68,6 +68,7 @@ voice, in the theme from `docs/VOICE_THEMES.md`; each verified with 0 probe flag
 "wtf" -> "What in the Nether" matches no intent; "carry" -> "bear the burden for"; "make sure" -> "make
 indeed"; "afk for a sec" doubles "for a moment"; Prophet/Veteran `go`/`wait` + pronoun shapecheck notes.
 
+**Whole-pool baseline (after 3.0.0):** `RPM_SAMPLE=all accentcheck --all --runs=4 --no-state --trend=<label>` is the release gate (see docs/PROCESS.md "Update cycles"); rows are in `tests/trend.csv`. At the baseline about 18 voices sit GOOD on soft notes only (heavy coverage 1-8 points under target, heavy-vs-light intensity): Actor, Aggressive, Bear (cub marker), Gloomy, Hunter, Hype, Nightelf, Paladin, Paranoid, Priest, Prophet, Rogue, Veteran, Warlock, Warrior. Raising heavy `randomFlavorChance` is saturated (cooldown-gated); the next minor update must add per-message vocabulary rules for these. Hard flags at baseline are fixed.
 **Voice quality loop (handoff, after 2.7.0):** `tests/accentcheck.lua` is a guided loop for the 8 accent and 9 class
 voices (charters = my own guesses from the themes; sanity-check them). On branch `round14` (unreleased, user said no
 release for now) all 17 voices score GREAT (`--runs=4 --no-state`). How: heavy-only `{ light, heavy }` noun/adjective

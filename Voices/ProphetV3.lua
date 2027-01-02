@@ -45,7 +45,7 @@ ns.RegisterVoiceV2({
 		generation = 3,
 		levels = {
 			light = { densityCap = 0.40, randomFlavorChance = 0.02 },
-			heavy = { densityCap = 0.70, randomFlavorChance = 0.05 },
+			heavy = { densityCap = 0.70, randomFlavorChance = 0.25 },
 		},
 		disclaimer = "Prophet rewrites your message in cryptic omens and metaphor as your main voice - check the preview before sending anything that has to be taken seriously. Layered on top of a race/class voice, it only adds omen leads/tails and portentous punctuation.",
 	},

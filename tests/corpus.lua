@@ -1,6 +1,6 @@
 -- Shared test corpus: the sentences every themed voice is scored against (accentcheck.lua, charter.lua,
 -- gapreport.lua). Built per run from tests/phrasepool.lua:
---   3 control lines (always) + the NEWEST 25-line batch (always) + a random sample of the rest of the pool.
+--   3 control lines (always) + the regression lines (always) + the NEWEST 25-line batch (always) + a random sample of the rest of the pool.
 -- Environment:
 --   RPM_SEED=<n>|random   sample seed; default 1 (stable, used by selftest and the regression gate);
 --                         "random" picks a fresh one and prints it so a review can be repeated
@@ -16,6 +16,7 @@ local sample = os.getenv("RPM_SAMPLE") == "all" and math.huge or tonumber(os.get
 
 local CORPUS, rest = {}, {}
 for _, l in ipairs(P.control) do CORPUS[#CORPUS + 1] = l end
+for _, l in ipairs(P.regressions or {}) do CORPUS[#CORPUS + 1] = l end
 local newest = P.batches[#P.batches]
 for _, l in ipairs(newest and newest.lines or {}) do CORPUS[#CORPUS + 1] = l end
 for _, l in ipairs(P.pool) do rest[#rest + 1] = l end

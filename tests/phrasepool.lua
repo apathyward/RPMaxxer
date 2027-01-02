@@ -2,6 +2,7 @@
 -- corpus from it (see docs/PROCESS.md, "Voice quality workflow"):
 --   control   always included, never changes (stable yardstick across every review)
 --   batches   25 NEW lines added per workflow cycle; the NEWEST batch is included in every run
+--   regressions  bug-exposing lines, always included, never removed
 --   pool      everything else (200+ lines); a random sample of it (plus older batches) joins each run
 -- Lines are how real players talk in World of Warcraft (Classic): young, old, casual, try-hard, RP,
 -- trade/LFG chat, whispers and guild chat, with typos and shorthand. Add, never delete: a line that
@@ -14,6 +15,27 @@ M.control = {
   "Can anyone help me kill the boss in the cave?",
   "gg that was a good fight, see you later",
   "Check out |cff0070dd|Hitem:19019::::::::60:::::::|h[Thunderfury, Blessed Blade of the Windseeker]|h|r before you sell it.",
+}
+
+-- Regression lines: every input that ever exposed a bug (bloat, dangling ending, doubled word...). ALWAYS included
+-- in every run and never removed. When a random-seed discovery run flags an output, add its input here.
+M.regressions = {
+  "sorry I lagged, my internet is awful",
+  "wait for me!",
+  "hello",
+  "hey guys, what's up?",
+  "run, run, run, they're right behind us!",
+  "3 dps, 1 tank, 1 healer, that's perfect",
+  "wtf that rogue just stole my kill",
+  "wow, that's huge",
+  "I'll pass",
+  "stack up on me",
+  "each herb you bring me is 20 silver",
+  "night night, see you tomorrow",
+  "np",
+  "We wiped because nobody was watching the adds.",
+  "good evening, friends, did you miss me?",
+  "I never said that, you made it up.",
 }
 
 -- newest batch last; the corpus always includes the last one

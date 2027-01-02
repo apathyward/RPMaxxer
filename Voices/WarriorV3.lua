@@ -27,7 +27,7 @@ ns.RegisterVoiceV2({
 		generation = 3,
 		levels = {
 			light = { densityCap = 0.22, randomFlavorChance = 0 },
-			heavy = { densityCap = 1.0, randomFlavorChance = 0.15 },
+			heavy = { densityCap = 1.0, randomFlavorChance = 0.3 },
 		},
 	},
 
