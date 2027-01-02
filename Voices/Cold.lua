@@ -112,6 +112,14 @@ local function hesitate(text)
 			return "Um, " .. text:sub(1, 1):lower() .. text:sub(2)
 		end
 	end
+	-- heavy: a few more places where a shy speaker hedges
+	if text:find("^I ") and math.random() < 0.3 then
+		return "I, um, " .. text:sub(3)
+	elseif text:find("^We should ") and math.random() < 0.6 then
+		return "Perhaps we should " .. text:sub(11)
+	elseif text:find("^Let us ") and math.random() < 0.5 then
+		return "If you want, let us " .. text:sub(8)
+	end
 	return text
 end
 
@@ -139,6 +147,7 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	semantics = {
 		phrases = {
+			{ "we should", "maybe we should" }, { "i reckon", "perhaps" }, { "i figure", "perhaps" }, { "good", "fine" }, { "okay", "fine" }, { "alright", "fine" }, { "nice", "fine" }, { "great", "fine" }, { "best", "fine" }, { "probably", "maybe" },
 			{ "my name is", { "I'm", "name's", "call me", "I'm called", "it's" } },
 			-- filler goes
 			{ "very", "" }, { "really", "" }, { "just", "" }, { "totally", "" }, { "honestly", "" }, { "basically", "" },
@@ -271,6 +280,20 @@ ns.RegisterVoiceV2({
 		{ pattern = "^[Ii] guess%f[%A],?%s*", replace = "" },
 		{ pattern = "^[Ii] mean%f[%A],?%s*", replace = "" },
 		{ pattern = "^[Ii] feel like%f[%A],?%s*", replace = "" },
+		-- heavy: a quiet "um" before questions and doubts
+		{ pattern = "^Where is", replace = "Um, where is", minLevel = "heavy", chance = 0.6 },
+		{ pattern = "^How do", replace = "Um, how do", minLevel = "heavy", chance = 0.6 },
+		{ pattern = "^Do you", replace = "Um, do you", minLevel = "heavy", chance = 0.6 },
+		{ pattern = "^What are", replace = "Um, what are", minLevel = "heavy", chance = 0.6 },
+		{ pattern = "^Is ", replace = "Um, is ", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^I do not know", replace = "I, um, do not know", minLevel = "heavy" },
+		{ pattern = "^Honestly", replace = "Hm, honestly", minLevel = "heavy", chance = 0.6 },
+		{ pattern = "^Sorry", replace = "Um, sorry", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^Wait for", replace = "Hm, wait for", minLevel = "heavy", chance = 0.6 },
+		{ pattern = "^Meet ", replace = "Um, meet ", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^I found", replace = "Hm, I found", minLevel = "heavy", chance = 0.5 },
+		{ pattern = "^Who wants", replace = "Um, who wants", minLevel = "heavy", chance = 0.6 },
+		{ pattern = "^Roll on", replace = "Hm, roll on", minLevel = "heavy", chance = 0.5 },
 	},
 
 	hooks = {
