@@ -8,6 +8,20 @@
 -- jargon, which can make urgent calls (heals, retreats) slower to read, so it is not picked by
 -- default for any channel and the UI nudges players to check the preview before using it.
 local _, ns = ...
+-- everyday words the light level leaves plain; heavy swaps them for the business term
+local HEAVY_ONLY = {}
+for w in ("friend friends buddy pal mate enemy enemies monster monsters mob mobs boss bosses people team teams guys "
+	.. "gold money treasure price prices town tavern sword battle war food weapon weapons city road dungeon problem problems "
+	.. "idea ideas potion bag reward rewards spoils help attack drink meal home break hurry village stuff mistake"):gmatch("%S+") do
+	HEAVY_ONLY[w] = true
+end
+local function heavyOnlyPhrases(t)
+	for i, p in ipairs(t) do
+		if type(p[2]) == "string" and HEAVY_ONLY[p[1]:match("(%S+)$")] then t[i] = { p[1], { light = p[1], heavy = p[2] } } end
+	end
+	return t
+end
+
 local def = {
 	meta = {
 		id = "corporate",
@@ -97,7 +111,21 @@ local def = {
 			late = "behind schedule", lazy = "low-output",
 		},
 
-		phrases = {
+		phrases = heavyOnlyPhrases({
+			{ "reward", { light = "reward", heavy = "incentive" } },
+			{ "thanks", { light = "thanks", heavy = "thank you for your engagement" } },
+			{ "mana", { light = "mana", heavy = "bandwidth" } },
+			{ "i cannot make it", { light = "i cannot make it", heavy = "I do not have the bandwidth for it" } },
+			{ "repeat that", { light = "repeat that", heavy = "circle back on that" } },
+			{ "show me the way", { light = "show me the way", heavy = "align me on the path" } },
+			{ "nobody", { light = "no stakeholder", heavy = "no stakeholder" } },
+			{ "anyone", { light = "any stakeholder", heavy = "any stakeholder" } },
+			{ "merchant", { light = "vendor stakeholder", heavy = "vendor stakeholder" } },
+			{ "be right back", { light = "be right back", heavy = "circle back shortly" } },
+			{ "thanks for the help", { light = "thanks for the help", heavy = "thanks for your engagement" } },
+			{ "gold", { light = "compensation", heavy = "compensation" } },
+			{ "coin", { light = "compensation", heavy = "compensation" } },
+			{ "inn", { light = "offsite venue", heavy = "offsite venue" } },
 			{ "you all", { "all stakeholders", "the whole team" } }, -- yall / y'all / you guys arrive here as "you all"
 
 			-- people
@@ -240,7 +268,7 @@ local def = {
 			-- smalltalk words used mid-sentence
 			{ "maybe", "potentially" }, { "perhaps", "potentially" }, { "tbh", "to be candid" }, { "imo", "in my assessment" },
 			{ "by the ancestors", "remarkably" },
-		},
+		}),
 
 		guards = {
 			-- "tank" the verb (the noun is pre-renamed by the Lexicon); both pre- and post-rename forms
