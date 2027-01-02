@@ -41,6 +41,34 @@ write fixes and to do the read-through, and never re-read theme text per voice (
 9. **Release linkage (only when the user asks for a release).** Require step 7 green (two consecutive runs) and step 8
    complete (no UNREVIEWED warnings, or list the open ones in the release notes). Then sync the version in `RPMaxxer.toc`,
    `update.md`, `README.md` and `docs/STATUS.md`, and describe voice changes in the release notes.
+## Update cycles (each one grows the Lexicon and the voices while keeping quality)
+Review input is `tests/phrasepool.lua` (200+ lines of real WoW chat) via `tests/corpus.lua`: 3 fixed control lines, the
+NEWEST 25-line batch (always), and a random sample of the rest (`RPM_SAMPLE`, default 40; `RPM_SEED=random` for a fresh
+sample, the seed is printed so it can be repeated). Default seed is fixed so selftest stays stable.
+**Small update (voices version +0.1, e.g. 2.7 -> 2.8):**
+1. Write 25 NEW lines of how normal players chat in WoW (young, old, casual, LFG/trade/guild/whisper, slang, typos) as a
+   new batch in `tests/phrasepool.lua`. Never delete old lines.
+2. Add new entries to EXISTING Lexicon files (`Lexicon/*.lua`, plus engine rules if the gap is shared); see `tests/gapreport.lua`.
+3. Run every voice and accent against the corpus: `RPM_SEED=random lua5.1 tests/accentcheck.lua --all --runs=3 --no-state`,
+   then `tests/run.lua`, `tests/samples.lua`.
+4. Write the findings (examples of each issue: input, output, voice, level; what is not levelled light vs heavy) and
+   PROMPT THE USER to approve the fixes. Then run steps 2-9 of the quality workflow above.
+5. **Bar review (every cycle, in the findings).** Judge whether raising the GREAT bar (score, coverage targets, soft-note
+   limits in `tests/accentcheck.lua` / `tests/charters.lua`) is productive and meaningful before proposing it:
+   - Productive: raise only if >= 90% of voices were GREAT on two consecutive runs with room to spare (score >= 95, coverage
+     >= target + 3) and the raise would separate voices that are actually weaker. Report how many voices sit within 3 points of
+     a threshold and how many flipped verdict between two runs (flake rate); if flips come from sampling noise, add runs or
+     margin instead of raising the bar.
+   - Meaningful: a higher bar must track something a reader notices (fewer broken lines, more themed lines, a clearer light vs
+     heavy step), not just a bigger number. Never lower a bar to pass; never raise one the voices cannot reach without
+     padding or blanket swapping; weigh the AI credits the extra fixes would cost against that gain.
+   Put the recommendation and its evidence in the findings for the user to decide; do not change a bar on your own.
+**Major update (new major version, e.g. 3.0):** everything in a small update, plus:
+- a large batch of new Lexicon entries (many more than a small update adds), and
+- `lua5.1 tests/untested.lua` to list Lexicon entries no phrase exercises yet: write pool lines for them, then run the WHOLE
+  pool (`RPM_SAMPLE=all`, `RPM_SEED=random` optional) so every entry is tested at least once before release.
+The version is bumped only when a release is requested (see step 9 above); the user has said not to release until asked.
+
 - Commits: path-scoped, message via temp file + `git commit -F`, with the
   `Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>` trailer.
 

@@ -1,58 +1,36 @@
--- Shared test corpus: the sentences every themed voice is scored against (accentcheck.lua, charter.lua).
+-- Shared test corpus: the sentences every themed voice is scored against (accentcheck.lua, charter.lua,
+-- gapreport.lua). Built per run from tests/phrasepool.lua:
+--   3 control lines (always) + the NEWEST 25-line batch (always) + a random sample of the rest of the pool.
+-- Environment:
+--   RPM_SEED=<n>|random   sample seed; default 1 (stable, used by selftest and the regression gate);
+--                         "random" picks a fresh one and prints it so a review can be repeated
+--   RPM_SAMPLE=<n>|all    size of the random sample (default 40); "all" runs the whole pool (major updates)
+local P = dofile("tests/phrasepool.lua")
 
-local CORPUS = {
-  -- combat / groups
-  "Can anyone help me kill the boss in the cave?",
-  "Watch out, there are three enemies behind you!",
-  "Did you see that? He is running away with our gold!",
-  "Please don't pull the next pack until I drink.",
-  "Focus the healer first, then the mage.",
-  "We wiped because nobody was watching the adds.",
-  "I will tank, you heal, and the rest of you just keep the damage up.",
-  "I need a healer for the dungeon tonight, we leave in ten minutes.",
-  "Who wants to join my group for the raid tonight?",
-  "Let's run a dungeon, I want to loot the chest.",
-  "Roll on the sword, I already have a better one.",
-  "Summon me please, I am at the inn.",
-  -- social
-  "Hello friend, how are you today?",
-  "Good morning everyone, ready for another day?",
-  "gg that was a good fight, see you later",
-  "Thanks for the help, I really appreciate it.",
-  "Sorry, I can't make it, I have to go to work.",
-  "Good luck with the boss, you are going to do great.",
-  "Wait for me at the gate, I will be right back.",
-  "Congrats on the new mount, you earned it!",
-  "Welcome back, we missed you.",
-  "No problem, happy to help anytime.",
-  -- trade / world
-  "Where is the auction house? I want to sell this sword.",
-  "Do you want to trade? I have a lot of herbs and gold.",
-  "I am running low on mana, can we rest for a minute?",
-  "That quest was too hard but the reward was great.",
-  "How do I get to the city from here?",
-  "I found a rare drop but the vendor only paid me five silver.",
-  "The road to the next town is dangerous at night.",
-  "Meet me at the inn at 5pm, bring 100 gold.",
-  -- reasoning / opinions
-  "I don't know what to do, can you show me the way?",
-  "I think we should look for another group, this one is not working.",
-  "We should go now, they are coming and I am not ready!",
-  "Honestly I do not like this plan, it is too risky.",
-  "What are you doing with that thing?",
-  "You are the best healer I have ever played with.",
-  "I have been waiting for an hour and nobody showed up.",
-  "Can you repeat that? I did not understand.",
-  -- edge / short
-  "lol",
-  "brb",
-  "ty",
-  "Yes.",
-  "No way!",
-  "Is anyone here?",
-  -- integrity (numbers / links)
-  "The price is 1500 gold for 20 herbs, deal?",
-  "Check out |cff0070dd|Hitem:19019::::::::60:::::::|h[Thunderfury, Blessed Blade of the Windseeker]|h|r before you sell it.",
-}
+local seed = os.getenv("RPM_SEED") or "1"
+if seed == "random" then
+  seed = tostring(os.time() % 100000)
+  io.stderr:write("corpus seed " .. seed .. " (repeat with RPM_SEED=" .. seed .. ")\n")
+end
+local sample = os.getenv("RPM_SAMPLE") == "all" and math.huge or tonumber(os.getenv("RPM_SAMPLE") or "") or 40
+
+local CORPUS, rest = {}, {}
+for _, l in ipairs(P.control) do CORPUS[#CORPUS + 1] = l end
+local newest = P.batches[#P.batches]
+for _, l in ipairs(newest and newest.lines or {}) do CORPUS[#CORPUS + 1] = l end
+for _, l in ipairs(P.pool) do rest[#rest + 1] = l end
+for i = 1, #P.batches - 1 do for _, l in ipairs(P.batches[i].lines) do rest[#rest + 1] = l end end
+
+-- private generator so the sample never disturbs the voices' own math.random stream
+local state = (tonumber(seed) or 1) * 2654435761 % 4294967296
+local function rnd(n)
+  state = (state * 1103515245 + 12345) % 2147483648
+  return state % n + 1
+end
+for i = #rest, 2, -1 do
+  local j = rnd(i)
+  rest[i], rest[j] = rest[j], rest[i]
+end
+for i = 1, math.min(sample, #rest) do CORPUS[#CORPUS + 1] = rest[i] end
 
 return CORPUS

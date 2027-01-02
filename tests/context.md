@@ -16,6 +16,8 @@ in `RPMaxxer.toc`, **except** anything under `Interface\` (those need real UI te
   article, broken color/hyperlink codes, text over 255 bytes, missing capitalization) or a
   modern/slang word that should have been translated but wasn't. Pass `show` to print five example
   lines per voice/level — useful for eyeballing a new voice or lexicon rule's actual output.
+- `phrasepool.lua` / `corpus.lua` - phrase pool (control + 25-line batches + 200 pool lines) and the per-run sampler (RPM_SEED, RPM_SAMPLE).
+- `untested.lua` - Lexicon entries no pool line exercises yet (major-update input).
 - `gapreport.lua` - shared-layer gap report: corpus words kept by >= 90% of voices (Lexicon/engine candidates).
 - `readthrough.lua` - fixed sample per voice and level for the human/AI read-through.
 - `accentcheck.lua` - guided quality loop for accent and class voices: per-voice charters (theme, markers, coverage
