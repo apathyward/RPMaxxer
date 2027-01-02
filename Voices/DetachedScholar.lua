@@ -181,6 +181,19 @@ for _, form in ipairs({ "shield-bearer", "tank" }) do
 end
 
 local baseSwaps = {
+	{ "gate", { light = "gate", heavy = "control gate" } },
+	{ "adds", { light = "adds", heavy = "additional variables" } },
+	{ "damage", { light = "damage", heavy = "measured damage" } },
+	{ "day", { light = "day", heavy = "observation day" } },
+	{ "chest", { light = "chest", heavy = "sample chest" } },
+	{ "herbs", { light = "herbs", heavy = "botanical samples" } },
+	{ "merchant", { light = "merchant", heavy = "trade subject" } },
+	{ "nobody", { light = "nobody", heavy = "no subject" } },
+	{ "mage", { light = "mage", heavy = "arcane subject" } },
+	{ "inn", { light = "inn", heavy = "observation post" } },
+	{ "drop", { light = "drop", heavy = "recorded result" } },
+	{ "nag", { light = "nag", heavy = "test animal" } },
+	{ "cave", { light = "cave", heavy = "observation cave" } },
 	{ "you all", { "all subjects present", "the full sample" } }, -- yall / y'all / you guys arrive here as "you all"
 	{ "my name is", { "for the record, I am designated", "the researcher is designated", "I am recorded as" } },
 
@@ -307,10 +320,18 @@ local baseSwaps = {
 	{ "maybe", "possibly" }, { "probably", "with moderate probability" }, { "always", "invariably" },
 }
 
+-- everyday words the light level leaves alone; heavy swaps them for the clinical term
+local heavyOnly = {}
+for w in ("friend friends buddy mate dude bro guys guy person people everyone everybody group band party team crew "
+	.. "mob mobs monster monsters foe foes maybe probably always gold coin town road steed sword blade"):gmatch("%S+") do heavyOnly[w] = true end
+
 local function phrasesWith(base)
 	local all = {}
 	for _, p in ipairs(nounPhrases) do all[#all + 1] = p end
-	for _, p in ipairs(base) do all[#all + 1] = p end
+	for _, p in ipairs(base) do
+		if heavyOnly[p[1]] and type(p[2]) == "string" then p = { p[1], { light = p[1], heavy = p[2] } } end
+		all[#all + 1] = p
+	end
 	return all
 end
 
@@ -467,7 +488,7 @@ ns.RegisterVoiceV2({
 		cooldownSeconds = 150,
 		intents = {
 			greeting = { mode = "replace", triggers = { "hello there", "greetings there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "Greetings, colleague; observation begins", "Subject acknowledged; greetings", "Noted: you have arrived. Greetings", "Greetings; the session is now in progress", "Good to see you, colleague", "Greetings; I trust you are well", "Hello, colleague; shall we begin", "A pleasure to see you; greetings", "Greetings; you are expected", "Welcome, colleague; greetings", "Hello; the timing is convenient", "Greetings; I hope the day finds you well" } },
-			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "Observation concluded; farewell", "Session ended; we shall compare notes later", "Departure recorded; farewell, colleague", "Until the next trial", "Farewell, colleague; travel safely", "Goodbye; we will continue later", "Until we meet again, colleague", "Farewell; it was a productive session", "Goodbye; I look forward to our next discussion", "Take care, colleague; farewell", "Farewell; may your work go well", "Until later; farewell" } },
+			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "Observation concluded; farewell", "Session ended; notes later", "Departure recorded; farewell, colleague", "Until the next trial", "Farewell, colleague; travel safely", "Goodbye; we will continue later", "Until we meet again, colleague", "Farewell; session concluded", "Goodbye; I look forward to our next discussion", "Take care, colleague; farewell", "Farewell; may your work go well", "Until later; farewell" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "Good morning; conditions are acceptable", "Morning, colleague; the data await", "A favorable morning, per the observation", "Good morning, colleague; I trust you slept well", "Good morning; a productive day is anticipated", "A pleasant morning to you, colleague", "Good morning; shall we begin", "Good day, colleague; the work awaits", "Good morning; the conditions are favorable", "Good morning; I hope the day proves fruitful" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "Good evening; the day's results are pending", "Evening, colleague; the notes are in order", "A pleasant evening, per the observation", "Good evening, colleague; I trust the day went well", "Good afternoon, colleague; I hope you are well", "Good evening; the work is nearly done", "A pleasant evening to you, colleague", "Good evening; shall we review the day", "Good afternoon; the hours have been productive", "Good evening; I hope your day was fruitful" } },
 			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "Good night; rest is a necessary variable", "Sleep well; the experiment resumes at dawn", "Night, colleague; recording ends", "Good night, colleague; rest well", "Good night; we shall resume tomorrow", "Rest well; the work will keep until morning", "Good night; I wish you restful sleep", "Good night, colleague; until morning", "Sleep well, colleague; good night", "Good night; may your rest be undisturbed" } },
@@ -505,7 +526,7 @@ ns.RegisterVoiceV2({
 			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly" }, phrases = { "Brief interruption; I will return shortly", "Pausing observation; back momentarily", "A short recess; resuming shortly" } },
 			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "Pause the trial", "Hold the experiment; a variable requires attention", "One moment; recording" } },
 			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post" }, phrases = { "Stepping away; the trial is paused", "A brief recess from the laboratory", "Away from the apparatus momentarily" } },
-			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "A statistically pleasing result", "The outcome exceeded expectation", "Well executed; the data are favorable" } },
+			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "A statistically pleasing result", "The outcome exceeded expectation", "Well executed; data favorable" } },
 			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "You are welcome; no cost was incurred", "Acknowledged; no debt is recorded", "No anomaly; you are welcome", "You are most welcome, colleague", "It was no trouble", "Happy to assist", "You are welcome; glad to help", "No thanks are necessary", "My pleasure, colleague", "Think nothing of it", "Any time; you are welcome" } },
 			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure" }, phrases = { "Insufficient data to answer", "The data are inconclusive; I do not know", "No hypothesis at present" } },
 			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "My findings concur", "The data support your conclusion", "Consistent with my observation", "I agree with your assessment", "That is my conclusion as well", "I concur, colleague", "Your reasoning is sound", "We are in agreement", "I share that view", "Agreed; that is well reasoned" } },
