@@ -27,6 +27,11 @@ chainSyntax[#chainSyntax + 1] = { pattern = "^No([,%.!])", replace = "Nay%1" }
 chainSyntax[#chainSyntax + 1] = { pattern = "^no([,%.!])", replace = "nay%1" }
 chainSyntax[#chainSyntax + 1] = { pattern = "^Thanks([,!])", replace = "My thanks%1" }
 chainSyntax[#chainSyntax + 1] = { pattern = "%f[%a][Kk]indly%s*", replace = "", minLevel = "heavy" }
+chainSyntax[#chainSyntax + 1] = { pattern = "%f[%a]([Ii]) will not%f[%A]", replace = "%1 shall not" }
+chainSyntax[#chainSyntax + 1] = { pattern = "%f[%a]([Ii]) will%f[%A]", replace = "%1 shall" }
+chainSyntax[#chainSyntax + 1] = { pattern = "%f[%a]([Ww]e) will%f[%A]", replace = "%1 shall" }
+chainSyntax[#chainSyntax + 1] = { pattern = "%f[%a]([Yy]ou) will%f[%A]", replace = "%1 shall" }
+chainSyntax[#chainSyntax + 1] = { pattern = "%f[%a]([Tt]hey) will%f[%A]", replace = "%1 shall", minLevel = "heavy" }
 
 ns.RegisterVoiceV2({
 	meta = {
@@ -69,13 +74,13 @@ ns.RegisterVoiceV2({
 
 			-- giving, taking, seeking
 			{ root = "give", to = "grant", sourceForms = { s = "gives", ing = "giving", ed = "gave" }, forms = { s = "grants", ing = "granting", ed = "granted" } },
-			{ root = "bring", to = "carry", sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = "carries", ing = "carrying", ed = "carried" } },
-			{ root = "need", to = "require", sourceForms = { s = "needs", ing = "needing", ed = "needed" }, forms = { s = "requires", ing = "requiring", ed = "required" } },
-			{ root = "want", to = "desire", regular = true, forms = { s = "desires", ing = "desiring", ed = "desired" } },
+			{ root = "bring", to = { light = "bring", heavy = "carry" }, sourceForms = { s = "brings", ing = "bringing", ed = "brought" }, forms = { s = { light = "brings", heavy = "carries" }, ing = { light = "bringing", heavy = "carrying" }, ed = { light = "brought", heavy = "carried" } } },
+			{ root = "need", to = { light = "need", heavy = "require" }, sourceForms = { s = "needs", ing = "needing", ed = "needed" }, forms = { s = { light = "needs", heavy = "requires" }, ing = { light = "needing", heavy = "requiring" }, ed = { light = "needed", heavy = "required" } } },
+			{ root = "want", to = { light = "want", heavy = "desire" }, regular = true, forms = { s = { light = "wants", heavy = "desires" }, ing = { light = "wanting", heavy = "desiring" }, ed = { light = "wanted", heavy = "desired" } } },
 
 			-- perception, speech and thought
-			{ root = "see", to = "behold", sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, forms = { s = "beholds", ing = "beholding", ed = "beheld" } },
-			{ root = "look", to = "gaze", regular = true, forms = { s = "gazes", ing = "gazing", ed = "gazed" } },
+			{ root = "see", to = { light = "see", heavy = "behold" }, sourceForms = { s = "sees", ing = "seeing", ed = "saw" }, forms = { s = { light = "sees", heavy = "beholds" }, ing = { light = "seeing", heavy = "beholding" }, ed = { light = "saw", heavy = "beheld" } } },
+			{ root = "look", to = { light = "look", heavy = "gaze" }, regular = true, forms = { s = { light = "looks", heavy = "gazes" }, ing = { light = "looking", heavy = "gazing" }, ed = { light = "looked", heavy = "gazed" } } },
 			{ root = "say", to = { light = "declare", heavy = "proclaim" }, sourceForms = { s = "says", ing = "saying", ed = "said" }, forms = { s = { light = "declares", heavy = "proclaims" }, ing = { light = "declaring", heavy = "proclaiming" }, ed = { light = "declared", heavy = "proclaimed" } } },
 			{ root = "tell", to = "relate", sourceForms = { s = "tells", ing = "telling", ed = "told" }, forms = { s = "relates", ing = "relating", ed = "related" } },
 			{ root = "ask", to = "inquire of", obj = true, regular = true, forms = { s = "inquires of", ing = "inquiring of", ed = "inquired of" } },
@@ -86,14 +91,14 @@ ns.RegisterVoiceV2({
 			{ root = "stay", to = "abide", regular = true, forms = { s = "abides", ing = "abiding", ed = "abided" } },
 			{ root = "follow", to = "trail", regular = true, forms = { s = "trails", ing = "trailing", ed = "trailed" } },
 			{ root = "hurry", to = "make haste", regular = true, forms = { s = "makes haste", ing = "making haste", ed = "made haste" } },
-			{ root = "stop", to = "cease", regular = true, forms = { s = "ceases", ing = "ceasing", ed = "ceased" } },
-			{ root = "start", to = "commence", regular = true, forms = { s = "commences", ing = "commencing", ed = "commenced" } },
+			{ root = "stop", to = { light = "stop", heavy = "cease" }, regular = true, forms = { s = { light = "stops", heavy = "ceases" }, ing = { light = "stopping", heavy = "ceasing" }, ed = { light = "stopped", heavy = "ceased" } } },
+			{ root = "start", to = { light = "start", heavy = "commence" }, regular = true, forms = { s = { light = "starts", heavy = "commences" }, ing = { light = "starting", heavy = "commencing" }, ed = { light = "started", heavy = "commenced" } } },
 			{ root = "sleep", to = "slumber", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "slumbers", ing = "slumbering", ed = "slumbered" } },
 
 			-- trying, trading, winning
-			{ root = "try", to = "attempt", regular = true, forms = { s = "attempts", ing = "attempting", ed = "attempted" } },
+			{ root = "try", to = { light = "try", heavy = "attempt" }, regular = true, forms = { s = { light = "tries", heavy = "attempts" }, ing = { light = "trying", heavy = "attempting" }, ed = { light = "tried", heavy = "attempted" } } },
 			{ root = "buy", to = "procure", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "procures", ing = "procuring", ed = "procured" } },
-			{ root = "trade", to = "exchange", regular = true, forms = { s = "exchanges", ing = "exchanging", ed = "exchanged" } },
+			{ root = "trade", to = { light = "trade", heavy = "exchange" }, regular = true, forms = { s = { light = "trades", heavy = "exchanges" }, ing = { light = "trading", heavy = "exchanging" }, ed = { light = "traded", heavy = "exchanged" } } },
 			{ root = "win", to = "prevail", sourceForms = { s = "wins", ing = "winning", ed = "won" }, forms = { s = "prevails", ing = "prevailing", ed = "prevailed" } },
 
 			-- guarding, eating, drinking
@@ -107,7 +112,7 @@ ns.RegisterVoiceV2({
 			afraid = "dread-struck", scared = "dread-struck", rich = "fortune-blessed",
 			dangerous = "fraught with omens", strange = "uncanny", lucky = "fate-favored",
 			quickly = "ere the hour passes", very = { light = "very", heavy = "deeply" },
-			good = { light = "fair", heavy = "auspicious" }, bad = { light = "ill", heavy = "ill-omened" },
+			good = { light = "fair", heavy = "fate-favored" }, bad = { light = "ill", heavy = "ill-omened" },
 			great = "grand", big = "vast", small = "humble", strong = "stout", weak = "frail",
 			stronger = "stouter", weaker = "frailer", bigger = "vaster", smaller = "humbler",
 			fast = "swift", faster = "swifter", slow = "sluggish", slower = "more sluggish",
@@ -129,6 +134,26 @@ ns.RegisterVoiceV2({
 			{ "herbs", { light = "herbs", heavy = "herbs of the vision" } },
 			{ "merchant", { light = "merchant", heavy = "herald of coin" } },
 			{ "plan", { light = "plan", heavy = "foretold plan" } },
+			{ "creature", { light = "creature of omens", heavy = "creature of ill omen" } },
+			{ "weather", { light = "weather", heavy = "weather, an omen" } },
+			{ "priest", { light = "priest", heavy = "priest and herald" } },
+			{ "elite", { light = "elite", heavy = "elite, a portent" } },
+			{ "rogue", { light = "rogue", heavy = "rogue of ill omen" } },
+			{ "stuck", { light = "stuck", heavy = "stuck, as fate decreed" } },
+			{ "water", { light = "water", heavy = "water, a sign of life" } },
+			{ "battleground", { light = "battleground", heavy = "battleground of destiny" } },
+			{ "close call", { light = "close call, a sign", heavy = "close call, a portent" } },
+			{ "mother", { light = "mother", heavy = "mother, herald of supper" } },
+			{ "guidance", { light = "guidance, a sign", heavy = "guidance, a sign" } },
+			{ "teacher", { light = "teacher", heavy = "teacher of the prophecy" } },
+			{ "auction hall", { light = "auction hall", heavy = "auction hall of fate" } },
+			{ "bag", { light = "bag", heavy = "bag, as foretold" } },
+			{ "rare", { light = "rare", heavy = "rare, a portent" } },
+			{ "hound", { light = "hound", heavy = "hound of omens" } },
+			{ "sunset", { light = "sunset", heavy = "sunset, a sign" } },
+			{ "dungeon", { light = "dungeon", heavy = "dungeon of fate" } },
+			{ "raid", { light = "raid", heavy = "raid foretold" } },
+			{ "tips", { light = "tips", heavy = "signs and counsel" } },
 			{ "blade", { light = "blade", heavy = "blade of destiny" } },
 			{ "mage", { light = "mage", heavy = "seer of the arcane" } },
 			{ "great", { light = "grand", heavy = "destined" } },
@@ -383,7 +408,7 @@ ns.RegisterVoiceV2({
 		cooldownMessages = 15,
 		cooldownSeconds = 300,
 		intents = {
-			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "I foresaw your coming, traveler", "greetings, traveler", "well met, friend", "the stars bid you welcome, wanderer", "hello, friend, I am glad you came", "greetings, wanderer", "welcome, traveler", "it is good to see you, friend", "so it was written that we would meet", "well met, wanderer", "the threads of fate lead you here, welcome", "greetings, and well met" } },
+			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "I foresaw your coming, traveler", "greetings, traveler", "well met, friend", "the stars bid you welcome, wanderer", "hello, friend, I am glad you came", "greetings, wanderer", "welcome, traveler", "it is good to see you, friend", "so it was written that we would meet", "well met, wanderer", "fate leads you here, welcome", "greetings, and well met" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "may the stars light your road", "our threads will cross again", "farewell, the omens favor your path", "farewell, friend", "farewell, and safe travels", "until we meet again", "goodbye, wanderer", "go safely, friend", "until next time, traveler", "may fate guide your steps", "farewell for now", "until fate brings us together again" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day", "gm", "morning" }, phrases = { "good morning", "good morning, friend", "good morning, wanderer", "a fine morning to you", "the dawn arrives as foretold, good morning", "a bright omen, the morning has come", "good day to you, friend", "good morning, traveler", "the sun rises, good morning" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "good evening", "good evening, friend", "good evening, wanderer", "a fine evening to you", "good afternoon, friend", "evening falls, good evening", "a gentle omen, good evening", "good evening, traveler", "good evening, and well met" } },

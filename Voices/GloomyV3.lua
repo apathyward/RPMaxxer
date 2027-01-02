@@ -9,6 +9,22 @@
 -- the preview before using it.
 local _, ns = ...
 
+-- Light answers whole remarks with the shorter half of each long reply pool; heavy keeps them all.
+local function tierIntents(intents)
+	for _, intent in pairs(intents) do
+		local ph = intent.phrases
+		if intent.mode == "replace" and type(ph) == "table" and ph[1] and #ph >= 6 then
+			local sorted = {}
+			for i, s in ipairs(ph) do sorted[i] = { s = s, i = i } end
+			table.sort(sorted, function(a, b) if #a.s ~= #b.s then return #a.s < #b.s end return a.i < b.i end)
+			local light = {}
+			for i = 1, math.ceil(#ph / 2) do light[i] = sorted[i].s end
+			intent.phrases = { light = light, heavy = ph }
+		end
+	end
+	return intents
+end
+
 -- Adjective/adverb swaps. Kept as a local so "an <vowel word>" -> "an <consonant word>" fixes can
 -- be generated from it (the engine fixes a -> an after a swap, but never an -> a).
 local MODS = {
@@ -38,9 +54,18 @@ local ANFIX = {
 	{ "an old", "a worn-out" }, { "an old man", "a withered old man" },
 	{ "an old woman", "a withered old woman" },
 }
+-- Light keeps a mild sample of the gloomy wording; the wordier or stronger swaps are heavy-only.
+local HEAVY_MODS = {}
+for w in ("eventually weary angry afraid scared hopeful brave beautiful "
+	.. "dangerous quickly slowly seen amazingly huge big small tiny"):gmatch("%S+") do HEAVY_MODS[w] = true end
+local LIGHT_MODS = {}
+for word, to in pairs(MODS) do
+	LIGHT_MODS[word] = HEAVY_MODS[word] and { light = word, heavy = to } or to
+end
+
 for word, to in pairs(MODS) do
 	if to ~= "" and word:find("^[aeiou]") and to:find("^[^aeiou]") then
-		ANFIX[#ANFIX + 1] = { "an " .. word, "a " .. to }
+		ANFIX[#ANFIX + 1] = HEAVY_MODS[word] and { "an " .. word, { light = "an " .. word, heavy = "a " .. to } } or { "an " .. word, "a " .. to }
 	end
 end
 
@@ -143,7 +168,7 @@ ns.RegisterVoiceV2({
 			{ root = "hurry", to = "hasten", regular = true, forms = { s = "hastens", ing = "hastening", ed = "hastened" } },
 		},
 
-		modifiers = MODS,
+		modifiers = LIGHT_MODS,
 
 		phrases = cat({
 			{ "damage", { light = "damage", heavy = "futile damage" } },
@@ -354,8 +379,8 @@ ns.RegisterVoiceV2({
 	pragmatics = {
 		cooldownMessages = 20,
 		cooldownSeconds = 600,
-		intents = {
-			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "oh. hello", "hi, if you must", "greetings, for what it's worth", "oh. it's you", "hi. try to contain your excitement", "hello. I'll try to be cheerful", "oh, hello. Another day", "hey. I suppose", "hello, again", "hi, if that's what we're doing", "oh. hi. Wonderful" } },
+		intents = tierIntents({
+			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { light = { "oh. hello", "hi, if you must", "oh. it's you", "hey. I suppose", "hello, again" }, heavy = { "oh. hello", "hi, if you must", "greetings, for what it's worth", "oh. it's you", "hi, try to cope", "hello, cheerfully", "oh, hello, another day", "hey. I suppose", "hello, again", "hi, if we must", "oh, hi, wonderful" } } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "goodbye, I guess", "farewell, not that it changes much", "bye, I suppose" , "goodbye. Try not to fall apart", "see you. Maybe", "bye. It was nice while it lasted", "later, if we're lucky", "goodbye, and good riddance to this day", "I'm off. Don't wait up", "bye. Try to enjoy it" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "good morning. allegedly", "morning. another one", "good morning. Try to make it count", "morning. The sun's up, sadly", "good morning. It's early, at least", "morning. I'm awake, unfortunately", "good morning. Could be worse", "morning. Here we go again", "good day, if such a thing exists" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "good evening. it got dark again", "evening. The day's nearly over, thankfully", "good evening. Almost done with today", "evening. Another day survived", "good afternoon. It's half gone already", "evening. The light's fading, as usual", "good evening. Could be worse", "evening. Not that it matters" } },
@@ -399,7 +424,7 @@ ns.RegisterVoiceV2({
 			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "Wait", "Hold on, a moment", "One moment, sigh" } },
 			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post", "afk" }, phrases = { "Away a moment", "Gone a while, you won't miss me" } },
 			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "Well done, I suppose", "Good work, for once", "It could have been worse", "well done. Surprising", "good job. Against the odds", "nice work. Don't get used to it", "well done. Something went right", "good fight. We survived" } },
-			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries", "np", "yw" }, phrases = { "Don't mention it", "It was nothing, like most things", "you're welcome. It's nothing", "no trouble. It's not like I had plans", "you're welcome, I suppose", "anytime. Not that I'm busy", "it's fine. Really", "no problem. I'd have been idle anyway", "happy to. Sort of" } },
+			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries", "np", "yw" }, phrases = { "Don't mention it", "It was nothing, like most things", "you're welcome. It's nothing", "no trouble. It's not like I had plans", "you're welcome, I suppose", "anytime. Not that I'm busy", "it's fine. Really", "no problem. I'd have been idle anyway", "happy to. Mostly" } },
 			idk = { mode = "replace", triggers = { "i do not know", "i don't know", "no idea", "not sure", "idk", "dunno", "i dunno" }, phrases = { "I don't know. I rarely do", "No idea, as always" } },
 			agree = { mode = "replace", triggers = { "i agree", "agreed", "me too", "same", "same here" }, phrases = { "Agreed, sadly", "Same, unfortunately", "I suppose so" } },
 			maybe = { mode = "replace", triggers = { "maybe", "perhaps" }, phrases = { "Maybe. Probably not", "Perhaps, but I doubt it" } },
@@ -438,6 +463,19 @@ ns.RegisterVoiceV2({
 			-- rare, context-triggered gloom (the cooldown and flavor chance keep these occasional)
 			fightTail = { mode = "suffix", sentenceTypes = { exclamation = true }, requiresCombatVerb = true, combatPattern = "fight", phrases = { "It will end badly.", "Doom, as ever." } },
 			deathTail = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "die", phrases = { "Inevitably.", "It was always going to." } },
-		},
+		}),
+	},
+
+	hooks = {
+		-- the deepest gloom trails off with a mournful aside, only on lines long enough to carry it
+		postTranslate = function(text, level, ctx)
+			if level ~= "heavy" or not ctx.extras or #text < 30 or text:find("[%*|]") or text:find("%.%s") or text:find("fellow sufferers") then return text end
+			if text:find("%a%?$") and not text:find("[Dd]oom") then
+				return (text:gsub("%?$", "? Doom."))
+			elseif text:find("%a%.$") and not text:find("[Ss]igh") and math.random() < 0.8 then
+				return text .. " Sigh."
+			end
+			return text
+		end,
 	},
 })

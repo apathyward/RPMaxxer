@@ -33,7 +33,7 @@ local everyday = {
   stop = { "hold, pack", "stop, the spirits say stop" },
   go = { "let's spirit-walk", "race with me", "come, the moon rises" },
   attack = { "fangs out, pack", "hunt them down", "pounce" },
-  run = { "scatter, pack", "flee, quickly", "race before they catch the scent" },
+  run = { "scatter, pack", "flee", "race on" },
   whatever = { "the winds do not care", "whatever, the moon will rise anyway" },
   friend = { "friend", "packmate", "brother", "sister" },
   friends = { "friends", "the pack" },
@@ -64,10 +64,23 @@ local everyday = {
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
 local greetHello = { "the spirits greet you", "hoy, spirit-kin", "hoy", "the ancestors watch you", "the wind carries your scent", "good scent, packmate" }
 local greetBye = { "race with the ancestors", "until the spirits hail again", "the winds carry you", "fare swift. the pack remembers" }
-local greetMorning, greetEvening, greetNight = { "the sun spirit rises, good morning", "the sun spirit wakes with you" }, { "the spirits gather at dusk, good evening", "the pack gathers as the light fades" }, { "rest, the ancestors keep watch", "good night, spirit-kin", "the stars watch over the pack tonight" }
-local greetWhatNews = { "what moves the spirit", "what stirs the wind", "what do the ancestors tell you", "speak, packmate", "what troubles the pack", "what does the pack need", "speak, the spirits are listening" }
+local greetMorning, greetEvening, greetNight = { "the sun spirit rises, good morning", "the sun spirit wakes with you" }, { "the spirits gather at dusk, good evening", "the pack gathers as the light fades" }, { "rest, the ancestors keep watch", "good night, spirit-kin", "the stars keep watch" }
+local greetWhatNews = { "what moves the spirit", "what stirs the wind", "speak, packmate", "what troubles the pack", "what does the pack need", "speak, the spirits are listening" }
 local rules = E.Everyday(everyday, {
   -- heavy only: deeper spirit-trance wording (light keeps the plain word)
+  { "stuck", { light = "stuck", heavy = "snared" } },
+  { "tips", { light = "tips", heavy = "scent-tips" } },
+  { "items", { light = "items", heavy = "bones and trinkets" } },
+  { "blessing", { light = "blessing", heavy = "spirit blessing" } },
+  { "plan", { light = "plan", heavy = "hunt plan" } },
+  { "graveyard", { light = "graveyard", heavy = "bone-yard" } },
+  { "water", { light = "water", heavy = "spring water" } },
+  { "helmet", { light = "helmet", heavy = "pelt helm" } },
+  { "reward", { light = "reward", heavy = "spoils of the hunt" } },
+  { "time", { light = "time", heavy = "moon-time" } },
+  { "tomorrow", { light = "tomorrow", heavy = "at moonrise" } },
+  { "thief", { light = "thief", heavy = "den-raider" } },
+  { "rogue", { light = "rogue", heavy = "shadow-stalker" } },
   { "follow me", { light = "follow me", heavy = "follow me, pack" } },
   { "together", { light = "together", heavy = "as one pack" } },
   { "watch out", { light = "watch out", heavy = "the spirits warn you" } },
@@ -81,7 +94,9 @@ local rules = E.Everyday(everyday, {
   { "cave", { light = "cave", heavy = "wolf den" } },
   { "nobody", { light = "nobody", heavy = "no wolf" } },
   { "blade", { light = "blade", heavy = "fang of steel" } },
-  { "behind", { light = "behind", heavy = "at the pack's back" } },
+  { "behind us", { light = "behind us", heavy = "at our backs" } },
+  { "behind you", { light = "behind you", heavy = "at your back" } },
+  { "behind me", { light = "behind me", heavy = "at my back" } },
   { "rest", { light = "rest", heavy = "rest in the den" } },
   { "group", { light = "group", heavy = "pack" } },
   { "please", { light = "please", heavy = "please, packmate" } },
@@ -104,8 +119,8 @@ local rules = E.Everyday(everyday, {
   { "how are you today", { "the spirit burns strong today", "the wind carries me well today", "steady as the wind today", "the ancestors keep me well today", "strong today, and you" } },
   { "how are you doing", { "the spirit burns strong in me", "the wind carries me well", "steady as the wind", "the ancestors keep me well", "strong, and you" } },
   { "how's it going", { "the spirit burns strong in me", "the wind carries me well", "steady as the wind", "the ancestors keep me well", "strong, and you" } },
-  { "what's up", { "what moves the spirit", "what stirs the wind", "what do the ancestors tell you", "speak, packmate", "what troubles the pack" } },
-  { "what is up", { "what moves the spirit", "what stirs the wind", "what do the ancestors tell you", "speak, packmate", "what troubles the pack" } },
+  { "what's up", { "what moves the spirit", "what stirs the wind", "speak, packmate", "what troubles the pack", "what stirs tonight" } },
+  { "what is up", { "what moves the spirit", "what stirs the wind", "speak, packmate", "what troubles the pack", "what stirs tonight" } },
   { "nice to meet you", { "the spirits welcome you", "a good scent, packmate", "a good scent, new friend", "the pack grows", "welcome to the hunt" } },
   { "pleased to meet you", { "the spirits welcome you", "a good scent, packmate", "a good scent, new friend", "the pack grows", "welcome to the hunt" } },
   { "my name is", { "the spirits name me", "I race as", "the pack knows me as", "my name on the wind is", "name me" } },
@@ -255,12 +270,21 @@ ns.RegisterVoiceV2({
       if v:find("^%u[%a']*$") then ctx.saved[i] = v:lower() end
     end
     local isThick = level == "heavy"
+    -- the deeper trance addresses the pack at the end of questions and shouts
+    if isThick and ctx.extras and #s >= 24 and not s:find("pack") then
+      if s:find("%a%?$") and math.random() < 0.7 then s = s:gsub("%?$", ", packmate?")
+      elseif s:find("%a!+$") and math.random() < 0.7 then s = s:gsub("!+$", ", pack!") end
+    end
     -- the spirit trance drags: commas become a trailing pause on deeper trance (thick)
     if isThick and ctx.extras then
-      s = s:gsub(",%s", function() return math.random() < 0.3 and "... " or ", " end)
+      local pauses = 0
+      s = s:gsub(",%s", function()
+        if pauses < 1 and math.random() < 0.3 then pauses = pauses + 1 return "... " end
+        return ", "
+      end)
     end
     sinceHowl = sinceHowl + 1
-    if ctx.extras and isThick and sinceHowl > 8 then
+    if ctx.extras and isThick and sinceHowl > 8 and #s >= 24 then
       local kind = E.SentenceType(s)
       local styled = E.ApplySentenceStyle(s, kind, sentenceStyles)
       if styled ~= s then sinceHowl = 0 end

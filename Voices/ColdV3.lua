@@ -104,6 +104,8 @@ local function stripPreamble(text)
 end
 
 local REQUEST_STARTS = { "Can you", "Could you", "Will you", "Would you" }
+local HEDGE_STARTS = {}
+for w in ("The That This My Our Your There Anyone Anybody Need Any Does Did Can Who What Where Trade Free Thanks Whisper Give Hit Roll Do Not Stop Wait Check Barter Sell Selling Buying Looking Everyone Welcome Hold Please Join Meet Someone Nobody Hello Ho Mm Done Okay Fine Good Glad Run Those These Its It We They You He She Here How When Why Let If Just Still"):gmatch("%S+") do HEDGE_STARTS[w] = true end
 
 -- Asking for something is the one place a shy speaker hesitates; only now and then.
 local function hesitate(text)
@@ -113,12 +115,18 @@ local function hesitate(text)
 		end
 	end
 	-- heavy: a few more places where a shy speaker hedges
-	if text:find("^I ") and math.random() < 0.3 then
+	if text:find("^I ") and math.random() < 0.6 then
 		return "I, um, " .. text:sub(3)
 	elseif text:find("^We should ") and math.random() < 0.6 then
 		return "Perhaps we should " .. text:sub(11)
 	elseif text:find("^Let us ") and math.random() < 0.5 then
 		return "If you want, let us " .. text:sub(8)
+	end
+	local first = text:match("^(%a+)[ ,]")
+	if first and HEDGE_STARTS[first] and not text:find("^%a+%.") and math.random() < 0.85 then
+		local pre = ({ "Um, ", "Hm, ", "Maybe, ", "Perhaps, " })[math.random(4)]
+		if text:find("%?") then pre = math.random() < 0.5 and "Um, " or "Hm, " end
+		return pre .. first:lower() .. text:sub(#first + 1)
 	end
 	return text
 end
@@ -147,7 +155,7 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	semantics = {
 		phrases = {
-			{ "we should", "maybe we should" }, { "i reckon", "perhaps" }, { "i figure", "perhaps" }, { "good", "fine" }, { "okay", "fine" }, { "alright", "fine" }, { "nice", "fine" }, { "great", "fine" }, { "best", "fine" }, { "probably", "maybe" },
+			{ "we should", "maybe we should" }, { "i reckon", "perhaps" }, { "i figure", "perhaps" }, { "good", "fine" }, { "okay", "fine" }, { "alright", "fine" }, { "nice", "fine" }, { "great", "fine" }, { "best", "fine" }, { "the best", "the best" }, { "a best", "a best" }, { "your best", "your best" }, { "my best", "my best" }, { "do your best", "do your best" }, { "best of", "best of" }, { "probably", "maybe" },
 			{ "my name is", { "I'm", "name's", "call me", "I'm called", "it's" } },
 			-- filler goes
 			{ "very", "" }, { "really", "" }, { "just", "" }, { "totally", "" }, { "honestly", "" }, { "basically", "" },
@@ -294,6 +302,23 @@ ns.RegisterVoiceV2({
 		{ pattern = "^I found", replace = "Hm, I found", minLevel = "heavy", chance = 0.5 },
 		{ pattern = "^Who wants", replace = "Um, who wants", minLevel = "heavy", chance = 0.6 },
 		{ pattern = "^Roll on", replace = "Hm, roll on", minLevel = "heavy", chance = 0.5 },
+		-- a shy speaker hedges even when mild
+		{ pattern = "^Can someone", replace = "Um, can someone", chance = 0.5 },
+		{ pattern = "^Can anyone", replace = "Um, can anyone", chance = 0.5 },
+		{ pattern = "^Does anybody", replace = "Um, does anybody", chance = 0.5 },
+		{ pattern = "^Give me", replace = "Um, give me", chance = 0.5 },
+		{ pattern = "^Do not go", replace = "Maybe do not go", chance = 0.5 },
+		{ pattern = "^I keep", replace = "I, um, keep", chance = 0.5 },
+		{ pattern = "^I need", replace = "I, um, need", chance = 0.5 },
+		{ pattern = "^I will", replace = "I, um, will", chance = 0.5 },
+		{ pattern = "^I can ", replace = "I, um, can ", chance = 0.5 },
+		{ pattern = "^Who has", replace = "Um, who has", chance = 0.5 },
+		{ pattern = "^Who is", replace = "Hm, who is", chance = 0.5 },
+		{ pattern = "^Everyone ", replace = "Perhaps everyone ", chance = 0.5 },
+		{ pattern = "^Free ", replace = "Maybe free ", chance = 0.5 },
+		{ pattern = "^Stop ", replace = "Maybe stop ", chance = 0.5 },
+		{ pattern = "^Any ", replace = "Um, any ", chance = 0.5 },
+		{ pattern = "^Trade you", replace = "Um, trade you", chance = 0.5 },
 	},
 
 	hooks = {
@@ -302,6 +327,21 @@ ns.RegisterVoiceV2({
 			text = text:gsub("^[Gg]reetings,?%s+you,%s+", "hi, "):gsub("^[Gg]reetings,%s+", "hi, ")
 			if level == "heavy" then
 				text = hesitate(shorten(stripPreamble(text)))
+				if not text:find("[%.%?!|]%s*$") and not text:find("%.%.%.") and math.random() < 0.3 then
+					text = text .. "..."
+				elseif text:find("[^%.]%.$") and not text:find("%.%.%.") and math.random() < 0.3 then
+					text = text:sub(1, -2) .. "..."
+				end
+				if not text:find("[%d|<>/%(%)%[%]%?]") and not text:find("n't") and not text:find("%.%.%.") and wordCount(text) >= 4 and math.random() < 0.8 then
+					local low = text:lower()
+					local neg = false
+					for _, w in ipairs(NEGATIONS) do if low:find("%f[%a]" .. w .. "%f[%A]") then neg = true end end
+					if not neg then
+						local tails = text:lower():find("%f[%a]um%f[%A]") and { ", perhaps", ", I guess", ", maybe" } or { ", um, perhaps", ", I guess, um", ", maybe, um" }
+						local tail = tails[math.random(#tails)]
+						text = text:gsub("[%.!]?$", function() return tail .. "." end, 1)
+					end
+				end
 			end
 			return text
 		end,

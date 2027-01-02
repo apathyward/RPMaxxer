@@ -1,5 +1,21 @@
 local _, ns = ...
 
+-- Light gets the shorter half of each long replace-intent pool; heavy keeps the full pool.
+local function tierIntents(intents)
+	for _, intent in pairs(intents) do
+		local ph = intent.phrases
+		if intent.mode == "replace" and type(ph) == "table" and ph[1] and #ph >= 5 then
+			local sorted = {}
+			for i, s in ipairs(ph) do sorted[i] = { s = s, i = i } end
+			table.sort(sorted, function(a, b) if #a.s ~= #b.s then return #a.s < #b.s end return a.i < b.i end)
+			local light = {}
+			for i = 1, math.max(5, math.ceil(#ph / 2)) do if sorted[i] then light[#light + 1] = sorted[i].s end end
+			intent.phrases = { light = light, heavy = ph }
+		end
+	end
+	return intents
+end
+
 -- Gnomeregan Gnome voice, rewritten on the declarative Pipeline engine (see Loom/Pipeline.lua).
 -- Mined from the old hand-written Gnome.lua: fast, bright, technical tinkerer idiom -- everything
 -- is an experiment, a calculation, or a prototype; "good" is never good enough when it could be
@@ -348,6 +364,15 @@ ns.RegisterVoiceV2({
 			{ "chest", { light = "chest", heavy = "toolbox" } },
 			{ "inn", { light = "inn", heavy = "workshop lodge" } },
 			{ "gnomeregan", "Gnomeregan" },
+			{ "coin", { light = "coin", heavy = "credits" } },
+			{ "creature", { light = "creature", heavy = "specimen" } },
+			{ "stuck", { light = "stuck", heavy = "jammed" } },
+			{ "items", { light = "items", heavy = "components" } },
+			{ "tips", { light = "tips", heavy = "calibration tips" } },
+			{ "auction hall", { light = "auction hall", heavy = "parts exchange" } },
+			{ "stone", { light = "stone", heavy = "power stone" } },
+			{ "tomorrow", { light = "tomorrow", heavy = "at the next cycle" } },
+			{ "please", { light = "please", heavy = "if you would be so kind" } },
 			{ "my friend", "my colleague" },
 			{ "friends", { light = "friends", heavy = "fellow tinkers" } },
 			{ "friend", { light = "friend", heavy = "fellow tinker" } },
@@ -700,7 +725,7 @@ ns.RegisterVoiceV2({
 	pragmatics = {
 		cooldownMessages = 15,
 		cooldownSeconds = 300,
-		intents = {
+		intents = tierIntents({
 			greeting = {
 				mode = "replace",
 				triggers = { "hi", "hello", "hiya", "hi there", "hello there", "hey", "hey there", "yo", "howdy", "greetings", "hail", "ho", "sup", "what news", "how fare you", "wassup", "well met", "good morning", "morning", "good afternoon", "good evening", "evening", "hi all", "hi everyone", "hello everyone", "hey everyone" },
@@ -863,7 +888,7 @@ ns.RegisterVoiceV2({
 				sentenceTypes = { exclamation = true },
 				phrases = { "Science!", "It works, it works!", "Boom, I mean, success!" },
 			},
-		},
+		}),
 	},
 
 	hooks = {

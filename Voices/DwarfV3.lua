@@ -4,6 +4,8 @@ local _, ns = ...
 -- Mined from the old hand-written Dwarf.lua: ye/yer, aye/nae/cannae/dinnae, wee, Khaz'goroth,
 -- ale/dram/grog, Ironforge/mountain flavor -- restructured, not reinvented.
 
+local TAILSPAN = string.rep("[^\1]", 30) .. string.rep("[^\1]?", 20) -- no stashed phrase inside
+
 ns.RegisterVoiceV2({
 	meta = {
 		id = "dwarf",
@@ -59,7 +61,7 @@ ns.RegisterVoiceV2({
 			["none"] = { light = "none", heavy = "nane" },
 			["nothing"] = { light = "nothin'", heavy = "nowt" },
 			["nobody"] = { light = "nobody", heavy = "nae a soul" },
-			["never"] = { light = "never", heavy = "ne'er" },
+			["never"] = { light = "never", heavy = "nae" },
 			["don't"] = { light = "dinnae", heavy = "dinnae" },
 			["do not"] = { light = "dinnae", heavy = "dinnae" },
 			["doesn't"] = { light = "doesnae", heavy = "doesnae" },
@@ -787,6 +789,10 @@ ns.RegisterVoiceV2({
 		{ pattern = "^we need a tank", replace = "we're wantin' a tank", minLevel = "heavy" },
 		{ pattern = "^we need a healer", replace = "we're wantin' a healer", minLevel = "heavy" },
 		{ pattern = "^does anyone need (.+)%?$", replace = "does anybody need %1?", sentenceType = "question" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1, aye.", minLevel = "heavy", sentenceType = "statement", chance = 0.7, unless = "aye" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1, so it is, aye.", minLevel = "heavy", sentenceType = "statement", chance = 0.7, unless = "aye" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1, ye ken, aye.", minLevel = "heavy", sentenceType = "statement", chance = 0.7, unless = "aye" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1, aye", minLevel = "heavy", sentenceType = "statement", chance = 0.7, unless = "aye" },
 	},
 
 	-- ===================================================================

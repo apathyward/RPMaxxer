@@ -37,9 +37,9 @@ end
 local HELLO = L(
 	{ "ah, hello", "greetings, still-breathing one", "hello, hello", "well, well. hello", "ah, a visitor. how nice", "hello, friend", "hey there, breather", "good to see you", "well met", "hello again", "hello. do not mind the smell", "hey, you made it" },
 	{ "tk, hello", "hello, tk", "tk, you", "nngh, hello", "tk, visitor", "tk, hey", "hello, friend", "tk, good to see you", "hey, breather", "nngh, well met", "hello again, tk" },
-	{ "ah, welcome", "ah, a visitor", "welcome, colleague", "ah, a fresh specimen approaches", "good day, colleague", "a pleasure to see you", "ah, hello. mind the vials" },
-	{ "you stand before the will", "another vessel presents itself", "we see you, flesh", "approach. you are seen", "the will acknowledges you", "hello. state your purpose", "the will greets you" },
-	{ "ah, a mortal approaches my domain", "rise. I permit this audience", "you stand before the deathless", "well. someone still draws breath to greet me", "kneel not. I merely indulge your presence today" })
+	{ "ah, welcome", "ah, a new patient", "welcome, colleague", "ah, a fresh specimen", "good day, colleague", "ah, dear subject", "ah, hello" },
+	{ "you stand before the will", "a vessel appears", "we see you, flesh", "approach. you are seen", "the will acknowledges you", "hello. state your purpose", "the will greets you" },
+	{ "ah, a mortal approaches", "rise. I permit this audience", "you stand before me", "well. someone still breathes", "kneel not. I indulge you" })
 local BYE = L(
 	{ "farewell, for now", "until we meet again... if you live", "do not die before I return", "farewell", "go on, then, before you rot here", "see you around", "bye for now", "take care, try not to die", "until next time", "see you later", "good night, sleep well", "go safely, breather" },
 	{ "farewell, tk", "tk, gone", "do not die, tk", "tk, go", "bye, tk", "see you, tk", "tk, take care", "later, breather", "until next time, tk", "tk, good night" },
@@ -63,13 +63,13 @@ local NIGHT = L(
 	{ "tk, night", "night, tk. rest" },
 	{ "good night. do try to keep breathing", "rest well, colleague. I shall be working" },
 	{ "rest, if your flesh requires it", "sleep. we do not", "night. the will keeps watch" },
-	{ "sleep well, mortal. I shall still be here come morning", "rest. I shall outlast the night" })
+	{ "sleep well, mortal. I remain", "rest. I shall outlast the night" })
 local WHATNEWS = L(
 	{ "what news from the grave", "what stirs the dust", "nngh, what is it", "what troubles the dead", "what brings you here" },
 	{ "what news", "tk, what is it", "what stirs", "what troubles you", "speak" },
-	{ "what experiments occupy you", "what research troubles you", "what have you discovered", "what business brings you", "what fascinating findings have you" },
-	{ "what does the will need to know", "report", "speak. what has changed", "what has the flesh observed", "what disturbs the quiet" },
-	{ "report to me. I am listening for now", "speak your news. I may find it worthy", "tell me something worthy of my attention", "what troubles you reaches my ears eventually anyway", "speak, and be brief" })
+	{ "what experiments occupy you", "what research troubles you", "what have you discovered", "what business brings you", "what have you found" },
+	{ "what does the will need", "report", "speak. what has changed", "what has the flesh seen", "what disturbs the quiet" },
+	{ "report to me", "speak your news", "speak, if worthy", "what troubles you", "speak, and be brief" })
 local HOWARE = L(
 	{ "still standing, and you", "nngh, still upright", "no worse than yesterday", "the flesh holds, for now", "still shambling along" },
 	{ "still standing", "nngh, upright", "no worse", "tk, holding together", "still here" },
@@ -131,7 +131,7 @@ local everyday = {
 	stop = { "stop", "hold, breather" },
 	go = { "come along", "move, the dead do not wait", "onward" },
 	attack = { "kill them", "tear them apart", "for the dark lady" },
-	run = { "flee", "run, if you still have legs", "fall back" },
+	run = { "flee", "run, living one", "fall back" },
 	whatever = { "it matters little to the dead", "as you like" },
 	friend = { "friend", "breather", "kinsman", "kinswoman" },
 	friends = { "everyone", "the living and the dead" },
@@ -249,7 +249,7 @@ local everydayLich = {
 	stop = { "cease, mortal", "enough of that" },
 	go = { "proceed. I am watching", "onward. I shall observe" },
 	attack = { "destroy them. I shall watch with interest", "strike. I find this entertaining" },
-	run = { "flee if you must. I will remain", "run along, little mortal" },
+	run = { "flee, mortal", "run along" },
 	whatever = { "it hardly concerns me", "as you like. It changes nothing" },
 	friend = { "supplicant", "loyal mortal", "favored one" },
 	friends = { "my chosen few", "those I tolerate", "the gathered mortals" },
@@ -493,8 +493,8 @@ local PHRASES = {
 	{ "enemies", L("enemies", "breathers", "test subjects", "enemies", "rivals") },
 	{ "enemy", L("enemy", "breather", "test subject", "enemy", "rival") },
 	-- the Lexicon pre-renames boss -> champion and tank -> shield-bearer
-	{ "champions", L("bosses", "bone lords", "abominations", "abominations", "abominations") },
-	{ "champion", L("boss", "bone lord", "abomination", "abomination", "abomination") },
+	{ "champions", L("bosses", "bone lords", "prime specimens", "abominations", "abominations") },
+	{ "champion", L("boss", "bone lord", "prime specimen", "abomination", "abomination") },
 	{ "shield-bearers", L("tanks", "tanks", "bulwarks", "bulwarks", "bulwarks") },
 	{ "shield-bearer", L("tank", "tank", "bulwark", "bulwark", "bulwark") },
 	{ "weapons", L("weapons", "bone weapons", "instruments", "weapons", "blades") },
@@ -527,14 +527,40 @@ local PHRASES = {
 	{ "chest", L("coffin", "coffin", "chest", "chest", "chest") },
 	{ "nobody", L("nobody", "no living soul", "nobody", "no vessel", "no mortal") },
 	{ "best", L("best", "best", "best", "best", "superior") },
-	{ "anyone", L("anyone", "anyone", "anyone", "any vessel", "any mortal") },
-	{ "anybody", L("anybody", "anybody", "anybody", "any vessel", "any mortal") },
-	{ "someone", L("someone", "someone", "someone", "some vessel", "some mortal") },
+	{ "better", L("better", "better", "better", "better", "superior") },
+	{ "worse", L("worse", "worse", "worse", "worse", "inferior") },
+	{ "team", L("team", "team", "cohort", "team", "court") },
+	{ "teams", L("teams", "teams", "cohorts", "teams", "courts") },
+	{ "animals", L("animals", "animals", "specimens", "animals", "animals") },
+	{ "animal", L("animal", "animal", "specimen", "animal", "animal") },
+	{ "anyone", L("anyone", "any breather", "anyone", "any vessel", "any mortal") },
+	{ "anybody", L("anybody", "any breather", "anybody", "any vessel", "any mortal") },
+	{ "someone", L("someone", "some breather", "someone", "some vessel", "some mortal") },
+	{ "somebody", L("somebody", "some breather", "somebody", "some vessel", "some mortal") },
 	{ "bandits", L("bandits", "bandits", "criminal subjects", "bandits", "lesser thieves") },
 	{ "bandit", L("bandit", "bandit", "criminal subject", "bandit", "lesser thief") },
 	{ "risky", L("risky", "deadly", "risky", "risky", "risky") },
 	{ "weak", L("weak", "bone-frail", "weak", "weak", "weak") },
+	{ "awful", L("awful", "rotten", "awful", "awful", "awful") },
+	{ "terrible", L("terrible", "rotten", "terrible", "terrible", "terrible") },
+	{ "bad", L("bad", "rotten", "bad", "bad", "inferior") },
+	{ "junk", L("junk", "grave-rubbish", "refuse", "junk", "refuse") },
 	{ "city", L("city", "dead city", "city", "city", "domain") },
+	{ "cave", L("cave", "bone cave", "cave", "cave", "cave") },
+	{ "caves", L("caves", "bone caves", "caves", "caves", "caves") },
+	{ "dark", L("dark", "grave-dark", "dark", "dark", "dark") },
+	{ "cold", L("cold", "grave-cold", "cold", "cold", "cold") },
+	{ "creatures", L("creatures", "creatures", "specimens", "creatures", "creatures") },
+	{ "creature", L("creature", "creature", "specimen", "creature", "creature") },
+	{ "monsters", L("monsters", "monsters", "specimens", "monsters", "monsters") },
+	{ "monster", L("monster", "monster", "specimen", "monster", "monster") },
+	{ "potions", L("potions", "potions", "remedies", "potions", "potions") },
+	{ "potion", L("potion", "potion", "remedy", "potion", "potion") },
+	{ "debuffs", L("debuffs", "debuffs", "afflictions", "debuffs", "debuffs") },
+	{ "debuff", L("debuff", "debuff", "affliction", "debuff", "debuff") },
+	{ "elite", L("elite", "elite", "elite subject", "elite", "elite") },
+	{ "pack", L("pack", "pack", "cohort", "pack", "pack") },
+	{ "poison", L("poison", "poison", "blight", "poison", "poison") },
 	{ "inn", L("inn", "inn", "inn", "inn", "inn") },
 	{ "mender", L("apothecary", "mender", "physician", "mender", "mender") },
 	{ "healers", L("healers", "healers", "physicians", "menders", "healers") },
@@ -1105,6 +1131,8 @@ ns.RegisterVoiceV2({
 		{ pattern = "^[Ii] do not know (.+)", replace = only("lich", "even I do not know %1"), chance = 0.5 },
 		{ pattern = "^[Cc]an you please (.+)%?$", replace = only("lich", "will you deign to %1?") },
 		{ pattern = "^[Cc]an you (.+)%?$", replace = only("lich", "will you deign to %1?") },
+		{ pattern = "^[Cc]an anyone (.+)%?$", replace = only("lich", "will any mortal deign to %1?") },
+		{ pattern = "^[Cc]an someone (.+)%?$", replace = only("lich", "will some mortal deign to %1?") },
 		{ pattern = "^[Cc]ould you (.+)%?$", replace = only("lich", "will you deign to %1?") },
 		{ pattern = "^[Ww]ill you (.+)%?$", replace = only("lich", "will you deign to %1?") },
 		{ pattern = "^[Pp]lease (.+)", replace = only("lich", "I require that you %1"), chance = 0.5 },
@@ -1123,8 +1151,8 @@ ns.RegisterVoiceV2({
 	phonology = {
 		rules = {
 			-- Gutterspeak: the bone click hangs off the front or back of a random word (a few per sentence at most, most sentences none).
-			{ match = "^(%l%l%l+)$", replace = only("heavy", "tk-%1"), minWordLen = 4, chance = 0.045 },
-			{ match = "^(%l%l%l+)$", replace = only("heavy", "%1-clk"), minWordLen = 4, chance = 0.045 },
+			{ match = "^(%l%l%l+)$", replace = only("heavy", "tk-%1"), minWordLen = 4, chance = 0.06 },
+			{ match = "^(%l%l%l+)$", replace = only("heavy", "%1-clk"), minWordLen = 4, chance = 0.06 },
 
 			-- Locked jaw (also flattens some heavy words the clicks missed): a->e, o->u, ou->uu, igh->ey.
 			{ match = "[iI][gG][hH]", replace = L("%0", "ey", "%0", "%0", "%0"), minWordLen = 4, chance = 0.3 },
@@ -1143,7 +1171,7 @@ ns.RegisterVoiceV2({
 			"you", "your", "yours", "would", "could", "should", "four", "hour", "hours",
 			"undead", "head", "read", "lead", "heal", "heals", "healed", "healer", "healers", "healing",
 			"fall", "falls", "mount", "mounted", "mounts", "loot", "park", "farm", "naught", "band", "bands",
-			"nobody", "nowhere", "none", "know", "tank", "tanks", "tanking", "boss", "bosses", "gold", "home",
+			"nobody", "nowhere", "none", "know", "tank", "tanks", "tanking", "boss", "bosses", "gold", "home", "cannot",
 		},
 	},
 

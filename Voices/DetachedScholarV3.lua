@@ -324,6 +324,7 @@ local baseSwaps = {
 	{ "look at", "observe" }, { "find out", "ascertain" }, { "figure out", "ascertain" },
 	{ "give up", "abandon the attempt" },
 	{ "maybe", "possibly" }, { "probably", "with moderate probability" }, { "always", "invariably" },
+	{ "very well", "noted" },
 }
 
 -- everyday words the light level leaves alone; heavy swaps them for the clinical term
@@ -341,6 +342,15 @@ local function phrasesWith(base)
 	return all
 end
 
+-- light keeps the core clinical adjectives; the rest turn clinical at heavy only
+local function heavyMods(t)
+	for _, w in ipairs({ "many", "big", "huge", "small", "tiny", "quick", "simple", "new", "old", "ready", "lucky", "unlucky", "rich", "poor",
+		"smart", "brave", "safe", "sad", "lonely", "hungry", "thirsty", "wounded", "sick", "alive", "loud", "cold", "weird", "mighty" }) do
+		if t[w] then t[w] = { light = w, heavy = t[w] } end
+	end
+	return t
+end
+local TAILSPAN = string.rep("[^\1]", 40) .. string.rep("[^\1]?", 20) -- no stashed phrase inside, so closers never pile onto a canned reply
 ns.RegisterVoiceV2({
 	meta = {
 		id = "detachedscholar",
@@ -363,7 +373,7 @@ ns.RegisterVoiceV2({
 	semantics = {
 		phrases = phrasesWith(baseSwaps),
 
-		modifiers = {
+		modifiers = heavyMods({
 			good = "favorable", bad = "unfavorable", better = "more favorable", worse = "less favorable",
 			worst = "least favorable", many = "numerous", big = "substantial", huge = "substantial",
 			strong = "robust", weak = "deficient", easy = "trivial", important = "significant",
@@ -374,7 +384,7 @@ ns.RegisterVoiceV2({
 			rich = "affluent", poor = "impoverished", smart = "analytically capable", brave = "undaunted", safe = "secure",
 			sad = "despondent", lonely = "isolated", hungry = "nutritionally deficient", thirsty = "dehydrated",
 			wounded = "injured", sick = "afflicted", alive = "viable", loud = "high-amplitude", cold = "frigid",
-		},
+		}),
 
 		verbs = {
 			{ root = "go", to = "proceed", sourceForms = { s = "goes", ing = "going", ed = "went" }, forms = { s = "proceeds", ing = "proceeding", ed = "proceeded" } },
@@ -487,13 +497,20 @@ ns.RegisterVoiceV2({
 		{ pattern = "%f[%a]very%f[%A]", replace = "markedly", minLevel = "heavy" },
 		{ pattern = "%f[%a]Very%f[%A]", replace = "Markedly", minLevel = "heavy" },
 		{ pattern = "%.$", replace = "; noted.", minLevel = "heavy", chance = 0.12 },
+		-- heavy-only closers on mid-length plain statements (40-60 chars); all contain "ecord", so only one ever lands
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. Recorded as an observation.", minLevel = "heavy", sentenceType = "statement", chance = 0.3, unless = "ecord" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. Result noted for the record.", minLevel = "heavy", sentenceType = "statement", chance = 0.25, unless = "ecord" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. The data are recorded.", minLevel = "heavy", sentenceType = "statement", chance = 0.25, unless = "ecord" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1; recorded as an observation.", minLevel = "heavy", sentenceType = "statement", chance = 0.3, unless = "ecord" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1; result noted for the record.", minLevel = "heavy", sentenceType = "statement", chance = 0.25, unless = "ecord" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1; the data are recorded.", minLevel = "heavy", sentenceType = "statement", chance = 0.25, unless = "ecord" },
 	},
 
 	pragmatics = {
 		cooldownMessages = 14,
 		cooldownSeconds = 150,
 		intents = {
-			greeting = { mode = "replace", triggers = { "hello there", "greetings there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "Greetings, colleague; observation begins", "Subject acknowledged; greetings", "Noted: you have arrived. Greetings", "Greetings; the session is now in progress", "Good to see you, colleague", "Greetings; I trust you are well", "Hello, colleague; shall we begin", "A pleasure to see you; greetings", "Greetings; you are expected", "Welcome, colleague; greetings", "Hello; the timing is convenient", "Greetings; I hope the day finds you well" } },
+			greeting = { mode = "replace", triggers = { "hello there", "greetings there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "Greetings, colleague", "Subject acknowledged", "Greetings; noted", "Hello, colleague", "Greetings; observing", "Hello; recording", "Greetings, subject", "Good to see you", "Welcome, colleague", "Greetings; you are expected" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "Observation concluded; farewell", "Session ended; notes later", "Farewell, colleague", "Until the next trial", "Farewell, colleague; travel safely", "Goodbye; we will continue later", "Until we meet again, colleague", "Farewell; session concluded", "Goodbye; until our next discussion", "Take care, colleague", "Farewell; may your work go well", "Until later; farewell" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "Good morning; conditions are acceptable", "Morning, colleague; the data await", "A favorable morning, per the observation", "Good morning, colleague; I trust you slept well", "Good morning; a productive day is anticipated", "A pleasant morning to you, colleague", "Good morning; shall we begin", "Good day, colleague; the work awaits", "Good morning; the conditions are favorable", "Good morning; I hope the day proves fruitful" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "Good evening; the day's results are pending", "Evening, colleague; the notes are in order", "A pleasant evening, per the observation", "Good evening, colleague; I trust the day went well", "Good afternoon, colleague; I hope you are well", "Good evening; the work is nearly done", "A pleasant evening to you, colleague", "Good evening; shall we review the day", "Good afternoon; the hours have been productive", "Good evening; I hope your day was fruitful" } },
@@ -530,7 +547,7 @@ ns.RegisterVoiceV2({
 			mana = { mode = "replace", triggers = { "need mana", "out of mana", "oom", "low on mana" }, phrases = { "Energy reserves depleted; a pause is required", "Arcane reserves at zero; recovery needed", "Reserves exhausted; the trial must pause" } },
 			back = { mode = "replace", triggers = { "i'm back", "i am back", "back now" }, phrases = { "Researcher returned; observation resumes", "I am back; the session continues", "Absence concluded; resuming" } },
 			brb = { mode = "replace", triggers = { "back shortly", "back in a moment", "be right back", "i will return shortly" }, phrases = { "Brief interruption; I will return shortly", "Pausing observation; back momentarily", "A short recess; resuming shortly" } },
-			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "Pause the trial", "Hold the experiment; a variable requires attention", "One moment; recording" } },
+			wait = { mode = "replace", triggers = { "wait", "hold on", "one moment", "hang on", "wait for me" }, phrases = { "Pause the trial", "Hold; recording", "One moment; recording", "Holding; noted" } },
 			afk = { mode = "replace", triggers = { "away for a moment", "stepping away a moment", "stepping away", "away from my post" }, phrases = { "Stepping away; the trial is paused", "A brief recess from the laboratory", "Away from the apparatus momentarily" } },
 			wp = { mode = "replace", triggers = { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" }, phrases = { "A statistically pleasing result", "Result exceeded expectation", "Well executed; data favorable" } },
 			yw = { mode = "replace", triggers = { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" }, phrases = { "You are welcome; no cost was incurred", "Acknowledged; no debt is recorded", "No anomaly; you are welcome", "You are most welcome, colleague", "It was no trouble", "Happy to assist", "You are welcome; glad to help", "No thanks are necessary", "My pleasure, colleague", "Think nothing of it", "Any time; you are welcome" } },

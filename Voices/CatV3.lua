@@ -178,10 +178,29 @@ local rules = E.Everyday(everyday, {
   -- heavy only: purrs, haughty indirection (light keeps the plain word)
   { "please", { light = "please", heavy = "pleeease" } }, { "so", { light = "so", heavy = "sooo" } },
   { "mine", { light = "mine", heavy = "mine, all mine" } },
-  { "good", { light = "good", heavy = "purr-fect" }, chance = 0.4 },
+  { "good", { light = "good", heavy = "purr-fect" }, chance = 0.8 },
   { "perfect", "purr-fect" },
-  { "great", { light = "great", heavy = "claw-some" }, chance = 0.5 },
-  { "mighty", { light = "mighty", heavy = "claw-some" }, chance = 0.5 },
+  { "great", { light = "great", heavy = "claw-some" }, chance = 0.9 },
+  { "mighty", { light = "mighty", heavy = "claw-some" }, chance = 0.9 },
+  { "later", { light = "later", heavy = "after a nap" } },
+  { "sure", { light = "sure", heavy = "fur sure" } },
+  { "really", { light = "really", heavy = "fur real" } },
+  { "soon", { light = "soon", heavy = "before the next nap" } },
+  { "alone", { light = "alone", heavy = "solo, as a cat should be" } },
+  { "together", { light = "together", heavy = "curled up together" } },
+  { "tonight", { light = "tonight", heavy = "this prowling hour" } },
+  { "today", { light = "today", heavy = "this sunbeam" } },
+  { "slowly", { light = "slowly", heavy = "at a lazy stretch" } },
+  { "again", { light = "again", heavy = "once more, mrrp" } },
+  { "fun", { light = "fun", heavy = "purr-fectly fun" } },
+  { "tired", { light = "sleepy", heavy = "ready for a nap" } },
+  { "lazy", { light = "lazy", heavy = "nap-loving" } },
+  { "hurry", { light = "hurry", heavy = "hurry, mrow" } },
+  { "lucky", { light = "lucky", heavy = "landed on my paws" } },
+  { "nice", { light = "nice", heavy = "purr-fect" } },
+  { "hand", { light = "hand", heavy = "paw" } }, { "hands", { light = "hands", heavy = "paws" } },
+  { "feet", { light = "feet", heavy = "paws" } },
+  { "attack", { light = "attack", heavy = "pounce" } },
   { "of course", { light = "of course", heavy = "naturally, hsss" } },
   { "never", { light = "never", heavy = "never ever" } },
   { "stop", { light = "stop", heavy = "hsss, stop" } },
@@ -286,6 +305,10 @@ ns.RegisterVoiceV2({
       end             local isThick = level == "heavy"
       local s = E.MapWords(text, function(w) return (isThick and drag(w)) or roll(w, isThick and 0.4 or 0.05) end)
       s = E.Tidy(s)
+      -- heavy cats punctuate a plain statement with a purr
+      if isThick and kind == "statement" and #s > 25 and s:find("[%.!]$") and not s:find("[,;:]") and not s:find("mr") and not s:find("purr") and math.random() < 0.45 then
+        s = s:gsub("([%.!])$", ", " .. E.Pick({ "mrrp", "mrow", "purr" }) .. "%1")
+      end
       return s
     end,
     addressForTarget = {

@@ -7,7 +7,7 @@ local _, ns = ...
 -- baby-talk energy with more "~" tacked on and heavier flavor chance.
 -- DISCLAIMER (shown in the settings UI): this voice rewrites tone with giggly baby-talk, so it
 -- is not picked by default for any channel and the UI nudges players to check the preview.
-ns.RegisterVoiceV2({
+local def = {
 	meta = {
 		id = "cutesy",
 		label = "Cutesy",
@@ -73,7 +73,7 @@ ns.RegisterVoiceV2({
 			good = { light = "sparkly", heavy = "yummy" },
 			great = "super duper", awesome = "sparkly", amazing = "sparkly", excellent = "sparkly", wonderful = "sparkly", fantastic = "sparkly",
 			nice = "cute", bad = "icky", terrible = "icky", awful = "icky",
-			very = "super", extremely = "super duper", quite = "pretty",
+			very = { light = "super", heavy = "vewy" }, extremely = "super duper", quite = "pretty", really = { light = "really", heavy = "weawwy" },
 			little = "wittle", small = "teeny", tiny = "teeny-tiny",
 			happy = "happy", sad = "sniffly", angry = "grumpy", wrathful = "grumpy", mad = "grumpy",
 			tired = "sleepy", weary = "sleepy", afraid = "scared", scared = "scared",
@@ -306,6 +306,17 @@ ns.RegisterVoiceV2({
 	},
 
 	syntax = {
+		-- the Lexicon renders "wtf" as a capitalised "what in the Nether", which this all-lowercase voice cannot match as a phrase
+		{ pattern = "%f[%a][Ww]hat in the \1%d+\2", replace = "what the fudge" },
+		{ pattern = "%f[%a][Ww]hat in the [Nn]ether%f[%A]", replace = "what the fudge" },
+		-- light: the odd tilde
+		{ pattern = "([%a%d])%.$", replace = "%1~", chance = 0.3 },
+		{ pattern = "([%a%d])!$", replace = "%1!~", chance = 0.3 },
+		-- heavy: tildes and the odd uwu on line ends
+		{ pattern = "([%a%d])%.$", replace = "%1~", minLevel = "heavy", chance = 0.6 },
+		{ pattern = "([%a%d])!$", replace = "%1!~", minLevel = "heavy", chance = 0.6 },
+		{ pattern = "([%a%d])$", replace = "%1~", minLevel = "heavy", chance = 0.45 },
+		{ pattern = "([%a%d])~$", replace = "%1~ uwu", minLevel = "heavy", chance = 0.12 },
 		-- hyphenated Lexicon words can't be matched by phrase rules
 		{ pattern = "%f[%a]war%-bands%f[%A]", replace = "mega wittle gangs" },
 		{ pattern = "%f[%a]war%-band%f[%A]", replace = "mega wittle gang" },
@@ -333,7 +344,7 @@ ns.RegisterVoiceV2({
 			parting = { mode = "replace", triggers = { "bye", "goodbye", "see you", "see ya", "cya", "later", "farewell", "night", "gn", "see you later", "until next time" }, phrases = { "byeee", "see ya~", "bye bye~", "bye for now~", "see you soon, hugs", "toodles~", "catch you later~", "byeee, take care", "until next time~", "bye bye, friends", "later, gator~", "bai bai~" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "good morning~", "morning sunshine~", "good morning, sleepyhead", "mornin', everyone~", "rise and shine~", "good morning, hugs", "a happy morning to you~", "morning, cutie", "good morning, friends~", "have a bright morning~" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "good evening~", "good afternoon~", "happy evening, friends", "evening, cutie~", "good evening, everyone", "happy afternoon~", "good afternoon, hugs", "have a cozy evening~", "evening, friends~", "good afternoon, sunshine" } },
-			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "nini~", "good night~ sweet dreams", "night night~", "sleep tight~", "good night, hugs", "sweet dreams, friend", "nighty night~", "good night, sleep well", "sleepy time, good night~", "good night, cutie" } },
+			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "nini~", "good night~ sweet dreams", "sleepy time~", "sleep tight~", "good night, hugs", "sweet dreams, friend", "nighty night~", "good night, sleep well", "sleepy time, good night~", "good night, cutie" } },
 			smalltalk = { mode = "replace", triggers = { "how are you", "how are you today", "how are you doing", "how's it going", "hows it going" }, phrases = { "super duper good, teehee", "feeling bubbly today", "great, thanks for asking~", "just peachy", "all smiles today" } },
 			whatsup = { mode = "replace", triggers = { "what news", "how fare you", "what's up", "whats up", "what is up", "sup" }, phrases = { "just vibing~", "nothing much, hehe", "just being cute, obviously", "what's good~", "just here being adorable" } },
 			nicetomeet = { mode = "replace", triggers = { "nice to meet you", "pleased to meet you" }, phrases = { "yay, new friend", "eeee, hi", "so happy to meet you~", "yay, so happy", "new buddy, hooray" } },
@@ -397,4 +408,16 @@ ns.RegisterVoiceV2({
 			thanksTail = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "thankies", phrases = { "uwu", "<3" } },
 		},
 	},
-})
+}
+
+-- Light stays a mild sample: these everyday nouns/adjectives turn cute at heavy only.
+local HEAVY_ONLY = {}
+for w in ("people,leader,leaders,player,players,kid,kids,road,roads,city,cities,gear,armor,weapon,weapons,sword,task,tasks,"
+	.. "companion,companions,day,days,woman,women,men,dog,cat,guards,steed,home,tavern,food,price,reward,rewards,monster,monsters,"
+	.. "friend,friends,buddy,pal,mate,healer,healers,a healer,mender,menders,a mender,band,bands,a band,a tank,the tank,tanks,youngling,younglings,a youngling"):gmatch("[^,]+") do
+	HEAVY_ONLY[w] = true
+end
+for i, p in ipairs(def.semantics.phrases) do
+	if type(p[2]) == "string" and HEAVY_ONLY[p[1]] then def.semantics.phrases[i] = { p[1], { light = p[1], heavy = p[2] } } end
+end
+ns.RegisterVoiceV2(def)

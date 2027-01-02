@@ -22,7 +22,7 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.22, randomFlavorChance = 0 },
+			light = { densityCap = 0.14, randomFlavorChance = 0 },
 			heavy = { densityCap = 0.65, randomFlavorChance = 0.02 },
 		},
 	},
@@ -252,6 +252,11 @@ ns.RegisterVoiceV2({
 			good = { light = "good", heavy = "slick" },
 			bad = { light = "bad", heavy = "sloppy" },
 			great = "prime",
+			nice = { light = "nice", heavy = "prime" },
+			perfect = { light = "perfect", heavy = "prime" },
+			excellent = { light = "excellent", heavy = "prime" },
+			amazing = { light = "amazing", heavy = "prime" },
+			wonderful = { light = "wonderful", heavy = "prime" },
 			terrible = "rotten",
 			strong = { light = "solid", heavy = "rock-solid" },
 			weak = { light = "soft", heavy = "paper-thin" },
@@ -296,7 +301,7 @@ ns.RegisterVoiceV2({
 			famous = "notorious",
 			clean = "clean",
 			dirty = "filthy",
-			quiet = "hushed",
+			quiet = { light = "hushed", heavy = "quiet" },
 			loud = "loud",
 			bright = "glaring",
 			dim = "dim",
@@ -489,15 +494,15 @@ ns.RegisterVoiceV2({
 			{ "think outside the box", "think sideways" },
 
 			-- nouns (the shared Lexicon pre-renames boss -> champion, tank -> shield-bearer, loot -> spoils, gold -> coin)
-			{ "champion", "mark" }, { "champions", "marks" },
-			{ "shield-bearer", "bruiser" }, { "shield-bearers", "bruisers" },
-			{ "friend", "partner" }, { "friends", "partners" },
-			{ "group", "crew" }, { "party", "crew" }, { "guild", "outfit" },
-			{ "spoils", "take" }, { "treasure", "haul" }, { "reward", "payout" }, { "money", "coin" }, { "gold", "coin" },
-			{ "enemy", "mark" }, { "enemies", "marks" },
-			{ "weapon", "blade" }, { "weapons", "blades" },
-			{ "battle", "scrap" }, { "battles", "scraps" },
-			{ "food", "grub" },
+			{ "champion", { light = "boss", heavy = "mark" } }, { "champions", { light = "bosses", heavy = "marks" } },
+			{ "shield-bearer", { light = "tank", heavy = "bruiser" } }, { "shield-bearers", { light = "tanks", heavy = "bruisers" } },
+			{ "friend", { light = "friend", heavy = "partner" } }, { "friends", { light = "friends", heavy = "partners" } },
+			{ "group", "crew" }, { "party", "crew" }, { "guild", { light = "guild", heavy = "outfit" } },
+			{ "spoils", { light = "spoils", heavy = "take" } }, { "treasure", { light = "treasure", heavy = "haul" } }, { "reward", "payout" }, { "money", "coin" }, { "gold", "coin" },
+			{ "enemy", { light = "enemy", heavy = "mark" } }, { "enemies", { light = "enemies", heavy = "marks" } },
+			{ "weapon", { light = "weapon", heavy = "blade" } }, { "weapons", { light = "weapons", heavy = "blades" } },
+			{ "battle", { light = "battle", heavy = "scrap" } }, { "battles", { light = "battles", heavy = "scraps" } },
+			{ "food", { light = "food", heavy = "grub" } },
 			{ "leader", "boss" }, { "traitor", "rat" }, { "liar", "snake" },
 			{ "boss", { light = "boss", heavy = "mark" } },
 			{ "cave", { light = "cave", heavy = "hideout" } },
@@ -523,6 +528,11 @@ ns.RegisterVoiceV2({
 			{ "dangerous", { light = "dangerous", heavy = "dicey" } },
 			{ "tonight", { light = "tonight", heavy = "by nightfall" } },
 			{ "inn", { light = "inn", heavy = "dive" } },
+			{ "creature", { light = "creature", heavy = "mark" } }, { "creatures", { light = "creatures", heavy = "marks" } },
+			{ "everyone else", { light = "everyone else", heavy = "the rest of the crew" } },
+			{ "everyone", { light = "everyone", heavy = "the whole crew" } }, { "everybody", { light = "everybody", heavy = "the whole crew" } },
+			{ "team", { light = "team", heavy = "crew" } }, { "teammates", { light = "teammates", heavy = "crew" } },
+			{ "elite", { light = "elite", heavy = "tough mark" } },
 			{ "sword", "blade" }, { "swords", "blades" },
 			{ "armor", "kit" },
 			{ "city", "burg" }, { "cities", "burgs" },
@@ -610,6 +620,7 @@ ns.RegisterVoiceV2({
 			{ word = "check", to = "check", before = { "it", "this", "that" } },
 			{ word = "check", to = "mind", notBefore = { "it", "this", "that", "out", "in", "on" } },
 			{ word = "pass", to = "pass on it", before = { "it", "that", "on" } },
+			{ word = "pass", to = "pass", after = { "will", "would", "can", "could", "must", "shall", "should", "may", "might", "i", "we", "they", "you", "to", "let", "gonna" } },
 			{ word = "pass", to = "go by", notBefore = { "it", "that", "on" }, notAfter = { "the", "a", "this", "that", "mountain", "narrow", "through", "over", "of" } },
 			{ word = "focus", to = "focus the mark on", before = { "it", "them", "target" } },
 			{ word = "focus", to = "concentrate", notBefore = { "it", "them", "target" } },
@@ -640,10 +651,12 @@ ns.RegisterVoiceV2({
 		{ pattern = "^that is (.+)", replace = "that's %1", minLevel = "heavy" },
 		{ pattern = "^it is (.+)", replace = "it's %1", minLevel = "heavy" },
 		{ pattern = "^I do not know (.+)", replace = "couldn't say %1", minLevel = "heavy" },
-		{ pattern = "^please (.+)", replace = "%1, quietly", sentenceType = "imperative", minLevel = "heavy", chance = 0.1 },
-		{ pattern = "^would you (.+)%?$", replace = "would you, quietly, %1?", sentenceType = "question", minLevel = "heavy", chance = 0.1 },
+		{ pattern = "^please (.+)", replace = "%1, quietly", sentenceType = "imperative", minLevel = "heavy", chance = 0.3 },
+		{ pattern = "^would you (.+)%?$", replace = "would you, quietly, %1?", sentenceType = "question", minLevel = "heavy", chance = 0.3 },
 		{ pattern = "^going to (.+)", replace = "gonna %1", minLevel = "heavy" },
-		{ pattern = "^do you know (.+)%?$", replace = "do you know %1, quietly?", sentenceType = "question", minLevel = "heavy", chance = 0.1 },
+		{ pattern = "^do you know (.+)%?$", replace = "do you know %1, quietly?", sentenceType = "question", minLevel = "heavy", chance = 0.3 },
+		{ pattern = "^can you (.+)%?$", replace = "can you %1, quietly?", sentenceType = "question", minLevel = "heavy", chance = 0.25 },
+		{ pattern = "^let us (.+)", replace = "let us %1, quietly", minLevel = "heavy", chance = 0.4 },
 		{ pattern = "^do you want (.+)%?$", replace = "you after %1?", sentenceType = "question", chance = 0.6 },
 		{ pattern = "^would you like (.+)%?$", replace = "fancy %1?", sentenceType = "question", chance = 0.6 },
 		{ pattern = "^can you (.+)%?$", replace = "can you %1, quietly?", sentenceType = "question", chance = 0.08 },
@@ -717,12 +730,12 @@ ns.RegisterVoiceV2({
 			greeting = {
 				mode = "replace",
 				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "howdy", "hail", "well met", "hello there", "hi there", "hey there", "heya", "hullo", "hi all", "hi everyone", "hello everyone", "hey everyone", "hey guys" },
-				phrases = { "Evening", "Didn't see me, did you", "Hey. Keep it down", "Psst. Hey", "Hey, you", "Well, look who's here", "Oh, it's you", "Didn't hear me coming, did you", "Yo", "Hey there. Don't turn around too fast", "Hello. Don't mind me", "Quiet now, hello" },
+				phrases = { light = { "Evening", "Hey, you", "Psst. Hey", "Hello. Don't mind me", "Yo" }, heavy = { "Didn't see me, did you. Quiet now", "Hey. Keep it quiet", "Psst. Hey, crew", "Well, look who's here. Quiet", "Oh, it's you. Stay in the shadows", "Hello. Don't mind me, I'm on a job", "Quiet now, hello", "Quiet night for it. Hello", "Hello, crew. Keep it quiet", "Hello. Stay in the shadows", "Hey, crew. Quietly now", "Evening. Good hour for a job" } },
 			},
 			parting = {
 				mode = "replace",
 				triggers = { "bye", "goodbye", "see you", "see ya", "see you later", "see you around", "see you soon", "cya", "later", "laters", "farewell", "until next time", "take care", "so long", "catch you later", "bye bye", "bye, see you later", "see you later, bye" },
-				phrases = { "Gone", "You never saw me", "Later. Watch your pockets", "Keep to the shadows", "Gone before you blink", "Catch you later", "Watch your back out there", "Stay out of sight", "Don't get caught", "See you in the dark", "Forget you saw me", "Take care. Lock your door" },
+				phrases = { light = { "Gone", "Catch you later", "Watch your back out there", "Don't get caught" }, heavy = { "Gone. Quiet as a shadow", "You never saw me", "Later. Watch your pockets, crew", "Keep to the shadows", "Gone before you blink", "Catch you later, crew", "Watch your back out there", "Stay out of sight", "Don't get caught on the job", "See you in the dark", "Forget you saw me", "Take care. Lock your door", "Slip away quiet. Later" } },
 			},
 			greetingMorning = {
 				mode = "replace",
@@ -737,7 +750,7 @@ ns.RegisterVoiceV2({
 			greetingNight = {
 				mode = "replace",
 				triggers = { "good night", "night", "gn", "nighty night", "sleep well", "sweet dreams" },
-				phrases = { "Night. Sleep light, lock your door", "Night's mine now. Sleep well", "Lock your door, for safety", "Night. Sleep with one eye open", "Good night. Don't wait up", "Night. See you in the dark", "Sleep well. I'll be out", "Night. Keep a blade under the pillow" },
+				phrases = { light = { "Night. Sleep light, lock your door", "Good night. Don't wait up", "Sleep well. I'll be out", "Lock your door, for safety" }, heavy = { "Night. Sleep light, lock your door", "Night's mine now. Sleep well", "Lock your door, for safety", "Night. Sleep with one eye open", "Good night. Don't wait up", "Night. See you in the dark", "Sleep well. I'll be out", "Night. Keep a blade under the pillow", "Night. Nightfall is my hour" } },
 			},
 			whatNews = {
 				mode = "replace",
@@ -750,7 +763,7 @@ ns.RegisterVoiceV2({
 					"how are you", "how are you today", "how are you doing", "how's it going", "how is it going",
 					"hows it going", "what's up", "what is up", "whats up", "sup", "what news",
 				},
-				phrases = { "Unseen and unbothered", "Quiet, which is good", "Sharp as a blade", "Fine, keep it down", "Still breathing, luckily" },
+				phrases = { light = { "Quiet, which is good", "Fine, keep it down", "Still breathing, luckily", "Sharp as a blade", "Lying low, as usual" }, heavy = { "Unseen and unbothered", "Quiet, which is good", "Lying low, as usual", "Just another job", "Sharp as a blade", "Fine, keep it down", "Still breathing, luckily", "Quiet, just the way I like it", "Between jobs, staying quiet" } },
 			},
 			niceMeet = {
 				mode = "replace",
@@ -770,7 +783,7 @@ ns.RegisterVoiceV2({
 			agree = {
 				mode = "replace",
 				triggers = { "agreed", "agree", "same", "i agree", "exactly", "true", "good point", "fair enough", "me too", "i think so too" },
-				phrases = { "Agreed", "Same here", "Exactly", "Can't argue with that", "Fair enough", "Couldn't say it better", "You're not wrong", "That's how I see it", "Sounds right to me", "True enough", "Yep, same" },
+				phrases = { light = { "Agreed", "Same here", "Exactly", "Fair enough", "True enough" }, heavy = { "Agreed, crew", "Same here. Quiet as it gets", "Exactly. Sure thing", "Can't argue with that", "Fair enough. Sure thing", "Couldn't say it better", "You're not wrong", "That's how I see the job", "Sounds right to me", "True enough", "Yep, same. Clean work" } },
 			},
 			disagreement = {
 				mode = "replace",
@@ -780,12 +793,12 @@ ns.RegisterVoiceV2({
 			thanks = {
 				mode = "replace",
 				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm", "tyvm", "thanks a lot", "thank you so much", "thanks so much", "many thanks", "thanks a ton", "cheers", "thank you very much", "thanks everyone", "thanks all", "thanks for the help", "thanks a lot for the help", "appreciate it", "much appreciated" },
-				phrases = { "Thanks", "Owe you one", "Much appreciated", "Cheers", "Appreciate it", "I owe you for that", "Thanks. I'll remember that", "Good of you. Thanks", "Nice one, thanks", "Thanks. Drinks are on me", "Thanks. Keep it quiet though", "Thanks, that's a favor I won't forget" },
+				phrases = { light = { "Thanks", "Much appreciated", "Cheers", "Appreciate it", "Owe you one" }, heavy = { "Thanks. I owe you a cut", "Owe you one. Quietly", "Much appreciated, crew", "Thanks. Clean work", "Appreciate it. Keep it quiet", "I owe you for that job", "Thanks. I'll remember that", "Good of you. Thanks", "Nice one, thanks. Quiet, though", "Thanks. Drinks are on me", "Thanks. Keep it quiet though", "Thanks. I'll get you a cut", "Thanks, that's a favor I won't forget", "Thanks. Quietly, though" } },
 			},
 			apology = {
 				mode = "replace",
 				triggers = { "sorry", "my bad", "my fault", "apologies", "my apologies", "sry", "mb", "sorry about that", "my mistake", "i'm sorry", "im sorry", "i am sorry", "so sorry", "sorry guys", "sorry everyone", "oops", "whoops", "sorry, my bad" },
-				phrases = { "My mistake, won't happen again", "Sorry", "Oops", "That one's on me", "My bad", "Sorry, that was sloppy", "Sorry about that", "I messed up. Sorry", "Sorry, didn't mean for that", "My fault, I'll fix it", "Sorry. Lost my footing", "Sorry. Won't happen twice" },
+				phrases = { light = { "Sorry", "Oops", "My bad", "Sorry about that" }, heavy = { "My mistake, won't happen again. Bad job", "Sorry. That was a sloppy job", "Oops. Quietly, now", "That one's on me, crew", "My bad. I'll make it up in the next job", "Sorry, that was sloppy", "Sorry about that, crew", "I messed up. Sorry", "Sorry, didn't mean for that", "My fault, I'll fix it", "Sorry. Lost my footing", "Sorry. Won't happen twice", "My mistake. Bad job" } },
 			},
 			warning = {
 				mode = "replace",
@@ -800,7 +813,7 @@ ns.RegisterVoiceV2({
 			victory = {
 				mode = "replace",
 				triggers = { "we won", "victory", "gg", "good game", "well played", "wp", "good fight", "well fought", "a fine fight" },
-				phrases = { "Clean work", "Nicely done", "Smooth", "That went well", "Easy money", "That's how it's done", "Not bad, crew", "Quiet and clean", "Good fight", "Sweet", "Nobody saw a thing", "Couldn't have gone smoother" },
+				phrases = { light = { "Clean work", "Nicely done", "That went well", "Good fight", "Sweet" }, heavy = { "Clean work", "Nicely done", "Smooth", "That went well", "Easy money", "That's how it's done", "Not bad, crew", "Quiet and clean", "Good fight", "Sweet", "Nobody saw a thing", "Couldn't have gone smoother", "Clean work, crew", "A prime score" } },
 			},
 			waiting = {
 				mode = "replace",
@@ -829,17 +842,17 @@ ns.RegisterVoiceV2({
 			idk = {
 				mode = "replace",
 				triggers = { "idk", "i dont know", "i don't know", "dunno", "not sure", "i do not know" },
-				phrases = { "Couldn't say", "No idea", "Not my problem" },
+				phrases = { light = { "Couldn't say", "No idea", "Not my problem" }, heavy = { "Couldn't say. Not my job", "No idea. Ask the crew", "Not my problem. Not my job", "Couldn't say. Keeping quiet" } },
 			},
 			lol = {
 				mode = "replace",
 				triggers = { "lol", "lmao", "haha", "hahaha", "rofl", "ha", "ha ha", "heh" },
-				phrases = { "Heh", "Ha, cute" },
+				phrases = { light = { "Heh", "Ha, cute" }, heavy = { "Heh", "Ha, cute", "Ha, that's a good score", "Ha, quiet now" } },
 			},
 			wow = {
 				mode = "replace",
 				triggers = { "wow", "whoa", "woah", "omg", "by the ancestors", "great spirits" },
-				phrases = { "Well, well", "Huh, impressive" },
+				phrases = { light = { "Well, well", "Huh, impressive" }, heavy = { "Well, well", "Huh, impressive", "Huh, clean work", "Well, that's a score" } },
 			},
 			wtf = {
 				mode = "replace",
@@ -859,7 +872,7 @@ ns.RegisterVoiceV2({
 			congrats = {
 				mode = "replace",
 				triggers = { "gz", "gratz", "grats", "congrats", "congratz", "congratulations", "congratulations on the win", "gz on the win", "nice job", "well done", "nice one", "well earned" },
-				phrases = { "Nice", "Slick", "Clean", "Not bad at all", "Congrats", "Nice one, congrats", "Gz. Well earned", "Congratulations", "Slick work. Congrats", "Good for you. Congrats", "Hey, congrats. Drinks are on you", "Congrats. Don't let it go to your head", "Gz, you earned it" },
+				phrases = { light = { "Nice", "Clean", "Congrats", "Nice one, congrats", "Congratulations" }, heavy = { "Nice", "Slick", "Clean", "Not bad at all", "Congrats", "Nice one, congrats", "Gz. Well earned", "Congratulations", "Slick work. Congrats", "Good for you. Congrats", "Hey, congrats. Drinks are on you", "Congrats. Don't let it go to your head", "Gz, you earned it", "Clean work. Congrats", "Prime work. Congrats" } },
 			},
 			help = {
 				mode = "replace",
@@ -879,12 +892,12 @@ ns.RegisterVoiceV2({
 			welcomeBack = {
 				mode = "replace",
 				triggers = { "wb", "welcome back" },
-				phrases = { "Welcome back", "Back already?", "There you are", "Took you long enough", "Look who's back" },
+				phrases = { light = { "Welcome back", "Back already?", "There you are", "Look who's back" }, heavy = { "Welcome back, crew", "Back already? Quietly now", "There you are. Slipped off, did you", "Took you long enough. Crew's waiting", "Look who's back from the shadows" } },
 			},
 			welcome = {
 				mode = "replace",
 				triggers = { "welcome", "np", "no problem", "no trouble", "you are welcome", "you're welcome", "youre welcome", "yw", "anytime", "any time", "my pleasure", "dont mention it", "don't mention it", "no worries", "glad to help", "happy to help" },
-				phrases = { "Don't mention it", "Anytime", "No problem", "Sure thing", "Don't sweat it", "Happy to", "You're welcome", "It was nothing", "Don't worry about it", "Just keep it quiet", "Anytime. You know where to find me", "Any time" },
+				phrases = { light = { "Don't mention it", "Anytime", "No problem", "You're welcome", "Don't sweat it" }, heavy = { "Don't mention it", "Anytime", "No problem", "Sure thing", "Don't sweat it", "Happy to", "You're welcome", "It was nothing", "Don't worry about it", "Just keep it quiet", "Anytime. You know where to find me", "Any time", "Just part of the job" } },
 			},
 			goodluck = {
 				mode = "replace",

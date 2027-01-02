@@ -551,20 +551,25 @@ ns.RegisterVoiceV2({
 			greeting = {
 				mode = "replace",
 				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "howdy", "hello there", "hi there", "hey there", "well met", "good morning", "morning", "good evening", "good afternoon", "hello everyone", "hi all", "hello all", "hey everyone", "hi guys", "hey guys" },
-				phrases = {
-					"Hello, friend.", "Greetings, kin.", "Peace, kin.", "Well met.", "Good to see you.", "Greetings, friend.", "Hello there.",
-					"Good sun to you.", "Hey there, friend.", "Hello, all of you.", "The Earth Mother smiles on this meeting.",
-					"Good to see a friendly face.", "Hello. It is a fine day for a walk.", "Ho there, friend.", "Hello and well met.",
-				},
+				phrases = { light = {
+					"Hello, friend.", "Greetings, kin.", "Well met.", "Good to see you.", "Hello there.", "Hello and well met.",
+				}, heavy = {
+					"Hello, friend. The Earth Mother smiles on this meeting.", "Greetings, kin of the herd.", "Peace, kin. The sun is high.",
+					"Good sun to you, friend.", "Hello. May the ancestors walk beside you.", "Ho there, friend. The spirits brought you here.",
+					"Hello, all of you. The herd gathers.", "Well met, under the sun.",
+				} },
 			},
 			parting = {
 				mode = "replace",
 				triggers = { "bye", "goodbye", "see you", "see ya", "cya", "later", "farewell", "night", "gn", "good night", "see you later", "until next time", "bye bye", "take care", "see you soon", "gotta go", "got to go", "i have to go", "i must go" },
-				phrases = {
-					"Walk with the Earth Mother.", "Steady hooves, kin.", "The spirits hear you.", "Safe travels, friend.", "We will meet again.", "Until next time, friend.",
-					"Go well.", "Good night, friend. Sleep well.", "May your hooves find steady ground.", "See you on the road.",
-					"Farewell for now.", "Until the herd gathers again.", "Take care out there.", "Good night. The moon watches over you.",
-				},
+				phrases = { light = {
+					"Steady hooves, kin.", "Safe travels, friend.", "We will meet again.", "Until next time, friend.",
+					"Go well.", "See you on the road.", "Farewell for now.", "Take care out there.",
+				}, heavy = {
+					"Walk with the Earth Mother.", "Steady hooves, kin.", "Steady ground, kin.",
+					"Until the herd gathers again.", "Good night. The moon watches you.", "Farewell, kin. The spirits hear you.",
+					"Walk in the sun, kin.", "Go well, to the herd.",
+				} },
 			},
 			agreement = {
 				mode = "replace",
@@ -585,37 +590,46 @@ ns.RegisterVoiceV2({
 			thanks = {
 				mode = "replace",
 				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm", "thanks a lot", "thanks so much", "thank you so much", "thank you very much", "many thanks", "thanks a bunch", "much appreciated", "appreciate it", "thanks everyone" },
-				phrases = {
-					"Thank you, friend.", "Thanks. I appreciate it.", "Thank you. That was kind.", "Thanks, friend. Truly.",
-					"I am grateful.", "Thank you for that.", "The Earth Mother bless you for it.", "Thanks. I will not forget it.",
-					"That means a lot. Thank you.", "Thank you, I owe you one.", "Many thanks, friend.", "Thank you. You are a good friend.",
-				},
+				phrases = { light = {
+					"Thank you, friend.", "Thanks. I appreciate it.", "Thank you. That was kind.", "I am grateful.",
+					"Thank you for that.", "Many thanks, friend.", "Thanks. I will not forget it.",
+				}, heavy = {
+					"Thank you, friend. The Earth Mother bless you for it.", "I am grateful, kin. The herd will remember.",
+					"Thanks. The ancestors would call that well done.", "Thank you. You walk with a kind spirit.",
+					"The Earth Mother bless you for it.", "Thank you, friend. The sun shines on your kindness.",
+				} },
 			},
 			apology = {
 				mode = "replace",
 				triggers = { "sorry", "my bad", "apologies", "my apologies", "my mistake", "my fault", "i am sorry", "i'm sorry", "sorry about that", "oops", "whoops", "excuse me", "pardon me", "forgive me", "sorry guys", "sorry everyone" },
-				phrases = {
-					"Sorry about that.", "I am sorry, friend.", "That was my mistake.", "My fault. I am sorry.", "Forgive me, friend.",
-					"I am sorry. It will not happen again.", "Sorry, that was my doing.", "I did wrong. I am sorry.", "Sorry, friend. I should have been more careful.",
-					"I made a mistake. Sorry.", "That one is on me. Sorry.", "Sorry. I will do better.",
-				},
+				phrases = { light = {
+					"Sorry about that.", "I am sorry, friend.", "That was my mistake.", "My fault. I am sorry.", "Forgive me, friend.", "Sorry. I will do better.",
+				}, heavy = {
+					"Forgive me, kin. The fault is mine.", "I am sorry. The ancestors frown.", "My fault, friend. The Earth Mother teaches patience.",
+					"I did wrong, kin. I am sorry.", "Sorry, kin. I will walk more carefully.",
+				} },
 			},
 			welcome = {
 				mode = "replace",
 				triggers = { "you are welcome", "you're welcome", "youre welcome", "yw", "np", "no trouble", "no problem", "no worries", "anytime", "any time", "don't mention it", "my pleasure", "happy to help", "glad to help", "welcome back", "welcome" },
-				phrases = {
-					"You are welcome, friend.", "Glad to help.", "It was nothing.", "Any time, friend.", "No trouble at all.",
-					"Do not mention it.", "Happy to help.", "That is what friends are for.", "It was my pleasure.", "Of course.", "The herd looks after its own.", "You are always welcome.",
-				},
+				phrases = { light = {
+					"You are welcome, friend.", "Glad to help.", "It was nothing.", "Any time, friend.", "No trouble at all.", "Happy to help.", "You are always welcome.",
+				}, heavy = {
+					"You are welcome, kin. The herd looks after its own.", "Glad to help. The Earth Mother guides my hand.", "It was nothing. Kin help kin.",
+					"Any time, friend. The spirits willing.", "The herd looks after its own.",
+				} },
 			},
 			goodluck = {
 				mode = "replace",
 				triggers = { "good luck", "gl", "good fortune", "good luck have fun", "gl hf", "gl everyone", "good luck everyone", "good luck all", "best of luck", "break a leg", "you got this", "you can do it", "stay safe" },
-				phrases = {
-					"Good luck, friend.", "May the Earth Mother watch over you.", "Good hunting.", "Go well, and come back safe.",
-					"You can do this.", "Best of luck to you.", "Stay safe out there.", "Walk with the spirits, friend.",
-					"I believe in you.", "Good fortune to you.", "Strike true, and come back whole.", "Good luck, all of you.",
-				},
+				phrases = { light = {
+					"Good luck, friend.", "Good hunting.", "Go well, and come back safe.", "You can do this.",
+					"Best of luck to you.", "Stay safe out there.", "I believe in you.", "Good luck, all of you.",
+				}, heavy = {
+					"May the Earth Mother watch over you.", "Good hunting, kin. Strike true, and come back whole.",
+					"Walk with the spirits, friend.", "Go well. The ancestors are with you.", "Good luck. The herd stands behind you.",
+					"Strike true, and the sun will follow you home.",
+				} },
 			},
 			warning = {
 				mode = "replace",
@@ -630,7 +644,7 @@ ns.RegisterVoiceV2({
 			victory = {
 				mode = "replace",
 				triggers = { "we won", "victory", "gg", "good game", "well played", "well fought", "wp", "ggwp", "gg wp" },
-				phrases = { "A good hunt.", "Well fought, all of you.", "The herd fought well.", "That was a good fight.", "We did well today.", "The ancestors would be proud." },
+				phrases = { light = { "A good hunt.", "Well fought, all of you.", "That was a good fight.", "We did well today." }, heavy = { "A good hunt, kin.", "Well fought, kin.", "The herd fought well.", "The ancestors are proud." } },
 			},
 			waiting = {
 				mode = "replace",
@@ -676,10 +690,12 @@ ns.RegisterVoiceV2({
 			congrats = {
 				mode = "replace",
 				triggers = { "congrats", "congratulations", "nice job", "well done", "gz", "grats", "gratz", "good job", "gj", "nice one", "well deserved", "congrats everyone" },
-				phrases = {
-					"Well done, friend.", "Congratulations.", "Good work.", "That was well earned.", "The herd is proud of you.",
-					"Nicely done.", "Congratulations, friend. You earned it.", "Good job.", "I am happy for you.", "Well done, all of you.", "A fine result.", "That was a good one.",
-				},
+				phrases = { light = {
+					"Well done, friend.", "Congratulations.", "Good work.", "That was well earned.", "Nicely done.", "A fine result.",
+				}, heavy = {
+					"Well done, kin. The herd is proud of you.", "That was well earned. The ancestors smile.", "Congratulations, friend. The Earth Mother sees you.",
+					"I am happy for you. The sun shines on your deed.", "Well done, all of you. The herd grows strong.",
+				} },
 			},
 			cheers = {
 				mode = "replace",

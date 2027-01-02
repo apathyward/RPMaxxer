@@ -386,8 +386,8 @@ ns.RegisterVoiceV2({
 			{ "her mount", "her steed" }, { "our mount", "our steed" }, { "a mount", "a steed" }, { "the mount", "the steed" },
 			{ "cave", { light = "cave", heavy = "earthen hollow" } },
 			{ "chest", { light = "chest", heavy = "spirit chest" } },
-			{ "herbs", { light = "herbs", heavy = "spirit herbs" } },
-			{ "inn", { light = "inn", heavy = "hearth house" } },
+			{ "herbs", { light = "earth herbs", heavy = "spirit herbs" } },
+			{ "inn", { light = "hearth inn", heavy = "hearth house" } },
 			{ "sword", "blade" }, { "swords", "blades" },
 			{ "weapon", "armament" }, { "weapons", "armaments" },
 			{ "armor", "mail" },
@@ -411,6 +411,14 @@ ns.RegisterVoiceV2({
 			{ "enemy", "foe" }, { "enemies", "foes" },
 			{ "group", "circle" }, { "groups", "circles" },
 			{ "money", "coin" }, { "food", "sustenance" },
+			{ "anyone", { light = "anyone", heavy = "any soul beneath the sky" } },
+			{ "anybody", { light = "anybody", heavy = "any soul beneath the sky" } },
+			{ "someone", { light = "someone", heavy = "some soul beneath the sky" } },
+			{ "priest", { light = "priest", heavy = "spirit-priest" } },
+			{ "dragon", { light = "dragon", heavy = "sky-wyrm" } },
+			{ "graveyard", { light = "graveyard", heavy = "resting place of the spirits" } },
+			{ "water", { light = "water", heavy = "tide-water" } },
+			{ "storm", { light = "storm", heavy = "storm" } },
 			{ "my home", "my hearth" }, { "our home", "our hearth" }, { "your home", "your hearth" },
 			{ "the town", "the settlement" }, { "our town", "our settlement" }, { "this town", "this settlement" },
 			{ "healer", "mender" }, { "healers", "menders" },
@@ -581,6 +589,7 @@ ns.RegisterVoiceV2({
 			{ word = "need", to = "require", notBefore = { "it", "that", "this", "to" } },
 			{ word = "pass", to = "pass", after = { "the", "a", "this", "that", "through", "mountain", "narrow" } },
 			{ word = "pass", to = "decline", before = { "it", "that", "on" } },
+			{ word = "pass", to = "pass", after = { "will", "would", "can", "could", "must", "shall", "should", "may", "might", "i", "we", "they", "you", "to", "let", "gonna" } },
 			{ word = "pass", to = "go by", notBefore = { "it", "that", "on" } },
 			{ word = "focus", to = "fix the spirits on", before = { "it", "them", "target" } },
 			{ word = "focus", to = "concentrate", notBefore = { "it", "them", "target" } },
@@ -662,12 +671,12 @@ ns.RegisterVoiceV2({
 			greeting = {
 				mode = "replace",
 				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "sup", "howdy", "hail", "well met", "hello there", "hi there", "hey there", "heya", "hullo", "hi all", "hi everyone", "hello everyone", "hey everyone", "hey guys" },
-				phrases = { "Well met", "Hey, friend", "Hello. Good to see you", "Good to see you", "Hello there. Peace to you", "Hey. Welcome to the fire", "The spirits brought you here. Hello", "Hello. Sit and warm yourself", "Good to see a friendly face", "Hey there, kin", "Hello. How's the road treating you", "Peace to you" },
+				phrases = { light = { "Well met", "Hello. Peace to you", "Hey, friend", "The spirits brought you here. Hello" }, heavy = { "Well met, by earth and sky", "Hello. Peace to you, kin of the circle", "The spirits brought you here. Hello", "Hello. Sit and warm yourself by the totem fire", "Hey there, kin. The wind brought you", "Peace to you. May the earth hold you", "Hello. How does the road treat you", "Hello. Peace to you, under the sky" } },
 			},
 			parting = {
 				mode = "replace",
 				triggers = { "bye", "goodbye", "see you", "see ya", "see you later", "cya", "later", "farewell", "until next time", "see you around", "see you soon", "take care", "so long", "catch you later", "bye bye", "laters", "bye, see you later", "see you later, bye" },
-				phrases = { "Walk well", "Safe travels", "See you later, friend", "Take care of yourself", "Go well", "The earth keep you", "Until next time", "See you down the road", "Watch the storms out there", "Bye. Stay safe", "Come back soon", "The spirits go with you" },
+				phrases = { light = { "Walk well", "The earth keep you", "The spirits go with you", "Safe travels" }, heavy = { "Walk well, under the sky", "The earth keep you", "See you down the road, kin", "Watch the storms out there", "Go well. The wind be at your back", "The spirits go with you", "Until next time, by earth and sky" } },
 			},
 			greetingMorning = {
 				mode = "replace",
@@ -682,17 +691,17 @@ ns.RegisterVoiceV2({
 			greetingNight = {
 				mode = "replace",
 				triggers = { "good night", "night", "gn", "nighty night", "sleep well", "sweet dreams" },
-				phrases = { "Good night. Sleep well", "Night. Rest easy", "Sleep well, friend", "Good night. The stars watch over us", "Rest up. Tomorrow's another day", "Night. The fire will keep you warm", "Good night. Dream well", "Sleep deep. I'll keep watch" },
+				phrases = { light = { "Good night. Sleep well", "Good night. The stars watch over us", "Sleep well, friend" }, heavy = { "Good night. The stars of the sky watch over us", "Night. The totem fire will keep you warm", "Sleep deep. The spirits keep watch", "Good night. The ancestors watch your dreams", "Rest easy. The earth holds you", "Sleep well, kin of the circle" } },
 			},
 			agreement = {
 				mode = "replace",
 				triggers = { "yes", "yeah", "yep", "yup", "yea", "ya", "kk", "k", "sure", "ok", "okay", "alright", "aye", "indeed", "very well", "all right", "sounds good", "will do", "got it", "understood", "fine by me" },
-				phrases = { "Aye", "Yes", "Sure", "All right", "That works", "Sounds good to me", "Yes, I'm with you", "Okay", "Got it", "Fine by me", "Will do", "Yes, that's right" },
+				phrases = { light = { "Aye", "Yes", "Sure", "All right", "Okay", "Got it" }, heavy = { "Aye, the spirits agree", "Yes, by earth and sky", "Sure, the elements allow it", "All right, friend of the circle", "Yes, I'm with you, kin", "Aye. So the ancestors would say", "Will do, as the wind wills" } },
 			},
 			agree = {
 				mode = "replace",
 				triggers = { "agreed", "agree", "i agree", "same", "exactly", "true", "good point", "fair enough", "me too" },
-				phrases = { "Agreed", "I agree", "That's true", "You're right", "I feel the same", "Fair enough", "Same here", "That's how I see it too", "Good point", "Couldn't say it better" },
+				phrases = { light = { "Agreed", "I agree", "That's true", "Fair enough", "Same here" }, heavy = { "Agreed, the spirits say so too", "I agree, by earth and sky", "That's true, as the stone is true", "You're right, kin", "I feel the same. The ancestors would too", "Fair enough, the wind has spoken" } },
 			},
 			disagreement = {
 				mode = "replace",
@@ -702,17 +711,17 @@ ns.RegisterVoiceV2({
 			thanks = {
 				mode = "replace",
 				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm", "tyvm", "thanks a lot", "thank you so much", "thanks so much", "many thanks", "thanks a ton", "cheers", "thank you very much", "thanks everyone", "thanks all", "thanks for the help", "thanks a lot for the help", "appreciate it", "much appreciated" },
-				phrases = { "Thank you", "Thanks, friend", "I appreciate it", "Thanks. That means a lot", "Thank you. I won't forget it", "Thanks for the help", "Thanks. I owe you one", "I'm grateful", "Thanks a lot", "The spirits bless you for that", "Thank you, kin", "That was kind. Thanks" },
+				phrases = { light = { "Thank you", "Thanks, friend", "I'm grateful", "The spirits bless you for that" }, heavy = { "Thank you, kin of the circle", "The spirits bless you for that", "I am glad of it. Thank you", "Thanks. The ancestors will remember it", "I'm grateful, by earth and sky", "Thank you. May the wind be kind to you", "Thanks. The earth does not forget a kindness", "That was kind. Thank you, and glad I am of it" } },
 			},
 			apology = {
 				mode = "replace",
 				triggers = { "sorry", "my bad", "apologies", "my apologies", "my fault", "sry", "mb", "sorry about that", "my mistake", "i'm sorry", "im sorry", "i am sorry", "so sorry", "sorry guys", "sorry everyone", "oops", "whoops", "sorry, my bad" },
-				phrases = { "I'm sorry", "Sorry, that's my fault", "My mistake", "Sorry about that", "I'm sorry, friend", "That was on me. Sorry", "Forgive me", "I got that wrong. Sorry", "Sorry. I'll do better", "My bad", "I'm sorry. I'll make it right", "Sorry, kin" },
+				phrases = { light = { "I'm sorry", "My mistake", "Forgive me", "Sorry, friend" }, heavy = { "I'm sorry. The spirits saw my error", "Sorry, that was my fault, kin of the circle", "Forgive me, by earth and sky", "My mistake. I will make it right", "That was on me. The ancestors would frown", "I got that wrong. Forgive me, spirits", "Sorry. I'll do better, as the earth endures" } },
 			},
 			welcome = {
 				mode = "replace",
 				triggers = { "yw", "you are welcome", "you're welcome", "youre welcome", "anytime", "any time", "my pleasure", "dont mention it", "don't mention it", "glad to help", "happy to help" },
-				phrases = { "You're welcome", "Glad to help", "Any time", "Don't mention it", "Happy to do it", "Of course, friend", "It was nothing", "Anytime, kin", "My pleasure", "No need to thank me", "That's what friends are for", "You're welcome. Stay safe" },
+				phrases = { light = { "You're welcome", "Glad to help", "Any time", "Happy to do it" }, heavy = { "You're welcome, kin of the circle", "Glad to help, by earth and sky", "Any time. The spirits guide my hand", "Happy to do it. The ancestors taught me so", "No need to thank me, the wind gives freely" } },
 			},
 			warning = {
 				mode = "replace",
@@ -727,7 +736,7 @@ ns.RegisterVoiceV2({
 			victory = {
 				mode = "replace",
 				triggers = { "we won", "victory", "gg", "good game", "well played", "good fight", "well fought", "wp" },
-				phrases = { "Good fight, everyone", "Well done, all of you", "That was a good win", "We did it together", "Well fought, kin", "Nicely done, everyone", "The spirits were with us", "A good fight", "That's how it's done", "Good work out there" },
+				phrases = { light = { "Good fight, everyone", "The spirits were with us", "Well fought, kin" }, heavy = { "Good fight, everyone", "Well done, all of you", "We did it, by earth and sky", "Well fought, kin", "A good fight. The storm answered", "The spirits were with us" } },
 			},
 			waiting = {
 				mode = "replace",
@@ -763,7 +772,7 @@ ns.RegisterVoiceV2({
 			lol = {
 				mode = "replace",
 				triggers = { "lol", "lmao", "haha", "hahaha", "rofl", "ha", "ha ha", "heh" },
-				phrases = { "Ha", "*laughs like thunder*", "Heh" },
+				phrases = { light = { "Ha", "Heh", "*laughs like thunder*" }, heavy = { "Ha, the spirits laugh too", "*laughs like thunder*", "Heh. Even the wind grins", "Ha! The ancestors chuckle" } },
 			},
 			wow = {
 				mode = "replace",
@@ -803,7 +812,7 @@ ns.RegisterVoiceV2({
 			congrats = {
 				mode = "replace",
 				triggers = { "congrats", "congratulations", "nice job", "well done", "gz", "grats", "gratz", "congratz", "nice one", "well earned", "gz on the win", "congratulations on the win" },
-				phrases = { "Congratulations", "Congrats, you earned it", "Well earned, kin", "That's great news. Congrats", "Well done. Congratulations", "Good for you. Congrats", "Congrats. The spirits smile on you", "Nicely done. Congratulations", "Gz, friend", "You've earned it. Congrats" },
+				phrases = { light = { "Congratulations", "Well earned, kin", "Congrats. The spirits smile on you" }, heavy = { "Congratulations, by earth and sky", "Well earned, kin of the circle", "Congrats. The spirits smile on you", "That's glad news. Congrats", "Well done. The ancestors are proud", "Good for you. The wind is at your back", "Nicely done. The spirits sing of it", "Congrats. You earned it, as the earth earns the rain" } },
 			},
 			help = {
 				mode = "replace",
@@ -828,7 +837,7 @@ ns.RegisterVoiceV2({
 			goodluck = {
 				mode = "replace",
 				triggers = { "good luck", "gl", "best of luck", "goodluck", "good fortune", "gl hf", "good luck everyone", "good luck all", "good luck guys", "good luck out there", "good luck to you" },
-				phrases = { "Good luck", "Good luck out there", "The spirits guide you", "Stay safe out there", "Good luck, friend", "Go well, and come back safe", "I'm with you. Good luck", "Watch your step out there", "Best of luck, kin", "May the wind be at your back", "You'll do fine. Good luck" },
+				phrases = { light = { "Good luck", "The spirits guide you", "May the wind be at your back" }, heavy = { "Good luck. The spirits guide you", "Go well, and come back safe, under the sky", "I'm with you. The ancestors are with you", "Best of luck, kin of the circle", "May the wind be at your back", "Watch your step out there. The earth is with you", "The elements favor you. Good luck" } },
 			},
 			mustGo = {
 				mode = "replace",
@@ -838,7 +847,7 @@ ns.RegisterVoiceV2({
 			smalltalk = {
 				mode = "replace",
 				triggers = { "how are you", "how are you today", "how are you doing", "how's it going", "hows it going", "whats up", "what's up", "what news", "how fare you" },
-				phrases = { "Balanced, as the elements teach", "Steady as earth", "Well, the spirits are calm", "Fine, and you", "At peace with the elements" },
+				phrases = { light = { "Balanced, as the elements teach", "Steady as earth", "At peace with the elements", "Well, and you", "Fine, and you" }, heavy = { "Balanced, as the elements teach", "Steady as earth and sky", "Well, the spirits are calm", "At peace with the elements, and you", "Calm as the tide, and you", "The wind is kind today. And you" } },
 			},
 			-- Elemental cry, only on exclamations that mention a struggle (no stock openers or
 			-- leads: the voice comes from word choice, see docs/VOICE_THEMES.md rule 1).

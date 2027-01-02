@@ -259,6 +259,17 @@ add("fast", "quick-winged"); add("faster", "quicker-winged"); add("new", "fresh-
 add("was dead", "was cooked"); add("were dead", "were cooked"); add("be dead", "be cooked"); add("looks dead", "looks cooked")
 add("great spirits", { "holy hen", "great spirits" })
 add("if you would", { "pretty please", "if you would" }); add("if you would like", "if you would like")
+-- heavy-only extras
+add("together", { light = "together", heavy = "as a flock" }); add("everything", { light = "everything", heavy = "the whole nest" })
+add("quickly", { light = "quickly", heavy = "at a flap" }); add("soon", { light = "soon", heavy = "before the eggs hatch" })
+add("let's", { light = "let's", heavy = "let's flock and" }); add("alone", { light = "alone", heavy = "out of the flock" })
+add("everybody", { light = "everybody", heavy = "the whole flock" }); add("someone", { light = "someone", heavy = "some feathered soul" })
+add("reward", { light = "reward", heavy = "nest egg" }); add("chest", { light = "chest", heavy = "nest box" })
+add("pack", { light = "pack", heavy = "flock" }); add("stuck", { light = "stuck", heavy = "cooped up" })
+add("kicked", { light = "kicked", heavy = "pecked out" }); add("thief", { light = "thief", heavy = "egg thief" })
+add("tips", { light = "tips", heavy = "pecking tips" }); add("lost", { light = "lost", heavy = "far from the nest" })
+add("cave", { light = "cave", heavy = "dark roost" }); add("mob", { light = "mob", heavy = "fox" }); add("mobs", { light = "mobs", heavy = "foxes" })
+add("safe", { light = "safe", heavy = "safe in the roost" }); add("finished", { light = "finished", heavy = "hatched out" })
 
 -- Sound words and the compounds above are never stuttered.
 local sounds = {

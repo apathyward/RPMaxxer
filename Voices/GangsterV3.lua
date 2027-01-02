@@ -6,6 +6,34 @@
 -- DISCLAIMER (shown in the settings UI): this voice swaps in heavy slang and swagger, so it is
 -- not picked by default for any channel and the UI nudges players to check the preview first.
 local _, ns = ...
+
+-- Light keeps a mild sample of the street vocabulary; every other single-string phrase swap is heavy-only.
+local LIGHT_KEEP = {}
+for w in ("the town|town|in town|hut|a hut|home|at home|thanks|thank you|many thanks|ok|okay|alright|everyone|everybody|band|a band|bands|"
+	.. "group|groups|the guild|my guild|guild|party|team|my friend|my friends|guards|the guards|police|cops|armor|gear|weapon|"
+	.. "good luck|thanks for|thank you for|a lot of|a lot|very well|my apologies|greetings|farewell|great spirits|by the ancestors|ho"):gmatch("[^|]+") do LIGHT_KEEP[w] = true end
+local function heavyOnlyPhrases(t)
+	for i, p in ipairs(t) do
+		if type(p[2]) == "string" and not LIGHT_KEEP[p[1]] and p[1] ~= p[2] then t[i] = { p[1], { light = p[1], heavy = p[2] } } end
+	end
+	return t
+end
+
+-- Light answers whole remarks with the shorter half of each reply pool; heavy keeps the full swagger.
+local function tierIntents(intents)
+	for _, intent in pairs(intents) do
+		local ph = intent.phrases
+		if intent.mode == "replace" and type(ph) == "table" and #ph >= 6 then
+			local sorted = {}
+			for i, s in ipairs(ph) do sorted[i] = { s = s, i = i } end
+			table.sort(sorted, function(a, b) if #a.s ~= #b.s then return #a.s < #b.s end return a.i < b.i end)
+			local light = {}
+			for i = 1, math.ceil(#ph / 2) do light[i] = sorted[i].s end
+			intent.phrases = { light = light, heavy = ph }
+		end
+	end
+	return intents
+end
 ns.RegisterVoiceV2({
 	meta = {
 		id = "gangster",
@@ -16,8 +44,8 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.40, randomFlavorChance = 0.02 },
-			heavy = { densityCap = 0.70, randomFlavorChance = 0.05 },
+			light = { densityCap = 0.35, randomFlavorChance = 0.02 },
+			heavy = { densityCap = 1000, randomFlavorChance = 0.6 },
 		},
 		disclaimer = "Gangster rewrites your message in boastful street slang as your main voice - check the preview before sending anything that has to be taken seriously. Layered on top of a race/class voice, it only adds swagger leads/tails and punchier punctuation.",
 	},
@@ -133,7 +161,7 @@ ns.RegisterVoiceV2({
 			deadly = "lethal", wounded = "hurt",
 		},
 
-		phrases = {
+		phrases = heavyOnlyPhrases({
 			{ "chest", { light = "chest", heavy = "stash" } },
 			{ "herbs", { light = "herbs", heavy = "greens" } },
 			{ "cave", { light = "cave", heavy = "hideout" } },
@@ -255,7 +283,7 @@ ns.RegisterVoiceV2({
 			{ "look for", "hunt for" }, { "looking for", "hunting for" }, { "looked for", "hunted for" },
 			{ "watch my back", "cover my six" }, { "watch your back", "watch your six" },
 			{ "my friend", "my homie" }, { "my friends", "my homies" },
-		},
+		}),
 
 		guards = {
 			-- "tank" the verb (the noun is pre-renamed by the Lexicon)
@@ -285,6 +313,28 @@ ns.RegisterVoiceV2({
 		{ pattern = "%f[%a][Ii] am%f[%A]", replace = "I'm", minLevel = "heavy" },
 		{ pattern = "%f[%a][Yy]ou are%f[%A]", replace = "you're", minLevel = "heavy" },
 		{ pattern = "%f[%a][Kk]indly%s*", replace = "", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ii] will%f[%A]", replace = "I'ma", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ww]e will%f[%A]", replace = "we gon'", minLevel = "heavy" },
+		{ pattern = "%f[%a]do not%f[%A]", replace = "don't", minLevel = "heavy" },
+		{ pattern = "%f[%a]cannot%f[%A]", replace = "can't", minLevel = "heavy" },
+		{ pattern = "%f[%a]that is%f[%A]", replace = "that's", minLevel = "heavy" },
+		{ pattern = "%f[%a]because%f[%A]", replace = "'cause", minLevel = "heavy" },
+		{ pattern = "%f[%a]right now%f[%A]", replace = "right now, no cap", minLevel = "heavy" },
+		{ pattern = "%f[%a]did not%f[%A]", replace = "didn't", minLevel = "heavy" },
+		{ pattern = "%f[%a]does not%f[%A]", replace = "doesn't", minLevel = "heavy" },
+		{ pattern = "%f[%a]was not%f[%A]", replace = "wasn't", minLevel = "heavy" },
+		{ pattern = "%f[%a]will not%f[%A]", replace = "won't", minLevel = "heavy" },
+		{ pattern = "%f[%a]it is%f[%A]", replace = "it's", minLevel = "heavy" },
+		{ pattern = "%f[%a]there is%f[%A]", replace = "there's", minLevel = "heavy" },
+		{ pattern = "%f[%a]we are%f[%A]", replace = "we're", minLevel = "heavy" },
+		{ pattern = "%f[%a]they are%f[%A]", replace = "they're", minLevel = "heavy" },
+		{ pattern = "%f[%a]what is%f[%A]", replace = "what's", minLevel = "heavy" },
+		{ pattern = "%f[%a]who is%f[%A]", replace = "who's", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ii] have%f[%A]", replace = "I got", minLevel = "heavy" },
+		{ pattern = "(%a)%?%s*$", replace = "%1, fam?", minLevel = "heavy", sentenceType = "question", unless = ", fam%?" },
+		{ pattern = "(%a)!+%s*$", replace = "%1, no cap!", minLevel = "heavy", sentenceType = "exclamation", unless = "no cap!" },
+		{ pattern = "(%a)%.%s*$", replace = "%1, real talk.", minLevel = "heavy", sentenceType = "statement", chance = 0.7, unless = "real talk" },
+		{ pattern = "%f[%a]please([%.%!%?]?)%s*$", replace = "please, homie%1", minLevel = "heavy" },
 	},
 
 	phonology = {
@@ -296,6 +346,10 @@ ns.RegisterVoiceV2({
 			{ match = "^nothing$", replace = "nuttin'", minLevel = "heavy" },
 			{ match = "^something$", replace = "somethin'", minLevel = "heavy" },
 			{ match = "^the$", replace = "da", minLevel = "heavy", chance = 0.2 },
+			{ match = "^your$", replace = "yo'", minLevel = "heavy", chance = 0.6 },
+			{ match = "^my$", replace = "my", minLevel = "heavy" },
+			{ match = "^really$", replace = "straight up", minLevel = "heavy" },
+			{ match = "^money$", replace = "bread", minLevel = "heavy" },
 			{ match = "^(%a*[aeiouyAEIOUY]%a-)ing$", replace = "%1in'", minWordLen = 4, chance = 0.85 },
 		},
 		exclude = { "thing", "something", "anything", "nothing", "everything", "king", "bring", "ring", "sing", "wing", "spring", "string", "morning", "evening", "during", "sling", "swing" },
@@ -306,9 +360,9 @@ ns.RegisterVoiceV2({
 	},
 
 	pragmatics = {
-		cooldownMessages = 15,
+		cooldownMessages = 6,
 		cooldownSeconds = 300,
-		intents = {
+		intents = tierIntents({
 			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "hail", "ho", "well met" }, phrases = { "yo, what's good", "what's good, fam", "look who's here, my guy", "yo yo, the squad's here", "ayy, what's poppin'", "what's happenin', homie", "yo, my guy", "ayy, fam, good to see you", "what's up, big dawg", "yo, look who pulled up" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "peace out, fam", "catch you on the flip", "stay stacked, homie", "I'm out, respect", "later, fam", "holla at me, homie", "I'm bouncing, stay up", "catch you later, big dawg", "keep it real, I'm out", "handle your business, see you around" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "morning, fam, time to get that bread", "rise and grind, homie", "mornin', fam, let's get it", "top of the mornin', big dawg", "wake up, squad, money don't sleep", "morning, homie, stay fresh" } },
@@ -389,6 +443,6 @@ ns.RegisterVoiceV2({
 			fightTail2 = { mode = "suffix", sentenceTypes = { exclamation = true }, requiresCombatVerb = true, combatPattern = "throw", phrases = { "that's how we roll!", "that's a clean job!" } },
 			moneyTail = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "gold", phrases = { "ya feel me", "know what I'm sayin" } },
 			moneyTail2 = { mode = "suffix", sentenceTypes = { statement = true }, requiresCombatVerb = true, combatPattern = "stacks", phrases = { "ya feel me", "know what I'm sayin" } },
-		},
+		}),
 	},
 })

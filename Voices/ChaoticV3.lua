@@ -51,7 +51,32 @@ P[#P + 1] = { "blade", { light = "blade", heavy = "spoon blade" } }
 P[#P + 1] = { "hard", { light = "hard", heavy = "wobbly" } }
 P[#P + 1] = { "boss", { light = "large gentleman", heavy = "noodle boss" } }
 P[#P + 1] = { "loot", { light = "pile of trinkets", heavy = "sock loot" } }
-P[#P + 1] = { "mender", { light = "sticker nurse. anyway, turnips", heavy = "pickle nurse" } }
+P[#P + 1] = { "mender", { light = "noodle nurse", heavy = "pickle nurse" } }
+P[#P + 1] = { "menders", { light = "noodle nurses", heavy = "pickle nurses" } }
+P[#P + 1] = { "champion", { light = "big cheese", heavy = "big cheese" } }
+P[#P + 1] = { "champions", { light = "big cheeses", heavy = "big cheeses" } }
+P[#P + 1] = { "shield-bearer", { light = "wobble shield", heavy = "wobble shield" } }
+P[#P + 1] = { "shield-bearers", { light = "wobble shields", heavy = "wobble shields" } }
+P[#P + 1] = { "coins", { light = "pocket pickles", heavy = "spoon coins" } }
+P[#P + 1] = { "stuck", { light = "stuck", heavy = "sock-stuck" } }
+P[#P + 1] = { "thief", { light = "thief", heavy = "pigeon thief" } }
+P[#P + 1] = { "tips", { light = "tips", heavy = "noodle tips" } }
+P[#P + 1] = { "graveyard", { light = "graveyard", heavy = "pickle graveyard" } }
+P[#P + 1] = { "creature", { light = "creature", heavy = "squirrel creature" } }
+P[#P + 1] = { "connection", { light = "connection", heavy = "noodle connection" } }
+P[#P + 1] = { "helmet", { light = "helmet", heavy = "sock helmet" } }
+P[#P + 1] = { "stack", { light = "stack", heavy = "pickle stack" } }
+P[#P + 1] = { "junk", { light = "junk", heavy = "sock junk" } }
+P[#P + 1] = { "prices", { light = "prices", heavy = "biscuit prices" } }
+P[#P + 1] = { "elite", { light = "elite", heavy = "llama elite" } }
+P[#P + 1] = { "stone", { light = "stone", heavy = "pickle stone" } }
+P[#P + 1] = { "health", { light = "health", heavy = "banana health" } }
+P[#P + 1] = { "blessing", { light = "blessing", heavy = "cheese blessing" } }
+P[#P + 1] = { "portal", { light = "portal", heavy = "noodle portal" } }
+P[#P + 1] = { "hound", { light = "hound", heavy = "pigeon hound" } }
+P[#P + 1] = { "dragon", { light = "dragon", heavy = "banana dragon" } }
+P[#P + 1] = { "water", { light = "water", heavy = "soup water" } }
+P[#P + 1] = { "battleground", { light = "battleground", heavy = "spoon battleground" } }
 P[#P + 1] = { "cave", { light = "mud burrow", heavy = "banana cave" } }
 P[#P + 1] = { "gate", { light = "llama gate", heavy = "llama gate" } }
 P[#P + 1] = { "herbs", { light = "herbs", heavy = "noodle herbs" } }
@@ -62,8 +87,8 @@ P[#P + 1] = { "drop", { light = "drop", heavy = "biscuit drop" } }
 P[#P + 1] = { "road", { light = "noodle trail. anyway, turnips", heavy = "wobble road" } }
 P[#P + 1] = { "nobody", { light = "nobody", heavy = "not one squirrel" } }
 P[#P + 1] = { "anyone", { light = "anyone", heavy = "any llama" } }
-P[#P + 1] = { "gold", { light = "shiny beans", heavy = "spoon coins" } }
-P[#P + 1] = { "coin", { light = "pocket moons", heavy = "spoon coins" } }
+P[#P + 1] = { "gold", { light = "pocket pickles", heavy = "spoon coins" } }
+P[#P + 1] = { "coin", { light = "pocket pickles", heavy = "spoon coins" } }
 P[#P + 1] = { "adds", { light = "adds", heavy = "pickle adds" } }
 P[#P + 1] = { "steed", { light = "grumpy llama", heavy = "biscuit goose" } }
 local function add(from, to) P[#P + 1] = { from, to } end

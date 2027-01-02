@@ -15,9 +15,17 @@ for w in ("friend friends buddy pal mate enemy enemies monster monsters mob mobs
 	.. "idea ideas potion bag reward rewards spoils help attack drink meal home break hurry village stuff mistake"):gmatch("%S+") do
 	HEAVY_ONLY[w] = true
 end
+-- light keeps only swaps whose target is a charter-style jargon term; everything else is heavy-only
+local LIGHT_KEEP = { "stakeholder", "compensation", "sync", "align", "engagement", "deliverable", "action item", "going forward", "bandwidth", "task force", "colleague" }
 local function heavyOnlyPhrases(t)
 	for i, p in ipairs(t) do
-		if type(p[2]) == "string" and HEAVY_ONLY[p[1]:match("(%S+)$")] then t[i] = { p[1], { light = p[1], heavy = p[2] } } end
+		if type(p[2]) == "string" then
+			local keep = false
+			for _, k in ipairs(LIGHT_KEEP) do
+				if p[2]:find(k, 1, true) then keep = true end
+			end
+			if not keep then t[i] = { p[1], { light = p[1], heavy = p[2] } } end
+		end
 	end
 	return t
 end
@@ -132,7 +140,7 @@ local def = {
 			{ "friend", { "colleague", "stakeholder" } }, { "friends", { "colleagues", "stakeholders" } },
 			{ "dear friend", "valued colleague" }, { "buddy", "colleague" }, { "pal", "colleague" }, { "mate", "colleague" },
 			{ "teammate", "colleague" }, { "teammates", "colleagues" }, { "ally", "partner" }, { "an ally", "a partner" }, { "allies", "partners" },
-			{ "enemy", "competitor" }, { "enemies", "competitors" }, { "an enemy", "a competitor" },
+			-- enemies: see the champion block below
 			{ "monster", "adversary" }, { "monsters", "adversaries" }, { "a monster", "an adversary" },
 			{ "mob", "adversary" }, { "mobs", "adversaries" },
 			{ "everyone", "every stakeholder" }, { "everybody", "every stakeholder" }, { "people", "personnel" },
@@ -142,8 +150,14 @@ local def = {
 			{ "a band", "a task force" }, { "party", "task force" }, { "guild", "organization" }, { "the guild", "the organization" },
 			{ "my guild", "my organization" },
 			-- the shared Lexicon renders a boss as "champion" and a tank as "shield-bearer"
+			{ "champion", { light = "champion", heavy = "senior stakeholder" } }, { "champions", { light = "champions", heavy = "senior stakeholders" } }, { "a champion", { light = "a champion", heavy = "a senior stakeholder" } },
+			{ "the call forth", "the mobilization" }, { "very well", "understood" }, { "check out", "have a look at" }, { "see you", { light = "see you", heavy = "see you" } },
+			{ "march to war", { light = "march to war", heavy = "march to war" } }, { "happy birthday", { light = "happy birthday", heavy = "happy birthday" } },
+			{ "pull on", "kick off the engagement on" }, { "pulled that", "kicked off that engagement" }, { "the next pack", "the next engagement" }, { "you guys", { light = "you guys", heavy = "all stakeholders" } }, { "guys", { light = "guys", heavy = "stakeholders" } },
+			{ "next time", "going forward" }, { "pm me", "sync with me offline" }, { "whisper me", "sync with me offline" },
+			{ "from here on", "going forward" }, { "talk later", "sync offline" }, { "the pull", "the kickoff" },
+			{ "enemy", { light = "enemy", heavy = "competing stakeholder" } }, { "enemies", { light = "enemies", heavy = "competing stakeholders" } }, { "an enemy", { light = "an enemy", heavy = "a competing stakeholder" } },
 			{ "boss", "senior leadership" }, { "bosses", "senior leaders" }, { "a boss", "a senior executive" },
-			{ "champion", "senior leadership" }, { "champions", "senior leaders" }, { "a champion", "a senior executive" },
 			{ "shield-bearer", "frontline resource" }, { "shield-bearers", "frontline resources" }, { "a shield-bearer", "a frontline resource" },
 			{ "healer", "recovery specialist" }, { "healers", "recovery specialists" }, { "a healer", "a recovery specialist" },
 			{ "mender", "recovery specialist" }, { "menders", "recovery specialists" }, { "a mender", "a recovery specialist" },
@@ -342,7 +356,7 @@ local def = {
 		{ pattern = "%f[%a][Ll]ater%f[%A]", replace = "offline", minLevel = "heavy" },
 		{ pattern = "%f[%a]soon%f[%A]", replace = "in the near term" },
 		{ pattern = "%f[%a][Rr]ight now%f[%A]", replace = "at this juncture", minLevel = "heavy" },
-		{ pattern = "(%a)%s+now([%.!?,])", replace = "%1 immediately%2" },
+		{ pattern = "(%a)%s+now([%.!?,])", replace = "%1 immediately%2", sentenceType = "imperative" },
 		{ pattern = "%f[%a][Aa]s I said%f[%A]", replace = "per my last message", minLevel = "heavy" },
 	},
 
@@ -370,7 +384,7 @@ local def = {
 			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks", "thank you very much", "thank you so much", "thanks a lot", "thanks so much" }, phrases = { "Thank you for your contribution", "Much appreciated, team", "Sincerely appreciated", "Thank you for your support", "Many thanks for your effort", "I am grateful for your help", "Thank you for your time", "Your support is appreciated", "Thank you, colleague", "Thank you for the assistance", "We appreciate your partnership" } },
 			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm" }, phrases = { "Appreciated", "Thanks for your support", "Thanks, team", "Thanks, colleague", "Much appreciated", "Thanks for the help", "Thanks for your input", "Thank you", "Thanks for your effort", "Thanks, I appreciate it", "Thanks for the assist" } },
 			-- raw "sorry"/"my bad" are always pre-rewritten by the lexicon to "my apologies"/"my fault".
-			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault" }, phrases = { "Apologies for the oversight", "I take full accountability", "That was a miss on my end; lessons learned", "My apologies, that was my error", "Apologies for the inconvenience", "I apologize for the confusion", "That was my mistake; I will correct it", "Please accept my apologies", "I regret the error", "Sincere apologies, team", "My apologies; I will make it right" } },
+			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault" }, phrases = { "Apologies", "I take accountability", "Lessons learned", "My apologies", "Noted, my apologies", "I regret the error", "Sincere apologies", "My mistake" } },
 			goodluck = { mode = "replace", triggers = { "good luck", "good fortune", "good fortune and good fighting", "good fortune, and may your blades stay sharp" }, phrases = { "Best of luck with the deliverable", "Wishing you a strong quarter", "Good luck, team", "Best of luck", "Wishing you every success", "Good luck with the launch", "All the best", "I'm confident you'll deliver", "Best wishes for a strong result", "Wishing you a successful outcome" } },
 			congrats = { mode = "replace", triggers = { "congratulations", "congrats", "gz", "grats", "gratz" }, phrases = { "Congratulations, team", "Congratulations on the result", "Well deserved; congratulations", "Congratulations on a strong outcome", "Congratulations, colleague", "A well-earned success; congratulations", "Congratulations on the milestone", "Excellent result; congratulations", "Congratulations, a job well done", "Hearty congratulations", "Congratulations on the achievement" } },
 			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "by the ancestors" }, phrases = { "that exceeds expectations", "impressive results", "a remarkable outcome" } },
@@ -431,6 +445,33 @@ local def = {
 	},
 }
 
+-- Light stays plain except for "use" -> "leverage"; every other verb/modifier swap is heavy-only.
+for _, v in ipairs(def.semantics.verbs) do
+	if v.root == "kill" then
+		v.to = { light = "kill", heavy = "eliminate" }
+		v.forms = { s = { light = "kills", heavy = "eliminates" }, ing = { light = "killing", heavy = "eliminating" }, ed = { light = "killed", heavy = "eliminated" } }
+	elseif v.root ~= "use" and type(v.to) == "string" then
+		local src = v.sourceForms
+		if v.forms and src then
+			for _, k in ipairs({ "s", "ing", "ed" }) do
+				if type(v.forms[k]) == "string" then v.forms[k] = { light = src[k], heavy = v.forms[k] } end
+			end
+		end
+		v.to = { light = v.root, heavy = v.to }
+		if v.forms and not src then v.forms = nil end
+	end
+end
+for w, to in pairs(def.semantics.modifiers) do
+	if type(to) == "string" then def.semantics.modifiers[w] = { light = w, heavy = to } end
+end
+
+-- heavy-only closers on longer plain statements; each fires at a modest chance so none dominates
+local LONG = string.rep("[^\1]", 40) .. string.rep("[^\1]?", 20) -- 40-60 chars with no stashed phrase, so tails never pile onto long or canned lines
+for _, tail in ipairs({ { "Let's circle back.", 0.3 }, { "Let's log an action item.", 0.25 }, { "Let's touch base.", 0.25 } }) do
+	def.syntax[#def.syntax + 1] = { pattern = "^(" .. LONG .. "[%a%d])%.$", replace = "%1. " .. tail[1], minLevel = "heavy", sentenceType = "statement", chance = tail[2], unless = "[Ll]et's " }
+	def.syntax[#def.syntax + 1] = { pattern = "^(" .. LONG .. "[%a%d])$", replace = "%1; " .. tail[1]:lower(), minLevel = "heavy", sentenceType = "statement", chance = tail[2], unless = "[Ll]et's " }
+end
+
 -- "help me kill X" must not become "assist me neutralize X": generate "help <pron> <verb>" frames
 -- that carry the gerund so the sentence stays grammatical.
 local helpVerbs = {
@@ -445,9 +486,9 @@ for _, pron in ipairs({ "me", "us", "him", "her", "them", "you" }) do
 	for _, hv in ipairs(helpVerbs) do
 		local to
 		if type(hv[2]) == "table" then
-			to = { light = "assist " .. pron .. " in " .. hv[2].light, heavy = "assist " .. pron .. " in " .. hv[2].heavy }
+			to = { light = "help " .. pron .. " " .. hv[1], heavy = "assist " .. pron .. " in " .. hv[2].heavy }
 		else
-			to = "assist " .. pron .. " in " .. hv[2]
+			to = { light = "help " .. pron .. " " .. hv[1], heavy = "assist " .. pron .. " in " .. hv[2] }
 		end
 		def.semantics.phrases[#def.semantics.phrases + 1] = { "help " .. pron .. " " .. hv[1], to }
 	end

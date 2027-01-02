@@ -17,6 +17,7 @@ local _, ns = ...
 local VERBAL = { "will", "shall", "to", "can", "could", "should", "would", "must", "may", "might", "i", "we", "you", "they", "let's", "let", "please", "then", "just", "not", "and", "gonna" }
 local DETERMINERS = { "a", "an", "the", "my", "our", "your", "his", "her", "their", "this", "that", "another", "no", "some", "one" }
 local OBJECT_STARTS = { "it", "them", "him", "her", "me", "us", "you", "the", "this", "that", "these", "those", "my", "your", "our", "his", "their", "a", "an", "some", "more", "all", "any", "every" }
+local TAILSPAN = string.rep("[^\1]", 40) .. string.rep("[^\1]?", 20) -- no stashed phrase inside, so closers never pile onto a canned reply
 
 ns.RegisterVoiceV2({
 	meta = {
@@ -365,8 +366,8 @@ ns.RegisterVoiceV2({
 			{ "how are you doing", { "are you rooted and well", "are you growing steady" } },
 			{ "how are you", { "are you rooted and well", "are you in balance with the wild", "do the seasons treat you kindly" } },
 			{ "how's it going", { "are you growing steady", "how does the grove find you" } },
-			{ "what's up", { "what does the wild tell you", "what stirs in you" } },
-			{ "what is up", { "what does the wild tell you", "what stirs in you" } },
+			{ "what's up", { "what stirs in the grove", "what stirs in you" } },
+			{ "what is up", { "what stirs in the grove", "what stirs in you" } },
 			{ "my name is", { "the grove knows me as", "I am called", "I go by" } },
 			{ "see you later", { "until our roots cross again", "until the seasons draw us together" } },
 			{ "see you", { "until our paths cross", "until we meet again" } },
@@ -400,7 +401,7 @@ ns.RegisterVoiceV2({
 			{ "my friends", "my kin" },
 			{ "my friend", "my friend" },
 			{ "friend", { "friend", "friend", "brother", "sister" } },
-			{ "friends", { "friends", "kin of the wild" } },
+			{ "friends", { "friends", "kin" } },
 			{ "buddy", "friend" }, { "mate", "friend" }, { "pal", "friend" },
 			{ "everyone", { light = "everyone", heavy = "all the grove" } },
 			{ "everybody", { light = "everybody", heavy = "all the grove" } },
@@ -686,6 +687,12 @@ ns.RegisterVoiceV2({
 		{ pattern = "^we need a shield%-bearer", replace = "the grove is wanting a guardian", minLevel = "heavy" },
 		{ pattern = "^we need a healer", replace = "the grove is wanting a mender", minLevel = "heavy" },
 		{ pattern = "^does anyone need (.+)%?$", replace = "does anyone have need of %1?", sentenceType = "question" },
+		-- heavy-only closers on mid-length plain statements; all contain "wilds", so only one ever lands
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. So the wilds allow.", minLevel = "heavy", sentenceType = "statement", chance = 0.4, unless = "wilds" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. Balance, as the wilds keep it.", minLevel = "heavy", sentenceType = "statement", chance = 0.4, unless = "wilds" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. The moon and the wilds watch.", minLevel = "heavy", sentenceType = "statement", chance = 0.35, unless = "wilds" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1, so the wilds allow", minLevel = "heavy", sentenceType = "statement", chance = 0.4, unless = "wilds" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1, as balance and the wilds keep it", minLevel = "heavy", sentenceType = "statement", chance = 0.4, unless = "wilds" },
 	},
 
 	-- ===================================================================

@@ -59,7 +59,7 @@ end
 local HEAVY_ONLY = {}
 for w in ("friend friends buddy pal mate enemy enemies monster monsters mob mobs boss bosses healer healers mender menders "
 	.. "people guys party group band team gold money treasure price prices hut town tavern sword battle war food weapon weapons "
-	.. "city road dungeon problem problems idea ideas potion bag reward rewards spoils help attack drink meal heal affray home break hurry village stuff mistake"):gmatch("%S+") do HEAVY_ONLY[w] = true end
+	.. "city road dungeon problem problems idea ideas potion bag reward rewards spoils attack drink meal heal affray home break hurry village stuff mistake"):gmatch("%S+") do HEAVY_ONLY[w] = true end
 local function heavyOnlyPhrases(t)
 	for i, p in ipairs(t) do
 		if HEAVY_ONLY[p[1]:match("(%S+)$")] and not p[1]:find("^go") then t[i] = { p[1], { light = p[1], heavy = p[2] } } end
@@ -71,10 +71,10 @@ local framePhrases = {}
 local nounPhrases = {}
 -- Swapped only before an object (as guards, so the determiner stays free for noun phrases like "the fight").
 local guardFrames = {}
-local function verbGuards(forms, before)
-	for _, f in ipairs(forms) do guardFrames[#guardFrames + 1] = { word = f[1], to = f[2], before = before } end
+local function verbGuards(forms, before, heavyOnly)
+	for _, f in ipairs(forms) do guardFrames[#guardFrames + 1] = { word = f[1], to = heavyOnly and { light = f[1], heavy = f[2] } or f[2], before = before } end
 end
-verbGuards({ { "get", "obtain" }, { "got", "obtained" }, { "gets", "obtains" }, { "getting", "obtaining" }, { "gotten", "obtained" } }, OBJ_DETS)
+verbGuards({ { "get", "obtain" }, { "got", "obtained" }, { "gets", "obtains" }, { "getting", "obtaining" }, { "gotten", "obtained" } }, OBJ_DETS, true)
 verbGuards({ { "make", "fashion" }, { "made", "fashioned" }, { "makes", "fashions" }, { "making", "fashioning" } }, { "a", "an", "some", "more", "another", "this", "that", "my", "your", "our" })
 verbGuards({ { "win", "claim" }, { "won", "claimed" }, { "wins", "claims" }, { "winning", "claiming" } }, { "the", "this", "that", "my", "our", "your" })
 verbGuards({ { "win", "secure" }, { "won", "secured" }, { "wins", "secures" }, { "winning", "securing" } }, { "a", "an", "some", "more", "another" })
@@ -161,11 +161,11 @@ local voice = {
 			-- movement
 			-- "going" is left to guards/phrases below: "going to" is usually the future tense ("going to attack")
 			{ root = "go", to = "depart", sourceForms = { s = "goes", ing = "goingx", ed = "went" }, forms = { s = "departs", ing = "departing", ed = "departed" } },
-			{ root = "come", to = "arrive", sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = "arrives", ing = "arriving", ed = "arrived" } },
+			{ root = "come", to = { light = "come", heavy = "arrive" }, sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = { light = "comes", heavy = "arrives" }, ing = { light = "coming", heavy = "arriving" }, ed = { light = "came", heavy = "arrived" } } },
 			{ root = "wait", to = "tarry", regular = true, forms = { s = "tarries", ing = "tarrying", ed = "tarried" } },
 			{ root = "hurry", to = "make haste", sourceForms = { s = "hurries", ing = "hurrying", ed = "hurried" }, forms = { s = "makes haste", ing = "making haste", ed = "made haste" } },
 			{ root = "flee", to = "withdraw", sourceForms = { s = "flees", ing = "fleeing", ed = "fled" }, forms = { s = "withdraws", ing = "withdrawing", ed = "withdrew" } },
-			{ root = "walk", to = "stroll", regular = true },
+			{ root = "walk", to = { light = "walk", heavy = "stroll" }, regular = true },
 			{ root = "travel", to = "journey", regular = true },
 			{ root = "hide", to = "take cover", sourceForms = { s = "hides", ing = "hiding", ed = "hid" }, forms = { s = "takes cover", ing = "taking cover", ed = "took cover" } },
 
@@ -180,11 +180,10 @@ local voice = {
 			{ root = "die", to = "perish", sourceForms = { s = "dies", ing = "dying", ed = "died" }, forms = { s = "perishes", ing = "perishing", ed = "perished" } },
 			{ root = "protect", to = "shield", regular = true },
 			{ root = "defend", to = "guard", regular = true },
-			{ root = "use", to = "employ", regular = true },
+			{ root = "use", to = { light = "use", heavy = "employ" }, regular = true },
 
 			-- healing / support
 			{ root = "heal", to = "tend to", obj = true, regular = true, forms = { s = "tends to", ing = "tending to", ed = "tended to" } },
-			{ root = "bandage", to = "tend to", obj = true, regular = true, forms = { s = "tends to", ing = "tending to", ed = "tended to" } },
 			{ root = "help", to = "assist", regular = true },
 			{ root = "rescue", to = "extricate", regular = true },
 
@@ -194,16 +193,16 @@ local voice = {
 			{ root = "find", to = "locate", sourceForms = { s = "finds", ing = "finding", ed = "found" }, forms = { s = "locates", ing = "locating", ed = "located" } },
 			{ root = "buy", to = "purchase", sourceForms = { s = "buys", ing = "buying", ed = "bought" }, forms = { s = "purchases", ing = "purchasing", ed = "purchased" } },
 			{ root = "sell", to = "sell", sourceForms = { s = "sells", ing = "selling", ed = "sold" } },
-			{ root = "steal", to = "pilfer", regular = true, sourceForms = { s = "steals", ing = "stealing", ed = "stole" } },
+			{ root = "steal", to = { light = "steal", heavy = "pilfer" }, sourceForms = { s = "steals", ing = "stealing", ed = "stole" }, forms = { s = { light = "steals", heavy = "pilfers" }, ing = { light = "stealing", heavy = "pilfering" }, ed = { light = "stole", heavy = "pilfered" } } },
 			{ root = "drink", to = { light = "drink", heavy = "imbibe" }, regular = true },
-			{ root = "want", to = "desire", regular = true },
-			{ root = "gather", to = "assemble", regular = true },
+			{ root = "want", to = { light = "want", heavy = "desire" }, regular = true },
+			{ root = "gather", to = { light = "gather", heavy = "assemble" }, regular = true },
 
 			-- speech and thought ("thought" stays a noun, so the verb is covered by "I thought" frames)
 			{ root = "say", to = "declare", sourceForms = { s = "says", ing = "saying", ed = "said" }, forms = { s = "declares", ing = "declaring", ed = "declared" } },
 			{ root = "tell", to = "inform", sourceForms = { s = "tells", ing = "telling", ed = "told" }, forms = { s = "informs", ing = "informing", ed = "informed" } },
 			{ root = "ask", to = "enquire of", obj = true, regular = true, forms = { s = "enquires of", ing = "enquiring of", ed = "enquired of" } },
-			{ root = "talk", to = "converse", regular = true },
+			{ root = "talk", to = { light = "talk", heavy = "converse" }, regular = true },
 			{ root = "think", to = "think", sourceForms = { s = "thinks", ing = "thinking", ed = "thought" } },
 			{ root = "hope", to = "hope", regular = true },
 			{ root = "remember", to = "recall", regular = true },
@@ -216,29 +215,29 @@ local voice = {
 			{ root = "ignore", to = "disregard", regular = true },
 
 			-- comings and goings
-			{ root = "stay", to = "remain", regular = true },
+			{ root = "stay", to = { light = "stay", heavy = "remain" }, regular = true },
 			{ root = "follow", to = "follow", regular = true },
 			{ root = "join", to = "fall in with", obj = true, regular = true, forms = { s = "falls in with", ing = "falling in with", ed = "fell in with" } },
 			{ root = "retreat", to = "withdraw", regular = true, forms = { s = "withdraws", ing = "withdrawing", ed = "withdrew" } },
 			{ root = "chase", to = "pursue", regular = true },
 			{ root = "sleep", to = "slumber", sourceForms = { s = "sleeps", ing = "sleeping", ed = "slept" }, forms = { s = "slumbers", ing = "slumbering", ed = "slumbered" } },
-			{ root = "stop", to = "cease", regular = true },
-			{ root = "start", to = "commence", regular = true },
+			{ root = "stop", to = { light = "stop", heavy = "cease" }, regular = true },
+			{ root = "start", to = { light = "start", heavy = "commence" }, regular = true },
 			{ root = "begin", to = "commence", sourceForms = { s = "begins", ing = "beginning", ed = "began" }, forms = { s = "commences", ing = "commencing", ed = "commenced" } },
-			{ root = "try", to = "attempt", regular = true },
+			{ root = "try", to = { light = "try", heavy = "attempt" }, regular = true },
 			{ root = "watch", to = { light = "watch", heavy = "observe" }, regular = true },
 
 			-- fighting and fortune
 			{ root = "lose", to = "forfeit", sourceForms = { s = "loses", ing = "losing", ed = "lost" }, forms = { s = "forfeits", ing = "forfeiting", ed = "forfeited" } },
 			{ root = "cast", to = "invoke", sourceForms = { s = "casts", ing = "casting", ed = "casted" }, forms = { s = "invokes", ing = "invoking", ed = "invoked" } },
-			{ root = "pull", to = "draw", sourceForms = { s = "pulls", ing = "pulling", ed = "pulled" }, forms = { s = "draws", ing = "drawing", ed = "drew" } },
+			{ root = "pull", to = { light = "pull", heavy = "draw" }, sourceForms = { s = "pulls", ing = "pulling", ed = "pulled" }, forms = { s = { light = "pulls", heavy = "draws" }, ing = { light = "pulling", heavy = "drawing" }, ed = { light = "pulled", heavy = "drew" } } },
 			{ root = "carry", to = "bear", sourceForms = { s = "carries", ing = "carrying", ed = "carried" }, forms = { s = "bears", ing = "bearing", ed = "bore" } },
 			{ root = "wear", to = "don", sourceForms = { s = "wears", ing = "wearing", ed = "wore" }, forms = { s = "dons", ing = "donning", ed = "donned" } },
-			{ root = "kick", to = "dismiss", regular = true },
+			{ root = "kick", to = { light = "kick", heavy = "dismiss" }, regular = true },
 			{ root = "ban", to = "banish", regular = true },
 			{ root = "save", to = "preserve", regular = true },
-			{ root = "grab", to = "seize", regular = true },
-			{ root = "pick", to = "select", regular = true },
+			{ root = "grab", to = { light = "grab", heavy = "seize" }, regular = true },
+			{ root = "pick", to = { light = "pick", heavy = "select" }, regular = true },
 			{ root = "drop", to = "relinquish", regular = true },
 			{ root = "send", to = "dispatch", sourceForms = { s = "sends", ing = "sending", ed = "sent" }, forms = { s = "dispatches", ing = "dispatching", ed = "dispatched" } },
 			{ root = "pay", to = "remit", sourceForms = { s = "pays", ing = "paying", ed = "paid" }, forms = { s = "remits", ing = "remitting", ed = "remitted" } },
@@ -258,7 +257,7 @@ local voice = {
 			bigger = "larger", biggest = "greatest", faster = "swifter", slower = "more sluggish", stronger = "more formidable", weaker = "more feeble",
 			sick = "unwell", hungry = "famished", thirsty = "parched", dumb = "witless", lazy = "indolent", rude = "ill-mannered",
 			funny = "droll", lucky = "fortunate", busy = "occupied", wrong = "mistaken", safe = "secure", quick = "swift",
-			danger = "peril", dangers = "perils", soon = "presently", again = "once more", really = "truly", maybe = "perhaps",
+			danger = "peril", dangers = "perils", soon = "presently", again = "once more", really = "quite", maybe = "perhaps",
 		},
 
 		phrases = heavyOnlyPhrases({
@@ -330,7 +329,7 @@ local voice = {
 			{ "good fight", "tolerable affray" }, { "fine fight", "tolerable affray" }, { "fights", "affrays" },
 			{ "an attack", "an assault" }, { "the attack", "the assault" }, { "this attack", "this assault" },
 			{ "a heal", "a tending" }, { "a drink", "a libation" }, { "the drink", "the libation" },
-			{ "food", "fare" }, { "a meal", "a repast" }, { "the best", "the finest" },
+			{ "food", "fare" }, { "a meal", "a repast" }, { "the best", { light = "the finest", heavy = "the most splendid" } },
 
 			-- verb frames that a plain verb swap would break
 			{ "well fought", "well contested" }, { "want to", "wish to" }, { "wants to", "wishes to" }, { "wanted to", "wished to" }, { "wanting to", "wishing to" },
@@ -477,18 +476,50 @@ local voice = {
 	syntax = {
 		{ pattern = "%f[%a]very%f[%A]", replace = "frightfully", minLevel = "heavy" },
 		{ pattern = "%f[%a]Very%f[%A]", replace = "Frightfully", minLevel = "heavy" },
+		{ pattern = "^[Ww]here (.+%?)$", replace = "Pray, where %1", minLevel = "heavy" },
+		{ pattern = "^[Ww]hich (.+%?)$", replace = "Pray, which %1", minLevel = "heavy" },
+		{ pattern = "^[Ww]ho (.+%?)$", replace = "Pray, who %1", minLevel = "heavy" },
+		{ pattern = "^[Hh]ow (.+%?)$", replace = "Pray, how %1", minLevel = "heavy" },
+		{ pattern = "^[Cc]an you (.+%?)$", replace = "Pray, can you %1", minLevel = "heavy" },
+		{ pattern = "^[Cc]an I (.+%?)$", replace = "Pray, can I %1", minLevel = "heavy" },
+		{ pattern = "^[Dd]oes (.+%?)$", replace = "Pray, does %1", minLevel = "heavy" },
+		{ pattern = "^[Ww]here (.+%?)$", replace = "Pray, where %1", chance = 0.5 },
+		{ pattern = "^[Cc]an you (.+%?)$", replace = "Pray, can you %1", chance = 0.5 },
+		{ pattern = "%f[%a](is) so (%a+)", replace = "%1 most %2", minLevel = "heavy" },
+		{ pattern = "%f[%a](am) so (%a+)", replace = "%1 most %2", minLevel = "heavy" },
+		{ pattern = "%f[%a](are) so (%a+)", replace = "%1 most %2", minLevel = "heavy" },
 		{ pattern = "^we should not (.+)", replace = "we ought not to %1", sentenceType = "suggestive", minLevel = "heavy", chance = 0.5 },
 		{ pattern = "^we should (.+)", replace = "we ought to %1", sentenceType = "suggestive", minLevel = "heavy", chance = 0.5 },
 		{ pattern = "^you should not (.+)", replace = "you ought not to %1", sentenceType = "suggestive", minLevel = "heavy", chance = 0.5 },
 		{ pattern = "^you should (.+)", replace = "you ought to %1", sentenceType = "suggestive", minLevel = "heavy", chance = 0.5 },
 		{ pattern = "^I think (.+)", replace = "I rather suppose %1", sentenceType = "statement", chance = 0.4 },
+		{ pattern = "%f[%a][Ii] will not%f[%A]", replace = "one shall not", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ii] will%f[%A]", replace = "one shall", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ii] have to%f[%A]", replace = "one must", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ii] need to%f[%A]", replace = "one must", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ii] cannot%f[%A]", replace = "one cannot", minLevel = "heavy" },
+		{ pattern = "%f[%a][Ii] would%f[%A]", replace = "one would", minLevel = "heavy" },
+		{ pattern = "%f[%a]too (%a+)", replace = "rather too %1", minLevel = "heavy" },
+		{ pattern = "%f[%a][Cc]an someone%f[%A]", replace = "Might some commoner", minLevel = "heavy" },
+		{ pattern = "%f[%a]Can anyone%f[%A]", replace = "Might any commoner", minLevel = "heavy" },
+		{ pattern = "%f[%a]([Ss])omeone%f[%A]", replace = "%1ome commoner", minLevel = "heavy" },
+		{ pattern = "%f[%a]([Aa])nybody%f[%A]", replace = "%1ny commoner", minLevel = "heavy" },
+		{ pattern = "%f[%a]([Ss])omebody%f[%A]", replace = "%1ome commoner", minLevel = "heavy" },
+		{ pattern = "%f[%a]([Ll])ocal%f[%A]", replace = "%1ocal commoner", minLevel = "heavy" },
+		{ pattern = "%f[%a]truly (%a+)", replace = "quite %1", minLevel = "heavy" },
+		{ pattern = "%f[%a]a bit (%a+)", replace = "rather %1" },
+		{ pattern = "%f[%a]pretty (good)", replace = "rather tolerable" },
+		{ pattern = "%f[%a]Honestly%f[%A]", replace = "Quite honestly" },
+		{ pattern = "%f[%a]everyone%f[%A]", replace = "every commoner", minLevel = "heavy" },
+		{ pattern = "%f[%a]everybody%f[%A]", replace = "every commoner", minLevel = "heavy" },
+		{ pattern = "%f[%a]Everyone%f[%A]", replace = "Every commoner", minLevel = "heavy" },
 	},
 
 	pragmatics = {
 		cooldownMessages = 15,
 		cooldownSeconds = 300,
 		intents = {
-			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "greetings there", "hail", "ho", "well met" }, phrases = { "Good day to you, I suppose", "Ah, you. Greetings", "One acknowledges your presence", "Well met, my good fellow", "Ah, good day; do come in", "How do you do", "Greetings; one trusts you are presentable", "Good day, and welcome to my attention", "Ah, there you are; good day", "Hello; do try to make it brief", "Well, hello; you may approach", "Good to see you; one supposes", "Greetings, and mind your manners", "Ah, a visitor; how diverting" } },
+			greeting = { mode = "replace", triggers = { "hello there", "hello", "hi there", "hi", "hiya", "hey there", "hey", "howdy", "yo", "greetings", "greetings there", "hail", "ho", "well met" }, phrases = { "Good day to you, I suppose", "Ah, you. Greetings", "One acknowledges your presence", "Well met, my good fellow", "Ah, good day; do step inside", "How do you do", "Greetings; do be presentable", "Good day; do be brief", "Ah, there you are; good day", "Hello; do try to make it brief", "Well, hello; you may approach", "Good to see you; one supposes", "Greetings; mind your manners", "Ah, a visitor; how diverting" } },
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya", "see you later, bye", "see you later, farewell", "later", "catch you later", "take care", "see you around", "see you tomorrow" }, phrases = { "You are dismissed", "Farewell; duty calls", "Do run along, then", "Until we are forced to meet again", "Good day to you; one is expected elsewhere", "Farewell; do see yourself out", "Until next time; do try to improve", "Goodbye; regards to none", "One takes one's leave; good day", "Off you go, then", "We shall meet again, one fears", "Farewell, and mind the door", "Good day; do see yourself out" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "A tolerable morning to you", "Good morning; do not dawdle", "Morning, and mind the carpets", "Good morning; one has not yet had tea", "Good morning; do lower your voice", "A fine morning, for those who are up", "Good morning to you; do be useful today", "Morning; the day awaits, and so do I", "Good morning; one trusts you slept adequately", "Good day; the morning is not yet spoiled", "Ah, morning; breakfast is at eight" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "A pleasant evening, if one must", "Good evening; one dines shortly", "Evening, and do keep to the servants' stair", "Good evening; one trusts you are dressed for dinner", "Good evening; the wine is breathing", "A good evening to you, if you must linger", "Evening; do not track mud in", "Good afternoon; one was just about to take tea", "Good evening; one's patience is intact, for now", "Ah, evening; the lamps are lit" } },
@@ -504,10 +535,10 @@ local voice = {
 			sure = { mode = "replace", triggers = { "sure", "certainly" }, phrases = { "Certainly, naturally", "But of course", "Most assuredly" } },
 			disagreement = { mode = "replace", triggers = { "no", "nope", "nah", "nay", "i disagree", "i do not agree" }, phrases = { "Certainly not", "I think not", "Out of the question", "No; one would not dream of it", "Absolutely not", "No, and do not ask again", "One declines", "No; how could you suppose otherwise", "Surely you jest; no", "No, I am afraid that will not do", "Not at all" } },
 			thanksFormal = { mode = "replace", triggers = { "thank you", "many thanks", "thank you so much", "thank you very much" }, phrases = { "One is obliged to you", "Most gracious of you; do not let it go to your head", "Your service is noted", "Thank you; that will be all", "Thank you; you have done adequately", "One thanks you; do not presume upon it", "Thank you; how very thoughtful", "Thank you kindly; one is touched", "One is most grateful; do carry on", "Thank you; the house will remember it", "Thank you; you may consider yourself thanked" } },
-			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm", "thanks a lot", "thanks a lot for the help", "thanks for the help", "thank you for the help", "thank you so much", "thanks so much" }, phrases = { "Obliged", "Noted, with gratitude", "Most kind, my good fellow", "Thanks; one is obliged", "Much obliged to you", "Thank you; that was decent of you", "Thank you, my good fellow", "Many thanks; you are a credit", "Thanks; one shall not forget it", "Thank you; well done", "Thanks; one appreciates the effort" } },
+			thanksCasual = { mode = "replace", triggers = { "thanks", "thx", "ty", "thankyou", "tysm", "thanks a lot", "thanks a lot for the help", "thanks for the help", "thank you for the help", "thank you so much", "thanks so much" }, phrases = { "Obliged", "Noted, with gratitude", "Most kind, my good fellow", "Thanks; one is obliged", "Much obliged to you", "Thank you; that was decent of you", "Thank you, most kindly", "Many thanks; you are a credit", "Thanks; one shall not forget it", "Thank you; well done", "Thanks; one most appreciates the effort" } },
 			-- raw "sorry"/"my bad" are always pre-rewritten by the shared lexicon to "my
 			-- apologies"/"my fault" before this voice sees them.
-			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault", "sorry, my bad", "my apologies, my fault", "sorry about that", "my mistake" }, phrases = { "One regrets the inconvenience; it will not recur", "A lapse, and one's own; most irregular", "My apologies; one is not accustomed to offering them", "Sorry; it was an oversight", "I am sorry; it was my error", "Forgive me; that was careless", "My apologies; the fault is mine", "Sorry; one was not attending", "Do forgive the lapse", "Sorry about that; it shall not recur", "My sincere apologies" } },
+			apology = { mode = "replace", triggers = { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies", "my apologies", "my fault", "sorry, my bad", "my apologies, my fault", "sorry about that", "my mistake" }, phrases = { "One regrets the lapse", "A lapse, and one's own; most irregular", "My apologies; one rarely offers them", "Sorry; it was an oversight", "I am sorry; it was my error", "Forgive me; that was careless", "My apologies; the fault is mine", "Sorry; one was not attending", "Do forgive the lapse", "Sorry about that; it shall not recur", "My sincere apologies" } },
 			goodluck = { mode = "replace", triggers = { "good luck", "good fortune", "good luck everyone", "good fortune everyone", "good fortune to all", "best of luck", "good luck to you all" }, phrases = { "Do try not to disgrace yourselves", "Fortune favors the well-bred; you shall need it", "Good fortune, and do not embarrass the house", "Good luck; one expects results", "Good luck, all of you; one shall be watching", "Best of luck; you will require it", "Good luck; do represent us well", "Good luck, and do try to return intact", "May fortune favor you; it has little else to go on", "Good luck; one has every confidence, more or less", "Good luck to you all; do not dawdle" } },
 			congrats = { mode = "replace", triggers = { "congrats", "congratulations", "grats", "well deserved", "gz", "congratulations on the win", "gz on the win", "grats on the win" }, phrases = { "My compliments; do not let it go to your head", "Felicitations, I suppose", "Congratulations; how very unexpected", "Congratulations; a credit to the house", "Well done; one is nearly impressed", "Congratulations; you have earned a moment's pride", "Hearty congratulations; do not gloat", "Congratulations; quite the achievement, for your sort", "My congratulations; one had doubts", "Congratulations; that will do nicely", "Felicitations; a respectable result" } },
 			wow = { mode = "replace", triggers = { "wow", "whoa", "omg", "by the ancestors" }, phrases = { "Good heavens", "Remarkable, for once", "One is almost impressed" } },
@@ -534,7 +565,7 @@ local voice = {
 			maybe = { mode = "replace", triggers = { "maybe", "perhaps" }, phrases = { "Perhaps, if one must", "It may be so; one shall consider it", "Possibly; one shall see" } },
 			ofcourse = { mode = "replace", triggers = { "of course" }, phrases = { "But of course", "Naturally, my good fellow", "Obviously; need one say it" } },
 			noway = { mode = "replace", triggers = { "no way" }, phrases = { "Out of the question", "Preposterous; no way", "Absolutely not" } },
-			really = { mode = "replace", triggers = { "really", "seriously" }, phrases = { "Truly?", "Is that so?", "One is astonished; truly?" } },
+			really = { mode = "replace", triggers = { "really", "seriously" }, phrases = { "Quite truly?", "Is that so?", "One is astonished; truly?" } },
 			stop = { mode = "replace", triggers = { "stop", "halt" }, phrases = { "Cease at once", "Desist, this instant", "Halt, you wretches" } },
 			go = { mode = "replace", triggers = { "let's go", "let us go", "come on", "hurry", "hurry up", "move out", "let's move" }, phrases = { "Come along, do keep up", "Make haste, commoners", "Let us proceed; one's patience wanes" } },
 			attack = { mode = "replace", triggers = { "attack", "kill it", "get them" }, phrases = { "Dispatch them", "See them off, the vermin", "At them; one has no time to waste" } },

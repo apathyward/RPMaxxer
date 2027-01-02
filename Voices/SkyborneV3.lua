@@ -346,7 +346,7 @@ ns.RegisterVoiceV2({
 			["amazing"] = "extraordinary",
 			["cool"] = "rather impressive",
 			["nice"] = "pleasant",
-			["beautiful"] = "lovely",
+			["beautiful"] = "exquisite",
 			["bad"] = "dreadful",
 			["stupid"] = "foolish",
 			["dumb"] = "foolish",
@@ -495,11 +495,20 @@ ns.RegisterVoiceV2({
 		-- PHRASES -- idioms and multi-word (or single standout noun) swaps.
 		-- ===================================================================
 		phrases = heavyOnlyPhrases({
-			{ "city", { light = "city", heavy = "city of grace" } },
-			{ "blade", { light = "blade", heavy = "blade of glory" } },
-			{ "damage", { light = "damage", heavy = "noble damage" } },
-			{ "day", { light = "day", heavy = "day beneath the sky" } },
-			{ "hour", { light = "hour", heavy = "hour of grace" } },
+			{ "anyone", { light = "anyone", heavy = "any noble soul" } },
+			{ "anybody", { light = "anybody", heavy = "any noble soul" } },
+			{ "someone", { light = "someone", heavy = "some noble soul" } },
+			{ "everyone", { light = "everyone", heavy = "all beneath the sky" } },
+			{ "everybody", { light = "everybody", heavy = "all beneath the sky" } },
+			{ "priest", { light = "priest of grace", heavy = "priest of the light's grace" } },
+			{ "dragon", { light = "ancient dragon", heavy = "ancient dragon" } },
+			{ "water", { light = "water of the sky", heavy = "water of the sky" } },
+			{ "please", { light = "please", heavy = "if you would, with grace" } },
+			{ "city", { light = "city of grace", heavy = "city of grace" } },
+			{ "blade", { light = "blade of glory", heavy = "blade of glory" } },
+			{ "damage", { light = "noble damage", heavy = "noble damage" } },
+			{ "day", { light = "day beneath the sky", heavy = "day beneath the sky" } },
+			{ "hour", { light = "hour of grace", heavy = "hour of grace" } },
 			{ "tonight", { light = "this evening", heavy = "tonight beneath the stars" } },
 			{ "rest", { light = "rest", heavy = "rest beneath the open sky" } },
 			{ "adds", { light = "adds", heavy = "lesser foes" } },
@@ -509,7 +518,7 @@ ns.RegisterVoiceV2({
 			{ "night", { light = "night", heavy = "night beneath the sky" } },
 			{ "mage", { light = "magister", heavy = "magister of grace" } },
 			{ "way", { light = "way", heavy = "wind-swept way" } },
-			{ "day", { light = "day", heavy = "radiant day" } },
+			{ "day", { light = "day beneath the sky", heavy = "radiant day" } },
 			{ "plan", { light = "plan", heavy = "exquisite plan" } },
 			{ "great", { light = "splendid", heavy = "exquisite" } },
 			{ "good", { light = "fine", heavy = "exquisite" } },
@@ -519,7 +528,7 @@ ns.RegisterVoiceV2({
 			{ "inn", { light = "exquisite inn", heavy = "exquisite inn" } },
 			{ "gate", { light = "noble gate", heavy = "noble gate" } },
 			{ "chest", { light = "exquisite chest", heavy = "exquisite chest" } },
-			{ "blade", { light = "blade", heavy = "blade of glory" } },
+			{ "blade", { light = "blade of glory", heavy = "blade of glory" } },
 			{ "herbs", { light = "herbs of the sky", heavy = "herbs of the sky" } },
 			{ "merchant", { light = "noble merchant", heavy = "noble merchant" } },
 			{ "steed", { light = "steed", heavy = "steed of grace" } },
@@ -1018,12 +1027,13 @@ ns.RegisterVoiceV2({
 			greeting = {
 				mode = "replace",
 				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "howdy", "hello there", "hi there", "hey there", "well met" },
-				phrases = {
-					"Greetings, friend of Quel'Thalas.", "Anu belore dela'na.", "Bal'a dash, malanore.",
-					"Well met.", "Selama ashal'anore.", "Greetings, friend.", "Good to see you.",
-					"Well met beneath open sky.", "May the wind find you well.", "A pleasure to see you.",
-					"Welcome, friend.", "Greetings to you.",
-				},
+				phrases = { light = {
+					"Greetings, friend of Quel'Thalas.", "Well met.", "Greetings, friend.", "Good to see you.", "May the wind find you well.",
+				}, heavy = {
+					"Greetings, noble friend of Quel'Thalas.", "Anu belore dela'na.", "Bal'a dash, malanore.",
+					"Well met beneath the open sky.", "Selama ashal'anore.", "May the wind find you well, with grace.",
+					"A pleasure to see you, noble friend.", "Greetings, and glory to you.",
+				} },
 			},
 			greetingMorning = {
 				mode = "replace",
@@ -1046,80 +1056,84 @@ ns.RegisterVoiceV2({
 			goodnight = {
 				mode = "replace",
 				triggers = { "good night", "gn", "night", "nighty night" },
-				phrases = {
-					"Good night.", "Good night, friend.", "Rest well.", "Sleep well, friend.",
-					"May the stars watch over you.", "Good night, and rest well.", "A peaceful night to you.",
-					"Rest well beneath the stars.",
-				},
+				phrases = { light = {
+					"Good night.", "Good night, friend.", "Rest well, beneath the sky.", "May the stars watch over you.",
+				}, heavy = {
+					"Good night, and rest well beneath the stars.", "May the stars watch over you, with grace.",
+					"A peaceful night to you, noble friend.", "Rest well. The wind shall guard your sleep.",
+					"Good night. Anar'alah.", "Sleep well, beneath the sky.",
+				} },
 			},
 			parting = {
 				mode = "replace",
 				triggers = { "bye", "goodbye", "see you", "see ya", "cya", "later", "farewell", "see you later", "until next time" },
-				phrases = {
-					"Anar'alah belore.", "Al diel shala.", "Until we meet again.", "Shorel'aran.",
-					"Farewell, friend.", "Farewell for now.", "Safe travels, friend.", "Goodbye, friend.",
-					"May the wind carry you safely.", "Until next time.", "May the open sky keep you.",
-					"I look forward to our next meeting.",
-				},
+				phrases = { light = {
+					"Anar'alah belore.", "Al diel shala.", "Until we meet again.", "Farewell, friend.", "May the wind carry you safely.", "Safe travels, friend.",
+				}, heavy = {
+					"Anar'alah belore.", "Al diel shala, noble friend.", "Until we meet again, beneath the sky.", "Shorel'aran.",
+					"Farewell, with grace.", "May the wind carry you safely.", "May the open sky keep you.",
+					"I look forward to our next meeting, in glory.",
+				} },
 			},
 			agreement = {
 				mode = "replace",
 				triggers = { "yes", "yeah", "yep", "yup", "sure", "ok", "okay", "alright", "aye", "indeed", "agreed" },
-				phrases = {
-					"Indeed.", "Quite so.", "Just so.", "Agreed.", "I agree.", "Certainly.", "Of course.",
-					"Very well.", "Certainly, that is true.", "You are quite right.", "I quite agree.", "Without doubt.",
-				},
+				phrases = { light = { "Indeed.", "Quite so.", "Agreed.", "Certainly, noble friend.", "Very well.", "I quite agree." }, heavy = { "Indeed, with grace.", "Quite so, noble friend.", "Just so. It shall be done.", "Certainly, and gladly.", "Very well. Glory to us.", "Without doubt, beneath the sky." } },
 			},
 			disagreement = {
 				mode = "replace",
 				triggers = { "no", "nope", "nah", "never", "no way" },
-				phrases = {
-					"No.", "I think not.", "Certainly not.", "I disagree.", "I cannot agree.",
-					"I am afraid not.", "I do not think so.", "Surely not.", "That I cannot accept.",
-					"I must disagree.", "I see it otherwise.",
-				},
+				phrases = { light = { "No.", "I think not.", "Certainly not.", "I disagree.", "I must disagree." }, heavy = { "No. Regrettably, I cannot.", "I think not, noble friend.", "Certainly not. It shall not be.", "I cannot agree, with all grace.", "Regrettably, I must disagree.", "I am afraid not, beneath the sky." } },
 			},
 			thanks = {
 				mode = "replace",
 				triggers = { "thanks", "thank you", "thx", "ty", "thankyou", "tysm" },
-				phrases = {
-					"My thanks.", "Thank you.", "Thank you, friend.", "Many thanks.", "I am obliged.",
-					"You have my gratitude.", "I am grateful.", "I thank you.", "You have my thanks.",
-					"That is kind of you.", "I am in your debt.",
-				},
+				phrases = { light = {
+					"My thanks.", "Thank you.", "Thank you, noble friend.", "I am obliged.", "I am grateful, noble friend.", "You have my gratitude.",
+				}, heavy = {
+					"My thanks, with grace.", "I am obliged to you, in glory's name.", "You have my gratitude, beneath the sky.",
+					"I thank you, by the grace of the ancients.", "That is noble of you. My thanks.", "I am in your debt, and shall not forget.",
+					"My thanks, exquisite friend.", "I shall remember this kindness.",
+				} },
 			},
 			youreWelcome = {
 				mode = "replace",
 				triggers = { "yw", "you are welcome", "you're welcome", "np", "no problem", "no trouble", "no worries" },
-				phrases = {
-					"You are welcome.", "You are most welcome.", "It was no trouble.", "Think nothing of it.",
-					"My pleasure.", "Happy to help.", "Gladly done.", "Of course, friend.", "It was my pleasure.",
-					"Not at all.", "Anytime, friend.",
-				},
+				phrases = { light = {
+					"You are welcome.", "It was no trouble.", "Think nothing of it.", "My pleasure.", "Gladly done.", "Anytime, friend.",
+				}, heavy = {
+					"You are most welcome, with grace.", "It was no trouble. The wind was kind.", "Think nothing of it, noble friend.",
+					"My pleasure, by the grace of the sun.", "Gladly done, beneath the sky.", "It was an honor, and a glory to aid you.",
+					"Not at all. It shall always be so.",
+				} },
 			},
 			welcome = {
 				mode = "replace",
 				triggers = { "welcome" },
-				phrases = { "Welcome.", "Welcome, friend.", "You are most welcome here.", "Be welcome.", "Welcome, and well met.", "Welcome here." },
+				phrases = { light = { "Welcome.", "Welcome, noble friend.", "Be welcome.", "Welcome here." }, heavy = { "Welcome, and well met, beneath the sky.", "Be welcome, with grace.", "You are most welcome here, noble friend.", "Welcome, and may the wind favor you." } },
 			},
 			apology = {
 				mode = "replace",
 				triggers = { "sorry", "my bad", "apologies", "my apologies", "my fault" },
-				phrases = {
-					"My apologies.", "Forgive me.", "I am sorry.", "I apologize.", "Pardon me.",
-					"Pardon me, truly.", "Please forgive me.", "I beg your pardon.", "The fault is mine.",
-					"My sincere apologies.", "I am sorry, friend.",
-				},
+				phrases = { light = {
+					"My apologies.", "Forgive me.", "Regrettably, the fault is mine.", "Pardon me.", "I am sorry.", "My sincere apologies.",
+				}, heavy = {
+					"My apologies, regrettably.", "Forgive me, noble friend.", "Regrettably, the fault is mine.",
+					"Pardon me, with all grace.", "I beg your pardon. It shall not happen again.",
+					"My sincere apologies, beneath the sky.", "Forgive me. I shall do better, in glory's name.",
+				} },
 			},
 			goodluck = {
 				mode = "replace",
 				-- the shared lexicon rewrites gl/glhf into these variants before this voice sees them
 				triggers = { "good luck", "gl", "glhf", "good fortune", "good fortune and good fighting", "good fortune, and may your blades stay sharp" },
-				phrases = {
-					"Good luck.", "Good luck, friend.", "Good fortune.", "Fair winds to you.", "Fair winds, friend.",
-					"May the wind be at your back.", "Fight well, friend.", "May your blades stay sharp.",
-					"I wish you good fortune.", "May fortune favor you.", "Good fortune, and fight well.",
-				},
+				phrases = { light = {
+					"Good luck.", "Good luck, friend.", "Good fortune.", "Fair winds to you.", "May the wind be at your back.", "Fight well, friend.",
+				}, heavy = {
+					"Good fortune, and glory to you.", "Fair winds to you, beneath the open sky.", "May the wind be at your back, with grace.",
+					"May your blades stay sharp, and your name shine in glory.", "Fight well, noble friend.",
+					"May fortune favor you, by the grace of the ancients.", "I wish you good fortune. Anar'alah.",
+				} },
 			},
 			warning = {
 				mode = "replace",
@@ -1135,7 +1149,7 @@ ns.RegisterVoiceV2({
 			victory = {
 				mode = "replace",
 				triggers = { "we won", "victory", "gg", "good game", "well played", "well fought", "a fine fight", "good fight", "gg wp" },
-				phrases = { "A splendid victory!", "Well fought, truly!", "A fine fight, all of you!" },
+				phrases = { light = { "A splendid victory!", "Well fought, truly!", "A fine fight, all of you!" }, heavy = { "A splendid victory, and glory to us!", "Well fought, with grace!", "A fine fight, noble all of you!", "Victory, beneath the open sky!" } },
 			},
 			waiting = {
 				mode = "replace",
@@ -1171,7 +1185,7 @@ ns.RegisterVoiceV2({
 			lol = {
 				mode = "replace",
 				triggers = { "lol", "lmao", "haha", "ha ha", "hahaha", "rofl", "ha", "heh" },
-				phrases = { "Ha, how amusing.", "*laughs lightly*", "How droll." },
+				phrases = { light = { "Ha, how amusing.", "*laughs lightly*", "How droll." }, heavy = { "Ha, how amusing, truly exquisite.", "*laughs lightly, with grace*", "How droll. The wind itself smiles." } },
 			},
 			wow = {
 				mode = "replace",
@@ -1181,11 +1195,13 @@ ns.RegisterVoiceV2({
 			congrats = {
 				mode = "replace",
 				triggers = { "congrats", "congratulations", "grats", "gratz", "gz", "nice job", "well done", "well earned", "good job" },
-				phrases = {
-					"Congratulations.", "Congratulations, friend.", "Well done.", "Splendidly done.", "Most impressive.",
-					"Well earned, indeed.", "A fine achievement.", "I am glad for you.", "My congratulations.",
-					"Truly well done.", "You have earned it.",
-				},
+				phrases = { light = {
+					"Congratulations.", "Congratulations, friend.", "Well done.", "Splendidly done.", "A fine achievement.",
+				}, heavy = {
+					"Congratulations, with glory.", "Well done, noble friend.", "Splendidly done, a feat of grace.",
+					"A fine achievement, worthy of glory.", "I am glad for you. Well earned, indeed.", "Most impressive, exquisite work.",
+					"My congratulations. Your name shall shine.",
+				} },
 			},
 			cheers = {
 				mode = "replace",
@@ -1195,10 +1211,7 @@ ns.RegisterVoiceV2({
 			smalltalk = {
 				mode = "replace",
 				triggers = { "how are you", "how is it going", "what is up", "sup" },
-				phrases = {
-					"How do you fare?", "I trust you are well.", "How fares your spirit?",
-					"Are you keeping well?", "How do you find this day?",
-				},
+				phrases = { light = { "How do you fare?", "I trust you are well.", "Are you keeping well?", "How fares your spirit?", "How do you find this day?" }, heavy = { "How do you fare, beneath the sky?", "I trust you are well, and graced by the wind.", "How fares your spirit, noble friend?", "Are you keeping well? I shall hope so.", "How do you find this day, beneath the sky?" } },
 			},
 			-- Only on exclamations that mention a fight; the voice otherwise comes from word choice.
 			exclaimTail = {
