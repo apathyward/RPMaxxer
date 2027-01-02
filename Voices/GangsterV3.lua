@@ -238,7 +238,7 @@ ns.RegisterVoiceV2({
 			{ "a lot of", "a ton of" }, { "right now", "right now" },
 			{ "yes", { "yeah", "aight" } }, { "ok", "aight" }, { "okay", "aight" }, { "alright", "aight" },
 			{ "very well", "aight" },
-			{ "almost dead", "almost done for" }, { "a lot", "a ton" },
+			{ "almost dead", "almost cashed out" }, { "a lot", "a ton" },
 			{ "no way", "no way" },
 			{ "good luck", "go get that bag" },
 

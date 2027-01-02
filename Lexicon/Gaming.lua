@@ -5,6 +5,9 @@ ns.AddLexicon({
   { "went afk", "wandered off" }, { "gone afk", "wandered off" }, { "dpser", "damage-dealer" }, 
   { "hot", "mending over time" },
   { "agro", "the foe's wrath" },
+  { "one sec", "one moment" }, { "wrong turn", "wrong path" }, { "stay safe", "stay out of harm's way" },
+  { "wipe us", "wipe us out" }, { "funniest", "most amusing" }, { "at my door", "at my gate" },
+  { "spare invite", "spare summons" }, { "low on mana", "running low on mana" },
   
   
   { "farmed", "gathered" }, { "looting", "plundering" },

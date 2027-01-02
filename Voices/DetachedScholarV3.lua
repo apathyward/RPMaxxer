@@ -188,7 +188,7 @@ local baseSwaps = {
 	{ "herbs", { light = "herbs", heavy = "specimens of herbs" } },
 	{ "city", { light = "city", heavy = "city under observation" } },
 	{ "gate", { light = "gate", heavy = "control gate" } },
-	{ "adds", { light = "adds", heavy = "additional variables" } },
+	{ "adds", { light = "adds", heavy = "variables" } },
 	{ "damage", { light = "damage", heavy = "measured damage" } },
 	{ "day", { light = "day", heavy = "observation day" } },
 	{ "chest", { light = "chest", heavy = "sample chest" } },
@@ -318,7 +318,7 @@ local baseSwaps = {
 
 	-- reasoning
 	{ "i think", "my hypothesis is" }, { "we think", "our hypothesis is" },
-	{ "because of", "as a consequence of" }, { "because", "as a consequence of the fact that" },
+	{ "because of", "as a consequence of" }, { "because", "given that" },
 	{ "run away", "withdraw" }, { "wait and see", "observe the outcome" },
 	{ "wait for", "hold position for" }, { "i cannot wait", "i am eager" }, { "we cannot wait", "we are eager" },
 	{ "look at", "observe" }, { "find out", "ascertain" }, { "figure out", "ascertain" },

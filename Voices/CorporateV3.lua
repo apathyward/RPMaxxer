@@ -121,7 +121,8 @@ local def = {
 
 		phrases = heavyOnlyPhrases({
 			{ "reward", { light = "reward", heavy = "incentive" } },
-			{ "thanks", { light = "thanks", heavy = "thank you for your engagement" } },
+			{ "ty all", { light = "thanks all", heavy = "thank you, all" } },
+			{ "thanks", { light = "thanks", heavy = "thank you for your time" } },
 			{ "mana", { light = "mana", heavy = "bandwidth" } },
 			{ "i cannot make it", { light = "i cannot make it", heavy = "I do not have the bandwidth for it" } },
 			{ "repeat that", { light = "repeat that", heavy = "circle back on that" } },
