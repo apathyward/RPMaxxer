@@ -35,7 +35,7 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	morphology = {
 		pronouns = {
-			["anyone"] = { light = "anyone", heavy = "any soul" },
+			["anyone"] = { light = "anyone", heavy = "any wretch" },
 			["someone"] = { light = "someone", heavy = "some wretch" },
 		},
 		auxiliaries = {},
@@ -262,7 +262,7 @@ ns.RegisterVoiceV2({
 		-- MODIFIERS -- adjectives/adverbs, in a dark, fel, politely sinister register.
 		-- ===================================================================
 		modifiers = {
-			["nice"] = { light = "nice", heavy = "exquisite" },
+			["nice"] = { light = "nice", heavy = "devilish" },
 			["fun"] = { light = "fun", heavy = "wicked sport" },
 			["awful"] = { light = "awful", heavy = "wretched" },
 			["careful"] = { light = "careful", heavy = "wary" },
@@ -273,14 +273,14 @@ ns.RegisterVoiceV2({
 			["silver"] = { light = "silver", heavy = "silver coins" },
 			almost = { light = "almost", heavy = "all but" },
 			away = { light = "away", heavy = "far off" },
-			first = { light = "first", heavy = "foremost" },
+			first = { light = "first", heavy = "preeminent" },
 			little = { light = "little", heavy = "slight" },
 			small = "slight",
 			tiny = "meager",
 			old = { light = "old", heavy = "ancient" },
 			great = { light = "great", heavy = "grand" },
 			good = { light = "good", heavy = "wickedly good" },
-			awesome = { light = "exquisite", heavy = "sublime" },
+			awesome = { light = "devilish", heavy = "sublime" },
 			bad = { light = "wretched", heavy = "abominable" },
 			new = "fresh",
 			cool = "wicked",

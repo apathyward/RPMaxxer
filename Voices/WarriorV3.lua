@@ -175,7 +175,7 @@ ns.RegisterVoiceV2({
 			{ root = "signal", to = "signal", regular = true },
 
 			-- miscellaneous / cognition
-			{ root = "think", to = "reckon", regular = true },
+			{ root = "think", to = "wager", regular = true },
 			{ root = "know", to = "know", sourceForms = { s = "knows", ing = "knowing", ed = "knew" }, forms = { s = "knows", ing = "knowing", ed = "knew" } },
 			{ root = "believe", to = "believe", regular = true },
 			{ root = "learn", to = "pick up", regular = true, forms = { s = "picks up", ing = "picking up", ed = "picked up" } },
@@ -214,7 +214,7 @@ ns.RegisterVoiceV2({
 			-- re-match the bare word "explain" inside that idiom and garble it with a duplicated
 			-- "it ... plain(ly)".
 			{ root = "suggest", to = "propose", regular = true },
-			{ root = "suppose", to = "reckon", regular = true },
+			{ root = "suppose", to = "wager", regular = true },
 			{ root = "mean", to = "mean", sourceForms = { s = "means", ing = "meaning", ed = "meant" }, forms = { s = "means", ing = "meaning", ed = "meant" } },
 			{ root = "matter", to = "matter", regular = true },
 		},
@@ -224,12 +224,12 @@ ns.RegisterVoiceV2({
 		-- ===================================================================
 		modifiers = {
 			["fun"] = { light = "fun", heavy = "glorious sport" },
-			["believe"] = { light = "believe", heavy = "reckon" },
+			["believe"] = { light = "believe", heavy = "wager" },
 			["busy"] = { light = "busy", heavy = "locked in battle" },
-			["awful"] = { light = "awful", heavy = "wretched" },
+			["awful"] = { light = "awful", heavy = "craven" },
 			["careful"] = { light = "careful", heavy = "on guard" },
 			["really"] = { light = "really", heavy = "truly" },
-			["silver"] = { light = "silver", heavy = "silver pieces" },
+			["silver"] = { light = "silver", heavy = "silver coin" },
 			["almost"] = { light = "almost", heavy = "all but" },
 			["whole"] = { light = "whole", heavy = "entire" },
 			["away"] = { light = "away", heavy = "off" },
@@ -341,7 +341,7 @@ ns.RegisterVoiceV2({
 			good = { light = "good", heavy = "solid" },
 			bad = { light = "foul", heavy = "vile" },
 			great = "mighty",
-			terrible = { light = "rotten", heavy = "wretched" },
+			terrible = { light = "rotten", heavy = "craven" },
 			awesome = { light = "glorious", heavy = "legendary" },
 			cool = "fine",
 			nice = "solid",
@@ -778,9 +778,9 @@ ns.RegisterVoiceV2({
 		{ pattern = "^I will (.+)", replace = "I'll %1", minLevel = "heavy" },
 		{ pattern = "^I would (.+)", replace = "I %1", minLevel = "heavy" },
 		{ pattern = "^I think (.+)", replace = "%1", minLevel = "heavy", chance = 0.6 },
-		{ pattern = "^I think (.+)", replace = "I reckon %1", chance = 0.3 },
-		{ pattern = "^I guess (.+)", replace = "I reckon %1", chance = 0.3 },
-		{ pattern = "^I suppose (.+)", replace = "I reckon %1", chance = 0.25 },
+		{ pattern = "^I think (.+)", replace = "I'd wager %1", chance = 0.3 },
+		{ pattern = "^I guess (.+)", replace = "I'd wager %1", chance = 0.3 },
+		{ pattern = "^I suppose (.+)", replace = "I'd wager %1", chance = 0.25 },
 		{ pattern = "^I believe (.+)", replace = "%1", minLevel = "heavy", chance = 0.6 },
 		{ pattern = "^I do not know (.+)", replace = "Couldn't tell you %1", minLevel = "heavy" },
 		{ pattern = "^do you know (.+)%?$", replace = "do you know %1?", sentenceType = "question" },

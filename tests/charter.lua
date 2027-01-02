@@ -315,10 +315,19 @@ local errors, warns = 0, 0
 local function err(key, msg) errors = errors + 1 print(("ERROR %-11s %s"):format(key, msg)) end
 local function warn(key, msg) warns = warns + 1 print(("WARN  %-11s %s"):format(key, msg)) end
 
+-- Markers that were already shared before the duplicate check existed (3.1.1). Do not add to this list
+-- for a new marker: give the voice its own word instead.
+local function plain(m) return (m:gsub("%%f%[%%a%]", ""):gsub("%%f%[%%A%]", ""):gsub("%%", "")) end
+local SHARED_OK = {}
+for w in ([[ancestors ancient arduous beast behold blessed cache circle claw coin crypt da dat data dey dis duty earth
+  fall%sin folk friend glad glory grace grand grotto grove hideout honey honor hunt indeed kin light lovely lumber mender
+  moon no%scap pack perilous precise prepared prime primed quiet shadow shall sky spirit spooked stash steel
+  this%sevening tide um war wild wind ya]]):gmatch("%S+") do SHARED_OK[(w:gsub("%%s", " "))] = true end
+
 -- markers shared by several charters
 local markerOwners = {}
 for k, p in pairs(PROFILE) do
-  for _, m in ipairs(p.m or {}) do markerOwners[m] = markerOwners[m] or {} table.insert(markerOwners[m], k) end
+  for _, m in ipairs(p.m or {}) do local pm = plain(m) markerOwners[pm] = markerOwners[pm] or {} table.insert(markerOwners[pm], k) end
 end
 
 for _, key in ipairs(keys) do
@@ -356,8 +365,14 @@ for _, key in ipairs(keys) do
     local backedN = 0
     for _, m in ipairs(p.m or {}) do
       if not pcall(string.find, "x", m) then err(key, "marker is not a valid Lua pattern: " .. m) end
-      local owners = markerOwners[m]
-      if owners and #owners > 2 then warn(key, ("marker '%s' is shared with %d other charters: not distinctive"):format(m, #owners - 1)) end
+      local owners = markerOwners[plain(m)]
+      if owners then
+        local others = {}
+        for _, o in ipairs(owners) do if o ~= key then others[#others + 1] = o end end
+        if #others > 0 and not SHARED_OK[plain(m)] then
+          err(key, ("marker '%s' is also in %s: every voice needs its own in-theme words (pick a different word, or list it in SHARED_OK only if it is genuinely shared dialect)"):format(m, table.concat(others, ", ")))
+        end
+      end
       local bare = m:gsub("%%f%[%%a%]", ""):gsub("%%f%[%%A%]", ""):gsub("%%", ""):lower()
       local all = true
       for w in bare:gmatch("[%a']+") do if not backed(w, themeTokens) then all = false end end

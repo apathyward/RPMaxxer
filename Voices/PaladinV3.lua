@@ -31,8 +31,8 @@ ns.RegisterVoiceV2({
 	-- ===================================================================
 	morphology = {
 		pronouns = {
-			["anyone"] = { light = "anyone", heavy = "any soul" },
-			["someone"] = { light = "someone", heavy = "some soul" },
+			["anyone"] = { light = "anyone", heavy = "any comrade" },
+			["someone"] = { light = "someone", heavy = "some comrade" },
 		},
 		auxiliaries = {},
 		modals = {
@@ -269,10 +269,10 @@ ns.RegisterVoiceV2({
 			["fight"] = { light = "fight", heavy = "battle" },
 			["bring"] = { light = "bring", heavy = "fetch" },
 			["silver"] = { light = "silver", heavy = "silver coins" },
-			["almost"] = { light = "almost", heavy = "nigh" },
+			["almost"] = { light = "almost", heavy = "verging on" },
 			["whole"] = { light = "whole", heavy = "entire" },
-			["first"] = { light = "first", heavy = "foremost" },
-			["away"] = { light = "away", heavy = "afar" },
+			["first"] = { light = "first", heavy = "paramount" },
+			["away"] = { light = "away", heavy = "far afield" },
 			good = { light = "good", heavy = "righteous" },
 			bad = { light = "bad", heavy = "unjust" },
 			great = "glorious",
