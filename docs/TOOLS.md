@@ -28,6 +28,12 @@ Orchestrator-only: `git status --short`. Expected clean baseline: `All tests pas
 `checked 27324 lines across 66 voice/level pairs, 0 problems` (pair count grows with new levels/voices).
 
 ## Accent check
+**Rating rubric (computed by `tests/accentcheck.lua`, never by judgement):** score starts at 100 and loses points per hard flag and per soft note.
+- NEEDS WORK: any hard flag (artefact, negation lost, bloat, doubled word, dangling "to"/"in", padding, off-theme word) or score < 70.
+- GOOD: no hard flags but score < 90 or any soft note (coverage below `target` for a level, heavy < 1.15x light new words, one marker > 55% of heavy hits, light rewriting > 45% of content words, light leaving outputs untouched, a repeated added word > 30% of outputs).
+- GREAT: score >= 90 and no soft notes. Also capped at GOOD when the charter is missing or `draft = true`.
+Coverage = share of outputs containing at least one charter marker (`m`, plus per-level `lm`). Caveat: markers and targets are written by a person (or drafted from current output by `charter.lua draft`), so GREAT means "meets its own charter"; charter review is the human check.
+
 `lua5.1 tests/accentcheck.lua [voicekey ...] [--show] [--runs=N] [--strict] [--rebase] [--no-state] [--reset]` is a guided quality loop. It runs ~50 in-game sentences through each voice at light and heavy and scores it against the voice's theme charter (`PROFILE` in the script: theme, own markers, coverage targets, forbidden words). Checks: grammar artefacts, integrity (numbers, item links, bloat), meaning (negations and "?" survive, no padding phrases, no stacked flavour lines, narrow swaps), theme (off-theme words, coverage, marker diversity, heavy more intense than light) and repetition. Output: score, verdict (GREAT / GOOD / NEEDS WORK), and at most a few file-specific next actions. NEEDS WORK triggers a PAUSE: re-read the charter, restate the goal, make at most 2 edits, re-run. Guard rails keep a voice on-theme: pass history in `tests/.accentcheck-state` (gitignored) flags DRIFT (own-marker coverage down >15 points vs first-run baseline), REGRESSION (score down >4 or more hard flags; revert first) and STALL (3 passes still NEEDS WORK; re-confirm the goal). `--rebase` resets the baseline only for a human-approved redesign. Voices without a charter (class voices) are capped at GOOD until one is added. Exit 1 = hard flag/off-theme/guard trip, 2 = NEEDS WORK only.
 
 ## Charter tool (creating and vetting theme charters)
