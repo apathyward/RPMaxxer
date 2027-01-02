@@ -415,7 +415,9 @@ ns.RegisterVoiceV2({
 			{ "anybody", { light = "anybody", heavy = "any soul beneath the sky" } },
 			{ "someone", { light = "someone", heavy = "some soul beneath the sky" } },
 			{ "priest", { light = "priest", heavy = "spirit-priest" } },
-			{ "dragon", { light = "dragon", heavy = "sky-wyrm" } },
+			{ "dragon", { light = "sky dragon", heavy = "sky-wyrm" } },
+			{ "blessing", { light = "blessing of the earth", heavy = "blessing of the ancestors" } },
+			{ "hound", { light = "hound", heavy = "spirit hound" } },
 			{ "graveyard", { light = "graveyard", heavy = "resting place of the spirits" } },
 			{ "water", { light = "water", heavy = "tide-water" } },
 			{ "storm", { light = "storm", heavy = "storm" } },
@@ -523,6 +525,7 @@ ns.RegisterVoiceV2({
 			{ "by the skin of your teeth", "by the narrowest margin" },
 			{ "caught red handed", "caught in the act" },
 			{ "drop the ball", "fail the task" },
+			{ "linen bandages", { light = "linen wraps", heavy = "linen wraps of the spirits" } },
 			{ "face the music", "answer for it" },
 			{ "go the extra mile", "give more than is asked" },
 			{ "hit the sack", "take to my rest" },
@@ -560,6 +563,7 @@ ns.RegisterVoiceV2({
 			-- directional "back" (go/come/fall back) only -- avoid misfiring on the common
 			-- "I'm back"/"back shortly" sense, which should stay "back" rather than "retreat".
 			{ word = "back", to = "flow back like water", after = { "get", "go", "come", "head", "turn", "step", "fall", "pull", "sit", "stand", "move" } },
+			{ word = "run", to = "run", after = { "the", "a", "this", "that", "our", "my", "your", "one", "first", "last" } },
 			{ word = "run", to = "manage", before = { "the", "this", "that" } },
 			{ word = "run", to = "race", notBefore = { "the", "this", "that" } },
 			{ word = "pull", to = "draw their ire toward", before = { "the", "it", "them" } },
@@ -570,6 +574,7 @@ ns.RegisterVoiceV2({
 			{ word = "tank", to = "bear the weight of", notBefore = { "it", "this", "them" } },
 			{ word = "roll", to = "cast the bones", after = { "i'll", "we'll", "just" } },
 			{ word = "roll", to = "tumble", notAfter = { "i'll", "we'll", "just" } },
+			{ word = "drop", to = "drop", after = { "rare", "a", "epic", "good", "nice", "great", "this", "that", "another", "any", "my", "your", "no" } },
 			{ word = "drop", to = "yield", after = { "boss", "the" } },
 			{ word = "drop", to = "fall", notAfter = { "boss", "the" } },
 			{ word = "stack", to = "gather close", before = { "up", "on" } },
@@ -671,12 +676,12 @@ ns.RegisterVoiceV2({
 			greeting = {
 				mode = "replace",
 				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "sup", "howdy", "hail", "well met", "hello there", "hi there", "hey there", "heya", "hullo", "hi all", "hi everyone", "hello everyone", "hey everyone", "hey guys" },
-				phrases = { light = { "Well met", "Hello. Peace to you", "Hey, friend", "The spirits brought you here. Hello" }, heavy = { "Well met, by earth and sky", "Hello. Peace to you, kin of the circle", "The spirits brought you here. Hello", "Hello. Sit and warm yourself by the totem fire", "Hey there, kin. The wind brought you", "Peace to you. May the earth hold you", "Hello. How does the road treat you", "Hello. Peace to you, under the sky" } },
+				phrases = { light = { "Well met", "Hello. Peace to you", "Hey, friend", "The spirits brought you here. Hello", "Hello. The earth welcomes you" }, heavy = { "Well met, by earth and sky", "Hello. Peace to you, kin", "The spirits brought you here. Hello", "Hello. Warm yourself by the totem", "Hey there, kin. The wind brought you", "Peace to you. May the earth hold you", "Hello. Peace to you, under the sky" } },
 			},
 			parting = {
 				mode = "replace",
 				triggers = { "bye", "goodbye", "see you", "see ya", "see you later", "cya", "later", "farewell", "until next time", "see you around", "see you soon", "take care", "so long", "catch you later", "bye bye", "laters", "bye, see you later", "see you later, bye" },
-				phrases = { light = { "Walk well", "The earth keep you", "The spirits go with you", "Safe travels" }, heavy = { "Walk well, under the sky", "The earth keep you", "See you down the road, kin", "Watch the storms out there", "Go well. The wind be at your back", "The spirits go with you", "Until next time, by earth and sky" } },
+				phrases = { light = { "Walk well", "The earth keep you", "The spirits go with you", "Safe travels", "Walk well, friend" }, heavy = { "Walk well, under the sky", "The earth keep you", "See you down the road, kin", "Watch the storms out there", "Go well. The wind be at your back", "The spirits go with you", "Until next time, by earth and sky" } },
 			},
 			greetingMorning = {
 				mode = "replace",

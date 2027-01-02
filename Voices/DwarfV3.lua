@@ -838,7 +838,7 @@ ns.RegisterVoiceV2({
 			greeting = {
 				mode = "replace",
 				triggers = { "hi", "hello", "hiya", "hey", "yo", "greetings", "ho", "sup", "howdy", "hullo", "hi there", "hello there", "hey there", "hi all", "hi everyone", "hello everyone", "hey everyone", "good morning", "morning", "good afternoon", "good evening", "evening", "well met" },
-				phrases = { "Hullo, lad!", "Och, hullo there!", "Aye, hullo!", "Well met, friend!", "How's it gaun, pal?", "Guid tae see ye!", "Hiya, how are ye?", "Guid mornin' tae ye!", "Aye aye, what's the crack?", "Hullo, hullo!", "Awright, pal?", "Mornin', lad!" },
+				phrases = { "Hullo, lad!", "Och, hullo there!", "Aye, hullo!", "Well met, friend!", "How's it gaun, pal?", "Guid tae see ye!", "Hiya, how are ye?", "Guid mornin' tae ye!", "Aye aye, what's the crack?", "Hullo, hullo!", "Awright, pal?", "Mornin', friend!" },
 			},
 			parting = {
 				mode = "replace",

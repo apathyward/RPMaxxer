@@ -10,7 +10,9 @@ local function tierIntents(intents)
 			table.sort(sorted, function(a, b) if #a.s ~= #b.s then return #a.s < #b.s end return a.i < b.i end)
 			local light = {}
 			for i = 1, math.max(5, math.ceil(#ph / 2)) do if sorted[i] then light[#light + 1] = sorted[i].s end end
-			intent.phrases = { light = light, heavy = ph }
+			local heavy = {}
+			for _, s in ipairs(ph) do if #s <= 36 then heavy[#heavy + 1] = s end end
+			intent.phrases = { light = light, heavy = #heavy >= 5 and heavy or ph }
 		end
 	end
 	return intents
@@ -364,6 +366,15 @@ ns.RegisterVoiceV2({
 			{ "chest", { light = "chest", heavy = "toolbox" } },
 			{ "inn", { light = "inn", heavy = "workshop lodge" } },
 			{ "gnomeregan", "Gnomeregan" },
+			{ "silver", { light = "silver", heavy = "silver pieces" } },
+			{ "weather", { light = "weather", heavy = "atmospheric conditions" } },
+			{ "zone", { light = "zone", heavy = "test zone" } },
+			{ "boat", { light = "boat", heavy = "steam vessel" } },
+			{ "mana", { light = "mana", heavy = "power reserves" } },
+			{ "resurrection", { light = "resurrection", heavy = "reactivation" } },
+			{ "blacksmithing", { light = "blacksmithing", heavy = "metalworking" } },
+			{ "mining", { light = "mining", heavy = "excavating" } },
+			{ "ahead", { light = "ahead", heavy = "ahead of schedule" } },
 			{ "coin", { light = "coin", heavy = "credits" } },
 			{ "creature", { light = "creature", heavy = "specimen" } },
 			{ "stuck", { light = "stuck", heavy = "jammed" } },

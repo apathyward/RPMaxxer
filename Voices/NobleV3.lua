@@ -160,7 +160,7 @@ local voice = {
 		verbs = {
 			-- movement
 			-- "going" is left to guards/phrases below: "going to" is usually the future tense ("going to attack")
-			{ root = "go", to = "depart", sourceForms = { s = "goes", ing = "goingx", ed = "went" }, forms = { s = "departs", ing = "departing", ed = "departed" } },
+			{ root = "go", to = { light = "go", heavy = "depart" }, sourceForms = { s = "goes", ing = "goingx", ed = "went" }, forms = { s = { light = "goes", heavy = "departs" }, ing = { light = "going", heavy = "departing" }, ed = { light = "went", heavy = "departed" } } },
 			{ root = "come", to = { light = "come", heavy = "arrive" }, sourceForms = { s = "comes", ing = "coming", ed = "came" }, forms = { s = { light = "comes", heavy = "arrives" }, ing = { light = "coming", heavy = "arriving" }, ed = { light = "came", heavy = "arrived" } } },
 			{ root = "wait", to = "tarry", regular = true, forms = { s = "tarries", ing = "tarrying", ed = "tarried" } },
 			{ root = "hurry", to = "make haste", sourceForms = { s = "hurries", ing = "hurrying", ed = "hurried" }, forms = { s = "makes haste", ing = "making haste", ed = "made haste" } },
@@ -271,7 +271,7 @@ local voice = {
 			{ "gate", { light = "gate", heavy = "most imposing gate" } },
 			{ "anyone", { light = "anyone", heavy = "any commoner" } },
 			{ "nobody", { light = "not a soul", heavy = "not even a commoner" } },
-			{ "best", { light = "finest", heavy = "most splendid" } },
+			{ "best", { light = "best", heavy = "most splendid" } },
 			{ "rare drop", { light = "rare prize", heavy = "rare prize" } }, { "a rare drop", "a rare prize" },
 			{ "you all", { "the lot of you", "all of you" } }, -- yall / y'all / you guys arrive here as "you all"
 			{ "my name is", { "I am styled", "I am known as", "one is called" } },
@@ -329,7 +329,7 @@ local voice = {
 			{ "good fight", "tolerable affray" }, { "fine fight", "tolerable affray" }, { "fights", "affrays" },
 			{ "an attack", "an assault" }, { "the attack", "the assault" }, { "this attack", "this assault" },
 			{ "a heal", "a tending" }, { "a drink", "a libation" }, { "the drink", "the libation" },
-			{ "food", "fare" }, { "a meal", "a repast" }, { "the best", { light = "the finest", heavy = "the most splendid" } },
+			{ "food", "fare" }, { "a meal", "a repast" }, { "the best", { light = "the best", heavy = "the most splendid" } },
 
 			-- verb frames that a plain verb swap would break
 			{ "well fought", "well contested" }, { "want to", "wish to" }, { "wants to", "wishes to" }, { "wanted to", "wished to" }, { "wanting to", "wishing to" },

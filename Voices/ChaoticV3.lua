@@ -29,7 +29,7 @@ P[#P + 1] = { "dangerous", { light = "dangerous", heavy = "pigeon dangerous" } }
 P[#P + 1] = { "rare", { light = "rare", heavy = "biscuit rare" } }
 P[#P + 1] = { "damage", { light = "damage", heavy = "wobbly damage" } }
 P[#P + 1] = { "pack", { light = "pack", heavy = "pigeon pack" } }
-P[#P + 1] = { "night", { light = "moonlit goblin hours", heavy = "sock night" } }
+P[#P + 1] = { "night", { light = "moonlit gremlin hours", heavy = "sock night" } }
 P[#P + 1] = { "minute", { light = "minute", heavy = "biscuit minute" } }
 P[#P + 1] = { "auction hall", { light = "auction hall", heavy = "noodle auction" } }
 P[#P + 1] = { "backup", { light = "backup", heavy = "squirrel backup" } }
@@ -45,7 +45,7 @@ P[#P + 1] = { "food", { light = "nibbles", heavy = "soup" } }
 P[#P + 1] = { "reward", { light = "reward", heavy = "biscuit reward" } }
 P[#P + 1] = { "potion", { light = "potion", heavy = "noodle potion" } }
 P[#P + 1] = { "bag", { light = "bag", heavy = "sock bag" } }
-P[#P + 1] = { "town", { light = "muffin town. anyway, turnips", heavy = "squirrel town" } }
+P[#P + 1] = { "town", { light = "muffin town", heavy = "squirrel town" } }
 P[#P + 1] = { "hub", { light = "hub", heavy = "soup hub" } }
 P[#P + 1] = { "blade", { light = "blade", heavy = "spoon blade" } }
 P[#P + 1] = { "hard", { light = "hard", heavy = "wobbly" } }
@@ -58,6 +58,13 @@ P[#P + 1] = { "champions", { light = "big cheeses", heavy = "big cheeses" } }
 P[#P + 1] = { "shield-bearer", { light = "wobble shield", heavy = "wobble shield" } }
 P[#P + 1] = { "shield-bearers", { light = "wobble shields", heavy = "wobble shields" } }
 P[#P + 1] = { "coins", { light = "pocket pickles", heavy = "spoon coins" } }
+P[#P + 1] = { "teacher", { light = "teacher", heavy = "noodle teacher" } }
+P[#P + 1] = { "bandages", { light = "bandages", heavy = "noodle bandages" } }
+P[#P + 1] = { "flasks", { light = "flasks", heavy = "soup flasks" } }
+P[#P + 1] = { "cast", { light = "cast", heavy = "spoon cast" } }
+P[#P + 1] = { "blacksmithing", { light = "blacksmithing", heavy = "wobbly blacksmithing" } }
+P[#P + 1] = { "herbs", { light = "herbs", heavy = "leafy herbs" } }
+P[#P + 1] = { "mother", { light = "mother", heavy = "mama llama" } }
 P[#P + 1] = { "stuck", { light = "stuck", heavy = "sock-stuck" } }
 P[#P + 1] = { "thief", { light = "thief", heavy = "pigeon thief" } }
 P[#P + 1] = { "tips", { light = "tips", heavy = "noodle tips" } }
@@ -319,7 +326,7 @@ add("kid", { "tiny gremlin", "pocket-sized menace" }); add("kids", { "tiny greml
 add("king", { "crowned pickle", "Royal Large Gentleman" }); add("queen", { "crowned turnip", "Royal Noodle" })
 add("kings", { "crowned pickles", "Royal Large Gentlemen" }); add("queens", { "crowned turnips", "Royal Noodles" })
 same({ "night elf", "night elves", "night elven", "good night", "tonight", "night watch" })
-add("night", { "moonlit goblin hours", "spooky dark-o'clock" })
+add("night", { "moonlit gremlin hours", "spooky dark-o'clock" })
 add("day", { "banana cycle", "sunshine chunk" }); add("days", { "banana cycles", "sunshine chunks" })
 same({ "good day", "day off" })
 
@@ -383,8 +390,8 @@ ns.RegisterVoiceV2({
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 0.75, randomFlavorChance = 0.02 },
-			heavy = { densityCap = 1000, randomFlavorChance = 0.05 },
+			light = { densityCap = 0.3, randomFlavorChance = 0.02 },
+			heavy = { densityCap = 1000, randomFlavorChance = 0.4 },
 		},
 		disclaimer = "Chaotic rewrites your message with absurd, whimsical word swaps (goblins, shiny beans, snack-fights) as your main voice - check the preview, since it can come across as unhinged or confusing out of context, and group chat is not the place to find out the hard way. Layered on top of a race/class voice, it only adds the occasional random non-sequitur.",
 	},
@@ -450,7 +457,7 @@ ns.RegisterVoiceV2({
 			parting = { mode = "replace", triggers = { "goodbye", "bye", "farewell", "see you later", "see you", "until next time", "cya" }, phrases = { "ta-ta", "toodle-oo", "byyyee", "poof, gone", "bye bye, don't explode", "see you later, alligator", "off I go, bye", "catch you on the flip side", "bye, try not to miss me", "until next time, chaos awaits", "bye for now, more later", "ta-ta for now" } },
 			morning = { mode = "replace", triggers = { "good morning", "good day" }, phrases = { "GOOD morning, is it though", "mooorning, chaos awaits", "morning, sunshine, or whatever", "rise and shine, or just rise", "good morning, let's cause trouble", "mornin', who's awake", "morning! the day is ours", "ooh, it's morning, hi", "good day, what shall we break" } },
 			evening = { mode = "replace", triggers = { "good evening", "good afternoon" }, phrases = { "good eeevening, the fun hour", "evening, the night is young", "afternoon! snack time, surely", "good afternoon, what did I miss", "evening, time for mischief", "ooh, evening, hello", "good evening, let's stir things up", "afternoon, is it nap time yet" } },
-			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "nighty night, don't let the bedbugs win", "good night, sleep is optional", "night night, sweet chaos", "sleep tight, or don't", "good night, dream weird", "off to bed, goodnight", "nighty night, see you at dawn", "goodnight, don't let the gremlins bite" } },
+			nightTime = { mode = "replace", triggers = { "good night" }, phrases = { "nighty night, don't let the bedbugs win", "good night, sleep is optional", "nighty night, sweet chaos", "sleep tight, or don't", "good night, dream weird", "off to bed, goodnight", "nighty night, see you at dawn", "goodnight, don't let the gremlins bite" } },
 			-- "what news"/"how fare you" get pre-rewritten by the shared lexicon to "what tidings"
 			-- before this voice ever sees them, and "sup"/"wassup" to "how fare you" - list every
 			-- raw and post-lexicon form so the intent actually fires.
@@ -474,7 +481,7 @@ ns.RegisterVoiceV2({
 			thanksMany = { mode = "replace", triggers = { "many thanks" }, phrases = { "Thanks! The chaos approves.", "many thanks, truly", "thanks a million", "oh, many thanks", "thanks ever so much", "many many thanks", "thanks, you're wonderful", "thanks a ton" } },
 			-- raw "sorry"/"my bad" are pre-rewritten by the lexicon to "my apologies"/"my fault".
 			apology = { mode = "replace", triggers = { "sorry", "my apologies" }, phrases = { "oops, my mistake, truly", "sorry, sorry, sorry", "oh dear, sorry about that", "my apologies, that was silly", "sorry, I didn't mean to", "sorry, that one's on me", "whoops, sorry", "sorry, I got carried away", "apologies, chaos happens" } },
-			apologyCasual = { mode = "replace", triggers = { "my bad", "my fault", "i'm sorry", "i am sorry", "apologies" }, phrases = { "Oops, sorry, not sorry, sorry", "My bad, probably", "my bad, totally my bad", "sorry, my oopsie", "I'm sorry, truly, sort of", "oops, that was me", "sorry, I'll fix it, maybe", "my fault, sorry", "oh, sorry, my whoopsie" } },
+			apologyCasual = { mode = "replace", triggers = { "my bad", "my fault", "i'm sorry", "i am sorry", "apologies" }, phrases = { "Oops, sorry, not sorry, sorry", "My bad, probably", "my bad, totally my bad", "sorry, my oopsie", "I'm sorry, truly, ish", "oops, that was me", "sorry, I'll fix it, maybe", "my fault, sorry", "oh, sorry, my whoopsie" } },
 			goodluck = { mode = "replace", triggers = { "good luck", "gl", "gl hf", "good fortune and good fighting", "spectacular fortune and spectacular snack-fighting", "spectacular fortune, and may your blades stay sharp", "fluffy fortune and fluffy snack-fighting", "fluffy fortune, and may your blades stay sharp", "good fortune, and may your blades stay sharp", "good fortune and fight well" }, phrases = { "good luck, you've got this", "luck and chaos to you", "go get them, good luck", "may the odds be ever wobbly", "good luck, break a leg", "knock them dead, good luck", "good luck, have fun", "fingers crossed for you", "good luck out there", "may chaos be on your side", "go forth and be lucky", "good luck, don't explode" } },
 			goodFortune = { mode = "replace", triggers = { "good fortune" }, phrases = { "Luck! Chaos! Both", "good fortune to you, friend", "fortune favors the weird", "may fortune find you", "good fortune, go be brilliant", "fortune smile upon you", "all the luck in the world", "good fortune, be chaotic" } },
 			congrats = { mode = "replace", triggers = { "congratulations", "congrats", "grats", "gz", "gratz" }, phrases = { "congratulations, you wonderful mess", "congrats! confetti for everyone", "yay, congrats", "well done, congratulations", "woohoo, congrats", "congrats, that was amazing", "congratulations, truly", "you did it, congrats", "congrats, party time", "look at you, congratulations" } },

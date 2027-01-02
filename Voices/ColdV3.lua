@@ -325,6 +325,12 @@ ns.RegisterVoiceV2({
 		postTranslate = function(text, level)
 			text = stripLeadFiller(text)
 			text = text:gsub("^[Gg]reetings,?%s+you,%s+", "hi, "):gsub("^[Gg]reetings,%s+", "hi, ")
+			if level ~= "heavy" then
+				local first = text:match("^(%a+)[ ,]")
+				if first and HEDGE_STARTS[first] and not text:find("^%a+%.") and not text:find("%f[%a]um%f[%A]") and math.random() < 0.3 then
+					text = "Um, " .. first:lower() .. text:sub(#first + 1)
+				end
+			end
 			if level == "heavy" then
 				text = hesitate(shorten(stripPreamble(text)))
 				if not text:find("[%.%?!|]%s*$") and not text:find("%.%.%.") and math.random() < 0.3 then

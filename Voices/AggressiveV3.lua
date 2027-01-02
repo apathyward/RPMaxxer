@@ -22,8 +22,8 @@ local bp = {
 		syntaxClauses = true,
 		generation = 3,
 		levels = {
-			light = { densityCap = 1000, randomFlavorChance = 0.14 },
-			heavy = { densityCap = 1000, randomFlavorChance = 0.3 },
+			light = { densityCap = 1000, randomFlavorChance = 0.08 },
+			heavy = { densityCap = 1000, randomFlavorChance = 0.5 },
 		},
 		disclaimer = "Aggressive rewrites your message with a sharp, confrontational edge as your main voice - check the preview before sending anything you don't want to sound like a threat. Layered on top of a race/class voice, it only adds blunt leads/tails and sharper punctuation.",
 	},
@@ -83,6 +83,11 @@ local bp = {
 
 		phrases = {
 			{ "coin", { light = "cash", heavy = "damn cash" } },
+			{ "run, run, run", "move, move, move" }, { "any tips", { light = "any tips, now", heavy = "any tips, damn it" } },
+			{ "stack up", "stack up now" }, { "portal me", "portal me now" },
+			{ "teacher", { light = "teacher", heavy = "damn teacher" } }, { "blacksmithing", { light = "blacksmithing", heavy = "damn blacksmithing" } },
+			{ "repeat that", { light = "repeat that", heavy = "repeat that, damn it" } }, { "the cast", { light = "the cast", heavy = "the damn cast" } },
+			{ "flasks", { light = "flasks", heavy = "damn flasks" } }, { "bandages", { light = "bandages", heavy = "damn bandages" } }, { "help me", { light = "help me now", heavy = "help me, damn it" } },
 			{ "auction hall", { light = "auction hall", heavy = "damn auction hall" } }, { "battleground", { light = "battleground", heavy = "blasted battleground" } },
 			{ "health", { light = "health", heavy = "damn health" } }, { "water", { light = "water", heavy = "damn water" } },
 			{ "blessing", { light = "blessing", heavy = "damn blessing" } }, { "hound", { light = "hound", heavy = "damn hound" } },

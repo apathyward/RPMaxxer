@@ -498,12 +498,14 @@ ns.RegisterVoiceV2({
 		{ pattern = "%f[%a]Very%f[%A]", replace = "Markedly", minLevel = "heavy" },
 		{ pattern = "%.$", replace = "; noted.", minLevel = "heavy", chance = 0.12 },
 		-- heavy-only closers on mid-length plain statements (40-60 chars); all contain "ecord", so only one ever lands
-		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. Recorded as an observation.", minLevel = "heavy", sentenceType = "statement", chance = 0.3, unless = "ecord" },
-		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. Result noted for the record.", minLevel = "heavy", sentenceType = "statement", chance = 0.25, unless = "ecord" },
-		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. The data are recorded.", minLevel = "heavy", sentenceType = "statement", chance = 0.25, unless = "ecord" },
-		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1; recorded as an observation.", minLevel = "heavy", sentenceType = "statement", chance = 0.3, unless = "ecord" },
-		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1; result noted for the record.", minLevel = "heavy", sentenceType = "statement", chance = 0.25, unless = "ecord" },
-		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1; the data are recorded.", minLevel = "heavy", sentenceType = "statement", chance = 0.25, unless = "ecord" },
+		{ pattern = "^(" .. string.rep("[^\1]", 25) .. string.rep("[^\1]?", 15) .. "[%a%d])%.$", replace = "%1. Noted for the record.", sentenceType = "statement", chance = 0.22, unless = "ecord" },
+		{ pattern = "^(" .. string.rep("[^\1]", 25) .. string.rep("[^\1]?", 15) .. "[%a%d])$", replace = "%1; noted for the record", sentenceType = "statement", chance = 0.22, unless = "ecord" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. Recorded as an observation.", minLevel = "heavy", sentenceType = "statement", chance = 0.4, unless = "ecord" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. Result noted for the record.", minLevel = "heavy", sentenceType = "statement", chance = 0.35, unless = "ecord" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])%.$", replace = "%1. The data are recorded.", minLevel = "heavy", sentenceType = "statement", chance = 0.35, unless = "ecord" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1; recorded as an observation.", minLevel = "heavy", sentenceType = "statement", chance = 0.4, unless = "ecord" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1; result noted for the record.", minLevel = "heavy", sentenceType = "statement", chance = 0.35, unless = "ecord" },
+		{ pattern = "^(" .. TAILSPAN .. "[%a%d])$", replace = "%1; the data are recorded.", minLevel = "heavy", sentenceType = "statement", chance = 0.35, unless = "ecord" },
 	},
 
 	pragmatics = {

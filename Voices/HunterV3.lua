@@ -666,6 +666,7 @@ ns.RegisterVoiceV2({
 	-- resilient, mirroring the established convention in Voices/PaladinV3.lua).
 	-- ===================================================================
 	syntax = {
+		{ pattern = "^(.-[^.])%.$", replace = "%1, friend.", unless = "friend", minLevel = "heavy", sentenceType = "statement", chance = 0.5 },
 		{ pattern = "^I am going to track (.+)", replace = "I'm on the trail of %1", sentenceType = "statement" },
 		{ pattern = "^I am going to (.+)", replace = "I'm set to %1", minLevel = "heavy", sentenceType = "statement" },
 		{ pattern = "^I am not (.+)", replace = "Not %1", minLevel = "heavy" },
@@ -951,7 +952,7 @@ ns.RegisterVoiceV2({
 			welcome = {
 				mode = "replace",
 				triggers = { "welcome", "np", "no problem", "no trouble", "you are welcome", "you're welcome", "youre welcome", "yw", "anytime", "any time", "my pleasure", "dont mention it", "don't mention it", "no worries", "glad to help", "happy to help" },
-				phrases = { "You're welcome.", "Any time.", "No trouble.", "Glad to help.", "Don't mention it.", "That's what partners are for.", "Happy to lend a hand.", "Anytime, friend.", "No problem at all.", "I've got your back out here.", "It was nothing.", "Any time. Happy to help." },
+				phrases = { "You're welcome.", "Any time.", "No trouble.", "Glad to help.", "Don't mention it.", "That's what partners do.", "Happy to lend a hand.", "Anytime, friend.", "No problem at all.", "I've got your back out here.", "It was nothing.", "Any time. Happy to help." },
 			},
 			goodluck = {
 				mode = "replace",

@@ -221,6 +221,28 @@ local rules = E.Everyday(everyday, {
 
 for _, r in ipairs(rules) do r[2] = dyn(r[2]) end
 
+-- Pure vocabulary swaps apply only some of the time, so the plain word still shows through
+-- and light does not rewrite the whole message.
+local SOMETIMES = {
+  "battle", "war", "town", "city", "village", "camp", "food", "gold", "coin", "money", "home", "house",
+  "hut", "inn", "tavern", "shop", "market", "reward", "rewards", "spoils", "treasure", "feast", "meal",
+  "fish", "hair", "coat", "gear", "sword", "dagger", "weapon", "weapons", "armor", "potion", "potions",
+  "forest", "dungeon", "dungeons", "raid", "raids", "quest", "quests", "party", "group", "groups", "band",
+  "guild", "guilds", "monster", "monsters", "night", "morning", "tomorrow", "yesterday", "day", "days",
+  "leader", "leaders", "player", "players", "road", "path", "tired", "weary", "great", "awesome", "mighty",
+  "happy", "weak", "rest", "sleep", "cave", "base", "army", "river", "lake", "tree", "trees", "rock",
+  "everyone", "everybody", "anyone", "anybody", "someone", "somebody", "letter", "book", "look",
+  "mom", "mother", "dad", "father", "kids", "kid", "baby", "children", "child", "boss", "champion",
+  "friend", "friends", "buddy", "dude", "guys", "folks", "people", "healer", "healers", "mender", "menders",
+  "priest", "thanks", "sorry", "steed", "mana", "food", "hello", "goodbye", "bye", "nothing", "hungry",
+  "enemy", "companion", "companions", "stranger", "strangers", "tough", "brutal", "scary", "dangerous",
+}
+local sometimes = {}
+for _, k in ipairs(SOMETIMES) do sometimes[k] = true end
+for _, r in ipairs(rules) do
+  if type(r[1]) == "string" and sometimes[r[1]] and not r.chance then r.chance = 0.55 end
+end
+
 -- Past/-ing/-s forms of a verb all collapse to the base form in cave-man speech. Irregulars
 -- supply their source forms; regular verbs get them from the engine's own heuristics.
 local function verb(root, to, src, obj)

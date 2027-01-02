@@ -419,7 +419,7 @@ ns.RegisterVoiceV2({
 			{ "tank", { light = "tank", heavy = "shield-bearer" } },
 			{ "blessing", { light = "blessing", heavy = "blessing of the Light" } },
 			{ "rank", { light = "rank", heavy = "rank of honor" } },
-			{ "mages", { light = "mages", heavy = "mages of the kingdom" } },
+			{ "mages", { light = "mages of the kingdom", heavy = "mages of the kingdom" } },
 			{ "mage", { light = "mage", heavy = "mage of the kingdom" } },
 			{ "inn", { light = "inn", heavy = "inn of Stormwind" } },
 			{ "captain", { light = "captain", heavy = "captain of the guard" } },
@@ -441,7 +441,10 @@ ns.RegisterVoiceV2({
 			{ "friends", { light = "friends", heavy = "good friends" } },
 			{ "my friend", { light = "my friend", heavy = "my good friend" } },
 			{ "dungeon", { light = "dungeon", heavy = "dungeon of the kingdom" } },
-			{ "guild", { light = "guild", heavy = "guild of Stormwind" } },
+			{ "guild", { light = "guild of Stormwind", heavy = "guild of Stormwind" } },
+			{ "battleground", { light = "field of honor", heavy = "field of honor" } },
+			{ "chest", { light = "chest of the crown", heavy = "chest of the crown" } },
+			{ "auction hall", { light = "market of Stormwind", heavy = "market of Stormwind" } },
 			{ "the horde", { light = "the horde", heavy = "the Horde" } },
 			{ "horde", { light = "horde", heavy = "the Horde" } },
 
@@ -690,7 +693,7 @@ ns.RegisterVoiceV2({
 	-- substitutions, tightened at "heavy" to clipped guardsman imperatives.
 	-- ===================================================================
 	syntax = {
-		{ pattern = "^(.+)%.$", replace = "%1, by the Light.", unless = "Light", sentenceType = "statement", minLevel = "heavy", chance = 0.3 },
+		{ pattern = "^(.+)%.$", replace = "%1, by the Light.", unless = "Light", sentenceType = "statement", minLevel = "heavy", chance = 0.4 },
 		{ pattern = "^We (.+)", replace = "For the Alliance, we %1", unless = "Alliance", sentenceType = "statement", minLevel = "heavy", chance = 0.3 },
 		{ pattern = "^Thanks for (.+)", replace = "Cheers for %1" },
 		{ pattern = "^Thank you for (.+)", replace = "Cheers for %1" },

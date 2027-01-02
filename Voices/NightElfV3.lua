@@ -773,9 +773,8 @@ ns.RegisterVoiceV2({
 		{ pattern = "^we need a tank", replace = "we have need of one to bear the blows", minLevel = "heavy" },
 		{ pattern = "^we need a healer", replace = "we have need of a healer's hand", minLevel = "heavy" },
 		{ pattern = "^does anyone need (.+)%?$", replace = "does anyone have need of %1?", sentenceType = "question" },
-		{ pattern = "^(.+)%.$", replace = "%1, beneath the moon.", unless = "moon", sentenceType = "statement", minLevel = "heavy", chance = 0.3 },
-		{ pattern = "^(.+)%.$", replace = "%1, as the ancients foretold.", unless = "moon", sentenceType = "statement", minLevel = "heavy", chance = 0.2 },
-		{ pattern = "^I (.+)", replace = "By Elune, I %1", unless = "Elune", sentenceType = "statement", minLevel = "heavy", chance = 0.25 },
+		{ pattern = "^(.+)%.$", replace = "%1, as the ancients foretold.", unless = "foretold", sentenceType = "statement", minLevel = "heavy", chance = 0.35 },
+		{ pattern = "^I (%a+ %a+ %a+ %a+ .+)", replace = "By Elune, I %1", unless = "Elune", sentenceType = "statement", minLevel = "heavy", chance = 0.25 },
 	},
 
 	-- ===================================================================
