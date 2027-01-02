@@ -17,22 +17,30 @@ changelog, `docs/STATUS.md` and `update.md` in step. Run permission-gated comman
 
 ## Voice quality workflow (every voice change and every version upgrade)
 One loop, in this order. Shared layers first, so improvements trickle down to every voice. Do not hand-pick markers or
-lower a target to make a voice pass.
-1. **Expand the shared layers first.** `Lexicon/*.lua` (word and phrase vocabulary, intents) and the engine rules
-   (`Loom/Pipeline.lua`, `Loom/Loom.lua`: pronouns, verbs, negation, phrases). Add coverage here before touching a voice.
-   Then run `tests/run.lua`, `tests/samples.lua`, and `accentcheck --all` to see the effect on all 39 voices.
-   Remember Lexicon pre-renames run before voice rules; voice keys must target the renamed word.
+lower a target to make a voice pass. Cheap scripts first: every measuring step below costs no AI credits; use AI only to
+write fixes and to do the read-through, and never re-read theme text per voice (the charter holds it).
+1. **Measure and expand the shared layers first.** `lua5.1 tests/gapreport.lua` lists corpus words that >= 90% of voices
+   leave unchanged: these are `Lexicon/*.lua` / engine (`Loom/Pipeline.lua`, `Loom/Loom.lua`) candidates. Add shared entries
+   for the meaningful ones, then run `tests/run.lua`, `tests/samples.lua` and `accentcheck --all` to see the effect on all
+   39 voices. Lexicon pre-renames run before voice rules; voice keys must target the renamed word.
 2. **Expand each voice and accent** (every race, class, personality, druid form, and Undead level) on top of the new
    shared layer: themed vocabulary, heavy-only `{ light, heavy }` entries, level rules. Only the verb rule and theme rules apply.
 3. **Charter is valid.** `lua5.1 tests/charter.lua check [key]` (missing? `charter.lua draft <key> --write`, then prune
    markers against `docs/VOICE_THEMES.md`). Charters measure a voice; they never improve it. Edit the voice, not the charter.
-4. **Quality checks.** `lua5.1 tests/selftest.lua <key>` (shape checks + quality gate), then
-   `lua5.1 tests/accentcheck.lua <key> --runs=4 --no-state`. Rating rubric: `docs/TOOLS.md`.
-5. **Not GREAT? Improve and repeat from step 2 (or step 1 if the gap is shared).** At most 2 changes per pass; revert on
+4. **Scripted quality checks.** `lua5.1 tests/selftest.lua <key>` (shape checks + quality gate), then
+   `lua5.1 tests/accentcheck.lua <key> --runs=4 --no-state`. Rubric: `docs/TOOLS.md`. GREAT stays score >= 90, no soft notes.
+5. **Read-through (second quality signal).** `lua5.1 tests/readthrough.lua <key>` prints a fixed sample at every level. Judge
+   meaning, naturalness and theme; the scripts cannot. Fix bad lines in the voice (verb rule: never a phrase that changes
+   meaning or pads it).
+6. **Not GREAT? Improve and repeat from step 2 (or step 1 if the gap is shared).** At most 2 changes per pass; revert on
    REGRESSION. A gap that several voices share belongs in the Lexicon or engine, not in each voice.
-6. **Regression and confirm:** `tests/run.lua`, `tests/samples.lua`, probes, shapecheck; `accentcheck --all --runs=4 --no-state`
-   twice (random variance) must show every voice GREAT with no guard trips.
-7. `draft = true` caps a charter at GOOD; all charters were un-drafted on request but the user still wants to review them.
+7. **Confirm:** `tests/run.lua`, `tests/samples.lua`, probes, shapecheck, then `accentcheck --all --runs=4 --no-state` run
+   twice in a row; every voice must be GREAT both times (random variance), with no guard trips.
+8. **Charter sign-off.** A human adds `reviewed = "name YYYY-MM-DD"` to the charter after reading its theme, markers and
+   forbid list and the read-through. `charter.lua check` warns on every unreviewed charter; `list` shows the status.
+9. **Release linkage (only when the user asks for a release).** Require step 7 green (two consecutive runs) and step 8
+   complete (no UNREVIEWED warnings, or list the open ones in the release notes). Then sync the version in `RPMaxxer.toc`,
+   `update.md`, `README.md` and `docs/STATUS.md`, and describe voice changes in the release notes.
 - Commits: path-scoped, message via temp file + `git commit -F`, with the
   `Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>` trailer.
 

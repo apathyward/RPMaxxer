@@ -16,6 +16,8 @@ in `RPMaxxer.toc`, **except** anything under `Interface\` (those need real UI te
   article, broken color/hyperlink codes, text over 255 bytes, missing capitalization) or a
   modern/slang word that should have been translated but wasn't. Pass `show` to print five example
   lines per voice/level — useful for eyeballing a new voice or lexicon rule's actual output.
+- `gapreport.lua` - shared-layer gap report: corpus words kept by >= 90% of voices (Lexicon/engine candidates).
+- `readthrough.lua` - fixed sample per voice and level for the human/AI read-through.
 - `accentcheck.lua` - guided quality loop for accent and class voices: per-voice charters (theme, markers, coverage
   targets, forbid words), GREAT/GOOD/NEEDS WORK verdicts, meaning/off-theme/intensity checks, and DRIFT/REGRESSION/
   STALL guards via the gitignored `tests/.accentcheck-state` (`--rebase`, `--no-state`, `--reset`). Exit 1 = hard

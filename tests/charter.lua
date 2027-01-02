@@ -211,7 +211,7 @@ if cmd == "list" then
   for _, key in ipairs(ns.voiceOrder) do
     local v = ns.voices[key]
     local p = PROFILE[key]
-    local status = p and (p.draft and "DRAFT (capped at GOOD)" or "rated") or "MISSING"
+    local status = p and (p.draft and "DRAFT (capped at GOOD)" or (p.reviewed and ("reviewed " .. p.reviewed) or "UNREVIEWED")) or "MISSING"
     if not p then missing = missing + 1 end
     local sec = themeSection(key)
     print(string.format("%-16s %-12s %-26s %s%s", key, v.kind or "race", table.concat(levelsOf(key), ","), status,
@@ -349,6 +349,7 @@ for _, key in ipairs(keys) do
     end
     if not p.m or #p.m < 6 then err(key, "needs at least 6 markers (has " .. (p.m and #p.m or 0) .. ")") end
     if not p.forbid or #p.forbid < 1 then err(key, "needs at least one forbid entry") end
+    if not p.reviewed then warn(key, "UNREVIEWED: a human must add reviewed = \"name YYYY-MM-DD\" after reading the theme, markers and forbid list and running tests/readthrough.lua") end
     if p.draft then warn(key, "DRAFT: capped at GOOD in accentcheck until a human removes draft = true") end
 
     -- patterns compile, shared markers, theme backing
