@@ -67,6 +67,32 @@ local greetBye = { "race with the ancestors", "until the spirits hail again", "t
 local greetMorning, greetEvening, greetNight = { "the sun spirit rises, good morning", "the sun spirit wakes with you" }, { "the spirits gather at dusk, good evening", "the pack gathers as the light fades" }, { "rest, the ancestors keep watch", "good night, spirit-kin", "the stars watch over the pack tonight" }
 local greetWhatNews = { "what moves the spirit", "what stirs the wind", "what do the ancestors tell you", "speak, packmate", "what troubles the pack", "what does the pack need", "speak, the spirits are listening" }
 local rules = E.Everyday(everyday, {
+  -- heavy only: deeper spirit-trance wording (light keeps the plain word)
+  { "follow me", { light = "follow me", heavy = "follow me, pack" } },
+  { "together", { light = "together", heavy = "as one pack" } },
+  { "watch out", { light = "watch out", heavy = "the spirits warn you" } },
+  { "strong", { light = "strong", heavy = "strong as the alpha" } },
+  { "quiet", { light = "quiet", heavy = "quiet as a prowling wolf" } },
+  { "chest", { light = "chest", heavy = "spirit cache" } },
+  { "mana", { light = "mana", heavy = "spirit" } },
+  { "safe", { light = "safe", heavy = "safe within the pack" } },
+  { "lost", { light = "lost", heavy = "lost from the pack" } },
+  { "herbs", { light = "herbs", heavy = "spirit herbs" } },
+  { "cave", { light = "cave", heavy = "wolf den" } },
+  { "nobody", { light = "nobody", heavy = "no wolf" } },
+  { "blade", { light = "blade", heavy = "fang of steel" } },
+  { "behind", { light = "behind", heavy = "at the pack's back" } },
+  { "rest", { light = "rest", heavy = "rest in the den" } },
+  { "group", { light = "group", heavy = "pack" } },
+  { "please", { light = "please", heavy = "please, packmate" } },
+  { "ready", { light = "ready", heavy = "ready for the hunt" } },
+  { "damage", { light = "damage", heavy = "fang damage" } },
+  { "yes", { light = "aye", heavy = "aye, by the ancestors" } },
+  { "ok", { light = "the spirits agree", heavy = "the spirits agree, packmate" } },
+  { "okay", { light = "the spirits agree", heavy = "the spirits agree, packmate" } },
+  { "sorry", { light = "my apologies", heavy = "my apologies, spirit-kin" } },
+  { "thank you", { light = "my spirit thanks you", heavy = "my spirit thanks you, alpha" } },
+  { "good", { light = "good", heavy = "good as the hunt" }, chance = 0.5 },
   { "why not", "why not" }, { "to see you", "to see you" }, { "to see u", "to see you" },
   { "the kill", "the prey" }, { "my kill", "my prey" }, { "your kill", "your prey" }, { "his kill", "his prey" }, { "her kill", "her prey" }, { "our kill", "our prey" }, { "a kill", "a prey" },
   { "you all", { "all of you", "the pack" } }, -- yall / y'all / you guys arrive here as "you all"

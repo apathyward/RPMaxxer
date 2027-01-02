@@ -332,10 +332,10 @@ for _, key in ipairs(keys) do
     for _, w in ipairs(tokens(theme)) do themeTokens[w] = true end
     if not p.theme or #p.theme < 25 then err(key, "theme sentence missing or too short") end
     if theme == "" then warn(key, "no section in docs/VOICE_THEMES.md: the charter has nothing to be checked against") end
-    if not p.target or not p.target.light or not p.target.heavy then err(key, "target.light/heavy missing")
+    if not p.target or not p.target.light or (hasLevel(key, "heavy") and not p.target.heavy) then err(key, "target.light/heavy missing")
     else
-      if p.target.heavy < p.target.light then err(key, "heavy target is below the light target") end
-      if p.target.heavy > 90 or p.target.light < 5 then warn(key, "target outside 5..90 looks unrealistic") end
+      if p.target.heavy and p.target.heavy < p.target.light then err(key, "heavy target is below the light target") end
+      if (p.target.heavy or 0) > 90 or p.target.light < 5 then warn(key, "target outside 5..90 looks unrealistic") end
       -- every other level the voice declares (e.g. Undead apothecary/scourge/lich) needs its own target; a target for a level the voice lacks is an error
       local declared = {}
       for _, l in ipairs(levelsOf(key)) do declared[l] = true end

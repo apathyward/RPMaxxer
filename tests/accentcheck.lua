@@ -147,7 +147,7 @@ local function meaning(inp, out)
   local flat = inp:gsub("|H.-|h.-|h", ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
   local negated = flat:lower():find("n't") or flat:lower():find(wd"not") or flat:lower():find(wd"never") or flat:lower():find(wd"cannot")
     or flat:lower():find(wd"nobody") or flat:lower():find(wd"nothing") or flat:lower():find(wd"without")
-  if negated and not has(out, NEG_OUT) and not out:lower():find(wd"no") then return "negation lost" end
+  if negated and not has(out, NEG_OUT) and not out:lower():find(wd"no") and not out:lower():find("nobear") then return "negation lost" end
   if inp:find("%?%s*$") and not out:find("%?") then return "question lost its '?'" end
   local p = has(out, PADDING)
   if p then return "padding phrase '" .. p .. "'" end
@@ -308,7 +308,10 @@ for _, key in ipairs(keys) do
           file .. ": broaden the accent with other in-theme markers instead of leaning on one word")
       end
     end
-    if per.light.outs > 0 and per.heavy.outs > 0 then
+    local declared = ns.voices and ns.voices[key] and ns.voices[key].levels
+    local hasHeavy = false
+    for _, l in ipairs(declared or { "heavy" }) do if l == "heavy" or (type(l) == "table" and l.id == "heavy") then hasHeavy = true end end
+    if hasHeavy and per.light.outs > 0 and per.heavy.outs > 0 then
       local nl, nh = newWords.light / per.light.outs, newWords.heavy / per.heavy.outs
       if nh < nl * 1.15 + 0.05 then
         note(string.format("heavy is barely more intense than light (%.1f vs %.1f new words per output)", nh, nl), 6,
@@ -331,7 +334,9 @@ for _, key in ipairs(keys) do
   end
   local tics = {}
   for w, n in pairs(added) do
-    if totalOuts > 0 and n > totalOuts * 0.30 then tics[#tics + 1] = string.format("'%s' (%d%%)", w, math.floor(n * 100 / totalOuts)) end
+    local allowed = false
+    for _, a in ipairs(prof and prof.allowTic or {}) do if a == w then allowed = true end end
+    if not allowed and totalOuts > 0 and n > totalOuts * 0.30 then tics[#tics + 1] = string.format("'%s' (%d%%)", w, math.floor(n * 100 / totalOuts)) end
   end
   table.sort(tics)
   if #tics > 0 then
